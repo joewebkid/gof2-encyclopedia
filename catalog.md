@@ -34,6 +34,8 @@
 
 | [File access](file-access.md) | Open modes, archive fallback, string reads and cleanup |
 
+| [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -125,3 +127,9 @@
 - `AEFile::Release` — [File access](file-access.md)
 
 - `AEFile::ReadSwitched` — [File access](file-access.md)
+
+- `MiningGame::update` — [Asteroid mining](mining.md)
+
+- `MiningGame::isInCurrentLayer` — [Asteroid mining](mining.md)
+
+- `PlayerEgo::stopMining` — [Asteroid mining](mining.md)

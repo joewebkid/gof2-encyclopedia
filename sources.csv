@@ -610,10 +610,10 @@ native_verify,MGAME_PAUSED_TOUCH_ROUTING_2026-07-20.md,52cd5d59ba2f0f6429ac3ab5b
 native_verify,MGAME_SUCCESS_DIALOGUE_CTOR_ARM_2026-11-06.md,74a96277cd371d531a0ff87d8727a9a9e7e1ed89612feac516fcc323eaf84796,1656,Interface and audio,inventory only; content review pending,,ui,,
 native_verify,MGAME_TOUCH_SUCCESS_CARGO_TRANSITIONS_ARM_2026-08-23.md,7073900719d49cea9c038bf57afa28abdc06098118159fc847c68203861a300e,4063,World and campaign,inventory only; content review pending,,ui,,
 native_verify,MINING_CONSTRUCTOR_ARM_2026-10-14.md,c1370229e9b6fc78352e4178b1752e5d5a50e3e1056d9584b0e388b4b84a53ef,2321,Engine and other,inventory only; content review pending,,engine-core,,
-native_verify,MINING_LAYER_MEMBERSHIP_ARM_2026-10-14.md,b3dc4a89c74e3486819d62282eb85e85b1167518b3b9469105a24d0ec9409f45,2104,Flight and combat,inventory only; content review pending,,engine-core,,
-native_verify,MINING_OUTCOMES_TEARDOWN_ARM_2026-10-14.md,2dc3ce4a19895255022040008999c3deb0021941bcdc99384f1a3ba451401279,2580,Engine and other,inventory only; content review pending,,engine-core,,
+native_verify,MINING_LAYER_MEMBERSHIP_ARM_2026-10-14.md,b3dc4a89c74e3486819d62282eb85e85b1167518b3b9469105a24d0ec9409f45,2104,Flight and combat,reviewed and summarized,mining.md / ru/mining.md,engine-core,,
+native_verify,MINING_OUTCOMES_TEARDOWN_ARM_2026-10-14.md,2dc3ce4a19895255022040008999c3deb0021941bcdc99384f1a3ba451401279,2580,Engine and other,reviewed and summarized,mining.md / ru/mining.md,engine-core,,
 native_verify,MINING_RENDER_ARM_2026-10-14.md,de92e5efa0280692bfb29162874716725396caccbf3dc08ef4cb646a9505f2a9,2298,Rendering,inventory only; content review pending,,render,,
-native_verify,MINING_UPDATE_ARM_2026-10-14.md,0695427fcfe565e6b904f8c86d42d2755d56541d70d8da8c8f7e9a084cf3ad74,2284,Engine and other,inventory only; content review pending,,engine-core,,
+native_verify,MINING_UPDATE_ARM_2026-10-14.md,0695427fcfe565e6b904f8c86d42d2755d56541d70d8da8c8f7e9a084cf3ad74,2284,Engine and other,reviewed and summarized,mining.md / ru/mining.md,engine-core,,
 native_verify,MISSING_SYMBOLS_ABI_AUDIT_2026-09-27.md,8cc434a536f35d09b45fa001ee8a900166195698e4f243328f491617c69674ee,9329,Platforms and validation,inventory only; content review pending,,engine-core,,
 native_verify,MISSING_SYMBOLS_ARCHIVE_TRIAGE_2026-10-16.md,e568011779f0180209cae824765b6f0666c78866a68ae40d17ce9a3e18efc74a,2218,Engine and other,inventory only; content review pending,,engine-core,,
 native_verify,MISSION_TARGET_SETTERS_ARM_2026-11-06.md,18e1eec34359838203eca846934e745b7abf198e6d30817191ae0166a16f9bb3,1725,Flight and combat,inventory only; content review pending,,campaign,,
@@ -856,7 +856,7 @@ native_verify,PLAYER_EGO_SET_SHIP_PAN_GATE_2026-10-20.md,c8d1194d06d379d6a1dfa97
 native_verify,PLAYER_EGO_SET_SHIP_TAIL_ARM_2026-10-14.md,d010c67ef1089505551ee41af09e9ab934b1deb238c7d37e432d45372eefad79,2073,Flight and combat,inventory only; content review pending,,combat,,
 native_verify,PLAYER_EGO_SHIP_DEFAULTS_GATE_2026-10-20.md,aaadeede3a219b20f7fffbef46ff55a2f8ec85b7a0da0a3224cd24da891f9c70,2688,Flight and combat,inventory only; content review pending,,combat,,
 native_verify,PLAYER_EGO_SHOOT_ARM_2026-11-06.md,6ece4d3e755b3d039234ec41fe7654662e0bd5e50c3100fa0059f8aea0e51add,2616,Flight and combat,inventory only; content review pending,,combat,,
-native_verify,PLAYER_EGO_STOP_MINING_ARM_2026-10-14.md,b264c1a61bee74aed1031bd4f016d3b4ac76cf0a68c6d2071c20cb2281b76f1f,3251,Flight and combat,inventory only; content review pending,,combat,,
+native_verify,PLAYER_EGO_STOP_MINING_ARM_2026-10-14.md,b264c1a61bee74aed1031bd4f016d3b4ac76cf0a68c6d2071c20cb2281b76f1f,3251,Flight and combat,reviewed and summarized,mining.md / ru/mining.md,combat,,
 native_verify,PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md,4e813df0b6b0e0f1731a857b5c4b82825d858442a600da16cb914b95b0ecf89c,1872,Flight and combat,inventory only; content review pending,,combat,,
 native_verify,PLAYER_EGO_SUPERNOVA_CONSTRUCTOR_ARM_2026-10-14.md,c1cecbc81c4c64cc6a07fc95dc474045e2970c5b004c93b1360730eeb52f8d05,2426,Flight and combat,inventory only; content review pending,,combat,,
 native_verify,PLAYER_EGO_TURRET_CONSTRUCTION_ARM_2026-10-14.md,98334d409bc80aaad9b4a1ccff458c02f245d62e9eeceb9f36b5f0a39bef1eae,3062,Flight and combat,inventory only; content review pending,,combat,,
@@ -1813,10 +1813,10 @@ decomp_checkout,MGAME_PAUSED_TOUCH_ROUTING_2026-07-20.md,52cd5d59ba2f0f6429ac3ab
 decomp_checkout,MGAME_SUCCESS_DIALOGUE_CTOR_ARM_2026-11-06.md,74a96277cd371d531a0ff87d8727a9a9e7e1ed89612feac516fcc323eaf84796,1656,Interface and audio,inventory only; content review pending,,ui,,
 decomp_checkout,MGAME_TOUCH_SUCCESS_CARGO_TRANSITIONS_ARM_2026-08-23.md,7073900719d49cea9c038bf57afa28abdc06098118159fc847c68203861a300e,4063,World and campaign,inventory only; content review pending,,ui,,
 decomp_checkout,MINING_CONSTRUCTOR_ARM_2026-10-14.md,c1370229e9b6fc78352e4178b1752e5d5a50e3e1056d9584b0e388b4b84a53ef,2321,Engine and other,inventory only; content review pending,,engine-core,,
-decomp_checkout,MINING_LAYER_MEMBERSHIP_ARM_2026-10-14.md,b3dc4a89c74e3486819d62282eb85e85b1167518b3b9469105a24d0ec9409f45,2104,Flight and combat,inventory only; content review pending,,engine-core,,
-decomp_checkout,MINING_OUTCOMES_TEARDOWN_ARM_2026-10-14.md,2dc3ce4a19895255022040008999c3deb0021941bcdc99384f1a3ba451401279,2580,Engine and other,inventory only; content review pending,,engine-core,,
+decomp_checkout,MINING_LAYER_MEMBERSHIP_ARM_2026-10-14.md,b3dc4a89c74e3486819d62282eb85e85b1167518b3b9469105a24d0ec9409f45,2104,Flight and combat,reviewed and summarized,mining.md / ru/mining.md,engine-core,,
+decomp_checkout,MINING_OUTCOMES_TEARDOWN_ARM_2026-10-14.md,2dc3ce4a19895255022040008999c3deb0021941bcdc99384f1a3ba451401279,2580,Engine and other,reviewed and summarized,mining.md / ru/mining.md,engine-core,,
 decomp_checkout,MINING_RENDER_ARM_2026-10-14.md,de92e5efa0280692bfb29162874716725396caccbf3dc08ef4cb646a9505f2a9,2298,Rendering,inventory only; content review pending,,render,,
-decomp_checkout,MINING_UPDATE_ARM_2026-10-14.md,0695427fcfe565e6b904f8c86d42d2755d56541d70d8da8c8f7e9a084cf3ad74,2284,Engine and other,inventory only; content review pending,,engine-core,,
+decomp_checkout,MINING_UPDATE_ARM_2026-10-14.md,0695427fcfe565e6b904f8c86d42d2755d56541d70d8da8c8f7e9a084cf3ad74,2284,Engine and other,reviewed and summarized,mining.md / ru/mining.md,engine-core,,
 decomp_checkout,MISSING_SYMBOLS_ABI_AUDIT_2026-09-27.md,8cc434a536f35d09b45fa001ee8a900166195698e4f243328f491617c69674ee,9329,Platforms and validation,inventory only; content review pending,,engine-core,,
 decomp_checkout,MISSING_SYMBOLS_ARCHIVE_TRIAGE_2026-10-16.md,e568011779f0180209cae824765b6f0666c78866a68ae40d17ce9a3e18efc74a,2218,Engine and other,inventory only; content review pending,,engine-core,,
 decomp_checkout,MISSION_TARGET_SETTERS_ARM_2026-11-06.md,18e1eec34359838203eca846934e745b7abf198e6d30817191ae0166a16f9bb3,1725,Flight and combat,inventory only; content review pending,,campaign,,
@@ -2037,7 +2037,7 @@ decomp_checkout,PLAYER_EGO_SET_SHIP_PAN_GATE_2026-10-20.md,c8d1194d06d379d6a1dfa
 decomp_checkout,PLAYER_EGO_SET_SHIP_TAIL_ARM_2026-10-14.md,d010c67ef1089505551ee41af09e9ab934b1deb238c7d37e432d45372eefad79,2073,Flight and combat,inventory only; content review pending,,combat,,
 decomp_checkout,PLAYER_EGO_SHIP_DEFAULTS_GATE_2026-10-20.md,aaadeede3a219b20f7fffbef46ff55a2f8ec85b7a0da0a3224cd24da891f9c70,2688,Flight and combat,inventory only; content review pending,,combat,,
 decomp_checkout,PLAYER_EGO_SHOOT_ARM_2026-11-06.md,6ece4d3e755b3d039234ec41fe7654662e0bd5e50c3100fa0059f8aea0e51add,2616,Flight and combat,inventory only; content review pending,,combat,,
-decomp_checkout,PLAYER_EGO_STOP_MINING_ARM_2026-10-14.md,b264c1a61bee74aed1031bd4f016d3b4ac76cf0a68c6d2071c20cb2281b76f1f,3251,Flight and combat,inventory only; content review pending,,combat,,
+decomp_checkout,PLAYER_EGO_STOP_MINING_ARM_2026-10-14.md,b264c1a61bee74aed1031bd4f016d3b4ac76cf0a68c6d2071c20cb2281b76f1f,3251,Flight and combat,reviewed and summarized,mining.md / ru/mining.md,combat,,
 decomp_checkout,PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md,4e813df0b6b0e0f1731a857b5c4b82825d858442a600da16cb914b95b0ecf89c,1872,Flight and combat,inventory only; content review pending,,combat,,
 decomp_checkout,PLAYER_EGO_SUPERNOVA_CONSTRUCTOR_ARM_2026-10-14.md,c1cecbc81c4c64cc6a07fc95dc474045e2970c5b004c93b1360730eeb52f8d05,2426,Flight and combat,inventory only; content review pending,,combat,,
 decomp_checkout,PLAYER_EGO_TURRET_CONSTRUCTION_ARM_2026-10-14.md,98334d409bc80aaad9b4a1ccff458c02f245d62e9eeceb9f36b5f0a39bef1eae,3062,Flight and combat,inventory only; content review pending,,combat,,
@@ -2391,7 +2391,7 @@ workspace_docs,findings/gof2_aem_aei_native_loader_spec_ru.md,aa77358e052bd63948
 workspace_docs,findings/gof2_aem_mesh_loader_vbo_audit_20260825_ru.md,eb794a16688fa9564889e8c2664393cfadfed6784b972a9072dbcc326a8c1ec0,12595,Rendering,inventory only; content review pending,,render,candidate native GOF2 research; content review pending,.md
 workspace_docs,findings/gof2_android_stage23_native_asset_map_ru.md,5a2338a3acccbafb904e2841cf694e696f4dd5522da4c88934ec3a4d7b450380,12015,Resources and persistence,inventory only; content review pending,,campaign,candidate native GOF2 research; content review pending,.md
 workspace_docs,findings/gof2_asteroid_loot_hangar_bridge_20260824_ru.md,ed83c3a8ba107e75af768459f2c91c2e1c67e4cc38a288d1c03d9af1f4b6d25f,2362,Engine and other,inventory only; content review pending,,engine-core,candidate native GOF2 research; content review pending,.md
-workspace_docs,findings/gof2_asteroid_mining_recovery_notes_ru.md,e151b3ef6c548e859de9e126e88809d049dd9b97b6b1dd0b2585fc1d9d6b5191,46160,Engine and other,inventory only; content review pending,,engine-core,candidate native GOF2 research; content review pending,.md
+workspace_docs,findings/gof2_asteroid_mining_recovery_notes_ru.md,e151b3ef6c548e859de9e126e88809d049dd9b97b6b1dd0b2585fc1d9d6b5191,46160,Engine and other,reviewed; Godot implementation excluded from native claims,mining.md / ru/mining.md,engine-core,native GOF2 research plus remake notes; native-only evidence cross-checked,.md
 workspace_docs,findings/gof2_audio_reconstruction_notes.md,167e4c629374f6fdd1f7a75f382e189dff61192d6af4a6f09bb64429d3bbf493,6084,Interface and audio,inventory only; content review pending,,engine-core,candidate native GOF2 research; content review pending,.md
 workspace_docs,findings/gof2_bin_notes_ru.md,b053e7d2ecc82472d37c105748f6c50464b59beb169b435631586fefcfac59a5,4969,Engine and other,inventory only; content review pending,,engine-core,candidate native GOF2 research; content review pending,.md
 workspace_docs,findings/gof2_bombgun_fx_recovery_20260720.md,6ebad8ced75f2f3bb4e042f5edc7e9748dd5dfd7017bf4447cca9a5fec17bcb5,4858,Flight and combat,inventory only; content review pending,,combat,candidate native GOF2 research; content review pending,.md

@@ -62,3 +62,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [File access](file-access.md)
+
+
+[Asteroid mining](mining.md)

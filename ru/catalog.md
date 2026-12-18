@@ -34,6 +34,8 @@
 
 | [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
 
+| [Добыча астероидов](mining.md) | Слои, победа/поражение и выдача руды/ядер |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -125,3 +127,9 @@
 - `AEFile::Release` — [Файловый доступ](file-access.md)
 
 - `AEFile::ReadSwitched` — [Файловый доступ](file-access.md)
+
+- `MiningGame::update` — [Добыча астероидов](mining.md)
+
+- `MiningGame::isInCurrentLayer` — [Добыча астероидов](mining.md)
+
+- `PlayerEgo::stopMining` — [Добыча астероидов](mining.md)
