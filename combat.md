@@ -58,6 +58,16 @@ The nearby `ObjectGun` reports constrain projectile visuals and scatter explosio
 
 `Level::createGun` at `0xbdea4` chooses beam/object/rocket/bomb/mine/sentry construction routes from weapon data and associated resource/sound tables. The article intentionally omits the table contents. A source-extracted host fixture checked the table mapping and selected constructor routes; it did not run real asset-backed constructors, FMOD or an Android shot.
 
+## Auto-turret targeting and fighter firing gate
+
+`PlayerEgo::handleAutoTurret(int)` at `0x9ca78` selects an eligible enemy when its accumulated timer exceeds 3,000 ms. It computes distance from the ego position to each candidate's virtual position, truncates the length to an integer, and retains the nearest candidate strictly inside the initial 60,000-unit limit. Dead, inactive, friendly and blocked candidates are filtered in the audited path. The no-target/timeout branch stops weapon slot 2.
+
+After selection, the target matrix direction predicts a point 1,500 units ahead; that point is stored at `PlayerEgo +0xec` and transformed into ship/turret-local direction. Horizontal error beyond ±0.05 rotates roll and turret geometry; vertical error beyond ±0.05 adjusts the look accumulator and turret geometry. The report identifies a 200-unit divisor, literal `0.000244140625f` and `6.2831855f`, vertical limits `-500/70`, and a 500 ms fire-stop threshold. These are recovered constants and control-flow details, not a claim of accurate live aiming. A focused host smoke simplified matrix math.
+
+`PlayerFighter::update(int)` has a distinct automatic firing gate. With fighter `+0x12e` set, `+0x12c` clear, a target at Player `+0x148`, and no `doesNeverAttack` restriction, local direction X/Y must be strictly within ±`shootError` (`+0x1a8`) and the target-position delta must be strictly within ±35,000 on each axis. Additional target active/dead state, fighter byte `+0x25`, and a docked-height exception select firing or stopping. The fighter's `shootingFlag` at `+0x2b5` records whether a later invalid-target transition must stop shooting. `dt` is passed as the low/high words of the long-long shoot parameter; the `shoot` return value is ignored. The initial value of `+0x2b5` outside observed transitions remains unknown.
+
+These paths are separately reconstructed and tested with host fixtures; the reports do not establish live auto-aim accuracy, full fighter-frame behavior or device runtime.
+
 ## Verification boundary
 
 | Evidence | What it establishes | What remains open |
@@ -76,4 +86,4 @@ The nearby `ObjectGun` reports constrain projectile visuals and scatter explosio
 
 ## Merged research notes
 
-`GUN_ARM_RECOVERY_2026-10-02.md`, the three `PLAYER_EGO`/collision dispatch reports from 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md`, and `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`.
+`GUN_ARM_RECOVERY_2026-10-02.md`, the three `PLAYER_EGO`/collision dispatch reports from 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md`, and `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`, `PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md`, `PLAYER_FIGHTER_SHOOTING_ARM_2026-10-23.md`, `PLAYER_EGO_AUTO_TURRET_AIM_ARM_2026-10-14.md`, and `PLAYER_EGO_AUTO_TURRET_SELECTION_ARM_2026-10-14.md`.

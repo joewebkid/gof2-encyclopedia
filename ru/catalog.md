@@ -56,6 +56,9 @@
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `PlayerEgo::handleAutoTurret` | Метод | [Столкновения и бой](combat.md) |
+| `PlayerEgo::stopShooting` | Метод | [Столкновения и бой](combat.md) |
+| `PlayerFighter::update` | Метод | [Столкновения и бой](combat.md) |
 | `PlayerEgo::shoot` | Метод | [Столкновения и бой](combat.md) |
 | `ObjectGun::update` | Метод | [Столкновения и бой](combat.md) |
 | `ObjectGun::render` | Метод | [Столкновения и бой](combat.md) |

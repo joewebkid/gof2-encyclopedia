@@ -56,6 +56,9 @@
 
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `PlayerEgo::handleAutoTurret` | Method | [Collision and combat](combat.md) |
+| `PlayerEgo::stopShooting` | Method | [Collision and combat](combat.md) |
+| `PlayerFighter::update` | Method | [Collision and combat](combat.md) |
 | `PlayerEgo::shoot` | Method | [Collision and combat](combat.md) |
 | `ObjectGun::update` | Method | [Collision and combat](combat.md) |
 | `ObjectGun::render` | Method | [Collision and combat](combat.md) |
