@@ -316,6 +316,7 @@
 - `ToJNI::renderstep` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `TouchButton::OnTouchBegin` — [Audio events and FMOD integration](audio.md)
 - `TouchButton::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
+- `TouchButton::TouchButton`, `init`, `draw`, `setText`, `touchedInside` — [ChoiceWindow, TouchButton and medal results](choice-window.md)
 - `TractorBeam::TractorBeam` — [Materials, ship fitting and ambient lighting](materials.md)
 - `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
