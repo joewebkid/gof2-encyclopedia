@@ -302,6 +302,7 @@
 - `Status::setStation` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 - `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
+- `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 - `TargetFollowCamera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -813,6 +814,7 @@
 | `Status::setStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `StatusWindow::draw` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `StatusWindow::getMedalHintText` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
+| `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` | Методы | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `TargetFollowCamera` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::getLocal` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::hit` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |

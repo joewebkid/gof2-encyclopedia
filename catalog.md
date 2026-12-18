@@ -303,6 +303,7 @@
 - `Status::setStation` — [Status records, station routing and wanted movement](status.md)
 - `StatusWindow::draw` — [StatusWindow medal grid and requirement hints](status-window.md)
 - `StatusWindow::getMedalHintText` — [StatusWindow medal grid and requirement hints](status-window.md)
+- `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` — [StatusWindow medal grid and requirement hints](status-window.md)
 - `TargetFollowCamera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -814,6 +815,7 @@
 | `Status::setStation` | Method | [Status records, station routing and wanted movement](status.md) |
 | `StatusWindow::draw` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
 | `StatusWindow::getMedalHintText` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
+| `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` | Methods | [StatusWindow medal grid and requirement hints](status-window.md) |
 | `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::getLocal` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::hit` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
