@@ -150,6 +150,9 @@
 - `Status::calcCargoPrices` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::nextCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
+- `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `TargetFollowCamera::setShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `TargetFollowCamera::update` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TextureAlphaTestShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureCreate` — [Materials, ship fitting and ambient lighting](materials.md)
@@ -285,6 +288,9 @@
 | `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
+| `TargetFollowCamera::resetShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `TargetFollowCamera::setShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `TargetFollowCamera::update` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |

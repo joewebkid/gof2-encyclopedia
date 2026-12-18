@@ -150,6 +150,9 @@
 - `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
+- `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `TargetFollowCamera::setShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `TargetFollowCamera::update` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TextureAlphaTestShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
@@ -285,6 +288,9 @@
 | `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `TargetFollowCamera::resetShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `TargetFollowCamera::setShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `TargetFollowCamera::update` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `TextureAlphaTestShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureCreate` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |

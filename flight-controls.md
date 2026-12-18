@@ -26,6 +26,19 @@ The mobile HUD reports a radial-clamped analog vector: each axis is within `[-1,
 
 `PlayerEgo` initializes speed to 2 native units/ms and thrust to 1. `handleShip` at `0x9bdf0` translates along forward by `speed × delta_ms × thrust`. Ship handling is stored as an integer, divided by 100 in `Ship::Ship`, then transformed by `PlayerEgo` using `shipHandling × (1 + agility/100) × 20`. For the documented `ship_005` zero-agility fixture, that chain is `125 → 1.25 → 25`. In the ordinary direction branches, the response target is `int(input × 750 × effective_handling) / 63`; cargo reduces handling only in hardcore mode by `0.6 + 0.4 × (1 − load/maxLoad)`. These are native contracts, not Godot unit conversions or universal turn-rate values.
 
+## Target-follow camera damping
+
+`TargetFollowCamera::setShipHandling` at `0x15b574` receives `PlayerEgo` handling `h` and sets the two damping coefficients:
+
+```text
+A = 0.003 + (1 - h × 0.01) × 0.015
+B = 0.001 + h × 0.01 × 0.011
+```
+
+The constructor's initial values are `A=0.005`, `B=0.006`; `resetShipHandling` restores those values. Both paths recalculate the coefficient curve. In `update`, the target and camera use separate coefficients and the polynomial factor `(c0 × dt⁴ + c1 × dt³ + c2 × dt² + c3 × dt + c4) / dt` at ARM sites `0x15b128` and `0x15b1e8`. For the documented `ship_005` handling `h=25`, `A=0.01425`, `B=0.00375`; at `dt=16 ms` the corresponding factors are approximately `0.112926743184` and `0.0312852478094`.
+
+This recurrence and coefficient selection are source-backed for Android 2.0.16 ARM. Godot camera scale, offsets and visual matching remain uncalibrated. Source: `gof2_flight_camera_collision_trace_20260721_ru.md`; see also [open-space camera and station data](open-space.md).
+
 ## Maneuvers
 
 `PlayerEgo::initManeuver(int)` at `0xa1abc` creates the type-3 strafe target by subtracting the ship direction scaled by exactly `10,000.0f` from the current position. It assigns the target and facing vector; the audited host fixture also checks the one-time gate and a separate volatile-goods roll nudge.
@@ -65,7 +78,7 @@ These are recovered constructor and update branches plus bounded host fixtures. 
 - [Class and function catalog](catalog.md)
 
 
-Merged source: `gof2_flight_physics_hardpoint_evidence_ru.md` (Android 2.0.16 ARM). Resource tables, hardpoint coordinates and Godot-specific conversions are excluded.
+Merged source: `gof2_flight_physics_hardpoint_evidence_ru.md` and `gof2_flight_camera_collision_trace_20260721_ru.md` (Android 2.0.16 ARM). Resource tables, hardpoint coordinates and Godot-specific conversions are excluded.
 
 ## Merged research notes
 
