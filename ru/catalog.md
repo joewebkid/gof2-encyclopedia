@@ -171,6 +171,11 @@
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `PlayerEgo::hasAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `PlayerEgo::setAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerTurret::reset` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::revive` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::setScaling` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
@@ -236,6 +241,7 @@
 | `Gun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::~Gun` | Деструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::initHudMenu` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchMove` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
@@ -250,7 +256,9 @@
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `MGame::switchCamera` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `MineGun::MineGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MineGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
@@ -274,8 +282,10 @@
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::handleShip` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `PlayerEgo::handleTurretView` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::hasAutoTurret` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `PlayerEgo::initManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerEgo::setAutoTurret` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `PlayerEgo::setShip` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PlayerEgo::setThrust/changeThrust` | Методы | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::shoot` | Метод | [Столкновения, оружие и обработка урона](combat.md) |

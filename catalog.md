@@ -171,6 +171,11 @@
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
+- `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
+- `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
+- `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
+- `PlayerEgo::hasAutoTurret` — [Flight HUD and ship control](flight-hud.md)
+- `PlayerEgo::setAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerTurret::reset` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::revive` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::setScaling` — [Native ABI, ownership and call conventions](native-abi.md)
@@ -237,6 +242,7 @@
 | `Gun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::~Gun` | Destructor | [Native ABI, ownership and call conventions](native-abi.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::initHudMenu` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchMove` | Method | [Flight HUD and ship control](flight-hud.md) |
@@ -251,7 +257,9 @@
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
+| `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `MGame::switchCamera` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MineGun::MineGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MineGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
@@ -275,8 +283,10 @@
 | `PlayerEgo::handleAutoTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::handleShip` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `PlayerEgo::handleTurretView` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerEgo::hasAutoTurret` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `PlayerEgo::initManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `PlayerEgo::setAutoTurret` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `PlayerEgo::setShip` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PlayerEgo::setThrust/changeThrust` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::shoot` | Method | [Collision, weapons and damage dispatch](combat.md) |

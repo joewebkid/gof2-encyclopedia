@@ -33,6 +33,30 @@ The steering widget and action controls are image-backed elements. The source no
 
 A production-body host fixture checked selected branches including rotations, transform composition, forward/strafe movement, camera translation and state resets. Its matrix fixture is simplified. It does not establish live ship motion, audio, camera feel or ARM32 execution. `handleShip` improved to 92.1% source-shape and 60.4% strict fuzzy in the cited report, and remains nonexact.
 
+## Camera, auto-turret and quick-menu touch routes
+
+The Android phone-layout trace resolves three touch actions through `MGame::OnTouchEnd` and `MGame::switchCamera`. Their state transitions are native behavior; the associated atlas identifiers and screen rectangles are omitted.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Orbit: camera action
+    Orbit --> Turret: if turret mode is available
+    Orbit --> LookBehind: otherwise
+    Turret --> LookBehind: camera action
+    LookBehind --> Orbit: camera action
+    note right of Orbit: first-person mode is skipped by this touch cycle
+```
+
+| Action | Native gate and state effect |
+| --- | --- |
+| Camera cycle | Ignored while mining. From mode 0, selects turret mode 1 when that mode is available; otherwise selects mode 3. Then cycles `1 → 3 → 0`. First-person mode 2 is skipped by this touch route. |
+| Auto-turret toggle | The control is available only when `PlayerEgo::hasAutoTurret` is true. It toggles through `PlayerEgo::setAutoTurret`; HUD event 32 follows disabling and event 33 follows enabling. |
+| Quick Menu | Ignored while mining and available only when the menu is nonempty. Opens `Hud::initHudMenu(0)` when closed and closes the active HUD menu when open. Menu entries depend on equipment/state availability. |
+
+The target-context overlay is noninteractive. The trace reports it outside docking, mining and turret modes when Radar has a relevant locked target; exact image identity, atlas bounds and destination coordinates are excluded. This entry does not reproduce screen geometry or resource tables.
+
+Source: `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, including the `MGame::OnTouchEnd`, `MGame::switchCamera` and `Hud` call-path review. Godot bindings, resource identifiers and layout conversion are excluded.
+
 ## HUD layout and recovery limits
 
 The Android object layout report fixes `sizeof(Hud) == 0x53c` for ARM and maps packed coordinate storage through `+0x463`, timers, action latches and touch state. That byte layout is useful for ABI recovery. It does not mean every screen coordinate or icon role has been semantically identified.
@@ -56,4 +80,4 @@ The whole `Hud::draw` function was only 1.8% source-shape in the cited August cl
 
 ## Merged research notes
 
-`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, and `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md`.
+`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, and `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md` and `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`.
