@@ -16,6 +16,8 @@ This index is a planning view generated from filename-based preliminary topics i
 
 ## Current published coverage
 
+- [Main-menu startup](startup.md) — global service initialization and observed failures
+
 - [Post-effects](post-effects.md) — Bloom, Glow and Blur effects
 
 - [Shader programs](shaders.md) — dispatch and selected shader families
@@ -31,4 +33,4 @@ This index is a planning view generated from filename-based preliminary topics i
 
 ## Review status snapshot
 
-At the latest register update, 226 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 2,310 rows still await content review. Within the 197 workspace Markdown records, 80 are native GOF2 candidates awaiting content review; 71 are remake/task/design records excluded from native claims, nine are internal prompts, eight are GOF1-specific, eight are context packs requiring source-evidence audit, and the rest are workspace metadata or separately reviewed notes. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 230 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 2,306 rows still await content review. Within the 197 workspace Markdown records, 80 are native GOF2 candidates awaiting content review; 71 are remake/task/design records excluded from native claims, nine are internal prompts, eight are GOF1-specific, eight are context packs requiring source-evidence audit, and the rest are workspace metadata or separately reviewed notes. These counts describe the register, not completed encyclopedia coverage.

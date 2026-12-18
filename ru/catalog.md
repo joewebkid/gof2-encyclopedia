@@ -6,6 +6,7 @@
 
 | Раздел | Содержание |
 | --- | --- |
+| [Запуск главного меню](startup.md) | Глобальные службы, этапная загрузка и наблюдавшиеся сбои |
 | [Постэффекты](post-effects.md) | Буферы Bloom/Glow/Blur, режимы, проекция и матрица |
 | [Шейдерные программы](shaders.md) | Регистрация, выбор для сеток и изученные интерфейсы |
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
@@ -29,20 +30,23 @@
 
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `AbyssEngine::String::Set` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `AEFile::findPakFile` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::Open` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::OpenRead` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `AEFile::ReadSwitched` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEGeometry` — [Графический конвейер](rendering.md)
 - `AEGeometry::render()` — [Графический конвейер](rendering.md)
 - `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
-- `ApplicationManager::OnUpdate` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `ApplicationManager::OnUpdate` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `BloomShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BloomShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::SetInActive` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `CutScene::initialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
@@ -61,6 +65,11 @@
 - `FModSound::updateEvent3DAttributes` — [Аудиособытия и интеграция FMOD](audio.md)
 - `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Globals::globals` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Globals::loadFont` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Globals::playMusicAndFadeOutCurrent` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Globals::startNewSoundResourceList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `GlowPPShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `GlowPPShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `GlowShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
@@ -73,9 +82,12 @@
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
+- `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `ModMainMenu::OnRelease` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `ModStation::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `ndk23_newrender` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `NoTexShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -84,6 +96,7 @@
 - `ObjectGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
 - `PaintCanvas::DrawTransform` — [Графический конвейер](rendering.md)
+- `PaintCanvas::gCanvas` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PaintCanvas::MeshConvertToVBO` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PlayerEgo::boost` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -93,6 +106,7 @@
 - `PlayerEgo::handleTurretView` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::initManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::right/left/up/down` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerEgo::setShip` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `PlayerEgo::shoot` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::startJumpDrive` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::stopMining` — [Добыча астероидов и передача результата](mining.md)
@@ -127,20 +141,23 @@
 | --- | --- | --- |
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::OpenRead` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `AEFile::ReadSwitched` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEGeometry` | Класс | [Графический конвейер](rendering.md) |
 | `AEGeometry::render()` | Метод | [Графический конвейер](rendering.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
-| `ApplicationManager::OnUpdate` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `ApplicationManager::OnUpdate` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `BloomShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BloomShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::SetInActive` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `CutScene::initialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::length` | Метод | [Развитие кампании и записи миссий](campaign.md) |
@@ -159,6 +176,11 @@
 | `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `Globals::addSoundResourceToList` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Globals::globals` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Globals::loadFont` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Globals::playMusicAndFadeOutCurrent` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Globals::startNewSoundResourceList` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `GlowPPShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `GlowPPShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `GlowShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
@@ -171,9 +193,12 @@
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
+| `ModMainMenu::OnInitialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `ModMainMenu::OnRelease` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `ModStation::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `ndk23_newrender` | Конфигурация сборки | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
@@ -182,6 +207,7 @@
 | `ObjectGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::DrawTransform` | Метод | [Графический конвейер](rendering.md) |
+| `PaintCanvas::gCanvas` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshConvertToVBO` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
@@ -191,6 +217,7 @@
 | `PlayerEgo::handleTurretView` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::initManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerEgo::setShip` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `PlayerEgo::shoot` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::startJumpDrive` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::stopMining` | Метод | [Добыча астероидов и передача результата](mining.md) |

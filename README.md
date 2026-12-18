@@ -74,3 +74,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Shader programs](shaders.md)
 
 [Post-effects](post-effects.md)
+
+[Main-menu startup](startup.md)

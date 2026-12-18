@@ -6,6 +6,7 @@
 
 | Topic | Coverage |
 | --- | --- |
+| [Main-menu startup](startup.md) | Global services, staged loading and observed initialization failures |
 | [Post-effects](post-effects.md) | Bloom, Glow and Blur buffers, modes, projection and matrix state |
 | [Shader programs](shaders.md) | Program registration, mesh dispatch and reviewed shader interfaces |
 | [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
@@ -29,20 +30,23 @@
 
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
+- `AbyssEngine::String::Set` — [Main-menu startup and global service calls](startup.md)
 - `AEFile::findPakFile` — [File access and archive lookup](file-access.md)
 - `AEFile::Open` — [File access and archive lookup](file-access.md)
+- `AEFile::OpenRead` — [Main-menu startup and global service calls](startup.md)
 - `AEFile::ReadSwitched` — [File access and archive lookup](file-access.md)
 - `AEFile::Release` — [File access and archive lookup](file-access.md)
 - `AEGeometry` — [Rendering pipeline](rendering.md)
 - `AEGeometry::render()` — [Rendering pipeline](rendering.md)
 - `AERandom` — [AERandom pseudo-random generator](aerandom.md)
-- `ApplicationManager::OnUpdate` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `ApplicationManager::OnUpdate` — [Main-menu startup and global service calls](startup.md)
 - `BloomShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BloomShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::SetInActive` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Bloom, glow and blur post-effects](post-effects.md)
+- `CutScene::initialize` — [Main-menu startup and global service calls](startup.md)
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::length` — [Campaign progression and mission records](campaign.md)
@@ -61,6 +65,11 @@
 - `FModSound::updateEvent3DAttributes` — [Audio events and FMOD integration](audio.md)
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
+- `Globals::globals` — [Main-menu startup and global service calls](startup.md)
+- `Globals::loadFont` — [Main-menu startup and global service calls](startup.md)
+- `Globals::playMusicAndFadeOutCurrent` — [Main-menu startup and global service calls](startup.md)
+- `Globals::startNewSoundResourceList` — [Main-menu startup and global service calls](startup.md)
 - `GlowPPShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `GlowPPShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `GlowShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
@@ -73,9 +82,12 @@
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createGun` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
+- `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
+- `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md)
+- `ModMainMenu::OnRelease` — [Main-menu startup and global service calls](startup.md)
 - `ModStation::OnTouchEnd` — [Cargo, trade and station offers](trade-cargo.md)
 - `ndk23_newrender` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `NoTexShader::Init` — [Shader programs and mesh dispatch](shaders.md)
@@ -84,6 +96,7 @@
 - `ObjectGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::DrawTransform` — [Rendering pipeline](rendering.md)
+- `PaintCanvas::gCanvas` — [Main-menu startup and global service calls](startup.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh submission and material flow](mesh-render.md)
 - `PaintCanvas::MeshConvertToVBO` — [Mesh submission and material flow](mesh-render.md)
 - `PlayerEgo::boost` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -93,6 +106,7 @@
 - `PlayerEgo::handleTurretView` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::initManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::right/left/up/down` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `PlayerEgo::setShip` — [Main-menu startup and global service calls](startup.md)
 - `PlayerEgo::shoot` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::startJumpDrive` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::stopMining` — [Asteroid mining and result handoff](mining.md)
@@ -127,20 +141,23 @@
 | --- | --- | --- |
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
+| `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AEFile::findPakFile` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Open` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::OpenRead` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AEFile::ReadSwitched` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEGeometry` | Class | [Rendering pipeline](rendering.md) |
 | `AEGeometry::render()` | Method | [Rendering pipeline](rendering.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
-| `ApplicationManager::OnUpdate` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `ApplicationManager::OnUpdate` | Method | [Main-menu startup and global service calls](startup.md) |
 | `BloomShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BloomShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::SetInActive` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::length` | Method | [Campaign progression and mission records](campaign.md) |
@@ -159,6 +176,11 @@
 | `FModSound::updateEvent3DAttributes` | Method | [Audio events and FMOD integration](audio.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `Globals::addSoundResourceToList` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Globals::globals` | Global | [Main-menu startup and global service calls](startup.md) |
+| `Globals::loadFont` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Globals::playMusicAndFadeOutCurrent` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Globals::startNewSoundResourceList` | Method | [Main-menu startup and global service calls](startup.md) |
 | `GlowPPShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `GlowPPShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `GlowShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
@@ -171,9 +193,12 @@
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
+| `ModMainMenu::OnInitialize` | Method | [Main-menu startup and global service calls](startup.md) |
+| `ModMainMenu::OnRelease` | Method | [Main-menu startup and global service calls](startup.md) |
 | `ModStation::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `ndk23_newrender` | Build configuration | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
@@ -182,6 +207,7 @@
 | `ObjectGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::DrawTransform` | Method | [Rendering pipeline](rendering.md) |
+| `PaintCanvas::gCanvas` | Global | [Main-menu startup and global service calls](startup.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshConvertToVBO` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -191,6 +217,7 @@
 | `PlayerEgo::handleTurretView` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::initManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `PlayerEgo::setShip` | Method | [Main-menu startup and global service calls](startup.md) |
 | `PlayerEgo::shoot` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::startJumpDrive` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::stopMining` | Method | [Asteroid mining and result handoff](mining.md) |
