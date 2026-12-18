@@ -4,10 +4,16 @@
 
 ## Topic index
 
-| [Collision and combat](combat.md) | Player collision dispatch, strict bounds, Gun family and evidence limits |
 
 | Topic | Coverage |
 | --- | --- |
+| `PlayerEgo::update` | Method | [Collision and combat](combat.md) |
+| `PlayerEgo::calcCollision` | Method | [Collision and combat](combat.md) |
+| `PlayerAsteroid::collide` | Method | [Collision and combat](combat.md) |
+| `PlayerStaticFar::collide` | Method | [Collision and combat](combat.md) |
+| `Gun::collision` | Method | [Collision and combat](combat.md) |
+| `Gun::calcLevelCollision` | Method | [Collision and combat](combat.md) |
+| [Collision and combat](combat.md) | Player collision dispatch, strict bounds, Gun family and evidence limits |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
 
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
@@ -47,12 +53,6 @@
 - `PaintCanvas::DrawTransform` — [rendering pipeline](rendering.md)
 
 ## Class and function index
-| `PlayerEgo::update` | Method | [Collision and combat](combat.md) |
-| `PlayerEgo::calcCollision` | Method | [Collision and combat](combat.md) |
-| `PlayerAsteroid::collide` | Method | [Collision and combat](combat.md) |
-| `PlayerStaticFar::collide` | Method | [Collision and combat](combat.md) |
-| `Gun::collision` | Method | [Collision and combat](combat.md) |
-| `Gun::calcLevelCollision` | Method | [Collision and combat](combat.md) |
 
 | Symbol | Kind | Entry |
 | --- | --- | --- |

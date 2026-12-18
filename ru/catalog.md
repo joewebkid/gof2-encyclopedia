@@ -4,10 +4,16 @@
 
 ## Тематический указатель
 
-| [Столкновения и бой](combat.md) | Проверки столкновений игрока, границы, семейство Gun и пределы доказательств |
 
 | Раздел | Содержание |
 | --- | --- |
+| `PlayerEgo::update` | Метод | [Столкновения и бой](combat.md) |
+| `PlayerEgo::calcCollision` | Метод | [Столкновения и бой](combat.md) |
+| `PlayerAsteroid::collide` | Метод | [Столкновения и бой](combat.md) |
+| `PlayerStaticFar::collide` | Метод | [Столкновения и бой](combat.md) |
+| `Gun::collision` | Метод | [Столкновения и бой](combat.md) |
+| `Gun::calcLevelCollision` | Метод | [Столкновения и бой](combat.md) |
+| [Столкновения и бой](combat.md) | Проверки столкновений игрока, границы, семейство Gun и пределы доказательств |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
 
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
@@ -47,12 +53,6 @@
 - `PaintCanvas::DrawTransform` — [rendering pipeline](rendering.md)
 
 ## Указатель классов и функций
-| `PlayerEgo::update` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerEgo::calcCollision` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerAsteroid::collide` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerStaticFar::collide` | Метод | [Столкновения и бой](combat.md) |
-| `Gun::collision` | Метод | [Столкновения и бой](combat.md) |
-| `Gun::calcLevelCollision` | Метод | [Столкновения и бой](combat.md) |
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
