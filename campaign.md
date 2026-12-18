@@ -22,6 +22,8 @@ The original dispatcher begins at `0xa9a8c`. Its Thumb-2 branch table is at `0xa
 
 `Status::setCampaignMission(Mission*)` at `0xa9a04` marks the incoming mission as a campaign mission, then deletes the prior slot-zero mission only when it is non-null and is not the shared `Mission::empty` sentinel. `Globals::init` creates this sentinel if it does not exist. This ownership rule prevents replacement from deleting the shared empty mission.
 
+`Agent::setMissionString(AbyssEngine::String)` at Android ARM `0x177684` constructs a temporary with `String(src, false)`, assigns that temporary to the member at `Agent +0x6c`, and destroys the temporary. This explicit copy path restores the observed call sequence. For non-null input, direct assignment and the constructor path both deep-copy. For a null-backed `String`, however, direct assignment leaves the prior member untouched while the observed temporary construction calls `Set(nullptr)` and yields an empty string. Whether that null input reaches this setter during ordinary gameplay is unproven; string copy/assignment helpers and full runtime exception behavior were outside the reported scope.
+
 Examples from reviewed ARM branches illustrate the range of effects:
 
 | Campaign step | Confirmed behavior | Evidence scope |

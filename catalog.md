@@ -35,6 +35,7 @@
 
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
+- `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::String::Set` — [Main-menu startup and global service calls](startup.md)
 - `AEFile::findPakFile` — [File access and archive lookup](file-access.md)
@@ -219,6 +220,7 @@
 
 ## Class and function index
 - `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
+- `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageCreateFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
