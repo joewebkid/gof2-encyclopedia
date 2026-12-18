@@ -38,6 +38,8 @@ This index is a planning view generated from filename-based preliminary topics i
 
 - [Station radio scene and timing](station-radio.md) — radio initialization, scroll direction and fade formula; live playback remains unverified
 
+- [Status records and wanted movement](status.md) — mission ownership, station routing, wanted paths, orbit masks and difficulty option
+
 ## Review status snapshot
 
-At the latest register update, 528 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 2,008 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 544 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,992 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.

@@ -24,6 +24,7 @@
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
 | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/вылет, владение модулем, состояние окон, pause/resume и освобождение |
 | [Радиосцена станции и тайминги](station-radio.md) | Запуск кампанийного радио, направление и таймеры прокрутки, формула затухания |
+| [Записи Status и движение wanted](status.md) | Sentinel миссий, стек станций, перенаправление, маски орбит и настройка сложности |
 | [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
@@ -176,6 +177,17 @@
 - `StarSystem::StarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::getPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Status::activateNewWanted` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::departStation` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::getCampaignMission` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::hardCoreMode` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::inAlienOrbit` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::inEmptyOrbit` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::incKills` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::incPirateKills` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::isOnStack` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::moveWanted` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::removeMission` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -476,7 +488,19 @@
 | `Station::getPirateStationIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::stationHasHiddenBlueprint` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::stationHasPirateBase` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Status` | Класс | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Status::activateNewWanted` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::departStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::getCampaignMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::hardCoreMode` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::inAlienOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::inEmptyOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::incKills` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::incPirateKills` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::isOnStack` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::moveWanted` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::removeMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::getPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |

@@ -164,6 +164,7 @@ The public source register tracks individual transition and dialogue notes, but 
 
 ## Related entries
 
+- [Status records, station routing and wanted movement](status.md)
 - [Save files and integrity envelope](save-files.md)
 - [Android startup and frame lifecycle](android-lifecycle.md)
 - [Flight HUD and ship control](flight-hud.md)

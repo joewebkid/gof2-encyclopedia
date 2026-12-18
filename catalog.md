@@ -27,6 +27,7 @@
 | [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
 | [Station module lifecycle and input routing](station-lifecycle.md) | Entry/exit gates, module ownership, state-byte routing, suspend/resume and cleanup |
 | [Station radio scene and timing](station-radio.md) | Campaign radio setup, scroll direction/timers and fade equation |
+| [Status records and wanted movement](status.md) | Mission sentinel, station stack, rerouting, orbit masks and difficulty option |
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
@@ -176,6 +177,17 @@
 - `StarSystem::StarSystem` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `Status::calcCargoPrices` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::getPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
+- `Status::activateNewWanted` — [Status records, station routing and wanted movement](status.md)
+- `Status::departStation` — [Status records, station routing and wanted movement](status.md)
+- `Status::getCampaignMission` — [Status records, station routing and wanted movement](status.md)
+- `Status::hardCoreMode` — [Status records, station routing and wanted movement](status.md)
+- `Status::inAlienOrbit` — [Status records, station routing and wanted movement](status.md)
+- `Status::inEmptyOrbit` — [Status records, station routing and wanted movement](status.md)
+- `Status::incKills` — [Status records, station routing and wanted movement](status.md)
+- `Status::incPirateKills` — [Status records, station routing and wanted movement](status.md)
+- `Status::isOnStack` — [Status records, station routing and wanted movement](status.md)
+- `Status::moveWanted` — [Status records, station routing and wanted movement](status.md)
+- `Status::removeMission` — [Status records, station routing and wanted movement](status.md)
 - `Status::nextCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -477,7 +489,19 @@
 | `Station::getPirateStationIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::stationHasHiddenBlueprint` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::stationHasPirateBase` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Status` | Class | [Status records, station routing and wanted movement](status.md) |
 | `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Status::activateNewWanted` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::departStation` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::getCampaignMission` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::hardCoreMode` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::inAlienOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::inEmptyOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::incKills` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::incPirateKills` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::isOnStack` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::moveWanted` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::removeMission` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::getPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |

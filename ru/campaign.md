@@ -164,6 +164,7 @@ flowchart TD
 
 ## Связанные статьи
 
+- [Записи Status, маршруты станций и движение wanted](status.md)
 - [Файлы сохранений и контрольная сумма](save-files.md)
 - [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - [Полётный HUD и управление](flight-hud.md)

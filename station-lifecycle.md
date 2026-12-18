@@ -64,6 +64,7 @@ For mission dialogue, `ModStation +0x9c` owns the dialogue `Mission*`; `+0x54` i
 
 ## Related entries
 
+- [Status records, station routing and wanted movement](status.md)
 - [Campaign progression and mission records](campaign.md)
 - [Trade and cargo](trade-cargo.md)
 - [Station lighting](station-lighting.md)

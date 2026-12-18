@@ -61,6 +61,9 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Campaign](campaign.md)
 
 
+[Status and wanted movement](status.md)
+
+
 [Coverage by topic](coverage.md)
 
 

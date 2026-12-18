@@ -61,6 +61,9 @@
 [Кампания](campaign.md)
 
 
+[Status и движение wanted](status.md)
+
+
 [Покрытие по темам](coverage.md)
 
 
