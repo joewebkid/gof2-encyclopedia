@@ -2,7 +2,7 @@
 
 # Source register
 
-The `sources.csv` inventory records Markdown files found in the three supplied corpora. Each row includes a source-relative path, SHA-256, byte size and preliminary topic category. Every row is marked for content review. Inventory presence does not mean a source has been read, approved for publication or incorporated into an encyclopedia entry.
+The `sources.csv` inventory records Markdown files found in the three supplied corpora. Each row includes a source-relative path, SHA-256, byte size and preliminary topic category. Every row is marked for content review. Inventory presence does not mean a source has been read, approved for publication or incorporated into an encyclopedia entry. Internal filenames containing personal details are represented by neutral public identifiers, and their contents are not published.
 
 | Corpus | Files |
 | --- | ---: |
