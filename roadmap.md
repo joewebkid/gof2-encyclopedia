@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 706 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 772 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
 
 ## Completed publication batches
 
@@ -48,10 +48,11 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | HackingGame minigame | ARM32 fields, direct image-handle outputs, shared RNG/audio globals, tile/arrow formulas and remaining render evidence gap | Published EN/RU; screen and sound remain unverified |
 | Main-menu lifecycle and touch routing | Recovered Globals map, preview option byte, logo/text rendering, soft-float volume bits and cinematic steer/fire touch-ID forwarding | Published EN/RU; device UI/audio and complete ARM32 shared link remain unverified |
 | Bounding volumes and collision geometry | 28-byte vtables, sphere/AAB formulas, child mutation loops, Level record scaling, aggregate projection and culling flag boundary | Published EN/RU; game collision/culling remains unverified |
+| SpaceLounge encounters and offers | Station layout/rendering, ARM32 touch and keyboard branches, conversation construction, offer transactions and UI state | Published EN/RU; runtime interactions remain unverified and several branches remain open |
 
 ## Remaining work
 
-1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,830 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
+1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,764 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
 2. Replace filename-only topic labels with reviewed topic and relevance decisions. Identify internal, remake-specific, obsolete, duplicated, sensitive or unsuitable source documents without publishing their contents.
 3. Consolidate the remaining native reports by subsystem, prioritizing campaign/status, weapons/combat, UI/audio, resources/files, shaders/rendering and engine core.
 4. Add English and Russian articles in the same change. Preserve source-specific build/version scope, addresses, formulas and contradictions. Cross-link class/method catalog entries as articles become available.

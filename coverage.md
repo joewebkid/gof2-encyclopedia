@@ -59,7 +59,8 @@ This index is a planning view generated from filename-based preliminary topics i
 - [HackingGame minigame](hacking-game.md) — object offsets, RNG and shared services, tile/arrow geometry; live screen remains unverified
 
 - [Bounding volumes and collision geometry](bounding-volumes.md) — object/vtable layout, child traversal, sphere/AAB projection, Level shape conversion and culling flag limits
+- [SpaceLounge encounters and offers](space-lounge.md) — station scene/layout, ARM32 touch and keyboard branches, dialogue construction, offer transactions and runtime gaps
 
 ## Review status snapshot
 
-At the latest register update, 706 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,830 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 772 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,764 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.

@@ -38,6 +38,7 @@
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 | [Bounding volumes and collision geometry](bounding-volumes.md) | ARM32 volume layout, collision/projection, Level shapes and culling gate |
+| [SpaceLounge encounters and offers](space-lounge.md) | Station scene, touch/keyboard actions, dialogue and agent offer transactions |
 | [EaseInOutMatrix interpolation](easing-matrix.md) | ARM32 range, quaternion/position interpolation, phase clamps and evidence limits |
 
 ## Alphabetical terms
@@ -267,7 +268,8 @@
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
 - `Ship::Ship` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
-- `SpaceLounge::OnTouchEnd` — [Cargo, trade and station offers](trade-cargo.md)
+- `SpaceLounge::OnTouchEnd` — [SpaceLounge encounters and offers](space-lounge.md)
+- `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [SpaceLounge encounters and offers](space-lounge.md)
 - `StarSystem` — [Open-space world, camera and station data](open-space.md)
 - `StarSystem::initLight` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::render2D` — [StarSystem construction, orbit and lighting](starsystem.md)
