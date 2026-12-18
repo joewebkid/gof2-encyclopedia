@@ -74,6 +74,8 @@ Merged sources: `BLUEPRINT_ADDITEM_STATION_RELOAD_ARM_2026-10-02.md`, `BLUEPRINT
 
 `DialogueWindow` uses two 162-entry tables in Android 2.0.16: briefing counts at `0x2037b0` and success counts at `0x203a38`. The original `DialogueWindow::length()` at `0x168044`, `hasBriefingDialogue()` at `0x1671b4`, `hasSuccessDialogue()` at `0x1671d4` and `init()` at `0x166c58` reference these tables.
 
+For a selected page, both paths index a portrait/text pair as `offsets[campaignMission] + page * 2`; the briefing pair table starts at `0x203cc0`, and the success pair table at `0x203ea0`. The success counts sum to 2,056 words, or 1,028 pages; the briefing pair data has 120 words, or 60 pages. These are row/offset counts only—the word values and full dialogue payload are omitted. Portrait pointer slot zero references `.bss`, so its initial image descriptor does not establish its runtime state.
+
 A source self-check reports all 162 briefing and all 162 success values matched the original ELF. The briefing counts sum to 120 words. The success counts sum to 2,056 words, or 1,028 two-word pages. The later complete success-table report covers the final mission range 124–161 and explicitly says this recovers row data, not every `DialogueWindow` behavior or the whole decompilation.
 
 This encyclopedia describes table structure and verification counts. It does not reproduce the full dialogue text, portrait assets or extracted game resources.
@@ -86,10 +88,13 @@ For campaign dialogue kinds other than 0 and 1, the native path uses a dedicated
 
 `DialogueWindow::update(int)` at `0x167f94` reads the saved auto-advance option byte `Globals::options[0x0e]`. The enabled path checks `Globals::sound` through `FModSound::getPlayingProgress` and `isPlaying` before advancing a page. The native method body confirms the option and audio gates; live voice playback and timing remain unverified.
 
+On the generic campaign-success path, the selector uses German text only when the language is German and an agent exists. It appends two newlines followed by either a story-agent station-name fragment or the ordinary generic suffix; special mission-type branches are handled separately. Text IDs and strings are not reproduced.
+
 | Behavior | Source-backed detail | Limit |
 | --- | --- | --- |
 | Failure quantities | `#Q1 ← killCountB`, then `#Q2 ← killCountA` | Live UI rendering and actual mission values not exercised. |
 | Campaign narration | Shared-fragment composition; optional branch for missions 38, 40 and 41; sound lookup disabled with `-1` | Text and portrait payloads are omitted; rendering and voice are unverified. |
+| Generic campaign success | Language/agent gate, then station-name or generic suffix appended after a blank-line separator | Exact text payload and presentation are omitted. |
 | Automatic page advance | Option byte `+0x0e` and sound-progress/is-playing checks | No live audio/touch timing test. |
 | Key-binding token helper | Current helper returns a string copy; key-action-name helper is empty | No visible substitution is established by these calls. |
 
@@ -117,4 +122,4 @@ The public source register tracks individual transition and dialogue notes, but 
 
 ## Merged research notes
 
-`STATUS_CAMPAIGN_OPENING_STEPS_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_SENTINEL_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_STEP_87_ARM_2026-11-15.md`, `STATUS_CAMPAIGN_STEPS_91_101_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_102_120_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_121_161_ARM_2026-11-16.md`, `DIALOGUEWINDOW_CAMPAIGN_COUNTS_ARM_2026-11-01.md`, and `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_COMPLETE_ARM_2026-11-01.md`.
+`STATUS_CAMPAIGN_OPENING_STEPS_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_SENTINEL_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_STEP_87_ARM_2026-11-15.md`, `STATUS_CAMPAIGN_STEPS_91_101_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_102_120_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_121_161_ARM_2026-11-16.md`, `DIALOGUEWINDOW_CAMPAIGN_COUNTS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_COMPLETE_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_BRIEFING_ROWS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSION1_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS104TO113_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS114TO123_ARM_2026-11-01.md` and `DIALOGUEWINDOW_GENERIC_SUCCESS_SUFFIX_ARM_2026-11-01.md`.
