@@ -38,6 +38,23 @@ For `updateEvent3DAttributes` at `0x935a8`, invalid-handle result `0x24` trigger
 
 `fadeOutNow()` at `0x93550` returns if no current music event exists or it is already the fade target. Otherwise it calls `setParamValue(0, currentMusicEvent, 0.1f)`. `FModSound::stop(Event*)` at `0x9357c` returns `this` for a null event and calls `Event::stop(false)` for a live event.
 
+## Settings UI bridge and stored audio values
+
+The Android options window is one `MenuTouchWindow` state machine: state 3 is the options overview, state 7 is audio, state 8 is controls, and state 11 is the iPad HUD-layout editor. These state numbers identify control flow, not localized text or UI resources.
+
+The audio controls store normalized `float` values in `GameSettings`. Dragging a volume slider updates the corresponding FMOD category, while mute controls call `FModSound::enableCategory` and update their stored flags.
+
+| Setting | Native storage | Observed category behavior |
+| --- | --- | --- |
+| SFX volume | `GameSettings+0x00`, float `[0,1]` | Category 1; slider index 1 |
+| Music volume | `+0x04`, float `[0,1]` | Category 2; slider index 2 |
+| Speech/ambient volume | `+0x08`, float `[0,1]` | Category 3; slider index 3 |
+| Master category | No individual slider field in this UI | Category 0 has no separate mute button in the reviewed menu route. |
+
+Additional control settings include sensitivity at `+0x14` or `+0x18` depending on the active preset, Y-axis inversion at `+0x11`, accelerator calibration X/Z floats at `+0x1c/+0x20`, gamma/contrast at `+0x2c`, and quality/resolution scale at `+0x44`. The menu applies the selected audio values through engine calls; the exact platform-specific HUD anchor remapping is not included here.
+
+Source: `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`, Android and iOS menu-method analysis. The iPad anchor coordinates, localized text IDs, texture/image IDs, extracted UI assets and Godot settings implementation are excluded.
+
 ## Build and evidence scope
 
 | Evidence | What it establishes | Limit |
@@ -57,4 +74,4 @@ No FMOD project or game audio resources are included. These findings describe na
 
 ## Merged research notes
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, and `FMOD_FADE_STOP_ARM_2026-11-06.md`.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, and `FMOD_FADE_STOP_ARM_2026-11-06.md`, and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.

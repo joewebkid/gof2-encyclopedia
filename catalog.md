@@ -170,8 +170,11 @@
 ## Class and function index
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
+- `GameSettings` — [Audio events and FMOD integration](audio.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
+- `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
+- `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md)
 - `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::hasAutoTurret` — [Flight HUD and ship control](flight-hud.md)
@@ -227,6 +230,7 @@
 | `FModSound::play` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::stop` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Method | [Audio events and FMOD integration](audio.md) |
+| `GameSettings` | Class | [Audio events and FMOD integration](audio.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -256,6 +260,8 @@
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
+| `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
+| `MenuTouchWindow::OnTouchMove` | Method | [Audio events and FMOD integration](audio.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |

@@ -170,8 +170,11 @@
 ## Указатель классов и функций
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `GameSettings` — [Аудиособытия и FMOD](audio.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
+- `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md)
 - `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::hasAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -226,6 +229,7 @@
 | `FModSound::play` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::stop` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `GameSettings` | Класс | [Аудиособытия и FMOD](audio.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -255,6 +259,8 @@
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `MenuTouchWindow` | Класс | [Аудиособытия и FMOD](audio.md) |
+| `MenuTouchWindow::OnTouchMove` | Метод | [Аудиособытия и FMOD](audio.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
