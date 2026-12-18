@@ -77,6 +77,9 @@
 - `GlowPPShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `GlowPPShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `GlowShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
+- `Gun::calcCharacterCollision` — [Collision, weapons and damage dispatch](combat.md)
+- `Gun::shootAt` — [Collision, weapons and damage dispatch](combat.md)
+- `Gun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `Hud::getAnalogX/Y` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchEnd` — [Flight HUD and ship control](flight-hud.md)
@@ -89,6 +92,7 @@
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
+- `MGame::OnUpdate` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
@@ -118,6 +122,7 @@
 - `PlayerEgo::initManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::right/left/up/down` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::setShip` — [Materials, ship fitting and ambient lighting](materials.md)
+- `PlayerEgo::setThrust/changeThrust` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::shoot` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::startJumpDrive` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::stopMining` — [Asteroid mining and result handoff](mining.md)
@@ -135,6 +140,7 @@
 - `SentryGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Shader programs and mesh dispatch](shaders.md)
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
+- `Ship::Ship` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `SpaceLounge::OnTouchEnd` — [Cargo, trade and station offers](trade-cargo.md)
 - `StarSystem` — [Open-space world, camera and station data](open-space.md)
@@ -206,6 +212,9 @@
 | `GlowPPShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `GlowPPShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `GlowShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `Gun::calcCharacterCollision` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Gun::shootAt` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Gun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
@@ -218,6 +227,7 @@
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
+| `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
@@ -246,6 +256,7 @@
 | `PlayerEgo::handleTurretView` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::initManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `PlayerEgo::setThrust/changeThrust` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::setShip` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PlayerEgo::shoot` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::startJumpDrive` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -264,6 +275,7 @@
 | `SentryGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Field | [Shader programs and mesh dispatch](shaders.md) |
 | `Ship::addCargo` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Ship::Ship` | Constructor | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `SimpleShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |

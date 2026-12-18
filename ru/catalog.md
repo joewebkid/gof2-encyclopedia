@@ -77,6 +77,9 @@
 - `GlowPPShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `GlowPPShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `GlowShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `Gun::calcCharacterCollision` — [Столкновения, оружие и обработка урона](combat.md)
+- `Gun::shootAt` — [Столкновения, оружие и обработка урона](combat.md)
+- `Gun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `Hud::getAnalogX/Y` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -89,6 +92,7 @@
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
+- `MGame::OnUpdate` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
@@ -118,6 +122,7 @@
 - `PlayerEgo::initManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::right/left/up/down` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::setShip` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `PlayerEgo::setThrust/changeThrust` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::shoot` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::startJumpDrive` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::stopMining` — [Добыча астероидов и передача результата](mining.md)
@@ -135,6 +140,7 @@
 - `SentryGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Ship::addCargo` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Ship::Ship` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `SimpleShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SpaceLounge::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `StarSystem` — [Открытый космос, камера и данные станций](open-space.md)
@@ -206,6 +212,9 @@
 | `GlowPPShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `GlowPPShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `GlowShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `Gun::calcCharacterCollision` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Gun::shootAt` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Gun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
@@ -218,6 +227,7 @@
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
@@ -247,6 +257,7 @@
 | `PlayerEgo::initManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::setShip` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `PlayerEgo::setThrust/changeThrust` | Методы | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::shoot` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::startJumpDrive` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::stopMining` | Метод | [Добыча астероидов и передача результата](mining.md) |
@@ -264,6 +275,7 @@
 | `SentryGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Поле | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Ship::addCargo` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Ship::Ship` | Конструктор | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `SimpleShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `StarSystem` | Класс | [Открытый космос, камера и данные станций](open-space.md) |

@@ -20,6 +20,12 @@ The `PlayerEgo::right`, `left`, `up` and `down` ramps use the options record at 
 
 On right input, ARM stores the negated unadjusted handling value in `yawRamp`. These formulas were checked against Android Thumb branches and constants. A helper smoke exercised both settings paths, pitch directions, cursor mode and the yaw cap; player feel in a live session was not tested.
 
+## Movement and input contracts
+
+The mobile HUD reports a radial-clamped analog vector: each axis is within `[-1, 1]`. `MGame::OnUpdate` at `0x17c8d8` dispatches yaw/pitch input with signed square shaping, `sign(axis) × axis²`; the vertical sign may be inverted by the option. The traced path has no direct analog roll axis. Throttle is separate and is clamped to `[0, 1]` by `PlayerEgo::setThrust` at `0x9b86c` and `changeThrust` at `0xa2214`.
+
+`PlayerEgo` initializes speed to 2 native units/ms and thrust to 1. `handleShip` at `0x9bdf0` translates along forward by `speed × delta_ms × thrust`. Ship handling is stored as an integer, divided by 100 in `Ship::Ship`, then transformed by `PlayerEgo` using `shipHandling × (1 + agility/100) × 20`. For the documented `ship_005` zero-agility fixture, that chain is `125 → 1.25 → 25`. In the ordinary direction branches, the response target is `int(input × 750 × effective_handling) / 63`; cargo reduces handling only in hardcore mode by `0.6 + 0.4 × (1 − load/maxLoad)`. These are native contracts, not Godot unit conversions or universal turn-rate values.
+
 ## Maneuvers
 
 `PlayerEgo::initManeuver(int)` at `0xa1abc` creates the type-3 strafe target by subtracting the ship direction scaled by exactly `10,000.0f` from the current position. It assigns the target and facing vector; the audited host fixture also checks the one-time gate and a separate volatile-goods roll nudge.
@@ -57,6 +63,9 @@ These are recovered constructor and update branches plus bounded host fixtures. 
 - [Collision, weapons and damage dispatch](combat.md)
 - [Transforms, geometry and animation](transforms.md)
 - [Class and function catalog](catalog.md)
+
+
+Merged source: `gof2_flight_physics_hardpoint_evidence_ru.md` (Android 2.0.16 ARM). Resource tables, hardpoint coordinates and Godot-specific conversions are excluded.
 
 ## Merged research notes
 
