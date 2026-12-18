@@ -20,6 +20,8 @@
 
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
 
+| [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -53,3 +55,11 @@
 - `StarSystem::render2D` — [StarSystem](starsystem.md)
 
 - `StarSystem::initLight` — [StarSystem](starsystem.md)
+
+- `Engine::RenderMesh` — [Отрисовка сеток](mesh-render.md)
+
+- `Engine::ShaderSetActive` — [Отрисовка сеток](mesh-render.md)
+
+- `PaintCanvas::MeshConvertToVBO` — [Отрисовка сеток](mesh-render.md)
+
+- `PaintCanvas::MeshChangeMaterialIntern` — [Отрисовка сеток](mesh-render.md)

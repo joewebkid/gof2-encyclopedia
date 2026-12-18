@@ -20,6 +20,8 @@
 
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
 
+| [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -53,3 +55,11 @@
 - `StarSystem::render2D` — [StarSystem](starsystem.md)
 
 - `StarSystem::initLight` — [StarSystem](starsystem.md)
+
+- `Engine::RenderMesh` — [Mesh rendering](mesh-render.md)
+
+- `Engine::ShaderSetActive` — [Mesh rendering](mesh-render.md)
+
+- `PaintCanvas::MeshConvertToVBO` — [Mesh rendering](mesh-render.md)
+
+- `PaintCanvas::MeshChangeMaterialIntern` — [Mesh rendering](mesh-render.md)
