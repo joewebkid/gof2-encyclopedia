@@ -89,3 +89,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Materials and ship fitting](materials.md)
 
 [ChoiceWindow and medal dialogs](choice-window.md)
+
+[Medal awards and achievement state](medals.md)　·　[StatusWindow](status-window.md)

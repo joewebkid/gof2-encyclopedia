@@ -89,3 +89,5 @@
 [Материалы и комплектация](materials.md)
 
 [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+
+[Награды за медали и состояние достижений](medals.md)　·　[StatusWindow](status-window.md)

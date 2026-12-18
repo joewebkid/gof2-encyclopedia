@@ -14,6 +14,8 @@
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
 | [Добыча астероидов](mining.md) | Слои, победа/поражение и выдача руды/ядер |
 | [Кампания](campaign.md) | Диспетчер 162 шагов, владение миссиями и таблицы диалогов |
+| [Окна ChoiceWindow](choice-window.md) | Модальные окна, общие layout-переменные, медали и владение TouchButton |
+| [Медали и достижения](medals.md) | Поиск порогов, состояние наград, кредиты и передача в UI |
 | [Столкновения и бой](combat.md) | Проверки столкновений игрока, границы, семейство Gun и пределы доказательств |
 | [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
 | [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
@@ -25,6 +27,7 @@
 | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/вылет, владение модулем, состояние окон, pause/resume и освобождение |
 | [Радиосцена станции и тайминги](station-radio.md) | Запуск кампанийного радио, направление и таймеры прокрутки, формула затухания |
 | [Записи Status и движение wanted](status.md) | Sentinel миссий, стек станций, перенаправление, маски орбит и настройка сложности |
+| [StatusWindow](status-window.md) | Сетка медалей, панель выбранной медали и подсказки требований |
 | [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
@@ -32,6 +35,12 @@
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
 ## Алфавитный указатель
+- `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
+- `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
+- `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
+- `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
@@ -226,6 +235,12 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
+- `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
+- `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
+- `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 - `ArrayReleaseClasses<TouchButton*>` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::draw` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
@@ -306,6 +321,13 @@
 - `TargetFollowCamera::setFixed` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 | Символ | Тип | Статья |
+| --- | --- | --- |
+| `Achievements::checkForNewMedal` | Метод | [Награды за медали и состояние достижений](medals.md) |
+| `Achievements::getValue` | Метод | [Награды за медали и состояние достижений](medals.md) |
+| `ModStation::addAchievement` | Метод | [Награды за медали и состояние достижений](medals.md) |
+| `ModStation::checkMedals` | Метод | [Награды за медали и состояние достижений](medals.md) |
+| `StatusWindow::draw` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
+| `StatusWindow::getMedalHintText` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::ImageCreateFontFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |

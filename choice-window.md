@@ -33,7 +33,7 @@ The five reviewed `ChoiceWindow::set` overloads load `Globals::gameText`; the pr
 
 `ChoiceWindow::setMedal(int,int)` at `0x146e8c` obtains game text, status, achievements and canvas from shared globals. It constructs a result message with leading and trailing line breaks, the medal title and label, and the value returned by `Achievements::getValue`. Image creation writes 32-bit handles into fields `+0x34` and `+0x38`; the recovered fields preserve Android ARM layout and the `-1` sentinel. Resource identifier tables are intentionally not reproduced.
 
-The medal display remains incomplete: `Achievements::getValue` was reported to index a 135-word zero-filled table in the recovered source, while the original ARM body indexes a corresponding table in read-only data. Until that table is reconciled, a displayed medal value can be wrong. `ChoiceWindow::draw` itself is not linked-exact; its color/credit constant and global-binding findings do not establish safe behavior for malformed count values because no range guard was observed.
+An earlier medal-window report described the then-current 135-word `Achievements::getValue` table as zero-filled. A separate data-recovery report subsequently compared all 135 signed values in order against Android ELF and restored the matching 540-byte table in the recovered source. Thus the zero-filled table is a historical defect, not the current source state. The table contents are not reproduced here. The original accessor has no observed index/tier bounds check; `ChoiceWindow::draw` likewise has no observed guard for the count used to index its color table. The focused `draw` body remains nonexact, and neither corrected table data nor global bindings establish malformed-input safety.
 
 ## TouchButton ownership and method-level verification
 
@@ -50,4 +50,4 @@ The focused reports include method-level ARM source-shape, strict-fuzzy and exac
 
 ## Merged research notes
 
-`ARRAY_TOUCHBUTTON_ARM_ABI_2026-08-17.md`, `CHOICEWINDOW_DRAW_ARM_2026-10-04.md`, `CHOICEWINDOW_LAYOUT_GLOBALS_ARM_2026-10-04.md`, `CHOICEWINDOW_SET_GLOBALS_ARM_2026-10-04.md`, `CHOICEWINDOW_SETHEIGHT_GLOBALS_ARM_2026-10-04.md`, `CHOICEWINDOW_SETMEDAL_ARM_2026-10-04.md` and `CHOICEWINDOW_UNIQUE_ARM_98_2026-10-08.md`.
+`ARRAY_TOUCHBUTTON_ARM_ABI_2026-08-17.md`, `CHOICEWINDOW_DRAW_ARM_2026-10-04.md`, `CHOICEWINDOW_LAYOUT_GLOBALS_ARM_2026-10-04.md`, `CHOICEWINDOW_SET_GLOBALS_ARM_2026-10-04.md`, `CHOICEWINDOW_SETHEIGHT_GLOBALS_ARM_2026-10-04.md`, `CHOICEWINDOW_SETMEDAL_ARM_2026-10-04.md`, `CHOICEWINDOW_UNIQUE_ARM_98_2026-10-08.md` and the later `ACHIEVEMENTS_VALUE_TABLE_ARM_2026-10-04.md` correction summarized in [campaign evidence](campaign.md).
