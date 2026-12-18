@@ -76,3 +76,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Post-effects](post-effects.md)
 
 [Main-menu startup](startup.md)
+
+[Materials and ship fitting](materials.md)

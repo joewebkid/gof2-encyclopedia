@@ -6,6 +6,7 @@
 
 | Раздел | Содержание |
 | --- | --- |
+| [Материалы и комплектация](materials.md) | Создание материалов, ambient sentinel и привязка оборудования |
 | [Запуск главного меню](startup.md) | Глобальные службы, этапная загрузка и наблюдавшиеся сбои |
 | [Постэффекты](post-effects.md) | Буферы Bloom/Glow/Blur, режимы, проекция и матрица |
 | [Шейдерные программы](shaders.md) | Регистрация, выбор для сеток и изученные интерфейсы |
@@ -40,6 +41,7 @@
 - `AEGeometry::render()` — [Графический конвейер](rendering.md)
 - `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
 - `ApplicationManager::OnUpdate` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `ArrayAdd<Material*>` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `BloomShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BloomShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
@@ -58,6 +60,7 @@
 - `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
+- `FindResource` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `FModSound::fadeOutNow` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::init` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::play` — [Аудиособытия и интеграция FMOD](audio.md)
@@ -81,9 +84,13 @@
 - `KIPlayer::setPosition` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::createPlayer` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
+- `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
 - `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -97,6 +104,7 @@
 - `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
 - `PaintCanvas::DrawTransform` — [Графический конвейер](rendering.md)
 - `PaintCanvas::gCanvas` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `PaintCanvas::MaterialCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PaintCanvas::MeshConvertToVBO` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PlayerEgo::boost` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -106,14 +114,16 @@
 - `PlayerEgo::handleTurretView` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::initManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::right/left/up/down` — [Управление полётом, манёвры и jump drive](flight-controls.md)
-- `PlayerEgo::setShip` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `PlayerEgo::setShip` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PlayerEgo::shoot` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::startJumpDrive` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::stopMining` — [Добыча астероидов и передача результата](mining.md)
 - `PlayerEgo::stopShooting` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerEgo::toggleCloaking` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PlayerEgo::updateManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `ResourceMaterial::ResourceMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `RocketGun::seekEnemy` — [Столкновения, оружие и обработка урона](combat.md)
 - `RocketGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -129,10 +139,12 @@
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `TextureAlphaTestShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `TextureLightShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ToJNI::renderstep` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `TractorBeam::TractorBeam` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
@@ -151,6 +163,7 @@
 | `AEGeometry::render()` | Метод | [Графический конвейер](rendering.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `ArrayAdd<Material*>` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `BloomShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BloomShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
@@ -169,6 +182,7 @@
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `FindResource` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `FModSound::fadeOutNow` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::init` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::play` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
@@ -192,9 +206,13 @@
 | `KIPlayer::setPosition` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::createPlayer` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `ModMainMenu::OnInitialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -208,6 +226,7 @@
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::DrawTransform` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::gCanvas` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `PaintCanvas::MaterialCreate` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshConvertToVBO` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
@@ -217,14 +236,16 @@
 | `PlayerEgo::handleTurretView` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::initManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Управление полётом, манёвры и jump drive](flight-controls.md) |
-| `PlayerEgo::setShip` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `PlayerEgo::setShip` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PlayerEgo::shoot` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::startJumpDrive` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::stopMining` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `PlayerEgo::stopShooting` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::toggleCloaking` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PlayerEgo::updateManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `RocketGun::seekEnemy` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Поле | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
@@ -240,10 +261,12 @@
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `TextureAlphaTestShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TextureCreate` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `TextureLightShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ToJNI::renderstep` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `TractorBeam::TractorBeam` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 
 - [Покрытие по темам](coverage.md)

@@ -1,0 +1,49 @@
+**English** · [Русский](ru/materials.md)
+
+# Materials, ship fitting and ambient lighting
+
+**Galaxy on Fire 2 HD · Android 2.0.16 ARM · `PaintCanvas`, `Material`, `PlayerEgo`**
+
+This entry connects resource-material construction to draw-time ambient handling and the material/equipment branches of ship binding. It omits per-ship resource tables, texture identifiers, original assets and binary data.
+
+## Material creation and ownership boundary
+
+The direct `PaintCanvas::MaterialCreate` overload at `0x7c13c` allocates a `0x74`-byte `Material`, runs its constructor, sets its first texture and blend/material mode, appends the pointer to the material array, and returns the new index through an output reference. Its fourth parameter is unused in the observed Android body.
+
+The resource overload at `0x79e4c` first looks up the resource. If no cached material exists, it creates one and visits up to eight texture slots: `0xffff` slots are skipped; a missing texture resource ends that walk; an unresolved texture handle is created through `TextureCreate`. The method then copies material mode, the resource's 32-bit add-data pointer word and size, and its color vector, appends the object, caches the index on the resource and writes the output. If the material resource itself is absent, the output reference is left untouched.
+
+A bounded host smoke used production method bodies, real `Material` and array code, and fixtures for resource lookup and texture creation. It covered cache reuse and missing-resource cases. It did not execute the real texture loader, OpenGL or Android gameplay. Nonzero add-data ownership remains unresolved.
+
+## Ambient sentinel and the red-lighting correction
+
+Both `ResourceMaterial` constructors store `-10.0f` in the three-component ambient override's first value. `PaintCanvas::MaterialCreate` copies it to `Material +0x68`; `MaterialDraw` at `0x870b8` compares against the same sentinel and skips the ambient override when equal. Explicit authored values remain eligible for the normal override path.
+
+The reconstructed constructors had stored `1.0f` instead, which added an unintended red ambient component to ordinary surfaces. In the neutral-lit diagnostic, shader ambient light 0 was `(1.215, 0.235, 0.235)` and light 1 was `(0.215, 0.235, 0.235)`; the extra red unit came from the erroneous override. Disabling cubemap contribution did not remove the tint, and fog was disabled in CPU and shader state. After restoring the sentinel, a device view showed neutral grey rocks and retained colored ship details. The camera moved during probing, so these captures are component diagnostics rather than pixel-identical before/after frames. Original warm system lighting can still produce intentional warm colors.
+
+The production constructors and `MaterialDraw` body passed focused checks at `-O0/-O2`; native, ARM64 and ARMv7 builds and strict shared linking passed in the cited report. A live visual sample supports the lighting correction, but does not establish parity for all materials and scenes.
+
+## Ship fitting and material handles
+
+`Level::createPlayer` at `0xaf1bc` constructs `PlayerEgo`, stores it on the level, obtains ship index and race, then calls `PlayerEgo::setShip` at `0xaf2b4` before `setLevel`. A bounded original-asset smoke reached through the ship-binding call at `-O0/-O2` on Windows SwiftShader and Android ARMv7. It did not complete `setLevel` or `Level::init`; the tested equipment/material service used a fixture, and other ship/equipment branches remain open.
+
+The Android constructor initializes the four ship-equipment pointers in the block beginning at `PlayerEgo +0x1b0` (`cloak`, `tractorBeam`, `repairBeams`, `asteroidTarget`). In `setShip`, the tractor-beam path allocates 28 bytes, calls `TractorBeam::TractorBeam(AEGeometry*,int)` and stores the result at `+0x1b4`. The emergency-system path reads attribute 41 from the matching equipment item into `+0x310`.
+
+When a cloak item is present, the audited tail calls `MeshCloneMaterial` with the ship mesh and writes the returned material handle to `PlayerEgo +0x388`, the slot consumed later by `toggleCloaking`. The earlier reconstruction had overwritten this handle with a mesh-local vector. A focused host smoke covered the changed tail, but live equipment ownership and replacement lifecycle are not fully verified.
+
+A later startup observation found an existing mesh whose `materialBlock` was null before `setShip` read `+0x20`; the original ARM path also has no null guard. The material creation path that should populate this block remains unresolved; see [main-menu startup](startup.md).
+
+## Publication boundary for resource tables
+
+Four reviewed ship-table reports contain per-ship mesh/material/texture mappings and checks against original OBB files. Those values and asset-presence results are intentionally excluded from this public reference. Their source rows remain in the inventory with an explicit exclusion reason. This article preserves the general constructor and draw-time behavior without reproducing the tables.
+
+## Related entries
+
+- [File access](file-access.md)
+- [Shader programs and mesh dispatch](shaders.md)
+- [Station lighting](station-lighting.md)
+- [Main-menu startup](startup.md)
+- [Class and function catalog](catalog.md)
+
+## Merged research notes
+
+`MATERIAL_CREATE_ARM_2026-10-13.md`, `RESOURCE_MATERIAL_AMBIENT_RED_FIX_2026-11-30.md`, `PLAYER_EGO_SET_SHIP_TAIL_ARM_2026-10-14.md`, `PLAYER_EGO_SET_SHIP_PAN_GATE_2026-10-20.md`, `PLAYER_EGO_CONSTRUCTOR_PAN_GATE_2026-10-20.md`, `PLAYER_SET_SHIP_TRACTOR_ARM_2026-11-06.md`, `LEVEL_CREATE_PLAYER_SET_SHIP_PAN_ARM_2026-10-20.md`. Per-ship source-table reports were reviewed but omitted by publication scope.

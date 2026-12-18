@@ -6,6 +6,7 @@
 
 | Topic | Coverage |
 | --- | --- |
+| [Materials and ship fitting](materials.md) | Material creation, ambient sentinel, equipment binding and lighting evidence |
 | [Main-menu startup](startup.md) | Global services, staged loading and observed initialization failures |
 | [Post-effects](post-effects.md) | Bloom, Glow and Blur buffers, modes, projection and matrix state |
 | [Shader programs](shaders.md) | Program registration, mesh dispatch and reviewed shader interfaces |
@@ -40,6 +41,7 @@
 - `AEGeometry::render()` — [Rendering pipeline](rendering.md)
 - `AERandom` — [AERandom pseudo-random generator](aerandom.md)
 - `ApplicationManager::OnUpdate` — [Main-menu startup and global service calls](startup.md)
+- `ArrayAdd<Material*>` — [Materials, ship fitting and ambient lighting](materials.md)
 - `BloomShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BloomShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
@@ -58,6 +60,7 @@
 - `Engine::switchBloom` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadSpacePoints` — [Open-space world, camera and station data](open-space.md)
+- `FindResource` — [Materials, ship fitting and ambient lighting](materials.md)
 - `FModSound::fadeOutNow` — [Audio events and FMOD integration](audio.md)
 - `FModSound::init` — [Audio events and FMOD integration](audio.md)
 - `FModSound::play` — [Audio events and FMOD integration](audio.md)
@@ -81,9 +84,13 @@
 - `KIPlayer::setPosition` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createGun` — [Collision, weapons and damage dispatch](combat.md)
+- `Level::createPlayer` — [Materials, ship fitting and ambient lighting](materials.md)
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
+- `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
+- `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
+- `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
 - `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md)
@@ -97,6 +104,7 @@
 - `PaintCanvas::CheckNUseRefractFBO` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::DrawTransform` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::gCanvas` — [Main-menu startup and global service calls](startup.md)
+- `PaintCanvas::MaterialCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh submission and material flow](mesh-render.md)
 - `PaintCanvas::MeshConvertToVBO` — [Mesh submission and material flow](mesh-render.md)
 - `PlayerEgo::boost` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -106,14 +114,16 @@
 - `PlayerEgo::handleTurretView` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::initManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::right/left/up/down` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
-- `PlayerEgo::setShip` — [Main-menu startup and global service calls](startup.md)
+- `PlayerEgo::setShip` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PlayerEgo::shoot` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::startJumpDrive` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::stopMining` — [Asteroid mining and result handoff](mining.md)
 - `PlayerEgo::stopShooting` — [Collision, weapons and damage dispatch](combat.md)
+- `PlayerEgo::toggleCloaking` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PlayerEgo::updateManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerFighter::update` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerTurret::update` — [Collision, weapons and damage dispatch](combat.md)
+- `ResourceMaterial::ResourceMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
 - `RocketGun::seekEnemy` — [Collision, weapons and damage dispatch](combat.md)
 - `RocketGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Shader programs and mesh dispatch](shaders.md)
@@ -129,10 +139,12 @@
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `TextureAlphaTestShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `TextureLightShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ToJNI::renderstep` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `TractorBeam::TractorBeam` — [Materials, ship fitting and ambient lighting](materials.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
@@ -151,6 +163,7 @@
 | `AEGeometry::render()` | Method | [Rendering pipeline](rendering.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Method | [Main-menu startup and global service calls](startup.md) |
+| `ArrayAdd<Material*>` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `BloomShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BloomShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
@@ -169,6 +182,7 @@
 | `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
+| `FindResource` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `FModSound::fadeOutNow` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::init` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::play` | Method | [Audio events and FMOD integration](audio.md) |
@@ -192,9 +206,13 @@
 | `KIPlayer::setPosition` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Level::createPlayer` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
+| `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
+| `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
+| `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
 | `ModMainMenu::OnInitialize` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -208,6 +226,7 @@
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::DrawTransform` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::gCanvas` | Global | [Main-menu startup and global service calls](startup.md) |
+| `PaintCanvas::MaterialCreate` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshConvertToVBO` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -217,14 +236,16 @@
 | `PlayerEgo::handleTurretView` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::initManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
-| `PlayerEgo::setShip` | Method | [Main-menu startup and global service calls](startup.md) |
+| `PlayerEgo::setShip` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PlayerEgo::shoot` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::startJumpDrive` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::stopMining` | Method | [Asteroid mining and result handoff](mining.md) |
 | `PlayerEgo::stopShooting` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerEgo::toggleCloaking` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PlayerEgo::updateManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `RocketGun::seekEnemy` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Field | [Shader programs and mesh dispatch](shaders.md) |
@@ -240,10 +261,12 @@
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `TextureLightShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ToJNI::renderstep` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `TractorBeam::TractorBeam` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 
 - [Coverage by topic](coverage.md)

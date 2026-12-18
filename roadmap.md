@@ -24,6 +24,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | Shader dispatch | Mesh-mode selection, shader registration and selected program interfaces | Published EN/RU; embedded sources are not reproduced |
 | Post-effects | Bloom/Glow/Blur render targets, mode gates and projection/matrix state | Published EN/RU; live image output remains unverified |
 | Main-menu startup | Global services, staged loading and observed initialization failures | Published EN/RU; complete stable startup remains open |
+| Materials and ship fitting | Material creation, ambient sentinel, equipment binding and lighting correction | Published EN/RU; per-ship resource tables excluded |
 
 ## Remaining work
 
@@ -35,7 +36,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 230 of 2,536 rows have an explicit review disposition or published-summary link; 2,306 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 251 of 2,536 rows have an explicit review disposition or published-summary link; 2,285 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 
