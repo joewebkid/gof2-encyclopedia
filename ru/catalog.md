@@ -28,6 +28,8 @@
 
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
 
+| [Кампания](campaign.md) | Диспетчер 162 шагов, владение миссиями и таблицы диалогов |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -91,3 +93,13 @@
 - `FModSound::fadeOutNow` — [Аудиособытия](audio.md)
 
 - `FModSound::stop` — [Аудиособытия](audio.md)
+
+- `Status::nextCampaignMission` — [Кампания](campaign.md)
+
+- `Status::setCampaignMission` — [Кампания](campaign.md)
+
+- `DialogueWindow::length` — [Кампания](campaign.md)
+
+- `DialogueWindow::hasBriefingDialogue` — [Кампания](campaign.md)
+
+- `DialogueWindow::hasSuccessDialogue` — [Кампания](campaign.md)

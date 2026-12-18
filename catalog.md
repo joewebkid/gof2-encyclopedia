@@ -28,6 +28,8 @@
 
 | [Audio events](audio.md) | FMOD setup, language, categories, playback and fade/stop |
 
+| [Campaign](campaign.md) | 162-step dispatcher, mission ownership and dialogue counts |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -91,3 +93,13 @@
 - `FModSound::fadeOutNow` — [Audio events](audio.md)
 
 - `FModSound::stop` — [Audio events](audio.md)
+
+- `Status::nextCampaignMission` — [Campaign](campaign.md)
+
+- `Status::setCampaignMission` — [Campaign](campaign.md)
+
+- `DialogueWindow::length` — [Campaign](campaign.md)
+
+- `DialogueWindow::hasBriefingDialogue` — [Campaign](campaign.md)
+
+- `DialogueWindow::hasSuccessDialogue` — [Campaign](campaign.md)
