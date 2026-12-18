@@ -37,6 +37,24 @@ Examples from reviewed ARM branches illustrate the range of effects:
 
 These examples are not a complete transition table. The status reports are split across multiple ranges, and some were corrected after an initial linear reading. Branch-table destinations take precedence over interpreting nearby instructions by file order.
 
+## Achievement evaluation and threshold-table contract
+
+`Achievements::getValue(int,int)` at Android ARM `0x157018–0x157034` reads a signed 32-bit value from a 45-by-3 table. Its address calculation is `table + index × 12 + (tier − 1) × 4`. The Android binary stores 135 values (540 bytes); the actual thresholds and sentinels are game data and are not reproduced here. The method has no observed index or tier bounds check.
+
+The constructor at `0x1568d0–0x1568f2` allocates two 180-byte medal arrays and clears consecutive flag bytes at object offsets `+0x20`, `+0x21` and `+0x22`. The flags represent the all-medals, all-gold-medals and all-supernova-medals states in the reviewed reconstruction; `gotAllGoldMedals()` is consumed by mission generation and the missions window.
+
+`Achievements::checkForNewMedal(PlayerEgo*)` uses an ARM branch table for medal IDs 1–44; ID 0 has no case. It compares current `Status` counters and equipment/blueprint/player conditions with the tier values returned by `getValue`. Comparisons include both inclusive (`>=`, `<=`) and strict (`>`) branches; some conditions aggregate bytes or use elapsed time. The raw report deliberately leaves many `Status` offsets without game-facing names, so they remain offsets here rather than guessed labels. The helper `initCheckEquipmentAndWeapons()` supplies a separate equipment/weapon prerequisite path.
+
+| Contract | Evidence | Limitation |
+| --- | --- | --- |
+| Three tier values per medal ID, signed 32-bit lookup | `getValue` ARM body and original read-only table size | Threshold contents are not published; callers' full index range is not proven. |
+| Medal cases 1–44 and first qualifying tier selection | `checkForNewMedal` ARM branch-table trace | No integrated runtime/save fixture exercised all 45 paths. |
+| Constructor flag initialization at `+0x20..+0x22` | Original constructor stores and focused ARM comparison | Does not establish every consumer or persistence transition. |
+
+The three 2026-10-04 reports disagree about the state of `checkForNewMedal` at their respective checkpoints: one describes a recovered body, while the value-table report still describes the body and its requirement table as stubs. The notes do not establish which snapshot is authoritative for the current checkout, so this article records the Android method contract without claiming a unified current implementation or runtime result. Function-shape metrics and local build totals are not treated as game behavior.
+
+Merged sources: `ACHIEVEMENTS_CHECK_ARM_2026-10-04.md`, `ACHIEVEMENTS_CTOR_FLAGS_ARM_2026-10-04.md` and `ACHIEVEMENTS_VALUE_TABLE_ARM_2026-10-04.md`. The threshold table itself and local verifier reports are excluded.
+
 ## Dialogue tables
 
 `DialogueWindow` uses two 162-entry tables in Android 2.0.16: briefing counts at `0x2037b0` and success counts at `0x203a38`. The original `DialogueWindow::length()` at `0x168044`, `hasBriefingDialogue()` at `0x1671b4`, `hasSuccessDialogue()` at `0x1671d4` and `init()` at `0x166c58` reference these tables.

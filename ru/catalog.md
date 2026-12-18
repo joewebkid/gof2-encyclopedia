@@ -168,6 +168,11 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `Achievements` — [Развитие кампании и записи миссий](campaign.md)
+- `Achievements::Achievements` — [Развитие кампании и записи миссий](campaign.md)
+- `Achievements::checkForNewMedal` — [Развитие кампании и записи миссий](campaign.md)
+- `Achievements::getValue` — [Развитие кампании и записи миссий](campaign.md)
+- `Achievements::initCheckEquipmentAndWeapons` — [Развитие кампании и записи миссий](campaign.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `GameSettings` — [Аудиособытия и FMOD](audio.md)
@@ -190,6 +195,11 @@
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Achievements` | Класс | [Развитие кампании и записи миссий](campaign.md) |
+| `Achievements::Achievements` | Конструктор | [Развитие кампании и записи миссий](campaign.md) |
+| `Achievements::checkForNewMedal` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `Achievements::getValue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `Achievements::initCheckEquipmentAndWeapons` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenRead` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |

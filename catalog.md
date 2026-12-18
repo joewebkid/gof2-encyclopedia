@@ -168,6 +168,11 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `Achievements` — [Campaign progression and mission records](campaign.md)
+- `Achievements::Achievements` — [Campaign progression and mission records](campaign.md)
+- `Achievements::checkForNewMedal` — [Campaign progression and mission records](campaign.md)
+- `Achievements::getValue` — [Campaign progression and mission records](campaign.md)
+- `Achievements::initCheckEquipmentAndWeapons` — [Campaign progression and mission records](campaign.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `GameSettings` — [Audio events and FMOD integration](audio.md)
@@ -190,6 +195,11 @@
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Achievements` | Class | [Campaign progression and mission records](campaign.md) |
+| `Achievements::Achievements` | Constructor | [Campaign progression and mission records](campaign.md) |
+| `Achievements::checkForNewMedal` | Method | [Campaign progression and mission records](campaign.md) |
+| `Achievements::getValue` | Method | [Campaign progression and mission records](campaign.md) |
+| `Achievements::initCheckEquipmentAndWeapons` | Method | [Campaign progression and mission records](campaign.md) |
 | `AEFile::findPakFile` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Open` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenRead` | Method | [Main-menu startup and global service calls](startup.md) |
