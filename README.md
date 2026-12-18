@@ -29,3 +29,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [Native ABI](native-abi.md)
+
+
+[Android lifecycle](android-lifecycle.md)

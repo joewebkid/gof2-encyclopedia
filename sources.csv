@@ -42,12 +42,12 @@ native_verify,AGENT_MOD_PRICE_TABLE_ARM_2026-10-11.md,11b3e6b1a314414898a2d45594
 native_verify,AMESHMERGER_RENDER_ARM_2026-11-05.md,cef85ae706f615b859781c0046d5c15ff1038a378322f83d1aa1330c31750a4c,1763,Rendering,inventory only; content review pending,
 native_verify,ANDROID_CHEAT_CALLBACK_ARM64_2026-10-26.md,83ffdfda5f29a97bad2aa7eeeea5162bd04db3036991107f58d730cbc49657c9,2228,Platforms and validation,inventory only; content review pending,
 native_verify,ANDROID_CONSUMABLE_IAP_ROUTE_ARM_2026-10-11.md,c6cec88c4923b0a7cfea37c9549a7e83c63b9da26cd89fcd7cab65e955e3e459,2456,Engine and other,inventory only; content review pending,
-native_verify,ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md,093a4f4ca6bac74914fd71ebaa9ee94e8b15554fc88af3554491d16ce4b33157,2953,Engine and other,inventory only; content review pending,
+native_verify,ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md,093a4f4ca6bac74914fd71ebaa9ee94e8b15554fc88af3554491d16ce4b33157,2953,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 native_verify,ANDROID_ITEM_INFO_RELEASE_ARM_2026-10-25.md,d137313908fb8c5bede09c9137cad3d665035aa3057fbece8d1c086fcc4c97cb,2169,Engine and other,inventory only; content review pending,
 native_verify,ANDROID_ITEM_INFO_RESET_ARM_2026-10-11.md,6d7196ae1976bc61525283fd6c6c981c127c22e20cc3cac6af09fa83fb201ada,4377,Engine and other,inventory only; content review pending,
-native_verify,ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md,f6f0eb9129e1d765a7ed23493218abe68b786bcaf80ed42487201b35e7648273,2956,Engine and other,inventory only; content review pending,
+native_verify,ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md,f6f0eb9129e1d765a7ed23493218abe68b786bcaf80ed42487201b35e7648273,2956,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 native_verify,ANDROID_JNI_GOOGLEPLAY_SKU_ARM_2026-10-25.md,3c79d952430567b85a18f09cb67e8b2e8f472e555be51ca887c45cc361891675,2205,Engine and other,inventory only; content review pending,
-native_verify,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,inventory only; content review pending,
+native_verify,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 native_verify,ANDROID_PREMIUM_IAP_CALLBACK_ARM_2026-10-11.md,c8dd4e2b640f3e6507445df0b3f2474a6d54722d986f6ce78f2b7dda7f5b65f1,2579,Engine and other,inventory only; content review pending,
 native_verify,ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md,e26dabd77699431808b988bbc9367d56da34c0409471e0aa6fc16ea4e1e75883,2539,Engine and other,inventory only; content review pending,
 native_verify,ARM64_ALPHA_TEST_SHADER_2026-10-26.md,683b2ed10579951759122b60aeed8434a7cb29df7cb976be5761c7317b9365d7,2282,Rendering,inventory only; content review pending,
@@ -1036,7 +1036,7 @@ native_verify,STARSYSTEM_SUN_POSE_ARM_2026-10-20.md,16e4c91f12b2c472fea890be810e
 native_verify,STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md,4a7da6505688221d90c84e05123357a9ec744f6ade1f95d9289428edbedc5405,3395,World and campaign,inventory only; content review pending,
 native_verify,STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md,e48223e2dd221ef58e77e9aab4b1c993a18e93dc0cecc0b48cdc021a3f8cf6ef,1821,World and campaign,inventory only; content review pending,
 native_verify,STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md,f61412ebe79a113a134e2e00c94a93d367bd72a903234316798ca991a0852c59,2253,World and campaign,inventory only; content review pending,
-native_verify,STARTUP_FRAME_GAPS_REA_2026-11-04.md,103957f6585878401b596d24d1274baf3225123e466a80b7fb00c05e45aaeda5,8945,Engine and other,inventory only; content review pending,
+native_verify,STARTUP_FRAME_GAPS_REA_2026-11-04.md,103957f6585878401b596d24d1274baf3225123e466a80b7fb00c05e45aaeda5,8945,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 native_verify,STATION_BINARY_STAR_PREFIX_ARM_2026-10-19.md,331d70593fed23ea5387e120c42a0d3b486fe427462a5b9e980c1d70871505a6,14360,World and campaign,inventory only; content review pending,
 native_verify,STATION_BLUEPRINT_PIRATE_TABLES_ARM_2026-10-11.md,34c3b6795f49c6783282757d139991c911a0a7caaf61108fe31223901531ee28,1674,World and campaign,inventory only; content review pending,
 native_verify,STATION_CONSTRUCTORS_ARM_2026-11-03.md,f33f4fd036b2252b83f9cdc50d5ecccaafeda915fc5badcf642066381a902052,2472,World and campaign,inventory only; content review pending,
@@ -1207,12 +1207,12 @@ decomp_checkout,AGENT_MOD_PRICE_TABLE_ARM_2026-10-11.md,11b3e6b1a314414898a2d455
 decomp_checkout,AMESHMERGER_RENDER_ARM_2026-11-05.md,cef85ae706f615b859781c0046d5c15ff1038a378322f83d1aa1330c31750a4c,1763,Rendering,inventory only; content review pending,
 decomp_checkout,ANDROID_CHEAT_CALLBACK_ARM64_2026-10-26.md,83ffdfda5f29a97bad2aa7eeeea5162bd04db3036991107f58d730cbc49657c9,2228,Platforms and validation,inventory only; content review pending,
 decomp_checkout,ANDROID_CONSUMABLE_IAP_ROUTE_ARM_2026-10-11.md,c6cec88c4923b0a7cfea37c9549a7e83c63b9da26cd89fcd7cab65e955e3e459,2456,Engine and other,inventory only; content review pending,
-decomp_checkout,ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md,093a4f4ca6bac74914fd71ebaa9ee94e8b15554fc88af3554491d16ce4b33157,2953,Engine and other,inventory only; content review pending,
+decomp_checkout,ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md,093a4f4ca6bac74914fd71ebaa9ee94e8b15554fc88af3554491d16ce4b33157,2953,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 decomp_checkout,ANDROID_ITEM_INFO_RELEASE_ARM_2026-10-25.md,d137313908fb8c5bede09c9137cad3d665035aa3057fbece8d1c086fcc4c97cb,2169,Engine and other,inventory only; content review pending,
 decomp_checkout,ANDROID_ITEM_INFO_RESET_ARM_2026-10-11.md,6d7196ae1976bc61525283fd6c6c981c127c22e20cc3cac6af09fa83fb201ada,4377,Engine and other,inventory only; content review pending,
-decomp_checkout,ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md,f6f0eb9129e1d765a7ed23493218abe68b786bcaf80ed42487201b35e7648273,2956,Engine and other,inventory only; content review pending,
+decomp_checkout,ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md,f6f0eb9129e1d765a7ed23493218abe68b786bcaf80ed42487201b35e7648273,2956,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 decomp_checkout,ANDROID_JNI_GOOGLEPLAY_SKU_ARM_2026-10-25.md,3c79d952430567b85a18f09cb67e8b2e8f472e555be51ca887c45cc361891675,2205,Engine and other,inventory only; content review pending,
-decomp_checkout,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,inventory only; content review pending,
+decomp_checkout,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 decomp_checkout,ANDROID_PREMIUM_IAP_CALLBACK_ARM_2026-10-11.md,c8dd4e2b640f3e6507445df0b3f2474a6d54722d986f6ce78f2b7dda7f5b65f1,2579,Engine and other,inventory only; content review pending,
 decomp_checkout,ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md,e26dabd77699431808b988bbc9367d56da34c0409471e0aa6fc16ea4e1e75883,2539,Engine and other,inventory only; content review pending,
 decomp_checkout,ARM64_ALPHA_TEST_SHADER_2026-10-26.md,683b2ed10579951759122b60aeed8434a7cb29df7cb976be5761c7317b9365d7,2282,Rendering,inventory only; content review pending,
@@ -2213,7 +2213,7 @@ decomp_checkout,STARSYSTEM_SUN_POSE_ARM_2026-10-20.md,16e4c91f12b2c472fea890be81
 decomp_checkout,STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md,4a7da6505688221d90c84e05123357a9ec744f6ade1f95d9289428edbedc5405,3395,World and campaign,inventory only; content review pending,
 decomp_checkout,STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md,e48223e2dd221ef58e77e9aab4b1c993a18e93dc0cecc0b48cdc021a3f8cf6ef,1821,World and campaign,inventory only; content review pending,
 decomp_checkout,STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md,f61412ebe79a113a134e2e00c94a93d367bd72a903234316798ca991a0852c59,2253,World and campaign,inventory only; content review pending,
-decomp_checkout,STARTUP_FRAME_GAPS_REA_2026-11-04.md,103957f6585878401b596d24d1274baf3225123e466a80b7fb00c05e45aaeda5,8945,Engine and other,inventory only; content review pending,
+decomp_checkout,STARTUP_FRAME_GAPS_REA_2026-11-04.md,103957f6585878401b596d24d1274baf3225123e466a80b7fb00c05e45aaeda5,8945,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md
 decomp_checkout,STATION_BINARY_STAR_PREFIX_ARM_2026-10-19.md,331d70593fed23ea5387e120c42a0d3b486fe427462a5b9e980c1d70871505a6,14360,World and campaign,inventory only; content review pending,
 decomp_checkout,STATION_BLUEPRINT_PIRATE_TABLES_ARM_2026-10-11.md,34c3b6795f49c6783282757d139991c911a0a7caaf61108fe31223901531ee28,1674,World and campaign,inventory only; content review pending,
 decomp_checkout,STATION_CONSTRUCTORS_ARM_2026-11-03.md,f33f4fd036b2252b83f9cdc50d5ecccaafeda915fc5badcf642066381a902052,2472,World and campaign,inventory only; content review pending,

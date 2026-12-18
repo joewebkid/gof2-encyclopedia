@@ -29,3 +29,6 @@
 
 
 [Нативный ABI](native-abi.md)
+
+
+[Жизненный цикл Android](android-lifecycle.md)

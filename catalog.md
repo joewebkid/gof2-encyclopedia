@@ -14,6 +14,8 @@
 
 | [Native ABI](native-abi.md) | ARM32 vtables, hidden returns and isolated runtime probe |
 
+| [Android lifecycle](android-lifecycle.md) | JNI startup, engine singleton, touch queue and frame states |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -31,3 +33,11 @@
 | `Engine::ShaderInit` | Method | [Rendering](rendering.md) |
 | `PaintCanvas::DrawTransform` | Method | [Rendering](rendering.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering](rendering.md) |
+
+- `ApplicationManager::OnUpdate` — [Android lifecycle](android-lifecycle.md)
+
+- `gEngine` — [Android lifecycle](android-lifecycle.md)
+
+- `ndk23_newrender` — [Android lifecycle](android-lifecycle.md)
+
+- `ToJNI::renderstep` — [Android lifecycle](android-lifecycle.md)

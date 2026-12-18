@@ -14,6 +14,8 @@
 
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
 
+| [Жизненный цикл Android](android-lifecycle.md) | Запуск JNI, движок, очередь касаний и состояния кадра |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -31,3 +33,11 @@
 | `Engine::ShaderInit` | Метод | [Графика](rendering.md) |
 | `PaintCanvas::DrawTransform` | Метод | [Графика](rendering.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графика](rendering.md) |
+
+- `ApplicationManager::OnUpdate` — [Жизненный цикл Android](android-lifecycle.md)
+
+- `gEngine` — [Жизненный цикл Android](android-lifecycle.md)
+
+- `ndk23_newrender` — [Жизненный цикл Android](android-lifecycle.md)
+
+- `ToJNI::renderstep` — [Жизненный цикл Android](android-lifecycle.md)
