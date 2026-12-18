@@ -32,3 +32,6 @@
 
 
 [Жизненный цикл Android](android-lifecycle.md)
+
+
+[Открытый космос](open-space.md)

@@ -16,6 +16,8 @@
 
 | [Android lifecycle](android-lifecycle.md) | JNI startup, engine singleton, touch queue and frame states |
 
+| [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -41,3 +43,5 @@
 - `ndk23_newrender` — [Android lifecycle](android-lifecycle.md)
 
 - `ToJNI::renderstep` — [Android lifecycle](android-lifecycle.md)
+
+- `Level::initStreamOutPosition`, `StarSystem`, `FileRead::loadSpacePoints` — [Open space](open-space.md)

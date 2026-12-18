@@ -16,6 +16,8 @@
 
 | [Жизненный цикл Android](android-lifecycle.md) | Запуск JNI, движок, очередь касаний и состояния кадра |
 
+| [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -41,3 +43,5 @@
 - `ndk23_newrender` — [Жизненный цикл Android](android-lifecycle.md)
 
 - `ToJNI::renderstep` — [Жизненный цикл Android](android-lifecycle.md)
+
+- `Level::initStreamOutPosition`, `StarSystem`, `FileRead::loadSpacePoints` — [Открытый космос](open-space.md)

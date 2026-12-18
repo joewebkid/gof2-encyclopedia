@@ -32,3 +32,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [Android lifecycle](android-lifecycle.md)
+
+
+[Open space](open-space.md)
