@@ -32,6 +32,7 @@ This index is a planning view generated from filename-based preliminary topics i
 - [Audio events](audio.md)
 - [StarSystem](starsystem.md)
 - [Save files](save-files.md)
+- [Save record pointer layout](save-files.md) — `GameRecord` offsets, preview strings and native width-smoke limits
 - [AEM and AEI resource loaders](asset-loaders.md) — mesh, image, font and texture parsing and ownership
 
 - [Station module lifecycle and input routing](station-lifecycle.md) — module entry/exit, station window states, touch routing and cleanup
@@ -42,4 +43,4 @@ This index is a planning view generated from filename-based preliminary topics i
 
 ## Review status snapshot
 
-At the latest register update, 544 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,992 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 556 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,980 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.

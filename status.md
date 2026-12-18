@@ -18,6 +18,8 @@ The sentinel is shared state. `Status::setCampaignMission(Mission*)` checks for 
 
 The ARM departure path initializes the current mission to `Mission::empty`, stops scanning on a matching non-campaign mission type 11 or 13, and uses campaign slot zero to decide whether to reroute. It increments the reroute counter, then compares its previous value with ten; the filtered mission-type mask is `0x8B782B`. The method also uses `Galaxy::getSystem`, clears the transition flag and calls `Ship::refreshValue`.
 
+The record-pointer audit resolves nearby fields: `Status +0x88` is the departure counter, `+0x8c` is the saved previous `Ship*`, and menu-start presets write `6666` to `+0x84`. These offsets are distinct; `+0x8c` must not be used as the integer reroute counter.
+
 A source-extracted host fixture checked selected departure and station-stack behavior at `-O0` and `-O2`. It substituted an explicit test-only `Generator` boundary and stopped if wanted relocation was reached; therefore it does not validate generated station economy, random rerouting, `Level::init` or the station-to-flight runtime path. In particular, the ARM reroute condition appears independent of each candidate system, so its repeated-loop behavior remains a risk rather than a proven gameplay outcome.
 
 ## Wanted-system routes
@@ -53,6 +55,7 @@ The selected indexes are 102, 103, 104, 109, 110, 132 and 133. Index 111 follows
 - [Station module lifecycle and input routing](station-lifecycle.md)
 - [Open-space world, camera and station data](open-space.md)
 - [Class and function catalog](catalog.md)
+- [Save files and integrity envelope](save-files.md)
 
 ## Merged research notes
 

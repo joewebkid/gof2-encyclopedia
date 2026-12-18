@@ -49,6 +49,28 @@ In Android ARM `GameRecord::load` at `0x1559f0`, the pointer-sized slot at recor
 
 This establishes the observed field roles and pointer treatment, not a complete serialization round trip: adjacent pointer-bearing record slots remain under audit, and the full game executable is not linked. See [campaign progression](campaign.md) for the `BluePrint` destructor and its owned-array release contract.
 
+## GameRecord pointer slots and native-width sidecars
+
+The Android ARM `GameRecord` size is `0x1c1` bytes. `RecordHandler::recordStoreRead` constructs typed arrays into fixed 32-bit ARM slots, and `GameRecord::load` transfers their pointers to `Status`. Ten array slots occur at offsets `0x160`, `0x168`, `0x164`, `0x170`, `0x16c`, `0x174`, `0x180`, `0x184`, `0x178` and, for the extended record, `0x17c`; their file read order is intentionally not increasing offset order. The arrays include byte-flag arrays, integer arrays, and item/ship pointer arrays.
+
+Additional pointer-bearing fields confirmed by ARM are:
+
+| `GameRecord` offset | Observed value transferred or used |
+| ---: | --- |
+| `+0x05c` | Station stack array; passed to `Status::setStationStack`. |
+| `+0x134` | Previous `Ship*`; loaded into `Status +0x8c`. |
+| `+0x13c` | `Status::standing` pointer. |
+| `+0x140` | Array of `BluePrint*`. |
+| `+0x144` | Array of `PendingProduct*`, transferred to `Status::pendingProducts`. |
+| `+0x148` | Array of `Agent*`, whose elements are copied to `Status::agents`. |
+| `+0x1b4` | Extended-record array of `Wanted*`, copied to `Status::wanted`. |
+
+The previous-shipment field resolves a conflicting `Status` interpretation: `Status +0x8c` is the saved ship pointer, the departure counter is at `+0x88`, and two menu-start presets write `6666` to `+0x84`. These offsets are distinct. ARM layout slots retain their 32-bit offsets; native 64-bit builds use aligned sidecars for full-width pointers rather than writing 64-bit addresses through neighboring 32-bit fields. The reports state that file order and ownership behavior were not changed.
+
+`GameRecord::GameRecord` at `0x155900` constructs preview `String` objects at `+0x188` and `+0x194`; the destructor at `0x1559d4` destroys them in reverse order. `+0x194` receives the station name, while `+0x188` receives the system name. ARM uses two 12-byte strings at those offsets; native builds keep wider strings in aligned sidecars.
+
+A native pointer-width smoke stored and retrieved 29 distinct high-bit pointer markers and checked four adjacent scalar values. Its test-only compile configuration omitted `GameRecord::load` and supplied minimal String stubs. The markers were not dereferenced: this proves storage width and adjacent-field integrity for the tested accessors, not allocation ownership, loading, serialization, or a save/reload cycle. The complete executable remains unlinked; additional raw pointer fields (including the wingmen slot at `+0x14c`) and `Array<bool>`/`Array<uint8_t>` runtime behavior remain under audit.
+
 ## Evidence boundaries
 
 | Finding | Evidence type | Remaining limitation |
@@ -59,15 +81,16 @@ This establishes the observed field roles and pointer treatment, not a complete 
 | Android FILE read/write | Host harness with production methods | JNI branch and actual game save lifecycle are outside this harness. |
 | Slot count and filename literals | ARM literal/global analysis; options path also observed at runtime | Full-save and preview live paths remain unconfirmed. |
 
-A strong end-to-end confirmation needs a genuine Android 2.0.16 save and preview fixture, validation of JNI key material in an authorized test setup, and a recovered serializer read/write round trip. Until then, save-envelope correctness is method-level and controlled-fixture evidence.
+A strong end-to-end confirmation needs a genuine Android 2.0.16 save and preview fixture, validation of JNI key material in an authorized test setup, and a recovered serializer read/write round trip. The pointer smoke is narrower than a load test; it validates pointer storage without dereferencing any marker. Until a real round trip is available, save-envelope and record-layout correctness remain method-level and controlled-fixture evidence.
 
 ## Related entries
 
 - [AERandom](aerandom.md)
+- [Status records and wanted movement](status.md)
 - [Transforms and rendering](transforms.md)
 - [Source register](sources.md)
 - [Evidence guide](evidence.md)
 
 ## Merged research notes
 
-`RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, `RECORD_ALL_SLOTS_ARM_2026-11-03.md` and `GAME_RECORD_STANDING_BLUEPRINT_POINTERS_ARM_2026-10-11.md`.
+`RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, `RECORD_ALL_SLOTS_ARM_2026-11-03.md`, `GAME_RECORD_STANDING_BLUEPRINT_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_ARRAY_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_POINTER_NATIVE_RUNTIME_SMOKE_2026-10-11.md`, `GAME_RECORD_PREVIEW_STRINGS_ARM_2026-10-11.md`, `GAME_RECORD_PREVIOUS_SHIP_STATUS_OFFSETS_ARM_2026-10-11.md`, `GAME_RECORD_PRODUCT_AGENT_POINTERS_ARM_2026-10-11.md` and `GAME_RECORD_STATION_STACK_WANTED_ABI_ARM_2026-10-11.md`.

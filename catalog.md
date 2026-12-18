@@ -79,6 +79,10 @@
 - `FModSound::play` — [Audio events and FMOD integration](audio.md)
 - `FModSound::stop` — [Audio events and FMOD integration](audio.md)
 - `FModSound::updateEvent3DAttributes` — [Audio events and FMOD integration](audio.md)
+- `GameRecord` — [Save files and integrity envelope](save-files.md)
+- `GameRecord::GameRecord` — [Save files and integrity envelope](save-files.md)
+- `GameRecord::~GameRecord` — [Save files and integrity envelope](save-files.md)
+- `GameRecord::load` — [Save files and integrity envelope](save-files.md)
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
@@ -366,6 +370,9 @@
 | `FModSound::updateEvent3DAttributes` | Method | [Audio events and FMOD integration](audio.md) |
 | `GameRecord::load` | Method | [Save files and integrity envelope](save-files.md) |
 | `GameRecord` | Class | [Save files and integrity envelope](save-files.md) |
+| `GameRecord::GameRecord` | Constructor | [Save files and integrity envelope](save-files.md) |
+| `GameRecord::~GameRecord` | Destructor | [Save files and integrity envelope](save-files.md) |
+| `RecordHandler::recordStoreRead` | Method | [Save files and integrity envelope](save-files.md) |
 | `GameSettings` | Class | [Audio events and FMOD integration](audio.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |

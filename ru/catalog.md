@@ -79,6 +79,10 @@
 - `FModSound::play` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::stop` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::updateEvent3DAttributes` — [Аудиособытия и интеграция FMOD](audio.md)
+- `GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
+- `GameRecord::GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
+- `GameRecord::~GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
+- `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -365,6 +369,9 @@
 | `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `GameRecord::load` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameRecord` | Класс | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `GameRecord::GameRecord` | Конструктор | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `GameRecord::~GameRecord` | Деструктор | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `RecordHandler::recordStoreRead` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameSettings` | Класс | [Аудиособытия и FMOD](audio.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
