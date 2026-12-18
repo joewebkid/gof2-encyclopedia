@@ -173,8 +173,18 @@
 - `Achievements::checkForNewMedal` — [Развитие кампании и записи миссий](campaign.md)
 - `Achievements::getValue` — [Развитие кампании и записи миссий](campaign.md)
 - `Achievements::initCheckEquipmentAndWeapons` — [Развитие кампании и записи миссий](campaign.md)
+- `AEFile::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::FileExist` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::OpenAppend` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::OpenRead` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::OpenWrite` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::Read/Write` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::SetSaveDirectory` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `FileInterfaceAndroid::Read` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileOpenType` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `GameSettings` — [Аудиособытия и FMOD](audio.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -200,11 +210,19 @@
 | `Achievements::checkForNewMedal` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::getValue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::initCheckEquipmentAndWeapons` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `AEFile::Close` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::FileDelete` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::FileExist` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::OpenAppend` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenRead` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `AEFile::OpenRead` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::OpenWrite` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::Read/Write` | Методы | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::ReadSwitched` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::SetSaveDirectory` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEGeometry` | Класс | [Графический конвейер](rendering.md) |
 | `AEGeometry::render()` | Метод | [Графический конвейер](rendering.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
@@ -230,6 +248,8 @@
 | `Engine::ShaderSetActive` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `FileInterfaceAndroid::Read` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileOpenType` | Перечисление | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FileRead::loadStationCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FileRead::loadWreckCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |

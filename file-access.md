@@ -17,6 +17,22 @@ flowchart TD
  O --> E[Destroy archive entries and arrays]
 ```
 
+## Open modes, string I/O and close ordering
+
+The public `FileOpenType` numeric ABI in Android 2.0.16 is `OPEN_WRITE=0`, `OPEN_READ=1`, `OPEN_APPEND=2`. The corresponding `AEFile::OpenWrite`, `OpenRead` and `OpenAppend` wrappers pass these values directly to `AEFile::Open` at `0x70b3a`, `0x70532` and `0x70b8e`, respectively. This is the native enum contract; it does not establish that every caller or platform wrapper is recovered.
+
+`AEFile::Read(String&, unsigned, bool)` at `0x70c44` selects wide or narrow handling and checks the length-read result before using the length. On Android, `FileInterfaceAndroid::Read` reports success only when the returned byte count equals the requested count. Partial low-level reads therefore do not establish a successful full read on this target. `AEFile::Write(const String&, unsigned, bool)` at `0x70fe4` obtains wide-character data through `String::GetAEWChar()`, reads the length in the relevant branch, and uses array deletion for the allocated narrow-character buffer. These statements describe the traced Android paths, not unusual failure semantics on every platform.
+
+`AEFile::Close(uint32_t)` at `0x70610–0x7064e` loads the selected file pointer, calls its virtual deleting destructor when non-null, reloads the global file-array data pointer, then clears the selected slot. The observed sequence avoids relying on a slot reference retained across destruction; it does not prove safety if arbitrary array mutation occurs inside a destructor.
+
+## File existence and mutator calls
+
+`AEFile::FileExist(String const&)` at `0x710a8–0x7116e` constructs a temporary `String(path, false)` for the by-value `FileInterface::FileExist` call and destroys it after return. On a native miss, the path is checked and prefixed with `/` when needed before archive lookup. The archive-hit object's lifetime is not established by this trace.
+
+`AEFile::FileDelete(String const&)` at `0x711b8–0x7120c` and `SetSaveDirectory(String)` at `0x71288–0x712d4` likewise construct the by-value String argument directly and destroy the temporary after the virtual call. This records the Android call/temporary-lifetime contract, not the side effects of deleting a file or changing a directory in a live game.
+
+These reports include focused source-shape checks and synthetic host tests, but no live Android file-operation run. Metrics are not treated as behavior evidence. Sources: `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` and `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`.
+
 ## Open and interface setup
 
 `AEFile::Open(String&, FileOpenType, uint32_t*)` occupies Android ARM `0x708c4–0x70a78`. The wrapper converts the input to a wide-string representation before dispatching read, write or append through virtual interface methods. If a relative loose read misses, the native path prefixes `/` to the caller's path and then looks for an archive entry. An occupied unnamed file-table slot zero is closed and cleared before reuse.
@@ -60,4 +76,4 @@ Save-file `OpenWrite` and Android FILE behavior are described separately in [the
 
 ## Merged research notes
 
-`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, and `AEFILE_RELEASE_ARM_2026-10-30.md`.
+`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, and `AEFILE_RELEASE_ARM_2026-10-30.md`, `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` and `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`.

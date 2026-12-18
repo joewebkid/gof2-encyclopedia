@@ -173,8 +173,18 @@
 - `Achievements::checkForNewMedal` — [Campaign progression and mission records](campaign.md)
 - `Achievements::getValue` — [Campaign progression and mission records](campaign.md)
 - `Achievements::initCheckEquipmentAndWeapons` — [Campaign progression and mission records](campaign.md)
+- `AEFile::Close` — [File access and archive lookup](file-access.md)
+- `AEFile::FileDelete` — [File access and archive lookup](file-access.md)
+- `AEFile::FileExist` — [File access and archive lookup](file-access.md)
+- `AEFile::OpenAppend` — [File access and archive lookup](file-access.md)
+- `AEFile::OpenRead` — [File access and archive lookup](file-access.md)
+- `AEFile::OpenWrite` — [File access and archive lookup](file-access.md)
+- `AEFile::Read/Write` — [File access and archive lookup](file-access.md)
+- `AEFile::SetSaveDirectory` — [File access and archive lookup](file-access.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
+- `FileInterfaceAndroid::Read` — [File access and archive lookup](file-access.md)
+- `FileOpenType` — [File access and archive lookup](file-access.md)
 - `GameSettings` — [Audio events and FMOD integration](audio.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
@@ -200,11 +210,19 @@
 | `Achievements::checkForNewMedal` | Method | [Campaign progression and mission records](campaign.md) |
 | `Achievements::getValue` | Method | [Campaign progression and mission records](campaign.md) |
 | `Achievements::initCheckEquipmentAndWeapons` | Method | [Campaign progression and mission records](campaign.md) |
+| `AEFile::Close` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::FileDelete` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::FileExist` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::findPakFile` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Open` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::OpenAppend` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::OpenRead` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenRead` | Method | [Main-menu startup and global service calls](startup.md) |
+| `AEFile::OpenWrite` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::Read/Write` | Methods | [File access and archive lookup](file-access.md) |
 | `AEFile::ReadSwitched` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Release` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::SetSaveDirectory` | Method | [File access and archive lookup](file-access.md) |
 | `AEGeometry` | Class | [Rendering pipeline](rendering.md) |
 | `AEGeometry::render()` | Method | [Rendering pipeline](rendering.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
@@ -218,8 +236,8 @@
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BombGun::BombGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Camera::Camera` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
-| `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CameraSetPerspective` | Function | [Native ABI, ownership and call conventions](native-abi.md) |
+| `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
@@ -231,6 +249,8 @@
 | `Engine::ShaderSetActive` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
+| `FileInterfaceAndroid::Read` | Method | [File access and archive lookup](file-access.md) |
+| `FileOpenType` | Enum | [File access and archive lookup](file-access.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FileRead::loadStationCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FileRead::loadWreckCollision` | Method | [Open-space world, camera and station data](open-space.md) |
