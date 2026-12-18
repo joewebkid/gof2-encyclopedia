@@ -3,7 +3,7 @@ native_verify,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e23
 native_verify,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
 native_verify,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 native_verify,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
-native_verify,ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md,bdb0834aa950574bb06ece4959099ed498eb9eaebffc99f71f7823764144a93f,3472,Engine and other,inventory only; content review pending,
+native_verify,ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md,bdb0834aa950574bb06ece4959099ed498eb9eaebffc99f71f7823764144a93f,3472,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
 native_verify,ACHIEVEMENTS_CHECK_ARM_2026-10-04.md,a402499d2917ce74507abd0c19944afc23024b71a8220d6a04d30ba6ec00260a,4421,Engine and other,inventory only; content review pending,
 native_verify,ACHIEVEMENTS_CTOR_FLAGS_ARM_2026-10-04.md,ed3020320fe40882ac0b54e6722b18493dd92aac50175fea7e90e3425cb52c63,1805,Engine and other,inventory only; content review pending,
 native_verify,ACHIEVEMENTS_VALUE_TABLE_ARM_2026-10-04.md,de26b4e20092224731d52b2e95c85f1bb8f073da6a0a25c51163d70207a875b6,2335,Engine and other,inventory only; content review pending,
@@ -22,11 +22,11 @@ native_verify,AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md,ea1f88c75ee903263b
 native_verify,AEFILE_STRING_RW_ARM_2026-10-24.md,8bba51e04a65f851324b1e75c335a0e1c71be6209328d0b1eb63cc21069449dc,2344,Resources and persistence,inventory only; content review pending,
 native_verify,AEGEOMETRY_CANVAS_CALLS_ARM_2026-10-16.md,1c50fca85712f0b3f5135b1054b013d2e340945f65ea384a6c7991d7c6f00b52,3578,Rendering,inventory only; content review pending,
 native_verify,AEGEOMETRY_CTOR_LOD_CALLS_ARM_2026-10-16.md,0a3835e73978d17453213e0b85d21e57020f73160bf6cdc555b5b2ab7ffb0c44,3915,Engine and other,inventory only; content review pending,
-native_verify,AEGEOMETRY_DIRECTION_ARM_2026-10-16.md,1a3815197c9f9156b184dcb1dec514ae06885245bc1036d0b4338c7459d69204,3833,Engine and other,inventory only; content review pending,
-native_verify,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
-native_verify,AEGEOMETRY_ROTATION_SCALING_ARM_2026-10-16.md,e752bcf009938ec13bec0d7f2c1e0a03b9ef9ead0c22319af362d53e56c26524,3360,Engine and other,inventory only; content review pending,
+native_verify,AEGEOMETRY_DIRECTION_ARM_2026-10-16.md,1a3815197c9f9156b184dcb1dec514ae06885245bc1036d0b4338c7459d69204,3833,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
+native_verify,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,reviewed and merged,transforms.md / ru/transforms.md
+native_verify,AEGEOMETRY_ROTATION_SCALING_ARM_2026-10-16.md,e752bcf009938ec13bec0d7f2c1e0a03b9ef9ead0c22319af362d53e56c26524,3360,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
 native_verify,AEGEOMETRY_SET_POSITION_ARM_2026-10-16.md,69ff392cbba7f4e014bf636ef128ee361d4742f8aaf060a981925e447dff5a79,2522,Engine and other,inventory only; content review pending,
-native_verify,AEGEOMETRY_TRANSLATE_ARM_2026-10-16.md,f27085263ebf50a6a81d1d225a6e307fd4cd6519f671f76fd3645b9d165a213e,3327,Engine and other,inventory only; content review pending,
+native_verify,AEGEOMETRY_TRANSLATE_ARM_2026-10-16.md,f27085263ebf50a6a81d1d225a6e307fd4cd6519f671f76fd3645b9d165a213e,3327,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
 native_verify,AEGEOMETRY_UPDATE_LOD_ARM_2026-10-16.md,f6dee2647e09ef6691c27e7e1645b2a2f7f964e5077a6afb01cbb2dc2302f39e,4427,Engine and other,inventory only; content review pending,
 native_verify,AEI_FONT_ATLAS_PARSER_ARM_2026-08-27.md,5b1ce40320ab8d3da95c55ffd2aed09e76964bd38a13deeaa1718777cb3bae5b,5099,Interface and audio,inventory only; content review pending,
 native_verify,AEI_IMAGE_PARSER_ARM_2026-08-27.md,fc91faa149d9ed80215132a9adfe8576b8949511c4aeeef600dba732e7895990,3764,Engine and other,inventory only; content review pending,
@@ -733,7 +733,7 @@ native_verify,PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md,594924815a52688
 native_verify,PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md,361e9978233212db480a21d75a329e1653c6461706cc599628f484ac0b66e535,2216,Rendering,inventory only; content review pending,
 native_verify,PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md,d22da6817d9169777317a89dd292372dd4bc1da60fc35d86004d2e31317612f5,2562,Rendering,inventory only; content review pending,
 native_verify,PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md,cd8f1d69a00270b484b73ae3f911d4b28d5fb2279f5597d3631a470b1ec0b91b,2331,Rendering,inventory only; content review pending,
-native_verify,PAINTCANVAS_DRAW_TRANSFORM_ARM_2026-10-13.md,c2f915d88a808f8fd7c582eaa23bd17ea28de53d882d4aa7051cd60927f84c90,3301,Rendering,inventory only; content review pending,
+native_verify,PAINTCANVAS_DRAW_TRANSFORM_ARM_2026-10-13.md,c2f915d88a808f8fd7c582eaa23bd17ea28de53d882d4aa7051cd60927f84c90,3301,Rendering,reviewed and merged,transforms.md / ru/transforms.md
 native_verify,PAINTCANVAS_DRAWIMAGE2D_CALLS_ARM64_2026-10-26.md,6fd21cf032d911ea72307754ac9c17460e8923518b7a720d7b6ae480797ffed6,3133,Rendering,inventory only; content review pending,
 native_verify,PAINTCANVAS_END3D_ARM64_2026-10-26.md,0017613af988b5bb221591b2a0961adb7d40ba65fd69dd41bcef7523fda6e6f0,2453,Rendering,inventory only; content review pending,
 native_verify,PAINTCANVAS_FILLRECT_CALL_TARGETS_2026-10-26.md,5c1ea5d74244645ce8423e2e64ded628b37de928b3025bc55ba140380d671ab3,1445,Rendering,inventory only; content review pending,
@@ -1168,7 +1168,7 @@ decomp_checkout,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e
 decomp_checkout,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
 decomp_checkout,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 decomp_checkout,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
-decomp_checkout,ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md,bdb0834aa950574bb06ece4959099ed498eb9eaebffc99f71f7823764144a93f,3472,Engine and other,inventory only; content review pending,
+decomp_checkout,ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md,bdb0834aa950574bb06ece4959099ed498eb9eaebffc99f71f7823764144a93f,3472,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
 decomp_checkout,ACHIEVEMENTS_CHECK_ARM_2026-10-04.md,a402499d2917ce74507abd0c19944afc23024b71a8220d6a04d30ba6ec00260a,4421,Engine and other,inventory only; content review pending,
 decomp_checkout,ACHIEVEMENTS_CTOR_FLAGS_ARM_2026-10-04.md,ed3020320fe40882ac0b54e6722b18493dd92aac50175fea7e90e3425cb52c63,1805,Engine and other,inventory only; content review pending,
 decomp_checkout,ACHIEVEMENTS_VALUE_TABLE_ARM_2026-10-04.md,de26b4e20092224731d52b2e95c85f1bb8f073da6a0a25c51163d70207a875b6,2335,Engine and other,inventory only; content review pending,
@@ -1187,11 +1187,11 @@ decomp_checkout,AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md,ea1f88c75ee90326
 decomp_checkout,AEFILE_STRING_RW_ARM_2026-10-24.md,8bba51e04a65f851324b1e75c335a0e1c71be6209328d0b1eb63cc21069449dc,2344,Resources and persistence,inventory only; content review pending,
 decomp_checkout,AEGEOMETRY_CANVAS_CALLS_ARM_2026-10-16.md,1c50fca85712f0b3f5135b1054b013d2e340945f65ea384a6c7991d7c6f00b52,3578,Rendering,inventory only; content review pending,
 decomp_checkout,AEGEOMETRY_CTOR_LOD_CALLS_ARM_2026-10-16.md,0a3835e73978d17453213e0b85d21e57020f73160bf6cdc555b5b2ab7ffb0c44,3915,Engine and other,inventory only; content review pending,
-decomp_checkout,AEGEOMETRY_DIRECTION_ARM_2026-10-16.md,1a3815197c9f9156b184dcb1dec514ae06885245bc1036d0b4338c7459d69204,3833,Engine and other,inventory only; content review pending,
-decomp_checkout,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
-decomp_checkout,AEGEOMETRY_ROTATION_SCALING_ARM_2026-10-16.md,e752bcf009938ec13bec0d7f2c1e0a03b9ef9ead0c22319af362d53e56c26524,3360,Engine and other,inventory only; content review pending,
+decomp_checkout,AEGEOMETRY_DIRECTION_ARM_2026-10-16.md,1a3815197c9f9156b184dcb1dec514ae06885245bc1036d0b4338c7459d69204,3833,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
+decomp_checkout,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,reviewed and merged,transforms.md / ru/transforms.md
+decomp_checkout,AEGEOMETRY_ROTATION_SCALING_ARM_2026-10-16.md,e752bcf009938ec13bec0d7f2c1e0a03b9ef9ead0c22319af362d53e56c26524,3360,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
 decomp_checkout,AEGEOMETRY_SET_POSITION_ARM_2026-10-16.md,69ff392cbba7f4e014bf636ef128ee361d4742f8aaf060a981925e447dff5a79,2522,Engine and other,inventory only; content review pending,
-decomp_checkout,AEGEOMETRY_TRANSLATE_ARM_2026-10-16.md,f27085263ebf50a6a81d1d225a6e307fd4cd6519f671f76fd3645b9d165a213e,3327,Engine and other,inventory only; content review pending,
+decomp_checkout,AEGEOMETRY_TRANSLATE_ARM_2026-10-16.md,f27085263ebf50a6a81d1d225a6e307fd4cd6519f671f76fd3645b9d165a213e,3327,Engine and other,reviewed and merged,transforms.md / ru/transforms.md
 decomp_checkout,AEGEOMETRY_UPDATE_LOD_ARM_2026-10-16.md,f6dee2647e09ef6691c27e7e1645b2a2f7f964e5077a6afb01cbb2dc2302f39e,4427,Engine and other,inventory only; content review pending,
 decomp_checkout,AEI_FONT_ATLAS_PARSER_ARM_2026-08-27.md,5b1ce40320ab8d3da95c55ffd2aed09e76964bd38a13deeaa1718777cb3bae5b,5099,Interface and audio,inventory only; content review pending,
 decomp_checkout,AEI_IMAGE_PARSER_ARM_2026-08-27.md,fc91faa149d9ed80215132a9adfe8576b8949511c4aeeef600dba732e7895990,3764,Engine and other,inventory only; content review pending,
@@ -1916,7 +1916,7 @@ decomp_checkout,PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md,594924815a526
 decomp_checkout,PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md,361e9978233212db480a21d75a329e1653c6461706cc599628f484ac0b66e535,2216,Rendering,inventory only; content review pending,
 decomp_checkout,PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md,d22da6817d9169777317a89dd292372dd4bc1da60fc35d86004d2e31317612f5,2562,Rendering,inventory only; content review pending,
 decomp_checkout,PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md,cd8f1d69a00270b484b73ae3f911d4b28d5fb2279f5597d3631a470b1ec0b91b,2331,Rendering,inventory only; content review pending,
-decomp_checkout,PAINTCANVAS_DRAW_TRANSFORM_ARM_2026-10-13.md,c2f915d88a808f8fd7c582eaa23bd17ea28de53d882d4aa7051cd60927f84c90,3301,Rendering,inventory only; content review pending,
+decomp_checkout,PAINTCANVAS_DRAW_TRANSFORM_ARM_2026-10-13.md,c2f915d88a808f8fd7c582eaa23bd17ea28de53d882d4aa7051cd60927f84c90,3301,Rendering,reviewed and merged,transforms.md / ru/transforms.md
 decomp_checkout,PAINTCANVAS_DRAWIMAGE2D_CALLS_ARM64_2026-10-26.md,6fd21cf032d911ea72307754ac9c17460e8923518b7a720d7b6ae480797ffed6,3133,Rendering,inventory only; content review pending,
 decomp_checkout,PAINTCANVAS_END3D_ARM64_2026-10-26.md,0017613af988b5bb221591b2a0961adb7d40ba65fd69dd41bcef7523fda6e6f0,2453,Rendering,inventory only; content review pending,
 decomp_checkout,PAINTCANVAS_FILLRECT_CALL_TARGETS_2026-10-26.md,5c1ea5d74244645ce8423e2e64ded628b37de928b3025bc55ba140380d671ab3,1445,Rendering,inventory only; content review pending,

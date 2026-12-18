@@ -8,6 +8,8 @@
 | --- | --- |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
 
+| [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)

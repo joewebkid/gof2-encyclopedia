@@ -12,7 +12,7 @@ How does the engine choose a random number? What can a match between two sets of
 
 [Publication roadmap](roadmap.md)　·　[How to read the evidence](evidence.md)　·　[Source register](sources.md)
 
-[Rendering pipeline](rendering.md)
+[Rendering pipeline](rendering.md)　·　[Transforms](transforms.md)
 
 ### Atlas of planned coverage
 
