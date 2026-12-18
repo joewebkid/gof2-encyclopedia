@@ -39,6 +39,10 @@ The method emits different full-hold HUD events depending on whether the ship wa
 
 A production-method host fixture checked ordinary ore, core plus ore under a capacity cap, core filling the last slot, hardcore failed-run halving, a hold already full, and the 217/218 special case. Dependencies were doubled, so this is not a full gameplay runtime test.
 
+## Asteroid loot boundary
+
+A separate Android-shaped `PlayerAsteroid::update` trace reports a two-word loot record before crate creation. The item ID uses a quality-7 remap (`0xd9` to `0xda`, otherwise `item + 0xb`). Quantity is one for quality 7, otherwise `AERandom::nextInt(..., 3) + 1`. The crate type depends on whether the asteroid index is `0xa4`. The exact native crate pickup endpoint and its distance/touch/tractor condition remain unresolved in that workspace note. Its Godot cargo bridge and one-good/one-unit policy are remake implementation details, not original-game rules.
+
 ## Evidence boundaries
 
 | Area | Evidence | Limitation |
