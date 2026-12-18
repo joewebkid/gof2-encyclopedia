@@ -48,6 +48,7 @@ The whole `Hud::draw` function was only 1.8% source-shape in the cited August cl
 
 ## Related entries
 
+- [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - [Android startup and frame lifecycle](android-lifecycle.md)
 - [Native ABI and call conventions](native-abi.md)
 - [Transforms, geometry and animation](transforms.md)

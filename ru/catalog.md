@@ -4,151 +4,157 @@
 
 ## Тематический указатель
 
-
 | Раздел | Содержание |
 | --- | --- |
-| `PlayerEgo::update` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerEgo::calcCollision` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerAsteroid::collide` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerStaticFar::collide` | Метод | [Столкновения и бой](combat.md) |
-| `Gun::collision` | Метод | [Столкновения и бой](combat.md) |
-| `Gun::calcLevelCollision` | Метод | [Столкновения и бой](combat.md) |
-| [Столкновения и бой](combat.md) | Проверки столкновений игрока, границы, семейство Gun и пределы доказательств |
-| [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
-
-| [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
-
-| [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
-
-| [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
-
-| [Жизненный цикл Android](android-lifecycle.md) | Запуск JNI, движок, очередь касаний и состояния кадра |
-
-| [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
-
-| [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
-
-| [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
-
-| [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
-
-| [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
-
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
-
-| [Кампания](campaign.md) | Диспетчер 162 шагов, владение миссиями и таблицы диалогов |
-
-| [Торговля и груз](trade-cargo.md) | Объединение груза, цены и покупка предложений станции |
-
-| [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
-
 | [Добыча астероидов](mining.md) | Слои, победа/поражение и выдача руды/ядер |
+| [Кампания](campaign.md) | Диспетчер 162 шагов, владение миссиями и таблицы диалогов |
+| [Столкновения и бой](combat.md) | Проверки столкновений игрока, границы, семейство Gun и пределы доказательств |
+| [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
+| [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
+| [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
+| [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
+| [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
+| [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
+| [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
+| [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
+| [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
+| [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
+| [Торговля и груз](trade-cargo.md) | Объединение груза, цены и покупка предложений станции |
+| [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
 ## Алфавитный указатель
 
-- `AEGeometry::render()` — [rendering pipeline](rendering.md)
-- `AERandom` — [генератор случайных чисел](aerandom.md)
-- `Engine::ShaderInit` — [rendering pipeline](rendering.md)
-- `PaintCanvas::CheckNUseRefractFBO` — [rendering pipeline](rendering.md)
-- `PaintCanvas::DrawTransform` — [rendering pipeline](rendering.md)
+- `AEFile::findPakFile` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::Open` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::ReadSwitched` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEGeometry` — [Графический конвейер](rendering.md)
+- `AEGeometry::render()` — [Графический конвейер](rendering.md)
+- `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
+- `ApplicationManager::OnUpdate` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
+- `Engine::LightSetGlobalSceneColorAmbient` — [Освещение StarSystem и реакция поверхности станции](station-lighting.md)
+- `Engine::RenderMesh` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `Engine::ShaderInit` — [Графический конвейер](rendering.md)
+- `Engine::ShaderSetActive` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
+- `FModSound::fadeOutNow` — [Аудиособытия и интеграция FMOD](audio.md)
+- `FModSound::init` — [Аудиособытия и интеграция FMOD](audio.md)
+- `FModSound::play` — [Аудиособытия и интеграция FMOD](audio.md)
+- `FModSound::stop` — [Аудиособытия и интеграция FMOD](audio.md)
+- `FModSound::updateEvent3DAttributes` — [Аудиособытия и интеграция FMOD](audio.md)
+- `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `Hud::getAnalogX/Y` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::touchMove` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
+- `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
+- `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
+- `ModStation::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `ndk23_newrender` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `ObjectGun::render` — [Столкновения, оружие и обработка урона](combat.md)
+- `ObjectGun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
+- `PaintCanvas::DrawTransform` — [Графический конвейер](rendering.md)
+- `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `PaintCanvas::MeshConvertToVBO` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `PlayerEgo::boost` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerEgo::checkForTurret` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerEgo::handleAutoTurret` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerEgo::handleShip` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `PlayerEgo::handleTurretView` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerEgo::initManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerEgo::right/left/up/down` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerEgo::shoot` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerEgo::startJumpDrive` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerEgo::stopMining` — [Добыча астероидов и передача результата](mining.md)
+- `PlayerEgo::stopShooting` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerEgo::updateManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `Ship::addCargo` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `SpaceLounge::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `StarSystem` — [Открытый космос, камера и данные станций](open-space.md)
+- `StarSystem::initLight` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `StarSystem::render2D` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `StarSystem::StarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
+- `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
+- `ToJNI::renderstep` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 
 ## Указатель классов и функций
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
-| `PlayerEgo::checkForTurret` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerEgo::handleTurretView` | Метод | [Столкновения и бой](combat.md) |
-| `Level::createFighterTurrets` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerTurret::update` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerEgo::handleAutoTurret` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerEgo::stopShooting` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerFighter::update` | Метод | [Столкновения и бой](combat.md) |
-| `PlayerEgo::shoot` | Метод | [Столкновения и бой](combat.md) |
-| `ObjectGun::update` | Метод | [Столкновения и бой](combat.md) |
-| `ObjectGun::render` | Метод | [Столкновения и бой](combat.md) |
-| `Level::createGun` | Метод | [Столкновения и бой](combat.md) |
-| `AEGeometry` | Класс | [Графика](rendering.md) |
-| `AEGeometry::render()` | Метод | [Графика](rendering.md) |
-| `Engine::ShaderInit` | Метод | [Графика](rendering.md) |
-| `PaintCanvas::DrawTransform` | Метод | [Графика](rendering.md) |
-| `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графика](rendering.md) |
-
-- `ApplicationManager::OnUpdate` — [Жизненный цикл Android](android-lifecycle.md)
-
-- `gEngine` — [Жизненный цикл Android](android-lifecycle.md)
-
-- `ndk23_newrender` — [Жизненный цикл Android](android-lifecycle.md)
-
-- `ToJNI::renderstep` — [Жизненный цикл Android](android-lifecycle.md)
-
-- `Level::initStreamOutPosition`, `StarSystem`, `FileRead::loadSpacePoints` — [Открытый космос](open-space.md)
-
-- `StarSystem::StarSystem` — [StarSystem](starsystem.md)
-
-- `StarSystem::render2D` — [StarSystem](starsystem.md)
-
-- `StarSystem::initLight` — [StarSystem](starsystem.md)
-
-- `Engine::RenderMesh` — [Отрисовка сеток](mesh-render.md)
-
-- `Engine::ShaderSetActive` — [Отрисовка сеток](mesh-render.md)
-
-- `PaintCanvas::MeshConvertToVBO` — [Отрисовка сеток](mesh-render.md)
-
-- `PaintCanvas::MeshChangeMaterialIntern` — [Отрисовка сеток](mesh-render.md)
-
-- `StarSystem::initLight`, `Engine::LightSetGlobalSceneColorAmbient` — [Освещение станции](station-lighting.md)
-
-- `Hud::touchBegin` — [Полётный HUD](flight-hud.md)
-
-- `Hud::touchMove` — [Полётный HUD](flight-hud.md)
-
-- `Hud::touchEnd` — [Полётный HUD](flight-hud.md)
-
-- `Hud::getAnalogX/Y` — [Полётный HUD](flight-hud.md)
-
-- `PlayerEgo::handleShip` — [Полётный HUD](flight-hud.md)
-
-- `FModSound::init` — [Аудиособытия](audio.md)
-
-- `FModSound::play` — [Аудиособытия](audio.md)
-
-- `FModSound::updateEvent3DAttributes` — [Аудиособытия](audio.md)
-
-- `FModSound::fadeOutNow` — [Аудиособытия](audio.md)
-
-- `FModSound::stop` — [Аудиособытия](audio.md)
-
-- `Status::nextCampaignMission` — [Кампания](campaign.md)
-
-- `Status::setCampaignMission` — [Кампания](campaign.md)
-
-- `DialogueWindow::length` — [Кампания](campaign.md)
-
-- `DialogueWindow::hasBriefingDialogue` — [Кампания](campaign.md)
-
-- `DialogueWindow::hasSuccessDialogue` — [Кампания](campaign.md)
+| `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::ReadSwitched` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEGeometry` | Класс | [Графический конвейер](rendering.md) |
+| `AEGeometry::render()` | Метод | [Графический конвейер](rendering.md) |
+| `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
+| `ApplicationManager::OnUpdate` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DialogueWindow::length` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `Engine::LightSetGlobalSceneColorAmbient` | Метод | [Освещение StarSystem и реакция поверхности станции](station-lighting.md) |
+| `Engine::RenderMesh` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `Engine::ShaderInit` | Метод | [Графический конвейер](rendering.md) |
+| `Engine::ShaderSetActive` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `FModSound::fadeOutNow` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `FModSound::init` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `FModSound::play` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `FModSound::stop` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::touchMove` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::createGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
+| `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
+| `ModStation::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `ndk23_newrender` | Конфигурация сборки | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `ObjectGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `ObjectGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
+| `PaintCanvas::DrawTransform` | Метод | [Графический конвейер](rendering.md) |
+| `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `PaintCanvas::MeshConvertToVBO` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::handleShip` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `PlayerEgo::handleTurretView` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::initManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerEgo::right/left/up/down` | Methods | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerEgo::shoot` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::startJumpDrive` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerEgo::stopMining` | Метод | [Добыча астероидов и передача результата](mining.md) |
+| `PlayerEgo::stopShooting` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::updateManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerFighter::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Ship::addCargo` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `SpaceLounge::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `StarSystem` | Класс | [Открытый космос, камера и данные станций](open-space.md) |
+| `StarSystem::initLight` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `StarSystem::render2D` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `StarSystem::StarSystem` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `ToJNI::renderstep` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 
 - [Покрытие по темам](coverage.md)
-
-- `Ship::addCargo` — [Торговля и груз](trade-cargo.md)
-
-- `Status::calcCargoPrices` — [Торговля и груз](trade-cargo.md)
-
-- `SpaceLounge::OnTouchEnd` — [Торговля и груз](trade-cargo.md)
-
-- `ModStation::OnTouchEnd` — [Торговля и груз](trade-cargo.md)
-
-- `AEFile::Open` — [Файловый доступ](file-access.md)
-
-- `AEFile::findPakFile` — [Файловый доступ](file-access.md)
-
-- `AEFile::Release` — [Файловый доступ](file-access.md)
-
-- `AEFile::ReadSwitched` — [Файловый доступ](file-access.md)
-
-- `MiningGame::update` — [Добыча астероидов](mining.md)
-
-- `MiningGame::isInCurrentLayer` — [Добыча астероидов](mining.md)
-
-- `PlayerEgo::stopMining` — [Добыча астероидов](mining.md)

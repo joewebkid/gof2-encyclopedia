@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The published entries currently consolidate selected verified research on random generation, transforms, rendering, save-file evidence, Android startup, open-space camera/station data, StarSystem construction and native ABI. This is a staged reference build. The complete source corpus has not yet been reviewed.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below.
 
 ## Completed publication batches
 
@@ -14,6 +14,13 @@ The published entries currently consolidate selected verified research on random
 | Engine behavior | AERandom, transforms, geometry and rendering pipeline | Published |
 | Runtime and data | Android JNI/frame lifecycle, save envelopes, open-space/station data and StarSystem | Published |
 | ABI | Vtables, ARM32 result storage and isolated ABI probe | Published |
+
+## Newly published batches
+
+| Batch | Coverage | Status |
+| --- | --- | --- |
+| Combat and weapons | Collision dispatch, bounds, shooting, projectiles, turrets and fighter firing gates | Published in English and Russian; runtime limits stated |
+| Flight controls | Pitch/yaw formulas, manoeuvres, waypoint, boost and jump-drive charging | Published in English and Russian; source rows linked |
 
 ## Remaining work
 
@@ -25,7 +32,7 @@ The published entries currently consolidate selected verified research on random
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. Only the rows linked to published source notes have been marked reviewed. A registry row does not imply the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 192 of 2,536 rows have an explicit review disposition or published-summary link; 2,344 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

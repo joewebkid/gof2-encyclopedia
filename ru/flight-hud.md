@@ -48,6 +48,7 @@ flowchart LR
 
 ## Связанные статьи
 
+- [Управление полётом, манёвры и jump drive](flight-controls.md)
 - [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - [Нативный ABI и соглашения вызова](native-abi.md)
 - [Преобразования, геометрия и анимация](transforms.md)
