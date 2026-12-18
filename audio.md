@@ -83,6 +83,12 @@ The original Android ARM `FModSound` constructor at `0x92b70` calls `AEFile::Get
 
 On ARM64, `KIPlayer::PauseEngineSound`, `PlayEngineSound`, `ResumeEngineSound` and `StopEngineSound` check the player and engine-sound event before calling the corresponding typed `Player` methods. The Android ARM entry points are `0xa617e`, `0xa6192`, `0xa61a8` and `0xa61be`, respectively. Resume passes `false`; play passes the event ID and a null third argument. This repairs dispatch routing but does not enable ARM64 sound output.
 
+## Player engine-sound gates
+
+Android ARM `PlayerEgo::PlayEngineSound` (`0x9a550`) and `StopEngineSound` (`0x9a5ec`) gate their path on engine equipment of sort 38, a non-alien orbit, positive gamma-ray damage and a valid engine sound ID at `PlayerEgo +0xb4`. The stop method suppresses this branch at docking point 1. When the gate passes, both methods first call `FModSound::play` for that event; the play method then calls `Player::PlayEngineSound` with the ship sound resource stored at `+0x1c`, while the stop method calls the corresponding player stop method. The method bodies and call order are static Android evidence; an extracted-method smoke covered gate cases, but live audible output remains unverified.
+
+`PlayerEgo::dockToDockingPoint` calls `PlayEngineSound` at `0x9fa7e` and `0x9fc0a` on its docking/undocking path. The exact sound content is intentionally not enumerated. `PlayerFighter::update(int)` at `0xdcfd8` stops the associated player's engine sound in states 3 and 4; otherwise it updates the Player with sound enabled only when state is not 5 and FOV is not `-1`. This is a bounded prelude finding, not a reconstruction of the entire Fighter update or its later combat logic.
+
 ## Related entries
 
 - [Flight HUD and ship control](flight-hud.md)
@@ -92,4 +98,4 @@ On ARM64, `KIPlayer::PauseEngineSound`, `PlayEngineSound`, `ResumeEngineSound` a
 
 ## Merged research notes
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md` was reviewed; exact game sound/image resource IDs and asset-validation details are omitted.
