@@ -22,6 +22,8 @@
 
 | [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
 
+| [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -63,3 +65,5 @@
 - `PaintCanvas::MeshConvertToVBO` — [Отрисовка сеток](mesh-render.md)
 
 - `PaintCanvas::MeshChangeMaterialIntern` — [Отрисовка сеток](mesh-render.md)
+
+- `StarSystem::initLight`, `Engine::LightSetGlobalSceneColorAmbient` — [Освещение станции](station-lighting.md)

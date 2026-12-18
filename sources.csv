@@ -234,7 +234,7 @@ native_verify,ENGINE_RENDER_MESH_FIXED_FUNCTION_ARM_2026-11-03.md,36a9071e174f69
 native_verify,ENGINE_RENDER_MESH_SHADER_DISPATCH_ARM_2026-11-03.md,2d1ba91d19fb137288fa004bcd2cf2847e8736b77854050c93ea35036ec8881c,2130,Rendering,reviewed and merged,mesh-render.md / ru/mesh-render.md,shaders
 native_verify,ENGINE_RENDER_MESH_VERTEX_FLAGS_STATS_ARM_2026-11-03.md,d25779241af572836a07fc847c183e4ddfefbf33c0887ff64ebc1ca47bc44bec,2224,Rendering,reviewed and merged,mesh-render.md / ru/mesh-render.md,render
 native_verify,ENGINE_RESET_LIGHT_PARAM_ARM_2026-11-03.md,bf399e943e84ceea5be8b5b6aaace0a1713f31343d813d188ea5fd1d08ac5e3c,2857,Engine and other,inventory only; content review pending,,engine-core
-native_verify,ENGINE_SCENE_AMBIENT_ARM_2026-10-20.md,2a2f40499ce8294c8c44a195e28b4c088fb809f0039b5db8eaa2d03b37126897,2342,Engine and other,inventory only; content review pending,,engine-core
+native_verify,ENGINE_SCENE_AMBIENT_ARM_2026-10-20.md,2a2f40499ce8294c8c44a195e28b4c088fb809f0039b5db8eaa2d03b37126897,2342,Engine and other,reviewed and summarized,station-lighting.md / ru/station-lighting.md,engine-core
 native_verify,ENGINE_SET_POSTEFFECT_FBO_FLAGS_ARM_2026-11-03.md,a90512aedcd0cd6e87377199f88588234b7da4603137bd36fac30e9254f2b0fa,2290,Engine and other,inventory only; content review pending,,shaders
 native_verify,ENGINE_SET_TEXTURES_FIRST_SLOT_ARM_2026-10-30.md,891321bfc7f4ee66eb64715d030de151c8b59d2d523e279b64062ef4f41dc686,3033,Rendering,inventory only; content review pending,,shaders
 native_verify,ENGINE_SHADER_UPDATE_ARM_2026-11-05.md,0e5cb667538dbcbd0f7bf3743c99f957fa354043094b405251b4b30e16f144ad,2424,Rendering,inventory only; content review pending,,shaders
@@ -1399,7 +1399,7 @@ decomp_checkout,ENGINE_RENDER_MESH_FIXED_FUNCTION_ARM_2026-11-03.md,36a9071e174f
 decomp_checkout,ENGINE_RENDER_MESH_SHADER_DISPATCH_ARM_2026-11-03.md,2d1ba91d19fb137288fa004bcd2cf2847e8736b77854050c93ea35036ec8881c,2130,Rendering,reviewed and merged,mesh-render.md / ru/mesh-render.md,shaders
 decomp_checkout,ENGINE_RENDER_MESH_VERTEX_FLAGS_STATS_ARM_2026-11-03.md,d25779241af572836a07fc847c183e4ddfefbf33c0887ff64ebc1ca47bc44bec,2224,Rendering,reviewed and merged,mesh-render.md / ru/mesh-render.md,render
 decomp_checkout,ENGINE_RESET_LIGHT_PARAM_ARM_2026-11-03.md,bf399e943e84ceea5be8b5b6aaace0a1713f31343d813d188ea5fd1d08ac5e3c,2857,Engine and other,inventory only; content review pending,,engine-core
-decomp_checkout,ENGINE_SCENE_AMBIENT_ARM_2026-10-20.md,2a2f40499ce8294c8c44a195e28b4c088fb809f0039b5db8eaa2d03b37126897,2342,Engine and other,inventory only; content review pending,,engine-core
+decomp_checkout,ENGINE_SCENE_AMBIENT_ARM_2026-10-20.md,2a2f40499ce8294c8c44a195e28b4c088fb809f0039b5db8eaa2d03b37126897,2342,Engine and other,reviewed and summarized,station-lighting.md / ru/station-lighting.md,engine-core
 decomp_checkout,ENGINE_SET_POSTEFFECT_FBO_FLAGS_ARM_2026-11-03.md,a90512aedcd0cd6e87377199f88588234b7da4603137bd36fac30e9254f2b0fa,2290,Engine and other,inventory only; content review pending,,shaders
 decomp_checkout,ENGINE_SET_TEXTURES_FIRST_SLOT_ARM_2026-10-30.md,891321bfc7f4ee66eb64715d030de151c8b59d2d523e279b64062ef4f41dc686,3033,Rendering,inventory only; content review pending,,shaders
 decomp_checkout,ENGINE_SHADER_UPDATE_ARM_2026-11-05.md,0e5cb667538dbcbd0f7bf3743c99f957fa354043094b405251b4b30e16f144ad,2424,Rendering,inventory only; content review pending,,shaders

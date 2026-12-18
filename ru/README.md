@@ -41,3 +41,6 @@
 
 
 [Отрисовка сеток](mesh-render.md)
+
+
+[Освещение станции](station-lighting.md)

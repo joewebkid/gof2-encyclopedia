@@ -22,6 +22,8 @@
 
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
 
+| [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -63,3 +65,5 @@
 - `PaintCanvas::MeshConvertToVBO` — [Mesh rendering](mesh-render.md)
 
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh rendering](mesh-render.md)
+
+- `StarSystem::initLight`, `Engine::LightSetGlobalSceneColorAmbient` — [Station lighting](station-lighting.md)
