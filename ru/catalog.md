@@ -23,7 +23,7 @@
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
-| [Android NFC-мост](nfc-bridge.md) | Запросы сведений об устройстве, действия меню и JNI-контракты покупок/восстановления |
+| [Android NFC-мост](nfc-bridge.md) | Запросы устройства и ABI результата, предикаты меню/ввода, callback покупок и JNI-запросы восстановления/кредитов |
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
 | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/вылет, владение модулем, состояние окон, pause/resume и освобождение |
@@ -37,39 +37,11 @@
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
 ## Алфавитный указатель
-- `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::isPad` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::openPrivacyPolicy` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::openTermsOfService` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
-- `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
-- `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
-- `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
-- `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
-- `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
-- `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
-
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
-- `AMeshMerger::render` — [Передача геометрии и материала на отрисовку](mesh-render.md)
-- `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
-- `Agent::setMissionString` — [Развитие кампании и записи миссий](campaign.md)
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::String::Set` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
+- `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
 - `AEFile::findPakFile` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::Open` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::OpenRead` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -78,8 +50,13 @@
 - `AEGeometry` — [Графический конвейер](rendering.md)
 - `AEGeometry::render()` — [Графический конвейер](rendering.md)
 - `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
+- `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Agent::setMissionString` — [Развитие кампании и записи миссий](campaign.md)
+- `AMeshMerger::render` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `ApplicationManager::OnUpdate` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `ApplicationManager::VibrateSupported` — [Преобразования, геометрия и анимация](transforms.md)
 - `ArrayAdd<Material*>` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `ArrayReleaseClasses<TouchButton*>` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `BloomShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BloomShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
@@ -87,7 +64,6 @@
 - `BlurShader::SetInActive` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BombGun::BombGun` — [Столкновения, оружие и обработка урона](combat.md)
-- `ArrayReleaseClasses<TouchButton*>` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::draw` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::set` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
@@ -95,16 +71,17 @@
 - `ChoiceWindow::setMedal` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setMiscButton` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `CutScene::initialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `DialogueWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::init` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::loadContent` — [Развитие кампании и записи миссий](campaign.md)
-- `DialogueWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::OnTouchEnd` — [Аудиособытия и интеграция FMOD](audio.md)
 - `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::update` — [Развитие кампании и записи миссий](campaign.md)
-- `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
-- `DialogueWindow::OnTouchEnd` — [Аудиособытия и интеграция FMOD](audio.md)
 - `DrawFBOShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [Освещение StarSystem и реакция поверхности станции](station-lighting.md)
 - `Engine::RenderMesh` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::ShaderInit` — [Графический конвейер](rendering.md)
@@ -112,8 +89,8 @@
 - `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
-- `FileRead::loadWreckCollision` — [Открытый космос, камера и данные станций](open-space.md)
 - `FileRead::loadStationCollision` — [Открытый космос, камера и данные станций](open-space.md)
+- `FileRead::loadWreckCollision` — [Открытый космос, камера и данные станций](open-space.md)
 - `FindResource` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `FModSound::fadeOutNow` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::init` — [Аудиособытия и интеграция FMOD](audio.md)
@@ -122,8 +99,8 @@
 - `FModSound::updateEvent3DAttributes` — [Аудиособытия и интеграция FMOD](audio.md)
 - `GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameRecord::GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
-- `GameRecord::~GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
+- `GameRecord::~GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -143,6 +120,12 @@
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchMove` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `KIPlayer::setActive` — [Столкновения, оружие и обработка урона](combat.md)
 - `KIPlayer::setPosition` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
@@ -151,41 +134,60 @@
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
-- `MGame::OnUpdate` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `MGame::OnUpdate` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `MineGun::MineGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `MineGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
 - `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `ModMainMenu::OnRelease` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::checkPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `ModStation::enterStation` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::leaveStation` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnInitialize` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnRelease` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnRender2D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
+- `ModStation::OnRender3D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnResume` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnSuspend` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnTouchBegin` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md), [Груз, торговля и предложения станции](trade-cargo.md)
 - `ModStation::OnTouchMove` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
-- `ModStation::checkPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
-- `ModStation::OnRender2D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
-- `ModStation::OnRender3D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::resetLight` — [Освещение станции](station-lighting.md)
 - `ndk23_newrender` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NoTexShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ObjectGun::render` — [Столкновения, оружие и обработка урона](combat.md)
 - `ObjectGun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
+- `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
 - `PaintCanvas::DrawTransform` — [Графический конвейер](rendering.md)
 - `PaintCanvas::gCanvas` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::MaterialCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PaintCanvas::MeshConvertToVBO` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `PaintCanvas::Vibrate` — [Преобразования, геометрия и анимация](transforms.md)
 - `PlayerEgo::boost` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::handleAutoTurret` — [Столкновения, оружие и обработка урона](combat.md)
@@ -211,6 +213,7 @@
 - `SentryGun::render` — [Столкновения, оружие и обработка урона](combat.md)
 - `SentryGun::SentryGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `SentryGun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Ship::addCargo` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Ship::Ship` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -220,87 +223,47 @@
 - `StarSystem::initLight` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::render2D` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::StarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
-- `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
-- `Status::getPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::activateNewWanted` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::departStation` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::getAgents` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::getCampaignMission` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::getGammaRayDamagePerSecond` — [Столкновения, оружие и обработка урона](combat.md)
+- `Status::getPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::getPlanetNames` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::getPlanetTextures` — [Записи Status, маршруты станций и движение wanted](status.md)
-- `Status::getAgents` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::hardCoreMode` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::inAlienOrbit` — [Записи Status, маршруты станций и движение wanted](status.md)
-- `Status::inEmptyOrbit` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::incKills` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::incPirateKills` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::inEmptyOrbit` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::isOnStack` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::moveWanted` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::removeMission` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::resetGame` — [Записи Status, маршруты станций и движение wanted](status.md)
-- `Status::setStation` — [Записи Status, маршруты станций и движение wanted](status.md)
-- `Status::getGammaRayDamagePerSecond` — [Столкновения, оружие и обработка урона](combat.md)
-- `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
+- `Status::setStation` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
+- `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
+- `TargetFollowCamera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TargetFollowCamera::update` — [Управление полётом, манёвры и jump drive](flight-controls.md)
-- `TargetFollowCamera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TextureAlphaTestShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `TextureLightShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `ToJNI::renderstep` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `TouchButton::OnTouchBegin` — [Аудиособытия и интеграция FMOD](audio.md)
 - `TouchButton::OnTouchEnd` — [Аудиособытия и интеграция FMOD](audio.md)
-- `ToJNI::renderstep` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `TractorBeam::TractorBeam` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `Transform::InCameraVF` — [Преобразования, геометрия и анимация](transforms.md)
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
-- `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::isPad` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::openPrivacyPolicy` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::openTermsOfService` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
-- `FileInterfaceAndroid::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
-- `FileInterfaceAndroid::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
-- `FileInterfaceAndroid::FileExist` — [Доступ к файлам и поиск в архивах](file-access.md)
-- `FileInterfaceAndroid::OpenRead` — [Доступ к файлам и поиск в архивах](file-access.md)
-- `FileInterfaceAndroid::OpenWrite` — [Доступ к файлам и поиск в архивах](file-access.md)
-- `FileInterfaceAndroid::Output` — [Доступ к файлам и поиск в архивах](file-access.md)
-- `FileInterfaceAndroid::Write` — [Доступ к файлам и поиск в архивах](file-access.md)
-- `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
-- `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
-- `AMeshMerger::render` — [Передача геометрии и материала на отрисовку](mesh-render.md)
-- `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
-- `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
-- `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
-- `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
-- `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
-- `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
-- `ArrayReleaseClasses<TouchButton*>` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
-- `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
-- `ChoiceWindow::draw` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
-- `ChoiceWindow::set` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
-- `ChoiceWindow::setHeight` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
-- `ChoiceWindow::setMedal` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
-- `ChoiceWindow::setMiscButton` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
-- `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
-- `Agent::setMissionString` — [Развитие кампании и записи миссий](campaign.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageCreateFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
@@ -309,8 +272,8 @@
 - `AbyssEngine::TextureCreateFromFileIntern` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `Achievements` — [Развитие кампании и записи миссий](campaign.md)
 - `Achievements::Achievements` — [Развитие кампании и записи миссий](campaign.md)
-- `Achievements::checkForNewMedal` — [Развитие кампании и записи миссий](campaign.md)
-- `Achievements::getValue` — [Развитие кампании и записи миссий](campaign.md)
+- `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md), [Развитие кампании и записи миссий](campaign.md)
+- `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md), [Развитие кампании и записи миссий](campaign.md)
 - `Achievements::initCheckEquipmentAndWeapons` — [Развитие кампании и записи миссий](campaign.md)
 - `AEFile::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -331,6 +294,11 @@
 - `AELoadedTexture` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AENormalFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEPakFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Agent::setMissionString` — [Развитие кампании и записи миссий](campaign.md)
+- `AMeshMerger::render` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `ApplicationManager::VibrateSupported` — [Преобразования, геометрия и анимация](transforms.md)
+- `ArrayReleaseClasses<TouchButton*>` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `BluePrint` — [Развитие кампании и записи миссий](campaign.md)
 - `BluePrint::addItem` — [Развитие кампании и записи миссий](campaign.md)
 - `BluePrint::getStationName` — [Развитие кампании и записи миссий](campaign.md)
@@ -338,13 +306,20 @@
 - `BluePrint::~BluePrint` — [Развитие кампании и записи миссий](campaign.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
-- `FileInterfaceAndroid::Read` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `ChoiceWindow::draw` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `ChoiceWindow::set` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `ChoiceWindow::setHeight` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `ChoiceWindow::setMedal` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `ChoiceWindow::setMiscButton` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `FileInterfaceAndroid::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::FileExist` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::OpenRead` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::OpenWrite` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::Output` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::Read` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::Write` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileOpenType` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
@@ -354,59 +329,63 @@
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Image2D` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `ImageFont` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md)
 - `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
+- `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
+- `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
+- `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::Image2DCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::MeshCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TextureCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
-- `Radio::Radio` — [Радиосцена станции и тайминги](station-radio.md)
+- `PaintCanvas::Vibrate` — [Преобразования, геометрия и анимация](transforms.md)
 - `PlayerEgo::hasAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerTurret::reset` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::revive` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::setScaling` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `Radio::Radio` — [Радиосцена станции и тайминги](station-radio.md)
 - `RepairBeam::update` — [Аудиособытия и интеграция FMOD](audio.md)
 - `ResourceTexture` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `Station::getHiddenBlueprintIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Station::getPirateStationIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Station::stationHasHiddenBlueprint` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Station::stationHasPirateBase` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
+- `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 - `TargetFollowCamera::getLocal` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::hit` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `Transform::InCameraVF` — [Преобразования, геометрия и анимация](transforms.md)
+
+
 | Символ | Тип | Статья |
 | --- | --- | --- |
-| `NFC` | Класс | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `NFC::getHeight` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `NFC::getWidth` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `NFC::isPad` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `NFC::openPrivacyPolicy` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `NFC::openTermsOfService` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `NFC::rateGame` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `NFC::showMoreGames` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `IsDialogVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `IsDialogNotVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `IsDialogNotVisible2` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `IsInGameSubMenuActive` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `IsInGameSubMenuNotActive` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `IsInPrimaryMenu` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
-| `ndk_iapBoughtConsumable` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
-| `ndk_iapBoughtPremium` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
-| `ndk_resetNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
-| `ndk_setNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
-| `OnCheatActivated` | Callback | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
-| `setBaughtCredits` | Метод | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
-| `AMeshMerger::render` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
-| `Achievements::checkForNewMedal` | Метод | [Награды за медали и состояние достижений](medals.md) |
-| `Achievements::getValue` | Метод | [Награды за медали и состояние достижений](medals.md) |
-| `ModStation::addAchievement` | Метод | [Награды за медали и состояние достижений](medals.md) |
-| `ModStation::checkMedals` | Метод | [Награды за медали и состояние достижений](medals.md) |
-| `StatusWindow::draw` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
-| `StatusWindow::getMedalHintText` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::ImageCreateFontFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
@@ -416,24 +395,24 @@
 | `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `AbyssEngine::TextureCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `Achievements` | Класс | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::Achievements` | Конструктор | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::checkForNewMedal` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::getValue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::initCheckEquipmentAndWeapons` | Метод | [Развитие кампании и записи миссий](campaign.md) |
-| `Achievements` | Класс | [Развитие кампании и записи миссий](campaign.md) |
 | `AEFile::Close` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::FileDelete` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::FileExist` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenAppend` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
-| `AEFile::OpenRead` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenRead` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `AEFile::OpenWrite` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Read/Write` | Методы | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::ReadSwitched` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::SetSaveDirectory` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEGeometry` | Класс | [Графический конвейер](rendering.md) |
 | `AEGeometry::addChild` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::getParentPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::getPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
@@ -443,20 +422,24 @@
 | `AEGeometry::setMatrix` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::setPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::updateLod` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
-| `AEGeometry` | Класс | [Графический конвейер](rendering.md) |
 | `AELoadedTexture` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AENormalFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEPakFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
+| `Agent::getModPricePercentage` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `Agent::setMissionString` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AMeshMerger::render` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `ApplicationManager::OnUpdate` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `ApplicationManager::VibrateSupported` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `ArrayAdd<Material*>` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `ArrayReleaseClasses<TouchButton*>` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `BloomShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BloomShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `BluePrint` | Класс | [Развитие кампании и записи миссий](campaign.md) |
 | `BluePrint::addItem` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `BluePrint::getStationName` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `BluePrint::isUnlocked` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `BluePrint::~BluePrint` | Метод | [Развитие кампании и записи миссий](campaign.md) |
-| `BluePrint` | Класс | [Развитие кампании и записи миссий](campaign.md) |
 | `BlurShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::SetInActive` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
@@ -464,30 +447,37 @@
 | `BombGun::BombGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Camera::Camera` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `CameraSetPerspective` | Функция | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `ChoiceWindow` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `ChoiceWindow::draw` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `ChoiceWindow::set` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `ChoiceWindow::setHeight` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `ChoiceWindow::setMedal` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `ChoiceWindow::setMiscButton` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `CutScene::initialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `DialogueWindow::draw` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::init` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::length` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::loadContent` | Метод | [Развитие кампании и записи миссий](campaign.md) |
-| `DialogueWindow::draw` | Метод | [Развитие кампании и записи миссий](campaign.md) |
-| `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::OnTouchEnd` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::update` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DrawFBOShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `Engine::GetDeviceInfo` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Метод | [Освещение StarSystem и реакция поверхности станции](station-lighting.md) |
 | `Engine::RenderMesh` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::ShaderInit` | Метод | [Графический конвейер](rendering.md) |
 | `Engine::ShaderSetActive` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
-| `FileInterfaceAndroid::Read` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::Close` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::FileDelete` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::FileExist` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::OpenRead` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::OpenWrite` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::Output` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::Read` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::Write` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileOpenType` | Перечисление | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
@@ -499,11 +489,10 @@
 | `FModSound::play` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::stop` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
-| `GameRecord::load` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameRecord` | Класс | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameRecord::GameRecord` | Конструктор | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `GameRecord::load` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameRecord::~GameRecord` | Деструктор | [Файлы сохранений и контрольная сумма](save-files.md) |
-| `RecordHandler::recordStoreRead` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameSettings` | Класс | [Аудиособытия и FMOD](audio.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
@@ -528,6 +517,12 @@
 | `Hud::touchMove` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Image2D` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `ImageFont` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `IsDialogNotVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsDialogNotVisible2` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsDialogVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsInGameSubMenuActive` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsInGameSubMenuNotActive` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsInPrimaryMenu` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `KIPlayer::setActive` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `KIPlayer::setPosition` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -538,8 +533,8 @@
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
-| `MenuTouchWindow::OnTouchMove` | Метод | [Аудиособытия и FMOD](audio.md) |
 | `MenuTouchWindow` | Класс | [Аудиособытия и FMOD](audio.md) |
+| `MenuTouchWindow::OnTouchMove` | Метод | [Аудиособытия и FMOD](audio.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
@@ -551,30 +546,46 @@
 | `ModMainMenu::OnInitialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `ModMainMenu::OnRelease` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `ModStation` | Класс | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::addAchievement` | Метод | [Награды за медали и состояние достижений](medals.md) |
+| `ModStation::checkMedals` | Метод | [Награды за медали и состояние достижений](medals.md) |
+| `ModStation::checkPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `ModStation::enterStation` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::leaveStation` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnInitialize` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnRelease` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnRender2D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
+| `ModStation::OnRender3D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnResume` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnSuspend` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnTouchBegin` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md); [Груз, торговля и предложения станции](trade-cargo.md) |
 | `ModStation::OnTouchMove` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
-| `ModStation::checkPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
-| `ModStation::OnRender2D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
-| `ModStation::OnRender3D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::resetLight` | Метод | [Освещение станции](station-lighting.md) |
-| `Radio` | Класс | [Радиосцена станции и тайминги](station-radio.md) |
-| `Radio::Radio` | Метод | [Радиосцена станции и тайминги](station-radio.md) |
 | `ndk23_newrender` | Конфигурация сборки | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `ndk_iapBoughtConsumable` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `ndk_iapBoughtPremium` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `ndk_resetNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `ndk_setNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `NFC` | Класс | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::getHeight` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::getWidth` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::isPad` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::openPrivacyPolicy` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::openTermsOfService` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::rateGame` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::showMoreGames` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ObjectGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ObjectGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `OnCheatActivated` | Callback | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `PaintCanvas::CameraIsPointinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `PaintCanvas::CameraIsSphereinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::DrawTransform` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::gCanvas` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `PaintCanvas::HasVibration` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
@@ -582,6 +593,7 @@
 | `PaintCanvas::MeshCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::TextureCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `PaintCanvas::Vibrate` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -600,11 +612,14 @@
 | `PlayerEgo::toggleCloaking` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PlayerEgo::updateManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerTurret` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::reset` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::revive` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::setScaling` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
-| `PlayerTurret` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `Radio` | Класс | [Радиосцена станции и тайминги](station-radio.md) |
+| `Radio::Radio` | Метод | [Радиосцена станции и тайминги](station-radio.md) |
+| `RecordHandler::recordStoreRead` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RepairBeam::update` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `ResourceTexture` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
@@ -614,41 +629,45 @@
 | `SentryGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `SentryGun::SentryGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `SentryGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `setBaughtCredits` | Метод | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Поле | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Ship::addCargo` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Ship::Ship` | Конструктор | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `SimpleShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `StarSystem` | Класс | [Открытый космос, камера и данные станций](open-space.md) |
 | `StarSystem::initLight` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `StarSystem::render2D` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `StarSystem::StarSystem` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
-| `StarSystem` | Класс | [Открытый космос, камера и данные станций](open-space.md) |
 | `Station::getHiddenBlueprintIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::getPirateStationIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::stationHasHiddenBlueprint` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::stationHasPirateBase` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status` | Класс | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::activateNewWanted` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::departStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::getCampaignMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::getPlanetNames` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::getPlanetTextures` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::getAgents` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::hardCoreMode` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::inAlienOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::inEmptyOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::incKills` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::incPirateKills` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::isOnStack` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::moveWanted` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::removeMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::resetGame` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
-| `Status::setStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::getCampaignMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::getGammaRayDamagePerSecond` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Status::getPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Status::getPlanetNames` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::getPlanetTextures` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::hardCoreMode` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::inAlienOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::incKills` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::incPirateKills` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::inEmptyOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::isOnStack` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::moveWanted` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `Status::removeMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::resetGame` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `Status::setStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `StatusWindow::draw` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
+| `StatusWindow::getMedalHintText` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
+| `TargetFollowCamera` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::getLocal` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::hit` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::resetShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
@@ -656,7 +675,6 @@
 | `TargetFollowCamera::setRoll` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::setShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
-| `TargetFollowCamera` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TextureAlphaTestShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureCreate` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
@@ -667,4 +685,5 @@
 | `TouchButton::OnTouchBegin` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `TouchButton::OnTouchEnd` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `TractorBeam::TractorBeam` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `Transform::InCameraVF` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |

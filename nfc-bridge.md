@@ -41,6 +41,10 @@ The restore request at `0x697a4` and five free-credit wrappers at `0x699d8`, `0x
 
 Seven predicates at `0x69e5c–0x6a01e` read shared `Globals` state used by `VirtualInput`. They gate dialog-visible/hidden input, star-map visibility, submenu state and primary-menu controls. The original ARM confirms `IsInGameSubMenuNotActive` combines `subMenuIndex == -1` with hidden menu and star-map flags; `IsInPrimaryMenu` additionally requires top-menu, touch-window, dialog and choice flags to be clear. A reconstruction that keeps private copies of these flags would miss live menu state. The original ARM return values are integer-shaped; this does not establish a source-level C++ return declaration. Native smoke covered injected predicate states, but does not prove every production path updates those globals.
 
+## Engine device-information result ABI
+
+`Engine::GetDeviceInfo()` at `0x6ddd6–0x6ddee` uses the ARM32 hidden structure-result pointer in `r0`. It calls `NFC::isPad`, `NFC::getWidth` and `NFC::getHeight` directly, storing their results at structure offsets `+8`, `+0` and `+4`, respectively. The call sites set no `NFC` receiver; after the first getter, `r0` contains its return value. This supports static getter dispatch for the recovered ABI. Direct calls match the original ten-instruction wrapper shape; live Java class availability and returned device values remain unverified.
+
 ## Evidence boundary
 
 Original Android ARM call targets, JNI signatures, selected exception paths and focused builds support these contracts. Host/ARM builds and instruction-shape scores do not prove that the configured Java class exists on a particular installation, that external actions complete, or that returned/purchased state reaches gameplay. The JNI environment is initialized through the Android bridge, but no complete recovered-app interaction was exercised.
@@ -54,4 +58,4 @@ Original Android ARM call targets, JNI signatures, selected exception paths and 
 
 ## Merged research notes
 
-`ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md`, `ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md`, `ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md`, `NFC_CREDIT_PURCHASE_ARM_2026-10-31.md`, `NFC_DEVICE_INFO_CALL_SHAPE_ARM_2026-11-03.md`, `NFC_MENU_PREDICATES_ARM_2026-11-03.md`, `NFC_DEVICE_INFO_JNI_ARM_2026-10-31.md`, `NFC_DLC_PURCHASE_JNI_ARM_2026-10-31.md`, `NFC_MENU_LINKS_JNI_ARM_2026-10-31.md` and `NFC_RESTORE_FREE_CREDIT_JNI_ARM_2026-10-31.md`.
+The merged notes are `JNI_COUNTRY_LANGUAGE_HANDOFF_ARM_2026-10-24.md`, `JNI_INTEGER_FLAG_RETURNS_ARM_2026-10-24.md`, `NFC_CREDIT_PURCHASE_ARM_2026-10-31.md`, `NFC_DEVICE_INFO_CALL_SHAPE_ARM_2026-11-03.md`, `NFC_MENU_PREDICATES_ARM_2026-11-03.md`, `NFC_DEVICE_INFO_JNI_ARM_2026-10-31.md`, `NFC_DLC_PURCHASE_JNI_ARM_2026-10-31.md`, `NFC_MENU_LINKS_JNI_ARM_2026-10-31.md`, `NFC_RESTORE_FREE_CREDIT_JNI_ARM_2026-10-31.md` and `ENGINE_DEVICE_INFO_STATIC_NFC_ARM_2026-11-03.md`.

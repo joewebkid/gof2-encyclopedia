@@ -23,7 +23,7 @@
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
 | [Native ABI](native-abi.md) | ARM32 vtables, hidden returns and isolated runtime probe |
-| [Android NFC bridge](nfc-bridge.md) | Device queries, menu calls and purchase/restore JNI contracts |
+| [Android NFC bridge](nfc-bridge.md) | Device queries and result ABI, menu/input gates, purchase callbacks and restore/free-credit JNI contracts |
 | [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
@@ -43,40 +43,11 @@
 - `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 ## Alphabetical terms
-- `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::isPad` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::openPrivacyPolicy` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::openTermsOfService` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
-- `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
-- `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
-- `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
-- `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
-- `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
-- `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
-- `Achievements::getValue` — [Medal awards and achievement state](medals.md)
-- `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
-- `ModStation::checkMedals` — [Medal awards and achievement state](medals.md)
-- `StatusWindow::draw` — [StatusWindow medal grid and requirement hints](status-window.md)
-- `StatusWindow::getMedalHintText` — [StatusWindow medal grid and requirement hints](status-window.md)
-- `ArrayReleaseClasses<TouchButton*>` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
-
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
-- `AMeshMerger::render` — [Mesh submission and material flow](mesh-render.md)
-- `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
-- `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::String::Set` — [Main-menu startup and global service calls](startup.md)
+- `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
+- `Achievements::getValue` — [Medal awards and achievement state](medals.md)
 - `AEFile::findPakFile` — [File access and archive lookup](file-access.md)
 - `AEFile::Open` — [File access and archive lookup](file-access.md)
 - `AEFile::OpenRead` — [Main-menu startup and global service calls](startup.md)
@@ -85,8 +56,13 @@
 - `AEGeometry` — [Rendering pipeline](rendering.md)
 - `AEGeometry::render()` — [Rendering pipeline](rendering.md)
 - `AERandom` — [AERandom pseudo-random generator](aerandom.md)
+- `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
+- `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
+- `AMeshMerger::render` — [Mesh submission and material flow](mesh-render.md)
 - `ApplicationManager::OnUpdate` — [Main-menu startup and global service calls](startup.md)
+- `ApplicationManager::VibrateSupported` — [Transforms, geometry and animation](transforms.md)
 - `ArrayAdd<Material*>` — [Materials, ship fitting and ambient lighting](materials.md)
+- `ArrayReleaseClasses<TouchButton*>` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `BloomShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BloomShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
@@ -94,17 +70,24 @@
 - `BlurShader::SetInActive` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BombGun::BombGun` — [Collision, weapons and damage dispatch](combat.md)
+- `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `CutScene::initialize` — [Main-menu startup and global service calls](startup.md)
+- `DialogueWindow::draw` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::init` — [Campaign progression and mission records](campaign.md)
+- `DialogueWindow::length` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::loadContent` — [Campaign progression and mission records](campaign.md)
-- `DialogueWindow::draw` — [Campaign progression and mission records](campaign.md)
+- `DialogueWindow::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
 - `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::update` — [Campaign progression and mission records](campaign.md)
-- `DialogueWindow::length` — [Campaign progression and mission records](campaign.md)
-- `DialogueWindow::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
 - `DrawFBOShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [StarSystem lighting and station surface response](station-lighting.md)
 - `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderInit` — [Rendering pipeline](rendering.md)
@@ -112,8 +95,8 @@
 - `Engine::switchBloom` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadSpacePoints` — [Open-space world, camera and station data](open-space.md)
-- `FileRead::loadWreckCollision` — [Open-space world, camera and station data](open-space.md)
 - `FileRead::loadStationCollision` — [Open-space world, camera and station data](open-space.md)
+- `FileRead::loadWreckCollision` — [Open-space world, camera and station data](open-space.md)
 - `FindResource` — [Materials, ship fitting and ambient lighting](materials.md)
 - `FModSound::fadeOutNow` — [Audio events and FMOD integration](audio.md)
 - `FModSound::init` — [Audio events and FMOD integration](audio.md)
@@ -122,8 +105,8 @@
 - `FModSound::updateEvent3DAttributes` — [Audio events and FMOD integration](audio.md)
 - `GameRecord` — [Save files and integrity envelope](save-files.md)
 - `GameRecord::GameRecord` — [Save files and integrity envelope](save-files.md)
-- `GameRecord::~GameRecord` — [Save files and integrity envelope](save-files.md)
 - `GameRecord::load` — [Save files and integrity envelope](save-files.md)
+- `GameRecord::~GameRecord` — [Save files and integrity envelope](save-files.md)
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
@@ -143,6 +126,12 @@
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchMove` — [Flight HUD and ship control](flight-hud.md)
+- `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `KIPlayer::setActive` — [Collision, weapons and damage dispatch](combat.md)
 - `KIPlayer::setPosition` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
@@ -151,41 +140,60 @@
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
-- `MGame::OnUpdate` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
+- `MGame::OnUpdate` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `MineGun::MineGun` — [Collision, weapons and damage dispatch](combat.md)
 - `MineGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
 - `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md)
 - `ModMainMenu::OnRelease` — [Main-menu startup and global service calls](startup.md)
+- `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
+- `ModStation::checkMedals` — [Medal awards and achievement state](medals.md)
+- `ModStation::checkPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
 - `ModStation::enterStation` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::leaveStation` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnInitialize` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnRelease` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnRender2D` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
+- `ModStation::OnRender3D` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnResume` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnSuspend` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnTouchBegin` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md), [Cargo, trade and station offers](trade-cargo.md)
 - `ModStation::OnTouchMove` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
-- `ModStation::checkPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
-- `ModStation::OnRender2D` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
-- `ModStation::OnRender3D` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::resetLight` — [Station lighting](station-lighting.md)
 - `ndk23_newrender` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NoTexShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ObjectGun::render` — [Collision, weapons and damage dispatch](combat.md)
 - `ObjectGun::update` — [Collision, weapons and damage dispatch](combat.md)
+- `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
+- `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::DrawTransform` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::gCanvas` — [Main-menu startup and global service calls](startup.md)
+- `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::MaterialCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh submission and material flow](mesh-render.md)
 - `PaintCanvas::MeshConvertToVBO` — [Mesh submission and material flow](mesh-render.md)
+- `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
 - `PlayerEgo::boost` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::handleAutoTurret` — [Collision, weapons and damage dispatch](combat.md)
@@ -211,6 +219,7 @@
 - `SentryGun::render` — [Collision, weapons and damage dispatch](combat.md)
 - `SentryGun::SentryGun` — [Collision, weapons and damage dispatch](combat.md)
 - `SentryGun::update` — [Collision, weapons and damage dispatch](combat.md)
+- `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Shader programs and mesh dispatch](shaders.md)
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
 - `Ship::Ship` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -220,87 +229,47 @@
 - `StarSystem::initLight` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::render2D` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::StarSystem` — [StarSystem construction, orbit and lighting](starsystem.md)
-- `Status::calcCargoPrices` — [Cargo, trade and station offers](trade-cargo.md)
-- `Status::getPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::activateNewWanted` — [Status records, station routing and wanted movement](status.md)
+- `Status::calcCargoPrices` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::departStation` — [Status records, station routing and wanted movement](status.md)
+- `Status::getAgents` — [Status records, station routing and wanted movement](status.md)
 - `Status::getCampaignMission` — [Status records, station routing and wanted movement](status.md)
+- `Status::getGammaRayDamagePerSecond` — [Collision, weapons and damage dispatch](combat.md)
+- `Status::getPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::getPlanetNames` — [Status records, station routing and wanted movement](status.md)
 - `Status::getPlanetTextures` — [Status records, station routing and wanted movement](status.md)
-- `Status::getAgents` — [Status records, station routing and wanted movement](status.md)
 - `Status::hardCoreMode` — [Status records, station routing and wanted movement](status.md)
 - `Status::inAlienOrbit` — [Status records, station routing and wanted movement](status.md)
-- `Status::inEmptyOrbit` — [Status records, station routing and wanted movement](status.md)
 - `Status::incKills` — [Status records, station routing and wanted movement](status.md)
 - `Status::incPirateKills` — [Status records, station routing and wanted movement](status.md)
+- `Status::inEmptyOrbit` — [Status records, station routing and wanted movement](status.md)
 - `Status::isOnStack` — [Status records, station routing and wanted movement](status.md)
 - `Status::moveWanted` — [Status records, station routing and wanted movement](status.md)
+- `Status::nextCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::removeMission` — [Status records, station routing and wanted movement](status.md)
 - `Status::resetGame` — [Status records, station routing and wanted movement](status.md)
-- `Status::setStation` — [Status records, station routing and wanted movement](status.md)
-- `Status::getGammaRayDamagePerSecond` — [Collision, weapons and damage dispatch](combat.md)
-- `Status::nextCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
+- `Status::setStation` — [Status records, station routing and wanted movement](status.md)
+- `StatusWindow::draw` — [StatusWindow medal grid and requirement hints](status-window.md)
+- `StatusWindow::getMedalHintText` — [StatusWindow medal grid and requirement hints](status-window.md)
+- `TargetFollowCamera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TargetFollowCamera::update` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
-- `TargetFollowCamera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TextureAlphaTestShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `TextureLightShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `ToJNI::renderstep` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `TouchButton::OnTouchBegin` — [Audio events and FMOD integration](audio.md)
 - `TouchButton::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
-- `ToJNI::renderstep` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `TractorBeam::TractorBeam` — [Materials, ship fitting and ambient lighting](materials.md)
+- `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
-- `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 ## Class and function index
-- `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::isPad` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::openPrivacyPolicy` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::openTermsOfService` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
-- `FileInterfaceAndroid::FileDelete` — [File access and archive lookup](file-access.md)
-- `FileInterfaceAndroid::FileExist` — [File access and archive lookup](file-access.md)
-- `FileInterfaceAndroid::OpenRead` — [File access and archive lookup](file-access.md)
-- `FileInterfaceAndroid::OpenWrite` — [File access and archive lookup](file-access.md)
-- `FileInterfaceAndroid::Output` — [File access and archive lookup](file-access.md)
-- `FileInterfaceAndroid::Write` — [File access and archive lookup](file-access.md)
-- `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
-- `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
-- `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
-- `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
-- `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
-- `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
-- `AMeshMerger::render` — [Mesh submission and material flow](mesh-render.md)
-- `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
-- `Achievements::getValue` — [Medal awards and achievement state](medals.md)
-- `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
-- `ModStation::checkMedals` — [Medal awards and achievement state](medals.md)
-- `StatusWindow::draw` — [StatusWindow medal grid and requirement hints](status-window.md)
-- `StatusWindow::getMedalHintText` — [StatusWindow medal grid and requirement hints](status-window.md)
-- `ArrayReleaseClasses<TouchButton*>` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
-- `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
-- `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageCreateFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
@@ -309,8 +278,8 @@
 - `AbyssEngine::TextureCreateFromFileIntern` — [AEM and AEI resource loaders](asset-loaders.md)
 - `Achievements` — [Campaign progression and mission records](campaign.md)
 - `Achievements::Achievements` — [Campaign progression and mission records](campaign.md)
-- `Achievements::checkForNewMedal` — [Campaign progression and mission records](campaign.md)
-- `Achievements::getValue` — [Campaign progression and mission records](campaign.md)
+- `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md), [Campaign progression and mission records](campaign.md)
+- `Achievements::getValue` — [Medal awards and achievement state](medals.md), [Campaign progression and mission records](campaign.md)
 - `Achievements::initCheckEquipmentAndWeapons` — [Campaign progression and mission records](campaign.md)
 - `AEFile::Close` — [File access and archive lookup](file-access.md)
 - `AEFile::FileDelete` — [File access and archive lookup](file-access.md)
@@ -331,6 +300,11 @@
 - `AELoadedTexture` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AENormalFile::Release` — [File access and archive lookup](file-access.md)
 - `AEPakFile::Release` — [File access and archive lookup](file-access.md)
+- `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
+- `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
+- `AMeshMerger::render` — [Mesh submission and material flow](mesh-render.md)
+- `ApplicationManager::VibrateSupported` — [Transforms, geometry and animation](transforms.md)
+- `ArrayReleaseClasses<TouchButton*>` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `BluePrint` — [Campaign progression and mission records](campaign.md)
 - `BluePrint::addItem` — [Campaign progression and mission records](campaign.md)
 - `BluePrint::getStationName` — [Campaign progression and mission records](campaign.md)
@@ -338,13 +312,20 @@
 - `BluePrint::~BluePrint` — [Campaign progression and mission records](campaign.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
-- `FileInterfaceAndroid::Read` — [File access and archive lookup](file-access.md)
+- `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::FileExist` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::OpenRead` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::OpenWrite` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::Output` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::Read` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::Write` — [File access and archive lookup](file-access.md)
 - `FileOpenType` — [File access and archive lookup](file-access.md)
 - `GameRecord` — [Save files and integrity envelope](save-files.md)
@@ -354,66 +335,63 @@
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
 - `Image2D` — [AEM and AEI resource loaders](asset-loaders.md)
 - `ImageFont` — [AEM and AEI resource loaders](asset-loaders.md)
+- `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md)
 - `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
+- `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
+- `ModStation::checkMedals` — [Medal awards and achievement state](medals.md)
+- `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
+- `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
+- `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::Image2DCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::MeshCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TextureCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [AEM and AEI resource loaders](asset-loaders.md)
-- `Radio::Radio` — [Station radio scene and timing](station-radio.md)
+- `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
 - `PlayerEgo::hasAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerTurret::reset` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::revive` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::setScaling` — [Native ABI, ownership and call conventions](native-abi.md)
+- `Radio::Radio` — [Station radio scene and timing](station-radio.md)
 - `RepairBeam::update` — [Audio events and FMOD integration](audio.md)
 - `ResourceTexture` — [AEM and AEI resource loaders](asset-loaders.md)
+- `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
 - `Station::getHiddenBlueprintIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Station::getPirateStationIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Station::stationHasHiddenBlueprint` — [Cargo, trade and station offers](trade-cargo.md)
 - `Station::stationHasPirateBase` — [Cargo, trade and station offers](trade-cargo.md)
+- `StatusWindow::draw` — [StatusWindow medal grid and requirement hints](status-window.md)
+- `StatusWindow::getMedalHintText` — [StatusWindow medal grid and requirement hints](status-window.md)
 - `TargetFollowCamera::getLocal` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::hit` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
+- `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
+
+
 | Symbol | Kind | Entry |
 | --- | --- | --- |
-| `NFC` | Class | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `NFC::getHeight` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `NFC::getWidth` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `NFC::isPad` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `NFC::openPrivacyPolicy` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `NFC::openTermsOfService` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `NFC::rateGame` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `NFC::showMoreGames` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `IsDialogVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `IsDialogNotVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `IsDialogNotVisible2` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `IsInGameSubMenuActive` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `IsInGameSubMenuNotActive` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `IsInPrimaryMenu` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
-| `ndk_iapBoughtConsumable` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
-| `ndk_iapBoughtPremium` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
-| `ndk_resetNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
-| `ndk_setNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
-| `OnCheatActivated` | Callback | [Android startup and frame lifecycle](android-lifecycle.md) |
-| `setBaughtCredits` | Method | [Android store integration and JNI callbacks](android-store.md) |
-| `AMeshMerger::render` | Method | [Mesh submission and material flow](mesh-render.md) |
-| `Achievements::checkForNewMedal` | Method | [Medal awards and achievement state](medals.md) |
-| `Achievements::getValue` | Method | [Medal awards and achievement state](medals.md) |
-| `ModStation::addAchievement` | Method | [Medal awards and achievement state](medals.md) |
-| `ModStation::checkMedals` | Method | [Medal awards and achievement state](medals.md) |
-| `StatusWindow::draw` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
-| `StatusWindow::getMedalHintText` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
-| `ArrayReleaseClasses<TouchButton*>` | Function specialization | [ChoiceWindow and medal dialogs](choice-window.md) |
-| `ChoiceWindow` | Class | [ChoiceWindow and medal dialogs](choice-window.md) |
-| `ChoiceWindow::draw` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
-| `ChoiceWindow::set` | Overloads | [ChoiceWindow and medal dialogs](choice-window.md) |
-| `ChoiceWindow::setHeight` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
-| `ChoiceWindow::setMedal` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
-| `ChoiceWindow::setMiscButton` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::ImageCreateFontFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
@@ -423,24 +401,24 @@
 | `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `Achievements` | Class | [Campaign progression and mission records](campaign.md) |
 | `Achievements::Achievements` | Constructor | [Campaign progression and mission records](campaign.md) |
 | `Achievements::checkForNewMedal` | Method | [Campaign progression and mission records](campaign.md) |
 | `Achievements::getValue` | Method | [Campaign progression and mission records](campaign.md) |
 | `Achievements::initCheckEquipmentAndWeapons` | Method | [Campaign progression and mission records](campaign.md) |
-| `Achievements` | Class | [Campaign progression and mission records](campaign.md) |
 | `AEFile::Close` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::FileDelete` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::FileExist` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::findPakFile` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Open` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenAppend` | Method | [File access and archive lookup](file-access.md) |
-| `AEFile::OpenRead` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenRead` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AEFile::OpenWrite` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Read/Write` | Methods | [File access and archive lookup](file-access.md) |
 | `AEFile::ReadSwitched` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::SetSaveDirectory` | Method | [File access and archive lookup](file-access.md) |
+| `AEGeometry` | Class | [Rendering pipeline](rendering.md) |
 | `AEGeometry::addChild` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::getParentPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::getPosition` | Method | [Transforms, geometry and animation](transforms.md) |
@@ -450,52 +428,62 @@
 | `AEGeometry::setMatrix` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::setPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::updateLod` | Method | [Transforms, geometry and animation](transforms.md) |
-| `AEGeometry` | Class | [Rendering pipeline](rendering.md) |
 | `AELoadedTexture` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AENormalFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEPakFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
+| `Agent::getModPricePercentage` | Method | [Transforms, geometry and animation](transforms.md) |
+| `Agent::setMissionString` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AMeshMerger::render` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `ApplicationManager::OnUpdate` | Method | [Main-menu startup and global service calls](startup.md) |
+| `ApplicationManager::VibrateSupported` | Method | [Transforms, geometry and animation](transforms.md) |
 | `ArrayAdd<Material*>` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
+| `ArrayReleaseClasses<TouchButton*>` | Function specialization | [ChoiceWindow and medal dialogs](choice-window.md) |
 | `BloomShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BloomShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `BluePrint` | Class | [Campaign progression and mission records](campaign.md) |
 | `BluePrint::addItem` | Method | [Campaign progression and mission records](campaign.md) |
 | `BluePrint::getStationName` | Method | [Campaign progression and mission records](campaign.md) |
 | `BluePrint::isUnlocked` | Method | [Campaign progression and mission records](campaign.md) |
 | `BluePrint::~BluePrint` | Method | [Campaign progression and mission records](campaign.md) |
-| `BluePrint` | Class | [Campaign progression and mission records](campaign.md) |
 | `BlurShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::SetInActive` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BombGun::BombGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Camera::Camera` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
-| `CameraSetPerspective` | Function | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `ChoiceWindow` | Class | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::draw` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::set` | Overloads | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::setHeight` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::setMedal` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::setMiscButton` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
+| `DialogueWindow::draw` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::init` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::length` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::loadContent` | Method | [Campaign progression and mission records](campaign.md) |
-| `DialogueWindow::draw` | Method | [Campaign progression and mission records](campaign.md) |
-| `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
+| `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::update` | Method | [Campaign progression and mission records](campaign.md) |
 | `DrawFBOShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `Engine::GetDeviceInfo` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Method | [StarSystem lighting and station surface response](station-lighting.md) |
 | `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::ShaderInit` | Method | [Rendering pipeline](rendering.md) |
 | `Engine::ShaderSetActive` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
-| `FileInterfaceAndroid::Read` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::Close` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::FileDelete` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::FileExist` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::OpenRead` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::OpenWrite` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::Output` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::Read` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::Write` | Method | [File access and archive lookup](file-access.md) |
 | `FileOpenType` | Enum | [File access and archive lookup](file-access.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
@@ -507,11 +495,10 @@
 | `FModSound::play` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::stop` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Method | [Audio events and FMOD integration](audio.md) |
-| `GameRecord::load` | Method | [Save files and integrity envelope](save-files.md) |
 | `GameRecord` | Class | [Save files and integrity envelope](save-files.md) |
 | `GameRecord::GameRecord` | Constructor | [Save files and integrity envelope](save-files.md) |
+| `GameRecord::load` | Method | [Save files and integrity envelope](save-files.md) |
 | `GameRecord::~GameRecord` | Destructor | [Save files and integrity envelope](save-files.md) |
-| `RecordHandler::recordStoreRead` | Method | [Save files and integrity envelope](save-files.md) |
 | `GameSettings` | Class | [Audio events and FMOD integration](audio.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
@@ -536,6 +523,12 @@
 | `Hud::touchMove` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Image2D` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `ImageFont` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
+| `IsDialogNotVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsDialogNotVisible2` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsDialogVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsInGameSubMenuActive` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsInGameSubMenuNotActive` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsInPrimaryMenu` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `KIPlayer::setActive` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `KIPlayer::setPosition` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -546,8 +539,8 @@
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
-| `MenuTouchWindow::OnTouchMove` | Method | [Audio events and FMOD integration](audio.md) |
 | `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
+| `MenuTouchWindow::OnTouchMove` | Method | [Audio events and FMOD integration](audio.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -559,30 +552,46 @@
 | `ModMainMenu::OnInitialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `ModMainMenu::OnRelease` | Method | [Main-menu startup and global service calls](startup.md) |
 | `ModStation` | Class | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::addAchievement` | Method | [Medal awards and achievement state](medals.md) |
+| `ModStation::checkMedals` | Method | [Medal awards and achievement state](medals.md) |
+| `ModStation::checkPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `ModStation::enterStation` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::leaveStation` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnInitialize` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnRelease` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnRender2D` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
+| `ModStation::OnRender3D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnResume` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnSuspend` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnTouchBegin` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md); [Cargo, trade and station offers](trade-cargo.md) |
 | `ModStation::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
-| `ModStation::checkPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
-| `ModStation::OnRender2D` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
-| `ModStation::OnRender3D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::resetLight` | Method | [Station lighting](station-lighting.md) |
-| `Radio` | Class | [Station radio scene and timing](station-radio.md) |
-| `Radio::Radio` | Method | [Station radio scene and timing](station-radio.md) |
 | `ndk23_newrender` | Build configuration | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `ndk_iapBoughtConsumable` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `ndk_iapBoughtPremium` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `ndk_resetNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `ndk_setNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `NFC` | Class | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::getHeight` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::getWidth` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::isPad` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::openPrivacyPolicy` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::openTermsOfService` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::rateGame` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::showMoreGames` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ObjectGun::render` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ObjectGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `OnCheatActivated` | Callback | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `PaintCanvas::CameraIsPointinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
+| `PaintCanvas::CameraIsSphereinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::DrawTransform` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::gCanvas` | Global | [Main-menu startup and global service calls](startup.md) |
+| `PaintCanvas::HasVibration` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Method | [Mesh submission and material flow](mesh-render.md) |
@@ -590,6 +599,7 @@
 | `PaintCanvas::MeshCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::TextureCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `PaintCanvas::Vibrate` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -608,11 +618,14 @@
 | `PlayerEgo::toggleCloaking` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PlayerEgo::updateManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerTurret` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::reset` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::revive` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::setScaling` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
-| `PlayerTurret` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
+| `Radio` | Class | [Station radio scene and timing](station-radio.md) |
+| `Radio::Radio` | Method | [Station radio scene and timing](station-radio.md) |
+| `RecordHandler::recordStoreRead` | Method | [Save files and integrity envelope](save-files.md) |
 | `RepairBeam::update` | Method | [Audio events and FMOD integration](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `ResourceTexture` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
@@ -622,41 +635,45 @@
 | `SentryGun::render` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `SentryGun::SentryGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `SentryGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `setBaughtCredits` | Method | [Android store integration and JNI callbacks](android-store.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Field | [Shader programs and mesh dispatch](shaders.md) |
 | `Ship::addCargo` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Ship::Ship` | Constructor | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `SimpleShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |
 | `StarSystem::initLight` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::render2D` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::StarSystem` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
-| `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |
 | `Station::getHiddenBlueprintIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::getPirateStationIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::stationHasHiddenBlueprint` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::stationHasPirateBase` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status` | Class | [Status records, station routing and wanted movement](status.md) |
-| `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::activateNewWanted` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::departStation` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::getCampaignMission` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::getPlanetNames` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::getPlanetTextures` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::getAgents` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::hardCoreMode` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::inAlienOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::inEmptyOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::incKills` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::incPirateKills` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::isOnStack` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::moveWanted` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::removeMission` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::resetGame` | Method | [Status records, station routing and wanted movement](status.md) |
-| `Status::setStation` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::getCampaignMission` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::getGammaRayDamagePerSecond` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Status::getPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Status::getPlanetNames` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::getPlanetTextures` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::hardCoreMode` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::inAlienOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::incKills` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::incPirateKills` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::inEmptyOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::isOnStack` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::moveWanted` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
+| `Status::removeMission` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::resetGame` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
+| `Status::setStation` | Method | [Status records, station routing and wanted movement](status.md) |
+| `StatusWindow::draw` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
+| `StatusWindow::getMedalHintText` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
+| `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::getLocal` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::hit` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::resetShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -664,7 +681,6 @@
 | `TargetFollowCamera::setRoll` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::setShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
-| `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
@@ -675,4 +691,5 @@
 | `TouchButton::OnTouchBegin` | Method | [Audio events and FMOD integration](audio.md) |
 | `TouchButton::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
 | `TractorBeam::TractorBeam` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
+| `Transform::InCameraVF` | Method | [Transforms, geometry and animation](transforms.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |

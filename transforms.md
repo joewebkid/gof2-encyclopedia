@@ -75,10 +75,22 @@ A host smoke covered guards, selected matrix cases, culling and draw argument or
 - [Class and function catalog](catalog.md)
 - [Evidence guide](evidence.md)
 
-## Merged research notes
-
-`ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md`, the `AEGEOMETRY_*_ARM_2026-10-16.md` operation notes and the four AEGeometry canvas/LOD reports summarized above, and `PAINTCANVAS_DRAW_TRANSFORM_ARM_2026-10-13.md` in the native research corpus.
-
 ## ARM32 vibration and frustum ABI
 
 `ApplicationManager::VibrateSupported` at `0x822bc` loads the engine at offset `+0xa8` and reaches `Engine::HasVibration` through the ARM/Thumb veneer. It returns that capability as a boolean; an earlier reconstruction used a void declaration and a nonexistent `Engine::VibrateSupported` target. `Transform::InCameraVF` at `0x77538–0x7758c` calls the four-argument `CameraIsSphereinViewFrustum(const Vector&, float, Matrix*, Camera*)`; the ARM32 call passes a null matrix pointer. The evidence corrects names and ABI arguments, but the focused methods are not exact and device behavior was not tested. The inventory of undefined object symbols is a candidate list, not a linker-failure count; external libraries and discarded code contribute.
+
+## Point and sphere frustum wrappers
+
+`PaintCanvas::CameraIsPointinViewFrustum(const Vector&)` starts at `0x7ba98`. If the selected camera index is invalid, it returns visible. With an uninitialized canvas it forwards the point, a null optional matrix and the selected camera to the engine-level frustum function. With an initialized canvas it builds an identity rotation and applies the second `Engine::GetGravValue` component as an angle scaled by `1.57079637`; the floating-point angle is negated unless `gameOrientation == 1`, then sine/cosine populate the rotation matrix passed to the frustum call. The pointer to the camera is loaded at the call site in both paths.
+
+`PaintCanvas::CameraIsSphereinViewFrustum(const Vector&, float)` starts at `0x7bbb8`. A zero radius or invalid selected camera index returns visible. Its initialized and uninitialized paths follow the same gravity/orientation matrix procedure as point culling, forwarding the radius to the engine-level test. `Transform::InCameraVF` uses the four-argument overload at `0x5f874` and supplies a null optional matrix on ARM32 and AArch64.
+
+The production-body host smoke cited in the source notes checked the early returns, dispatch arguments and both orientation signs; the lower-level geometry test was stubbed. Source-shape agreement does not prove rendered visibility, real frustum geometry or device behavior.
+
+## PaintCanvas vibration forwarding
+
+`PaintCanvas::HasVibration` at `0x7c2f0` and `PaintCanvas::Vibrate(unsigned short)` at `0x7c2f6` load the engine pointer from `this + 0x34` and tail-branch to `Engine::HasVibration` (`0x5fdcc`) and `Engine::Vibrate(unsigned short)` (`0x5fdd8`). The duration is forwarded unchanged. `Engine::HasVibration` at `0x8453c` computes a Boolean capability, while the original `Engine::Vibrate` at `0x84552` returns immediately. The recovered ARM methods match the original instruction shape and linked-exact membership; this does not establish physical-device haptics.
+
+## Merged research notes
+
+The merged research notes include `ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md`, the `AEGEOMETRY_*_ARM_2026-10-16.md` operation notes and four AEGeometry canvas/LOD reports, `PAINTCANVAS_DRAW_TRANSFORM_ARM_2026-10-13.md`, `ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md`, `ARM64_TRANSFORM_FRUSTUM_ABI_2026-10-26.md`, `PAINTCANVAS_POINT_FRUSTUM_ARM_2026-10-13.md`, `PAINTCANVAS_SPHERE_FRUSTUM_ARM_2026-10-13.md` and `PAINTCANVAS_VIBRATION_ARM_2026-11-05.md`.

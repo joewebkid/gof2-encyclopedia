@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 642 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 652 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
 
 ## Completed publication batches
 
@@ -43,12 +43,11 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | Android file interface | Disk/ZIP/JNI branches, read/write/close, no-op mutators, archive precedence and source-extracted host boundaries | Published EN/RU; JNI environment initialization and live Android file I/O remain unverified |
 | Android localization and integer JNI returns | Country-to-language mapping, native locale handoff, `()I` return ABI and raw flag boundaries | Published EN/RU; runtime locale timing and live Java values remain unverified |
 | Android NFC bridge and credit-pack results | Device queries, menu and virtual-input predicates, premium and credit-pack requests/callback, restore and free-credit JNI calls | Published EN/RU; configured Java class and external actions remain unverified |
-
-| ARM32 vibration and frustum calls | `VibrateSupported` target and return, four-argument sphere-frustum call and null matrix argument | Published EN/RU; device behavior unverified |
+| ARM32 camera culling and haptics | Point/sphere frustum gates, gravity/orientation matrix, four-argument ABI, vibration forwarding and device-info result layout | Published EN/RU; real culling and physical haptics remain unverified |
 
 ## Remaining work
 
-1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,894 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
+1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,884 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
 2. Replace filename-only topic labels with reviewed topic and relevance decisions. Identify internal, remake-specific, obsolete, duplicated, sensitive or unsuitable source documents without publishing their contents.
 3. Consolidate the remaining native reports by subsystem, prioritizing campaign/status, weapons/combat, UI/audio, resources/files, shaders/rendering and engine core.
 4. Add English and Russian articles in the same change. Preserve source-specific build/version scope, addresses, formulas and contradictions. Cross-link class/method catalog entries as articles become available.
@@ -56,7 +55,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 642 of 2,536 rows have a reviewed disposition or published-summary link; 1,894 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 652 of 2,536 rows have a reviewed disposition or published-summary link; 1,884 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 
