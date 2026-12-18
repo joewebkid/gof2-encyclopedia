@@ -168,9 +168,17 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
-
+- `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
+- `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
+- `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
+- `PlayerTurret::reset` — [Native ABI, ownership and call conventions](native-abi.md)
+- `PlayerTurret::revive` — [Native ABI, ownership and call conventions](native-abi.md)
+- `PlayerTurret::setScaling` — [Native ABI, ownership and call conventions](native-abi.md)
+- `TargetFollowCamera::getLocal` — [Native ABI, ownership and call conventions](native-abi.md)
+- `TargetFollowCamera::hit` — [Native ABI, ownership and call conventions](native-abi.md)
+- `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
+- `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
 | Symbol | Kind | Entry |
-| --- | --- | --- |
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -191,6 +199,9 @@
 | `BlurShader::SetInActive` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BombGun::BombGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Camera::Camera` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `CameraSetPerspective` | Function | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
@@ -203,8 +214,8 @@
 | `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
-| `FileRead::loadWreckCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FileRead::loadStationCollision` | Method | [Open-space world, camera and station data](open-space.md) |
+| `FileRead::loadWreckCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FindResource` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `FModSound::fadeOutNow` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::init` | Method | [Audio events and FMOD integration](audio.md) |
@@ -224,6 +235,7 @@
 | `Gun::calcCharacterCollision` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::shootAt` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Gun::~Gun` | Destructor | [Native ABI, ownership and call conventions](native-abi.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
@@ -236,10 +248,10 @@
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
-| `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
+| `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `MineGun::MineGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MineGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
@@ -265,8 +277,8 @@
 | `PlayerEgo::handleTurretView` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::initManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::right/left/up/down` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
-| `PlayerEgo::setThrust/changeThrust` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::setShip` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
+| `PlayerEgo::setThrust/changeThrust` | Methods | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::shoot` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::startJumpDrive` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::stopMining` | Method | [Asteroid mining and result handoff](mining.md) |
@@ -275,6 +287,9 @@
 | `PlayerEgo::updateManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerTurret` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
+| `PlayerTurret::reset` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `PlayerTurret::revive` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `PlayerTurret::setScaling` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `RocketGun::RocketGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -295,10 +310,14 @@
 | `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
+| `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
+| `TargetFollowCamera::getLocal` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `TargetFollowCamera::hit` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::resetShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `TargetFollowCamera::setFixed` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `TargetFollowCamera::setRoll` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::setShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
-| `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
@@ -308,5 +327,3 @@
 | `ToJNI::renderstep` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `TractorBeam::TractorBeam` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
-
-- [Coverage by topic](coverage.md)

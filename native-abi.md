@@ -51,13 +51,31 @@ A selective native source comparison records post-change ARM32 assertions for tw
 
 The report compares selected upstream differences with a more complete local reconstruction and includes an NDK ARM32 layout probe. Its function source-shape percentages and transfer history are not ABI or runtime correctness scores, so they are not reproduced here. See [combat and turret behavior](combat.md) and [camera damping](flight-controls.md).
 
+## Selected class-tail and lifecycle contracts
+
+The ARM32 trace records a small set of native state transitions and field consumers. They complement the class-layout assertions above; none establishes whole-class recovery or live gameplay behavior.
+
+| Method | Android ARM observation | Boundary |
+| --- | --- | --- |
+| `PlayerTurret::reset` at `0x157432` | Calls `KIPlayer::reset`, sets state to zero, then calls `KIPlayer::setActive(true)`. | The method sequence does not establish a complete turret respawn scenario. |
+| `PlayerTurret::revive` at `0x157c08` | Clears the field at `+0xd8`, then activates the object through `KIPlayer::setActive(true)`. | Other revive-state ownership is outside the trace. |
+| `PlayerTurret::setScaling` at `0x1573f0` | Calls the three-float scaling overload with the same value for each axis. | No visual equivalence test is implied. |
+| `TargetFollowCamera::setFixed` at `0x15b350` | Writes the fixed-state field at `+0x138`. | Field effect on a live camera was not tested. |
+| `TargetFollowCamera::setRoll` at `0x15b644` | Writes the roll field at `+0x130`. | Exact rendered camera output was not tested. |
+| `TargetFollowCamera::getLocal` at `0x15b3d4` | Copies `0x3c` bytes from the local matrix at `+0x13c`. | This is a field/copy contract only. |
+| `TargetFollowCamera::hit` at `0x15b5ec` | Stores the literal `6` at `+0x120`. | The value is recorded without assigning an unverified semantic label. |
+
+`CameraCreate` allocates `0x5c` bytes for the native `Camera` object. `CameraSetPerspective` at `0x7130c` writes perspective fields through `+0x58`; the documented ARM32 size is therefore `0x5c`. `Camera::Camera` at `0x7b724` invokes the `Matrix` constructor once before setting perspective. These facts do not describe the separate Godot camera object.
+
+The native `Gun` destructor at `0x152134` releases the owned `Array<Vector*>`, then destroys four embedded `Array<Vector>` members at offsets `+0x2c`, `+0x20`, `+0x14` and `+0x08`. This supports ownership and member-order documentation; it does not prove all `Gun` methods or callers.
+
 ## Symbol accounting is not a runtime score
 
 A focused symbol audit reported 44 local or compiler-generated extra symbols absent by exact name from the Android function table. They include file-local helpers, lambda operators, virtual destructor variants and a String copy-constructor alias. An exact-name difference alone does not make these symbols incorrect. The base `AbstractGun` and `IApplicationModule` vtables are not exported in the original table, while derived module and gun vtables are present.
 
 The probe supports the tested destructors and ownership paths. It does not prove that every Android String call site has identical copy behavior or that the recovered game is safe across all native inputs.
 
-Merged evidence: `gof2_fionera_selective_transfer_20260920_ru.md`; merge history and comparative metrics are excluded.
+Merged evidence: `gof2_fionera_selective_transfer_20260920_ru.md` and `gof2_fionera_targeted_comparison_20260915_ru.md`; upstream history, private paths and comparative metrics are excluded.
 
 ## Related entries
 

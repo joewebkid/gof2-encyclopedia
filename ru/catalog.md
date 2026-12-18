@@ -168,9 +168,17 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
-
+- `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `PlayerTurret::reset` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `PlayerTurret::revive` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `PlayerTurret::setScaling` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `TargetFollowCamera::getLocal` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `TargetFollowCamera::hit` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `TargetFollowCamera::setFixed` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 | Символ | Тип | Статья |
-| --- | --- | --- |
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -191,6 +199,8 @@
 | `BlurShader::SetInActive` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BombGun::BombGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Camera::Camera` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `CameraSetPerspective` | Функция | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `CutScene::initialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
@@ -203,8 +213,8 @@
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
-| `FileRead::loadWreckCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FileRead::loadStationCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `FileRead::loadWreckCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FindResource` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `FModSound::fadeOutNow` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::init` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
@@ -224,6 +234,7 @@
 | `Gun::calcCharacterCollision` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::shootAt` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Gun::~Gun` | Деструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
@@ -236,10 +247,10 @@
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
-| `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `MineGun::MineGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MineGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
@@ -275,6 +286,9 @@
 | `PlayerEgo::updateManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerTurret` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `PlayerTurret::reset` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `PlayerTurret::revive` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `PlayerTurret::setScaling` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `RocketGun::RocketGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -295,10 +309,14 @@
 | `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `TargetFollowCamera` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `TargetFollowCamera::getLocal` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `TargetFollowCamera::hit` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::resetShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `TargetFollowCamera::setFixed` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `TargetFollowCamera::setRoll` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::setShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
-| `TargetFollowCamera` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TextureAlphaTestShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureCreate` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
@@ -308,5 +326,3 @@
 | `ToJNI::renderstep` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `TractorBeam::TractorBeam` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
-
-- [Покрытие по темам](coverage.md)
