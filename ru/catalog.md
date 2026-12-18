@@ -53,7 +53,10 @@
 - `CutScene::initialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::init` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::loadContent` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::update` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::OnTouchEnd` — [Аудиособытия и интеграция FMOD](audio.md)
@@ -305,8 +308,11 @@
 | `CutScene::initialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DialogueWindow::init` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::length` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::loadContent` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DialogueWindow::draw` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::OnTouchEnd` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `DialogueWindow::update` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DrawFBOShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |

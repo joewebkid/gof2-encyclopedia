@@ -103,6 +103,25 @@ Several selected success pages have additional source-backed branches: one stops
 
 Merged sources: `DIALOGUEWINDOW_AUTO_ADVANCE_ARM_2026-10-31.md`, `DIALOGUEWINDOW_CAMPAIGN_BINDING_CALL_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_NARRATION_ARM_2026-11-01.md` and `DIALOGUEWINDOW_FAILURE_QUANTITY_ARM_2026-11-01.md`.
 
+## Ordinary and mission-specific dialogue paths
+
+`DialogueWindow(String*, String*, int*)` at `0x166fa0`, `init()` at `0x166c58` and `draw()` at `0x168198` use shared `Globals` owners for layout, game text, image factory and canvas. Initialization also reads the briefing/success count tables; drawing uses the global dialogue/choice visibility state and the original six-argument `Layout::drawBox` route. Live rendering remains unverified.
+
+For ordinary non-German dialogue, kinds 0, 1 and 2 each choose from their own five-entry table through `Globals::rnd`; the selected text also feeds sound lookup. The German picker at `0x1680e0` chooses one of two variants: the male offset is `base + race * 8 + variant * 4`, while the female offset is `base + 72 + variant * 4`. The observed clamped race value can read across the apparent segment boundary; design intent is unknown. The actual table values are game text IDs and are omitted.
+
+| Branch | Confirmed selection/format behavior | Boundary |
+| --- | --- | --- |
+| Intro mission types 12 and 7 | Fixed text selection precedes the generic random branch and bypasses the special-station override. | Text identifiers omitted. |
+| Special-station dialogue | A station-specific route selects one of two portrait/text pair tables according to `Globals::status +0x114`; it bypasses generic random selection. | Pair contents, station identifiers and portrait assets omitted. |
+| Non-campaign station success | Mission types 3 and 5 use the target station name; after standing is awarded, a successful-station override can replace the body. | Text and station identifiers omitted. |
+| Type-12 success | Story-agent suffix includes the target station name; `#Q1` receives `killCountB`, then `#Q2` receives `killCountA`. | Text payload and actual counts not exercised. |
+| Type-183 success | Selects one of five ordinary choices, appends a blank-line separator, a label and `killCountB`; selected text remains the sound-lookup key. | Text IDs/strings and visible output omitted. |
+| Non-campaign type-12 failure for campaign mission 42 | Uses the campaign-failure presentation path; portrait selection also chooses between standard and alien font handles. | Font asset contents and body text omitted. |
+
+`loadContent()` also selects the font handle from the active portrait class before passing the text to `ScrollTouchWindow::setText`. These branches are Android ARM source findings; the live text, portrait, font and sound presentation has not been validated.
+
+Merged sources: `DIALOGUEWINDOW_DRAW_CTOR_GLOBALS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_GENERIC_TEXT_IDS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_GERMAN_TEXT_ARM_2026-11-01.md`, `DIALOGUEWINDOW_INIT_GLOBALS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_INTRO_MISSION_TYPES_ARM_2026-11-01.md`, `DIALOGUEWINDOW_LOAD_GLOBALS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_LOADCONTENT_FONT_CAMPAIGN42_ARM_2026-11-01.md`, `DIALOGUEWINDOW_SPECIAL_STATION_ARM_2026-11-01.md`, `DIALOGUEWINDOW_SUCCESS_STATION_ARM_2026-11-01.md`, `DIALOGUEWINDOW_SUCCESS_TYPE12_ARM_2026-11-01.md` and `DIALOGUEWINDOW_SUCCESS_TYPE183_ARM_2026-11-01.md`.
+
 ## What remains to reconcile
 
 The public source register tracks individual transition and dialogue notes, but the campaign still needs a complete source-by-source reconciliation of all 162 dispatch entries, achievement loop behavior, mission ownership, side effects and dialogue availability. The large dispatcher remains substantially incomplete according to the cited opening-step report, and an actual campaign playthrough was not verified there.

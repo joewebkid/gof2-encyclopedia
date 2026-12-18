@@ -53,7 +53,10 @@
 - `CutScene::initialize` — [Main-menu startup and global service calls](startup.md)
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
+- `DialogueWindow::init` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::loadContent` — [Campaign progression and mission records](campaign.md)
+- `DialogueWindow::draw` — [Campaign progression and mission records](campaign.md)
+- `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::update` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::length` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
@@ -306,8 +309,11 @@
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
+| `DialogueWindow::init` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::length` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::loadContent` | Method | [Campaign progression and mission records](campaign.md) |
+| `DialogueWindow::draw` | Method | [Campaign progression and mission records](campaign.md) |
+| `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
 | `DialogueWindow::update` | Method | [Campaign progression and mission records](campaign.md) |
 | `DrawFBOShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
