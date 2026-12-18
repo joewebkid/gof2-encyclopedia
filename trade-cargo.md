@@ -27,6 +27,10 @@ The earlier reconstruction called `setCargo` directly from the single-item overl
 
 The earlier reconstruction used item and station IDs where system IDs were required, and dereferenced a null pointer for the global modifier. The recovered calls and symbol address `0x2182e8` are documented. The producer of nonzero `globalPriceRaise` remains unresolved. The report says actual prices have not been compared against a live original game or representative captured price fixture.
 
+## Agent mod-offer price percentage
+
+`Agent::getModPricePercentage` at Android ARM `0x177738` uses a four-word table when `sellModIndex` is 0–3 and returns `40` for other indexes. The original table values are `20, 30, 40, 20`; the recovered source restores these words. An earlier all-zero table would make the corresponding offer percentages zero. This is a data-table recovery: instruction-level linked-exact comparison alone could not establish the table contents. The ELF words and generated ARM object's 16-byte constant were checked against one another. Live offers for all four indexes, and whether every agent record supplies only those indexes, remain unverified.
+
 ## Station offer confirmation and shortfall
 
 For accepted offers 2, 3, 4, 8, 9 and 10, the original reads an option byte at `Globals::options+0x38`. It doubles prices for offers 8–10 when that byte is zero, then compares the price with the player's credits. The price branch is source-backed, while the reason behind the policy is unknown.

@@ -34,6 +34,7 @@
 ## Алфавитный указатель
 
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::String::Set` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `AEFile::findPakFile` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -217,6 +218,7 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageCreateFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
