@@ -30,6 +30,8 @@
 
 | [Campaign](campaign.md) | 162-step dispatcher, mission ownership and dialogue counts |
 
+| [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -105,3 +107,11 @@
 - `DialogueWindow::hasSuccessDialogue` — [Campaign](campaign.md)
 
 - [Coverage by topic](coverage.md)
+
+- `Ship::addCargo` — [Trade and cargo](trade-cargo.md)
+
+- `Status::calcCargoPrices` — [Trade and cargo](trade-cargo.md)
+
+- `SpaceLounge::OnTouchEnd` — [Trade and cargo](trade-cargo.md)
+
+- `ModStation::OnTouchEnd` — [Trade and cargo](trade-cargo.md)

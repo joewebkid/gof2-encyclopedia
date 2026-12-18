@@ -56,3 +56,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [Coverage by topic](coverage.md)
+
+
+[Trade and cargo](trade-cargo.md)

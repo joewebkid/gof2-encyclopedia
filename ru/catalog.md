@@ -30,6 +30,8 @@
 
 | [Кампания](campaign.md) | Диспетчер 162 шагов, владение миссиями и таблицы диалогов |
 
+| [Торговля и груз](trade-cargo.md) | Объединение груза, цены и покупка предложений станции |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -105,3 +107,11 @@
 - `DialogueWindow::hasSuccessDialogue` — [Кампания](campaign.md)
 
 - [Покрытие по темам](coverage.md)
+
+- `Ship::addCargo` — [Торговля и груз](trade-cargo.md)
+
+- `Status::calcCargoPrices` — [Торговля и груз](trade-cargo.md)
+
+- `SpaceLounge::OnTouchEnd` — [Торговля и груз](trade-cargo.md)
+
+- `ModStation::OnTouchEnd` — [Торговля и груз](trade-cargo.md)
