@@ -243,6 +243,13 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::FileDelete` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::FileExist` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::OpenRead` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::OpenWrite` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::Output` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::Write` — [File access and archive lookup](file-access.md)
 - `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
@@ -303,6 +310,13 @@
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `FileInterfaceAndroid::Read` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::FileDelete` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::FileExist` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::OpenRead` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::OpenWrite` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::Output` — [File access and archive lookup](file-access.md)
+- `FileInterfaceAndroid::Write` — [File access and archive lookup](file-access.md)
 - `FileOpenType` — [File access and archive lookup](file-access.md)
 - `GameRecord` — [Save files and integrity envelope](save-files.md)
 - `GameRecord::load` — [Save files and integrity envelope](save-files.md)
@@ -433,6 +447,13 @@
 | `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `FileInterfaceAndroid::Read` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::Close` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::FileDelete` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::FileExist` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::OpenRead` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::OpenWrite` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::Output` | Method | [File access and archive lookup](file-access.md) |
+| `FileInterfaceAndroid::Write` | Method | [File access and archive lookup](file-access.md) |
 | `FileOpenType` | Enum | [File access and archive lookup](file-access.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FileRead::loadStationCollision` | Method | [Open-space world, camera and station data](open-space.md) |

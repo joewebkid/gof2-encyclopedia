@@ -48,6 +48,8 @@ This index is a planning view generated from filename-based preliminary topics i
 
 - [Android store integration](android-store.md) — JNI callbacks, consumable/premium results and item-info ownership; live billing remains unverified
 
+- [File access](file-access.md) — Android disk/archive/JNI paths, PAK lookup and file-handle ownership; live Android I/O remains unverified
+
 ## Review status snapshot
 
-At the latest register update, 608 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,928 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 622 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,914 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.

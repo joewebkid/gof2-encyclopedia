@@ -243,6 +243,13 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `FileInterfaceAndroid::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::FileExist` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::OpenRead` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::OpenWrite` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::Output` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::Write` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
@@ -303,6 +310,13 @@
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `FileInterfaceAndroid::Read` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::FileExist` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::OpenRead` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::OpenWrite` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::Output` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `FileInterfaceAndroid::Write` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileOpenType` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
@@ -425,6 +439,13 @@
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `FileInterfaceAndroid::Read` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::Close` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::FileDelete` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::FileExist` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::OpenRead` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::OpenWrite` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::Output` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileInterfaceAndroid::Write` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileOpenType` | Перечисление | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FileRead::loadStationCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
