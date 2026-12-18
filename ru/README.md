@@ -46,6 +46,9 @@
 [Освещение станции](station-lighting.md)
 
 
+[Жизненный цикл модуля станции](station-lifecycle.md)
+
+
 [Полётный HUD](flight-hud.md)
 
 

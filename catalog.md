@@ -25,6 +25,7 @@
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
 | [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
+| [Station module lifecycle and input routing](station-lifecycle.md) | Entry/exit gates, module ownership, state-byte routing, suspend/resume and cleanup |
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
@@ -112,7 +113,19 @@
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
 - `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md)
 - `ModMainMenu::OnRelease` — [Main-menu startup and global service calls](startup.md)
-- `ModStation::OnTouchEnd` — [Cargo, trade and station offers](trade-cargo.md)
+- `ModStation::enterStation` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::leaveStation` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnInitialize` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnRelease` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnResume` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnSuspend` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnTouchBegin` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md), [Cargo, trade and station offers](trade-cargo.md)
+- `ModStation::OnTouchMove` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnUpdate` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnRender2D` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnRender3D` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::resetLight` — [Station lighting](station-lighting.md)
 - `ndk23_newrender` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `NoTexShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
@@ -381,7 +394,20 @@
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
 | `ModMainMenu::OnInitialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `ModMainMenu::OnRelease` | Method | [Main-menu startup and global service calls](startup.md) |
-| `ModStation::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `ModStation` | Class | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::enterStation` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::leaveStation` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnInitialize` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnRelease` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnResume` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnSuspend` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnTouchBegin` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Cargo, trade and station offers](trade-cargo.md) |
+| `ModStation::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnUpdate` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnRender2D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnRender3D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::resetLight` | Method | [Station lighting](station-lighting.md) |
 | `ndk23_newrender` | Build configuration | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |

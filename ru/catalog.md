@@ -22,6 +22,7 @@
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
+| [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/вылет, владение модулем, состояние окон, pause/resume и освобождение |
 | [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
@@ -112,7 +113,19 @@
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
 - `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `ModMainMenu::OnRelease` — [Запуск главного меню и вызовы глобальных служб](startup.md)
-- `ModStation::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `ModStation::enterStation` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::leaveStation` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnInitialize` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnRelease` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnResume` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnSuspend` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnTouchBegin` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Груз, торговля и предложения станции](trade-cargo.md)
+- `ModStation::OnTouchMove` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnUpdate` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnRender2D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnRender3D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::resetLight` — [Освещение станции](station-lighting.md)
 - `ndk23_newrender` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `NoTexShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -380,7 +393,20 @@
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `ModMainMenu::OnInitialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `ModMainMenu::OnRelease` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
-| `ModStation::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `ModStation` | Класс | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::enterStation` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::leaveStation` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnInitialize` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnRelease` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnResume` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnSuspend` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnTouchBegin` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Груз, торговля и предложения станции](trade-cargo.md) |
+| `ModStation::OnTouchMove` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnUpdate` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnRender2D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnRender3D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::resetLight` | Метод | [Освещение станции](station-lighting.md) |
 | `ndk23_newrender` | Конфигурация сборки | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
