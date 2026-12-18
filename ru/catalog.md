@@ -51,8 +51,11 @@
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchMove` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `KIPlayer::setActive` — [Столкновения, оружие и обработка урона](combat.md)
+- `KIPlayer::setPosition` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
@@ -78,6 +81,8 @@
 - `PlayerEgo::updateManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `RocketGun::seekEnemy` — [Столкновения, оружие и обработка урона](combat.md)
+- `RocketGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `Ship::addCargo` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `SpaceLounge::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `StarSystem` — [Открытый космос, камера и данные станций](open-space.md)
@@ -119,8 +124,11 @@
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchMove` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `KIPlayer::setActive` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `KIPlayer::setPosition` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
@@ -146,6 +154,8 @@
 | `PlayerEgo::updateManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `RocketGun::seekEnemy` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `RocketGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Ship::addCargo` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `SpaceLounge::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `StarSystem` | Класс | [Открытый космос, камера и данные станций](open-space.md) |

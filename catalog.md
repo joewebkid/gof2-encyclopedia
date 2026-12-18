@@ -51,8 +51,11 @@
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchMove` — [Flight HUD and ship control](flight-hud.md)
+- `KIPlayer::setActive` — [Collision, weapons and damage dispatch](combat.md)
+- `KIPlayer::setPosition` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createGun` — [Collision, weapons and damage dispatch](combat.md)
+- `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
@@ -78,6 +81,8 @@
 - `PlayerEgo::updateManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerFighter::update` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerTurret::update` — [Collision, weapons and damage dispatch](combat.md)
+- `RocketGun::seekEnemy` — [Collision, weapons and damage dispatch](combat.md)
+- `RocketGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
 - `SpaceLounge::OnTouchEnd` — [Cargo, trade and station offers](trade-cargo.md)
 - `StarSystem` — [Open-space world, camera and station data](open-space.md)
@@ -119,8 +124,11 @@
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchMove` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `KIPlayer::setActive` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `KIPlayer::setPosition` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
@@ -146,6 +154,8 @@
 | `PlayerEgo::updateManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `RocketGun::seekEnemy` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `RocketGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Ship::addCargo` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `SpaceLounge::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |
