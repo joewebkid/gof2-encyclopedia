@@ -9,6 +9,7 @@
 | [AEM and AEI resource loaders](asset-loaders.md) | Native mesh, image, font and texture loader contracts; no game payloads |
 | [Materials and ship fitting](materials.md) | Material creation, ambient sentinel, equipment binding and lighting evidence |
 | [Main-menu startup](startup.md) | Global services, staged loading and observed initialization failures |
+| [Main-menu lifecycle and touch routing](main-menu.md) | Lifecycle globals, logo/text draw calls, touch forwarding and cinematic gesture routing |
 | [Post-effects](post-effects.md) | Bloom, Glow and Blur buffers, modes, projection and matrix state |
 | [Shader programs](shaders.md) | Program registration, mesh dispatch and reviewed shader interfaces |
 | [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
@@ -154,14 +155,24 @@
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
+- `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `MenuTouchWindow::OnTouchMove` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MGame::OnUpdate` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `MineGun::MineGun` — [Collision, weapons and damage dispatch](combat.md)
 - `MineGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
-- `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md)
-- `ModMainMenu::OnRelease` — [Main-menu startup and global service calls](startup.md)
+- `ModMainMenu` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md), [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnRelease` — [Main-menu startup and global service calls](startup.md), [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnRender2D` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnResume` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnSuspend` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnTouchBegin` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnTouchMove` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnUpdate` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
 - `ModStation::checkMedals` — [Medal awards and achievement state](medals.md)
 - `ModStation::checkPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
@@ -370,9 +381,20 @@
 - `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
-- `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md)
+- `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
 - `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
+- `ModMainMenu` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnInitialize` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnRelease` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnRender2D` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnResume` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnSuspend` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnTouchBegin` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnTouchMove` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `ModMainMenu::OnUpdate` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
 - `ModStation::checkMedals` — [Medal awards and achievement state](medals.md)
 - `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
@@ -583,7 +605,8 @@
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
-| `MenuTouchWindow::OnTouchMove` | Method | [Audio events and FMOD integration](audio.md) |
+| `MenuTouchWindow::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -592,8 +615,16 @@
 | `MineGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
-| `ModMainMenu::OnInitialize` | Method | [Main-menu startup and global service calls](startup.md) |
-| `ModMainMenu::OnRelease` | Method | [Main-menu startup and global service calls](startup.md) |
+| `ModMainMenu` | Class | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnInitialize` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnRelease` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnRender2D` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnResume` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnSuspend` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnTouchBegin` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `ModMainMenu::OnUpdate` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `ModStation` | Class | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::addAchievement` | Method | [Medal awards and achievement state](medals.md) |
 | `ModStation::checkMedals` | Method | [Medal awards and achievement state](medals.md) |

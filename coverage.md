@@ -20,6 +20,8 @@ This index is a planning view generated from filename-based preliminary topics i
 
 - [Main-menu startup](startup.md) — global service initialization and observed failures
 
+- [Main-menu lifecycle and touch routing](main-menu.md) — initialization, logo text, frame updates, suspend/resume, resource release and touch routing
+
 - [Post-effects](post-effects.md) — Bloom, Glow and Blur effects
 
 - [Shader programs](shaders.md) — dispatch and selected shader families
@@ -52,6 +54,10 @@ This index is a planning view generated from filename-based preliminary topics i
 
 - [Android NFC bridge](nfc-bridge.md) — device queries, menu links, purchase requests and restore/free-credit JNI calls; live Java execution remains unverified
 
+- [EaseInOutMatrix interpolation](easing-matrix.md) — ARM32 constructors, `2π` interpolation weight, vector/quaternion deltas and clamp bounds
+
+- [HackingGame minigame](hacking-game.md) — object offsets, RNG and shared services, tile/arrow geometry; live screen remains unverified
+
 ## Review status snapshot
 
-At the latest register update, 672 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,864 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 686 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,850 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.

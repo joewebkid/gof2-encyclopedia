@@ -86,6 +86,8 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 [Main-menu startup](startup.md)
 
+[Main-menu lifecycle and touch routing](main-menu.md)
+
 [Materials and ship fitting](materials.md)
 
 [ChoiceWindow and medal dialogs](choice-window.md)

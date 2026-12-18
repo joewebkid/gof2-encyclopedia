@@ -1,0 +1,83 @@
+[English](../main-menu.md) · **Русский**
+
+# ModMainMenu: жизненный цикл, отрисовка логотипа и маршрутизация касаний
+
+**Galaxy on Fire 2 HD · Android 2.0.16 · ARMv7**
+
+`ModMainMenu` использует общие службы `Globals` при инициализации, обновлении, отрисовке, работе со звуком и сохранении. Пути касаний либо скрывают логотип, либо передают исходный указатель касания в `MenuTouchWindow`. Связанный обработчик меню использует сохранённые touch ID для маршрутизации движения в управление или стрельбу. Статья описывает восстановленные нативные вызовы, но не подтверждает результат UI на работающем устройстве.
+
+```mermaid
+sequenceDiagram
+  participant A as ApplicationManager
+  participant M as ModMainMenu
+  participant G as Службы Globals
+  participant W as MenuTouchWindow
+  A->>M: OnInitialize
+  M->>G: options, recordHandler, Canvas, флаг логотипа
+  loop каждый кадр
+    A->>M: OnUpdate / OnRender2D
+    M->>G: update layout, звук, размеры и текст
+  end
+  A->>M: OnSuspend / OnRelease
+  M->>G: сохранить options и освободить ресурсы
+  A->>M: OnResume
+  M->>G: остановить фоновую музыку и восстановить биты громкости
+  A->>M: события касания
+  M->>W: передать исходный указатель касания
+  W->>G: обновить координаты управления или стрельбы по совпавшему touch ID
+```
+
+## Карта общих служб
+
+| Метод | Восстановленное состояние или вызов | Граница свидетельств |
+| --- | --- | --- |
+| `OnInitialize` | `Globals::options`, `recordHandler`, `switch_to_target_setting`, `Canvas`, `logoIsShown` | Корни глобальных объектов найдены по ARM GOT-релокациям; layout options ещё требует отдельной проверки |
+| `OnUpdate` | `Globals::layout` → два вызова `Layout::update`; `Globals::sound` → `FModSound::updateAll` | Восстановлена последовательность вызовов; работа кадра в игре не проверялась |
+| `OnRelease` | `Canvas`, `globals`, `layout`, `imageFactory`, `sound` | Восстановлен порядок освобождения ресурсов и условных служб |
+| `OnSuspend` | `recordHandler` сохраняет options, если он задан | Цикл сохранения на устройстве не проверялся |
+| `OnResume` | `sound`, `options` | Громкость передаётся как исходные биты option по soft-float ABI |
+| `OnRender2D` | canvas, application manager, font, game text, ширина/высота экрана | Восстановлены порядок рисования и аргументы; изображение не наблюдали |
+
+`OnInitialize` по адресу `0x175844` читает флаг первого просмотра из `Globals::options + 0x48`, считывает параметры preview/save через `Globals::recordHandler`, условно меняет музыку через существующий вызов `Globals::globals` по `Globals::switch_to_target_setting`, затем сбрасывает это значение в `-1`, создаёт изображение логотипа через `Globals::Canvas`, затем устанавливает `Globals::logoIsShown` в `1`. Член восстановленной C++-структуры `OptionsRecord::firstRunPreviewChecked` из-за выравнивания находится по смещению `0x4e`, поэтому функция явно обращается к исходному байту по адресу `0x48`. Корректность всей структуры `OptionsRecord` из этого не следует.
+
+`OnUpdate` по адресу `0x175b78` дважды вызывает наблюдавшееся обновление layout и вызывает `FModSound::updateAll` через глобальный указатель звука. `OnSuspend` по адресу `0x17582c` просит глобальный record handler сохранить options, если тот существует. `OnRelease` по адресу `0x175aec` освобождает ресурсы canvas и font, при необходимости перезагружает layout и данные image factory и инициализирует tips, затем выполняет необязательную очистку sound events. Этот порядок подтверждён исходным кодом, но не доказывает успешность каждой внешней службы во время игры.
+
+`OnResume` по адресу `0x1757f8` проверяет глобальный объект звука, вызывает `tryToStopMusicForBGMusic()`, затем `FModSound::setVolume` для категории `1`. Первое 32-битное слово `Globals::options` загружается в целочисленный регистр-аргумент для параметра float. Исходный soft-float ABI передаёт эти биты как float, а не преобразует целое число математически. Восстановленный метод сохраняет слово через `memcpy` перед типизированным вызовом.
+
+## Отрисовка логотипа и текста
+
+`OnRender2D` по адресу `0x175c00` устанавливает цвет member canvas в `0xffffffff`, рисует cutscene, затем touch window или логотип. В ветви логотипа он задаёт вычисленный цвет затухания для member canvas и вызывает `DrawImage2D` через `Globals::Canvas`, передавая логотип и флаги размещения `0x44`.
+
+Для пульсирующего текста оригинал читает системное время и дважды вызывает `Sinf`. Он сравнивает первый результат синуса с нулём, выбирает положительный или отрицательный знак второго результата, умножает его на `255` и использует как байт alpha в `SetColor(255, 255, 255, alpha)`. Затем дважды вызывается `GameText::getText(0xc7)`, ширина второго результата измеряется через `Globals::font`, а первая строка рисуется по координатам:
+
+```text
+x = (screenWidth / 2) - (textWidth / 2)
+y = (screenHeight / 2) + (logoHeight / 2) + 10
+```
+
+Последний boolean-аргумент `DrawString` равен false. Эти аргументы рисования и сходство инструкций не доказывают попиксельное совпадение или тайминг на устройстве.
+
+## Передача касаний и состояние жестов меню
+
+По адресу `0x175a98` метод `ModMainMenu::OnTouchMove(int, int, void*)` передаёт исходный указатель в `MenuTouchWindow::OnTouchMove`; в оригинале он остаётся в `r3`. `OnTouchBegin` уже передаёт его дальше. При отпускании касания ветвь закрытия логотипа по адресу `0x175ab4` записывает ноль в `Globals::logoIsShown`. В ветви без логотипа по `0x175ad0` исходный указатель передаётся в `MenuTouchWindow::OnTouchEnd` без замены. Обработчик сравнивает этот указатель с сохранёнными cinematic touch ID, поэтому передача null меняет маршрутизацию жеста.
+
+`MenuTouchWindow::OnTouchMove` по адресу `0x12a33c` проверяет сохранённые ID по смещениям `+0x08` и `+0x0c`. В изученной ветви состояния первое совпадение направляет событие в управление, второе — в стрельбу; несовпавшие ID не меняют ни одну координату. Выбранная ветвь использует прежний anchor `GameSettings` плюс разность текущей и предыдущей координаты касания, вызывает `Globals::setCoordsSteer` либо `Globals::setCoordsFire`, затем сохраняет обновлённый anchor по `+0x90` либо `+0x94`. Эта ветвь также меняет положение двух touch-кнопок согласно `Globals::iPad` и `Globals::iPadAssetsWithLowerRes`. Правила восстановлены по ARM-коду, а не по наблюдавшемуся игровому сеансу.
+
+## ABI и ограничения верификатора
+
+В отчётах о главном меню `Globals::Canvas`, `options`, `recordHandler`, `layout`, `sound`, `globals`, `imageFactory`, `logoIsShown`, `appManager`, `font`, `gameText`, `w` и `h` определены по ARM GOT-релокациям. Они заменяют незаписанные указатели-заглушки; это не доказывает, что все производители `Globals` выполняются в правильном порядке на устройстве.
+
+В одном из приложенных снимков верификатора 201 запись файла `missing.txt` классифицирована как символы зависимостей: 57 C++ ABI/runtime, 23 OpenSSL/ARM crypto, 47 zlib и 74 libzip. Этот список не равен числу неопределённых ссылок, появившихся в ARM32-объектах реконструкции, и его нельзя трактовать как 201 отсутствующий метод игры. В том же аудите касаний на тот момент был один неопределённый helper `_mtw_steerFromTouchId`; связанное восстановление `MenuTouchWindow` убрало этот символ из пересобранного объекта, но ещё семь ссылок `_mtw_` оставались. Эти отчёты не подтверждали полную ARM32 shared linking.
+
+Сфокусированные ARMv7-отчёты компилировали 209/209 translation units. `OnRelease`, `OnSuspend` и `OnTouchEnd` после исправления передачи указателя достигли linked-exact. `OnInitialize`, `OnUpdate`, `OnResume`, `OnRender2D`, `OnTouchMove` и путь движения `MenuTouchWindow` оставались non-exact, хотя их метрики source-shape улучшились. Прошли Windows-native и статические ARM64 сборки; несколько отчётов также зафиксировали strict ARM64 shared linking с нулём unresolved symbols и 53 JNI exports. Здесь не подтверждены живые отрисовка, касания, сохранение или аудио на устройстве.
+
+## Связанные статьи
+
+- [Запуск главного меню и глобальные службы](startup.md)
+- [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- [Аудиособытия и FMOD](audio.md)
+- [Каталог классов и функций](catalog.md)
+
+## Объединённые исследовательские заметки
+
+`MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` и `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.

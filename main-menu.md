@@ -1,0 +1,83 @@
+**English** · [Русский](ru/main-menu.md)
+
+# ModMainMenu: lifecycle, logo rendering and touch routing
+
+**Galaxy on Fire 2 HD · Android 2.0.16 · ARMv7**
+
+`ModMainMenu` reads shared `Globals` services for initialization, update, rendering, audio and persistence. Its touch paths either dismiss the logo or forward the original touch pointer to `MenuTouchWindow`. The related menu receiver uses stored touch IDs to route movement to steering or firing. This entry describes recovered native call paths; it does not establish a running-device UI result.
+
+```mermaid
+sequenceDiagram
+  participant A as ApplicationManager
+  participant M as ModMainMenu
+  participant G as Globals services
+  participant W as MenuTouchWindow
+  A->>M: OnInitialize
+  M->>G: options, recordHandler, Canvas, logo flag
+  loop frame
+    A->>M: OnUpdate / OnRender2D
+    M->>G: layout update, sound update, dimensions and text
+  end
+  A->>M: OnSuspend / OnRelease
+  M->>G: save options and release resources
+  A->>M: OnResume
+  M->>G: stop background music and restore volume bits
+  A->>M: touch events
+  M->>W: forward original touch pointer
+  W->>G: update steer or fire coordinates for matching touch ID
+```
+
+## Global service map
+
+| Method | Recovered shared state or call | Evidence boundary |
+| --- | --- | --- |
+| `OnInitialize` | `Globals::options`, `recordHandler`, `switch_to_target_setting`, `Canvas`, `logoIsShown` | ARM GOT relocations identify the global roots; wider options layout still needs review |
+| `OnUpdate` | `Globals::layout` → two `Layout::update` calls; `Globals::sound` → `FModSound::updateAll` | Call sequence recovered; live frame behavior not tested |
+| `OnRelease` | `Canvas`, `globals`, `layout`, `imageFactory`, `sound` | Resource and optional service cleanup order recovered |
+| `OnSuspend` | `recordHandler` saves options when present | Save lifecycle not tested in a device run |
+| `OnResume` | `sound`, `options` | Volume uses raw option bits under the original soft-float ABI |
+| `OnRender2D` | canvas, application manager, font, game text, screen width/height | Draw order and arguments recovered; visual output not observed |
+
+`OnInitialize` at `0x175844` reads the first-run preview flag from `Globals::options + 0x48`, reads preview/save options through `Globals::recordHandler`, conditionally changes music through the existing `Globals::globals` call based on `Globals::switch_to_target_setting`, then resets that value to `-1`, creates the logo image through `Globals::Canvas`, then sets `Globals::logoIsShown` to `1`. The reconstructed C++ `OptionsRecord::firstRunPreviewChecked` member lies at `0x4e` after alignment, so the recovered function explicitly addresses the original byte offset `0x48`. The broader `OptionsRecord` layout is not thereby proven correct.
+
+`OnUpdate` at `0x175b78` performs two observed layout updates and calls `FModSound::updateAll` through the global sound pointer. `OnSuspend` at `0x17582c` asks the global record handler to save options when it exists. `OnRelease` at `0x175aec` releases canvas resources and font, conditionally reloads layout and image-factory data and initializes tips, then performs optional sound-event cleanup. This order is source-level evidence, not proof that each external resource service succeeds at runtime.
+
+`OnResume` at `0x1757f8` checks the global sound object, calls `tryToStopMusicForBGMusic()`, then calls `FModSound::setVolume` for category `1`. It loads the first 32-bit word of `Globals::options` into the integer argument register used for the float parameter. The original soft-float ABI passes those bits as a float; it does not numerically convert the integer value. The reconstruction preserves the word with `memcpy` before the typed call.
+
+## Logo and text rendering
+
+`OnRender2D` at `0x175c00` sets the member canvas color to `0xffffffff`, renders the cutscene, then draws either the touch window or the logo. In the logo branch it sets the calculated fade color on the member canvas and invokes `DrawImage2D` through `Globals::Canvas` with the logo and placement flags `0x44`.
+
+For the pulsing text, the original reads system time and calls `Sinf` twice. It compares the first sine result with zero, chooses the positive or negative second result accordingly, multiplies by `255`, and uses the result as the alpha byte in `SetColor(255, 255, 255, alpha)`. It calls `GameText::getText(0xc7)` twice, measures the second result with `Globals::font`, and draws the first result at:
+
+```text
+x = (screenWidth / 2) - (textWidth / 2)
+y = (screenHeight / 2) + (logoHeight / 2) + 10
+```
+
+The final `DrawString` boolean is false. These recovered draw arguments and the verifier's instruction shape do not establish pixel-perfect output or timing on a device.
+
+## Touch forwarding and menu gesture state
+
+At `0x175a98`, `ModMainMenu::OnTouchMove(int, int, void*)` forwards the incoming touch pointer to `MenuTouchWindow::OnTouchMove`; the original leaves the pointer in `r3`. `OnTouchBegin` already forwards it. On touch end, the logo-dismissal branch at `0x175ab4` writes zero to `Globals::logoIsShown`. The non-logo branch at `0x175ad0` forwards the original pointer to `MenuTouchWindow::OnTouchEnd` without replacing it. The receiver compares this pointer against stored cinematic touch IDs, so substituting null can change gesture routing.
+
+`MenuTouchWindow::OnTouchMove` at `0x12a33c` checks the stored IDs at `+0x08` and `+0x0c`. In the cited state branch, the first match routes to steering and the second to firing; unmatched IDs do not update either control. The selected path uses the prior `GameSettings` anchor plus current-minus-previous touch coordinates, calls `Globals::setCoordsSteer` or `Globals::setCoordsFire`, and stores the updated anchor at `+0x90` or `+0x94`. The branch also adjusts two touch buttons according to `Globals::iPad` and `Globals::iPadAssetsWithLowerRes`. These rules are recovered from ARM control flow, not from an observed gameplay session.
+
+## ABI and verifier limits
+
+The main-menu reports identify `Globals::Canvas`, `options`, `recordHandler`, `layout`, `sound`, `globals`, `imageFactory`, `logoIsShown`, `appManager`, `font`, `gameText`, `w` and `h` from ARM GOT relocations. They replace unwritten placeholder pointer holders; this does not prove all `Globals` producers run in the correct order on a device.
+
+One accompanying verifier snapshot classified 201 entries in its `missing.txt` as dependency symbols: 57 C++ ABI/runtime, 23 OpenSSL/ARM crypto, 47 zlib and 74 libzip. That list is not a count of unresolved references introduced by the reconstructed ARM32 objects and should not be read as 201 missing game methods. The same touch audit found one unresolved `_mtw_steerFromTouchId` helper at that revision; the related `MenuTouchWindow` recovery removed that symbol from its rebuilt object, while seven other `_mtw_` helper references still remained. Complete ARM32 shared linking was not established by these reports.
+
+Focused ARMv7 reports compiled 209/209 translation units. `OnRelease` and `OnSuspend` reached linked-exact status; `OnTouchEnd` did as well after pointer forwarding. `OnInitialize`, `OnUpdate`, `OnResume`, `OnRender2D`, `OnTouchMove` and the `MenuTouchWindow` movement path remained nonexact, despite improved source-shape metrics. Windows-native and ARM64 static builds passed; several reports also recorded strict ARM64 shared linking with zero unresolved symbols and 53 JNI exports. No live device rendering, touch, persistence or audio run is established here.
+
+## Related entries
+
+- [Main-menu startup and global service calls](startup.md)
+- [Android startup and frame lifecycle](android-lifecycle.md)
+- [Audio events and FMOD integration](audio.md)
+- [Class and function catalog](catalog.md)
+
+## Merged research notes
+
+`MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` and `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.

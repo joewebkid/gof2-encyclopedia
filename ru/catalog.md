@@ -9,6 +9,7 @@
 | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) | Контракты загрузки сеток, изображений, шрифтов и текстур; без игровых payload |
 | [Материалы и комплектация](materials.md) | Создание материалов, ambient sentinel и привязка оборудования |
 | [Запуск главного меню](startup.md) | Глобальные службы, этапная загрузка и наблюдавшиеся сбои |
+| [Жизненный цикл главного меню и касания](main-menu.md) | Глобальные службы lifecycle, отрисовка логотипа/текста, передача касаний и маршрутизация жестов |
 | [Постэффекты](post-effects.md) | Буферы Bloom/Glow/Blur, режимы, проекция и матрица |
 | [Шейдерные программы](shaders.md) | Регистрация, выбор для сеток и изученные интерфейсы |
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
@@ -153,14 +154,24 @@
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `MenuTouchWindow::OnTouchMove` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MGame::OnUpdate` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `MineGun::MineGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `MineGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
-- `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
-- `ModMainMenu::OnRelease` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `ModMainMenu` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md), [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnRelease` — [Запуск главного меню и вызовы глобальных служб](startup.md), [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnRender2D` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnResume` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnSuspend` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnTouchBegin` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnTouchMove` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnUpdate` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
 - `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
 - `ModStation::checkPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
@@ -369,9 +380,20 @@
 - `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
-- `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md)
+- `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
 - `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `ModMainMenu` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnInitialize` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnRelease` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnRender2D` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnResume` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnSuspend` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnTouchBegin` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnTouchMove` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `ModMainMenu::OnUpdate` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
 - `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
 - `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
@@ -582,7 +604,8 @@
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MenuTouchWindow` | Класс | [Аудиособытия и FMOD](audio.md) |
-| `MenuTouchWindow::OnTouchMove` | Метод | [Аудиособытия и FMOD](audio.md) |
+| `MenuTouchWindow::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
@@ -591,8 +614,16 @@
 | `MineGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
-| `ModMainMenu::OnInitialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
-| `ModMainMenu::OnRelease` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `ModMainMenu` | Класс | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnInitialize` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnRelease` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnRender2D` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnResume` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnSuspend` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnTouchBegin` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `ModMainMenu::OnUpdate` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `ModStation` | Класс | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::addAchievement` | Метод | [Награды за медали и состояние достижений](medals.md) |
 | `ModStation::checkMedals` | Метод | [Награды за медали и состояние достижений](medals.md) |
