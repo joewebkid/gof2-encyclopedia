@@ -39,6 +39,7 @@
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 | [Bounding volumes and collision geometry](bounding-volumes.md) | ARM32 volume layout, collision/projection, Level shapes and culling gate |
 | [SpaceLounge encounters and offers](space-lounge.md) | Station scene, touch/keyboard actions, dialogue and agent offer transactions |
+| [CutScene cameras and processing](cutscene.md) | ARM32 time layout, camera modes, race-specific transforms, fog, turrets and ship replacement |
 | [EaseInOutMatrix interpolation](easing-matrix.md) | ARM32 range, quaternion/position interpolation, phase clamps and evidence limits |
 
 ## Alphabetical terms
@@ -268,6 +269,7 @@
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
 - `Ship::Ship` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `CutScene::initialize`, `process`, `render3D`, `resetCamera`, `checkForTurret`, `replacePlayerShip`, `update` — [CutScene cameras and processing](cutscene.md)
 - `SpaceLounge::OnTouchEnd` — [SpaceLounge encounters and offers](space-lounge.md)
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [SpaceLounge encounters and offers](space-lounge.md)
 - `StarSystem` — [Open-space world, camera and station data](open-space.md)
