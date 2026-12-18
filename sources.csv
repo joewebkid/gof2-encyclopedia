@@ -1,8 +1,8 @@
 ﻿source_id,relative_path,sha256,bytes,category,disposition,encyclopedia_page
 native_verify,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e23094fd646abcdf13bca7a86c9d8633,7898,Platforms and validation,inventory only; content review pending,
-native_verify,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,inventory only; content review pending,
-native_verify,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,inventory only; content review pending,
-native_verify,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,inventory only; content review pending,
+native_verify,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
+native_verify,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
+native_verify,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 native_verify,ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md,bdb0834aa950574bb06ece4959099ed498eb9eaebffc99f71f7823764144a93f,3472,Engine and other,inventory only; content review pending,
 native_verify,ACHIEVEMENTS_CHECK_ARM_2026-10-04.md,a402499d2917ce74507abd0c19944afc23024b71a8220d6a04d30ba6ec00260a,4421,Engine and other,inventory only; content review pending,
 native_verify,ACHIEVEMENTS_CTOR_FLAGS_ARM_2026-10-04.md,ed3020320fe40882ac0b54e6722b18493dd92aac50175fea7e90e3425cb52c63,1805,Engine and other,inventory only; content review pending,
@@ -23,7 +23,7 @@ native_verify,AEFILE_STRING_RW_ARM_2026-10-24.md,8bba51e04a65f851324b1e75c335a0e
 native_verify,AEGEOMETRY_CANVAS_CALLS_ARM_2026-10-16.md,1c50fca85712f0b3f5135b1054b013d2e340945f65ea384a6c7991d7c6f00b52,3578,Rendering,inventory only; content review pending,
 native_verify,AEGEOMETRY_CTOR_LOD_CALLS_ARM_2026-10-16.md,0a3835e73978d17453213e0b85d21e57020f73160bf6cdc555b5b2ab7ffb0c44,3915,Engine and other,inventory only; content review pending,
 native_verify,AEGEOMETRY_DIRECTION_ARM_2026-10-16.md,1a3815197c9f9156b184dcb1dec514ae06885245bc1036d0b4338c7459d69204,3833,Engine and other,inventory only; content review pending,
-native_verify,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,inventory only; content review pending,
+native_verify,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 native_verify,AEGEOMETRY_ROTATION_SCALING_ARM_2026-10-16.md,e752bcf009938ec13bec0d7f2c1e0a03b9ef9ead0c22319af362d53e56c26524,3360,Engine and other,inventory only; content review pending,
 native_verify,AEGEOMETRY_SET_POSITION_ARM_2026-10-16.md,69ff392cbba7f4e014bf636ef128ee361d4742f8aaf060a981925e447dff5a79,2522,Engine and other,inventory only; content review pending,
 native_verify,AEGEOMETRY_TRANSLATE_ARM_2026-10-16.md,f27085263ebf50a6a81d1d225a6e307fd4cd6519f671f76fd3645b9d165a213e,3327,Engine and other,inventory only; content review pending,
@@ -35,8 +35,8 @@ native_verify,AEI_TEXTURE_UPLOAD_ARM_2026-08-27.md,954156587db1d78098bf475cf1ba4
 native_verify,AEM_AEI_NATIVE_LOADER_SPEC.md,63abcbd56082e179c8181a43b0e58dd9498b26724e64f24e0eac7f835820e4a5,9788,Resources and persistence,inventory only; content review pending,
 native_verify,AENORMAL_RELEASE_ARM_2026-10-31.md,5b0d826fd07d9e9deba69d9f05f7cdb4100b6555769a84b830bb706dff49574e,2124,Engine and other,inventory only; content review pending,
 native_verify,AEPAK_RELEASE_ARM_2026-10-31.md,21023d365ce81ff1c63ac22e2785844457172519b2acb22ff75b617412b1358d,2171,Resources and persistence,inventory only; content review pending,
-native_verify,AERANDOM_ARM_ORACLE_2026-10-15.md,d763c1c54efb82c596e553810a779d8061e137c1e4054dd0d885d18f87b72882,3314,Engine and other,inventory only; content review pending,
-native_verify,AERANDOM_BOUND_ARM_2026-10-16.md,e1eb4f829e5c6c772a0b5131d2901040e7487b1e70caa369ef107de54d92e0c5,2765,Engine and other,inventory only; content review pending,
+native_verify,AERANDOM_ARM_ORACLE_2026-10-15.md,d763c1c54efb82c596e553810a779d8061e137c1e4054dd0d885d18f87b72882,3314,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
+native_verify,AERANDOM_BOUND_ARM_2026-10-16.md,e1eb4f829e5c6c772a0b5131d2901040e7487b1e70caa369ef107de54d92e0c5,2765,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
 native_verify,AGENT_MISSION_STRING_ARM_2026-10-20.md,54bf71a13832aa61cd9622f3eaf78ad080469fdc479e186b74b35c0aeb15bfe9,2811,World and campaign,inventory only; content review pending,
 native_verify,AGENT_MOD_PRICE_TABLE_ARM_2026-10-11.md,11b3e6b1a314414898a2d45594167ebff0a8965f9713b6ef9436a69ec292018e,1673,Engine and other,inventory only; content review pending,
 native_verify,AMESHMERGER_RENDER_ARM_2026-11-05.md,cef85ae706f615b859781c0046d5c15ff1038a378322f83d1aa1330c31750a4c,1763,Rendering,inventory only; content review pending,
@@ -1165,9 +1165,9 @@ native_verify,WEAPON_FILE_STACK_ASSET_MOUNT_2026-10-17.md,c3a1f46fffbda676feb184
 native_verify,WEAPON_POSITIONS_ASSET_SMOKE_2026-10-17.md,c1146fc531f0d3b6672ca867869d1739b57fbabbea3fc53b18cff14417337039,2283,Flight and combat,inventory only; content review pending,
 native_verify,WEAPON_POSITIONS_CONTRACT_ARM_2026-10-19.md,b38ddbf71668d4ddfcad82619a00cfbcd0d1862f32ee679aa874a206a240f481,10519,Flight and combat,inventory only; content review pending,
 decomp_checkout,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e23094fd646abcdf13bca7a86c9d8633,7898,Platforms and validation,inventory only; content review pending,
-decomp_checkout,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,inventory only; content review pending,
-decomp_checkout,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,inventory only; content review pending,
-decomp_checkout,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,inventory only; content review pending,
+decomp_checkout,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
+decomp_checkout,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
+decomp_checkout,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 decomp_checkout,ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md,bdb0834aa950574bb06ece4959099ed498eb9eaebffc99f71f7823764144a93f,3472,Engine and other,inventory only; content review pending,
 decomp_checkout,ACHIEVEMENTS_CHECK_ARM_2026-10-04.md,a402499d2917ce74507abd0c19944afc23024b71a8220d6a04d30ba6ec00260a,4421,Engine and other,inventory only; content review pending,
 decomp_checkout,ACHIEVEMENTS_CTOR_FLAGS_ARM_2026-10-04.md,ed3020320fe40882ac0b54e6722b18493dd92aac50175fea7e90e3425cb52c63,1805,Engine and other,inventory only; content review pending,
@@ -1188,7 +1188,7 @@ decomp_checkout,AEFILE_STRING_RW_ARM_2026-10-24.md,8bba51e04a65f851324b1e75c335a
 decomp_checkout,AEGEOMETRY_CANVAS_CALLS_ARM_2026-10-16.md,1c50fca85712f0b3f5135b1054b013d2e340945f65ea384a6c7991d7c6f00b52,3578,Rendering,inventory only; content review pending,
 decomp_checkout,AEGEOMETRY_CTOR_LOD_CALLS_ARM_2026-10-16.md,0a3835e73978d17453213e0b85d21e57020f73160bf6cdc555b5b2ab7ffb0c44,3915,Engine and other,inventory only; content review pending,
 decomp_checkout,AEGEOMETRY_DIRECTION_ARM_2026-10-16.md,1a3815197c9f9156b184dcb1dec514ae06885245bc1036d0b4338c7459d69204,3833,Engine and other,inventory only; content review pending,
-decomp_checkout,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,inventory only; content review pending,
+decomp_checkout,AEGEOMETRY_RENDER_ARM_2026-10-16.md,c47c845a0be1129a8a785917da18a35e0d0c91cbf4a4a90533e73136795b4f32,2081,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 decomp_checkout,AEGEOMETRY_ROTATION_SCALING_ARM_2026-10-16.md,e752bcf009938ec13bec0d7f2c1e0a03b9ef9ead0c22319af362d53e56c26524,3360,Engine and other,inventory only; content review pending,
 decomp_checkout,AEGEOMETRY_SET_POSITION_ARM_2026-10-16.md,69ff392cbba7f4e014bf636ef128ee361d4742f8aaf060a981925e447dff5a79,2522,Engine and other,inventory only; content review pending,
 decomp_checkout,AEGEOMETRY_TRANSLATE_ARM_2026-10-16.md,f27085263ebf50a6a81d1d225a6e307fd4cd6519f671f76fd3645b9d165a213e,3327,Engine and other,inventory only; content review pending,
@@ -1200,8 +1200,8 @@ decomp_checkout,AEI_TEXTURE_UPLOAD_ARM_2026-08-27.md,954156587db1d78098bf475cf1b
 decomp_checkout,AEM_AEI_NATIVE_LOADER_SPEC.md,63abcbd56082e179c8181a43b0e58dd9498b26724e64f24e0eac7f835820e4a5,9788,Resources and persistence,inventory only; content review pending,
 decomp_checkout,AENORMAL_RELEASE_ARM_2026-10-31.md,5b0d826fd07d9e9deba69d9f05f7cdb4100b6555769a84b830bb706dff49574e,2124,Engine and other,inventory only; content review pending,
 decomp_checkout,AEPAK_RELEASE_ARM_2026-10-31.md,21023d365ce81ff1c63ac22e2785844457172519b2acb22ff75b617412b1358d,2171,Resources and persistence,inventory only; content review pending,
-decomp_checkout,AERANDOM_ARM_ORACLE_2026-10-15.md,d763c1c54efb82c596e553810a779d8061e137c1e4054dd0d885d18f87b72882,3314,Engine and other,inventory only; content review pending,
-decomp_checkout,AERANDOM_BOUND_ARM_2026-10-16.md,e1eb4f829e5c6c772a0b5131d2901040e7487b1e70caa369ef107de54d92e0c5,2765,Engine and other,inventory only; content review pending,
+decomp_checkout,AERANDOM_ARM_ORACLE_2026-10-15.md,d763c1c54efb82c596e553810a779d8061e137c1e4054dd0d885d18f87b72882,3314,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
+decomp_checkout,AERANDOM_BOUND_ARM_2026-10-16.md,e1eb4f829e5c6c772a0b5131d2901040e7487b1e70caa369ef107de54d92e0c5,2765,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
 decomp_checkout,AGENT_MISSION_STRING_ARM_2026-10-20.md,54bf71a13832aa61cd9622f3eaf78ad080469fdc479e186b74b35c0aeb15bfe9,2811,World and campaign,inventory only; content review pending,
 decomp_checkout,AGENT_MOD_PRICE_TABLE_ARM_2026-10-11.md,11b3e6b1a314414898a2d45594167ebff0a8965f9713b6ef9436a69ec292018e,1673,Engine and other,inventory only; content review pending,
 decomp_checkout,AMESHMERGER_RENDER_ARM_2026-11-05.md,cef85ae706f615b859781c0046d5c15ff1038a378322f83d1aa1330c31750a4c,1763,Rendering,inventory only; content review pending,
