@@ -181,6 +181,14 @@
 - `AEFile::OpenWrite` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::Read/Write` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::SetSaveDirectory` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEGeometry::addChild` — [Преобразования, геометрия и анимация](transforms.md)
+- `AEGeometry::getParentPosition` — [Преобразования, геометрия и анимация](transforms.md)
+- `AEGeometry::getPosition` — [Преобразования, геометрия и анимация](transforms.md)
+- `AEGeometry::setLodChildMeshes` — [Преобразования, геометрия и анимация](transforms.md)
+- `AEGeometry::setLodChildTransform` — [Преобразования, геометрия и анимация](transforms.md)
+- `AEGeometry::setMatrix` — [Преобразования, геометрия и анимация](transforms.md)
+- `AEGeometry::setPosition` — [Преобразования, геометрия и анимация](transforms.md)
+- `AEGeometry::updateLod` — [Преобразования, геометрия и анимация](transforms.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `FileInterfaceAndroid::Read` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -216,15 +224,23 @@
 | `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenAppend` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
-| `AEFile::OpenRead` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `AEFile::OpenRead` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEFile::OpenRead` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `AEFile::OpenWrite` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Read/Write` | Методы | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::ReadSwitched` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::SetSaveDirectory` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEGeometry` | Класс | [Графический конвейер](rendering.md) |
+| `AEGeometry::addChild` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AEGeometry::getParentPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AEGeometry::getPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::render()` | Метод | [Графический конвейер](rendering.md) |
+| `AEGeometry::setLodChildMeshes` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AEGeometry::setLodChildTransform` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AEGeometry::setMatrix` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AEGeometry::setPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AEGeometry::updateLod` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `ArrayAdd<Material*>` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |

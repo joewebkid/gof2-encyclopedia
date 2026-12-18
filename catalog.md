@@ -181,6 +181,14 @@
 - `AEFile::OpenWrite` — [File access and archive lookup](file-access.md)
 - `AEFile::Read/Write` — [File access and archive lookup](file-access.md)
 - `AEFile::SetSaveDirectory` — [File access and archive lookup](file-access.md)
+- `AEGeometry::addChild` — [Transforms, geometry and animation](transforms.md)
+- `AEGeometry::getParentPosition` — [Transforms, geometry and animation](transforms.md)
+- `AEGeometry::getPosition` — [Transforms, geometry and animation](transforms.md)
+- `AEGeometry::setLodChildMeshes` — [Transforms, geometry and animation](transforms.md)
+- `AEGeometry::setLodChildTransform` — [Transforms, geometry and animation](transforms.md)
+- `AEGeometry::setMatrix` — [Transforms, geometry and animation](transforms.md)
+- `AEGeometry::setPosition` — [Transforms, geometry and animation](transforms.md)
+- `AEGeometry::updateLod` — [Transforms, geometry and animation](transforms.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `FileInterfaceAndroid::Read` — [File access and archive lookup](file-access.md)
@@ -216,15 +224,23 @@
 | `AEFile::findPakFile` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Open` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenAppend` | Method | [File access and archive lookup](file-access.md) |
-| `AEFile::OpenRead` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenRead` | Method | [Main-menu startup and global service calls](startup.md) |
+| `AEFile::OpenRead` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenWrite` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Read/Write` | Methods | [File access and archive lookup](file-access.md) |
 | `AEFile::ReadSwitched` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::SetSaveDirectory` | Method | [File access and archive lookup](file-access.md) |
 | `AEGeometry` | Class | [Rendering pipeline](rendering.md) |
+| `AEGeometry::addChild` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AEGeometry::getParentPosition` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AEGeometry::getPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::render()` | Method | [Rendering pipeline](rendering.md) |
+| `AEGeometry::setLodChildMeshes` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AEGeometry::setLodChildTransform` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AEGeometry::setMatrix` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AEGeometry::setPosition` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AEGeometry::updateLod` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Method | [Main-menu startup and global service calls](startup.md) |
 | `ArrayAdd<Material*>` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
@@ -236,8 +252,8 @@
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BombGun::BombGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Camera::Camera` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
-| `CameraSetPerspective` | Function | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `CameraSetPerspective` | Function | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
