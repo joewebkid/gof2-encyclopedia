@@ -6,6 +6,7 @@
 
 | Раздел | Содержание |
 | --- | --- |
+| [Загрузчики ресурсов AEM и AEI](asset-loaders.md) | Контракты загрузки сеток, изображений, шрифтов и текстур; без игровых payload |
 | [Материалы и комплектация](materials.md) | Создание материалов, ambient sentinel и привязка оборудования |
 | [Запуск главного меню](startup.md) | Глобальные службы, этапная загрузка и наблюдавшиеся сбои |
 | [Постэффекты](post-effects.md) | Буферы Bloom/Glow/Blur, режимы, проекция и матрица |
@@ -168,6 +169,12 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `AbyssEngine::ImageCreateFontFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `AbyssEngine::ImageCreateFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `AbyssEngine::ImageCreateRegionFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `AbyssEngine::ImageFontRelease` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `AbyssEngine::TextureCreateFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `AbyssEngine::TextureCreateFromFileIntern` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `Achievements` — [Развитие кампании и записи миссий](campaign.md)
 - `Achievements::Achievements` — [Развитие кампании и записи миссий](campaign.md)
 - `Achievements::checkForNewMedal` — [Развитие кампании и записи миссий](campaign.md)
@@ -189,6 +196,7 @@
 - `AEGeometry::setMatrix` — [Преобразования, геометрия и анимация](transforms.md)
 - `AEGeometry::setPosition` — [Преобразования, геометрия и анимация](transforms.md)
 - `AEGeometry::updateLod` — [Преобразования, геометрия и анимация](transforms.md)
+- `AELoadedTexture` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AENormalFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEPakFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
@@ -198,15 +206,22 @@
 - `GameSettings` — [Аудиособытия и FMOD](audio.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Image2D` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `ImageFont` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md)
 - `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `PaintCanvas::Image2DCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::MeshCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::TextureCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::TextureCreateGlobal` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PlayerEgo::hasAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerTurret::reset` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::revive` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::setScaling` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `ResourceTexture` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `TargetFollowCamera::getLocal` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::hit` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
@@ -214,7 +229,13 @@
 | Символ | Тип | Статья |
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `AbyssEngine::ImageCreateFontFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `AbyssEngine::ImageCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `AbyssEngine::ImageCreateRegionFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `AbyssEngine::ImageFontRelease` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `AbyssEngine::TextureCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `AbyssEngine::TextureCreateFromFileIntern` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `Achievements` | Класс | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::Achievements` | Конструктор | [Развитие кампании и записи миссий](campaign.md) |
 | `Achievements::checkForNewMedal` | Метод | [Развитие кампании и записи миссий](campaign.md) |
@@ -226,8 +247,8 @@
 | `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenAppend` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
-| `AEFile::OpenRead` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenRead` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `AEFile::OpenRead` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::OpenWrite` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Read/Write` | Методы | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::ReadSwitched` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
@@ -243,6 +264,7 @@
 | `AEGeometry::setMatrix` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::setPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::updateLod` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AELoadedTexture` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AENormalFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEPakFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
@@ -299,6 +321,8 @@
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchMove` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Image2D` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `ImageFont` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `KIPlayer::setActive` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `KIPlayer::setPosition` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -330,9 +354,13 @@
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::DrawTransform` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::gCanvas` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `PaintCanvas::Image2DCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshConvertToVBO` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `PaintCanvas::MeshCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `PaintCanvas::TextureCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `PaintCanvas::TextureCreateGlobal` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -357,6 +385,7 @@
 | `PlayerTurret::setScaling` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `ResourceTexture` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `RocketGun::RocketGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::seekEnemy` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |

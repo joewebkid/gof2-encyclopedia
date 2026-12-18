@@ -12,7 +12,7 @@
 
 [План публикации](roadmap.md)　·　[Как читать доказательства](evidence.md)　·　[Реестр источников](sources.md)
 
-[Графический конвейер](rendering.md)　·　[Преобразования](transforms.md)　·　[Сохранения](save-files.md)
+[Графический конвейер](rendering.md)　·　[Преобразования](transforms.md)　·　[Сохранения](save-files.md)　·　[Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 
 ### Будущие разделы
 

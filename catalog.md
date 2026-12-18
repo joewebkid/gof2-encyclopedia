@@ -6,6 +6,7 @@
 
 | Topic | Coverage |
 | --- | --- |
+| [AEM and AEI resource loaders](asset-loaders.md) | Native mesh, image, font and texture loader contracts; no game payloads |
 | [Materials and ship fitting](materials.md) | Material creation, ambient sentinel, equipment binding and lighting evidence |
 | [Main-menu startup](startup.md) | Global services, staged loading and observed initialization failures |
 | [Post-effects](post-effects.md) | Bloom, Glow and Blur buffers, modes, projection and matrix state |
@@ -168,6 +169,12 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `AbyssEngine::ImageCreateFontFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
+- `AbyssEngine::ImageCreateFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
+- `AbyssEngine::ImageCreateRegionFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
+- `AbyssEngine::ImageFontRelease` — [AEM and AEI resource loaders](asset-loaders.md)
+- `AbyssEngine::TextureCreateFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
+- `AbyssEngine::TextureCreateFromFileIntern` — [AEM and AEI resource loaders](asset-loaders.md)
 - `Achievements` — [Campaign progression and mission records](campaign.md)
 - `Achievements::Achievements` — [Campaign progression and mission records](campaign.md)
 - `Achievements::checkForNewMedal` — [Campaign progression and mission records](campaign.md)
@@ -189,6 +196,7 @@
 - `AEGeometry::setMatrix` — [Transforms, geometry and animation](transforms.md)
 - `AEGeometry::setPosition` — [Transforms, geometry and animation](transforms.md)
 - `AEGeometry::updateLod` — [Transforms, geometry and animation](transforms.md)
+- `AELoadedTexture` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AENormalFile::Release` — [File access and archive lookup](file-access.md)
 - `AEPakFile::Release` — [File access and archive lookup](file-access.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
@@ -198,15 +206,22 @@
 - `GameSettings` — [Audio events and FMOD integration](audio.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
+- `Image2D` — [AEM and AEI resource loaders](asset-loaders.md)
+- `ImageFont` — [AEM and AEI resource loaders](asset-loaders.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md)
 - `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
+- `PaintCanvas::Image2DCreate` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::MeshCreate` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::TextureCreate` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::TextureCreateGlobal` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PlayerEgo::hasAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerTurret::reset` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::revive` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::setScaling` — [Native ABI, ownership and call conventions](native-abi.md)
+- `ResourceTexture` — [AEM and AEI resource loaders](asset-loaders.md)
 - `TargetFollowCamera::getLocal` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::hit` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
@@ -214,7 +229,13 @@
 | Symbol | Kind | Entry |
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
+| `AbyssEngine::ImageCreateFontFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `AbyssEngine::ImageCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `AbyssEngine::ImageCreateRegionFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `AbyssEngine::ImageFontRelease` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
+| `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `Achievements` | Class | [Campaign progression and mission records](campaign.md) |
 | `Achievements::Achievements` | Constructor | [Campaign progression and mission records](campaign.md) |
 | `Achievements::checkForNewMedal` | Method | [Campaign progression and mission records](campaign.md) |
@@ -243,6 +264,7 @@
 | `AEGeometry::setMatrix` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::setPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::updateLod` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AELoadedTexture` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AENormalFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEPakFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
@@ -256,8 +278,8 @@
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BombGun::BombGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Camera::Camera` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
-| `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CameraSetPerspective` | Function | [Native ABI, ownership and call conventions](native-abi.md) |
+| `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
@@ -300,6 +322,8 @@
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchMove` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Image2D` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
+| `ImageFont` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `KIPlayer::setActive` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `KIPlayer::setPosition` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -331,9 +355,13 @@
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::DrawTransform` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::gCanvas` | Global | [Main-menu startup and global service calls](startup.md) |
+| `PaintCanvas::Image2DCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshConvertToVBO` | Method | [Mesh submission and material flow](mesh-render.md) |
+| `PaintCanvas::MeshCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `PaintCanvas::TextureCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `PaintCanvas::TextureCreateGlobal` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -358,6 +386,7 @@
 | `PlayerTurret::setScaling` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
+| `ResourceTexture` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `RocketGun::RocketGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::seekEnemy` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |

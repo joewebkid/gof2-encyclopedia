@@ -32,7 +32,8 @@ This index is a planning view generated from filename-based preliminary topics i
 - [Audio events](audio.md)
 - [StarSystem](starsystem.md)
 - [Save files](save-files.md)
+- [AEM and AEI resource loaders](asset-loaders.md) — mesh, image, font and texture parsing and ownership
 
 ## Review status snapshot
 
-At the latest register update, 294 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 2,242 rows still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 304 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 2,222 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
