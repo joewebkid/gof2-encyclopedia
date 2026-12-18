@@ -78,3 +78,7 @@ A host smoke covered guards, selected matrix cases, culling and draw argument or
 ## Merged research notes
 
 `ABYSSENGINE_TRANSFORM_SOURCE_SHAPE_2026-09-29.md`, the `AEGEOMETRY_*_ARM_2026-10-16.md` operation notes and the four AEGeometry canvas/LOD reports summarized above, and `PAINTCANVAS_DRAW_TRANSFORM_ARM_2026-10-13.md` in the native research corpus.
+
+## ARM32 vibration and frustum ABI
+
+`ApplicationManager::VibrateSupported` at `0x822bc` loads the engine at offset `+0xa8` and reaches `Engine::HasVibration` through the ARM/Thumb veneer. It returns that capability as a boolean; an earlier reconstruction used a void declaration and a nonexistent `Engine::VibrateSupported` target. `Transform::InCameraVF` at `0x77538–0x7758c` calls the four-argument `CameraIsSphereinViewFrustum(const Vector&, float, Matrix*, Camera*)`; the ARM32 call passes a null matrix pointer. The evidence corrects names and ABI arguments, but the focused methods are not exact and device behavior was not tested. The inventory of undefined object symbols is a candidate list, not a linker-failure count; external libraries and discarded code contribute.

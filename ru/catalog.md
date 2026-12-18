@@ -37,6 +37,12 @@
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
 ## Алфавитный указатель
+- `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
@@ -252,6 +258,12 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
@@ -376,6 +388,12 @@
 | `NFC::openTermsOfService` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NFC::rateGame` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NFC::showMoreGames` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsDialogVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsDialogNotVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsDialogNotVisible2` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsInGameSubMenuActive` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsInGameSubMenuNotActive` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `IsInPrimaryMenu` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `ndk_iapBoughtConsumable` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ndk_iapBoughtPremium` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ndk_resetNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |

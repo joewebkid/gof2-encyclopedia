@@ -37,6 +37,10 @@ Five credit-pack purchase wrappers at `0x697f8`, `0x69858`, `0x698b8`, `0x69918`
 
 The restore request at `0x697a4` and five free-credit wrappers at `0x699d8`, `0x69a2c`, `0x69a80`, `0x69ad4` and `0x69bd0` each check `g_pEnv`, resolve the configured class and call a matching static Java void method. These six methods do not write local purchase or reward flags. Their action names are omitted. A separate Android offerwall path handles playtime-based credit awards; the NFC wrappers themselves do not establish reward delivery. Java method availability, external billing/reward responses and live UI behavior remain unverified.
 
+## Menu predicates and virtual-input gates
+
+Seven predicates at `0x69e5c–0x6a01e` read shared `Globals` state used by `VirtualInput`. They gate dialog-visible/hidden input, star-map visibility, submenu state and primary-menu controls. The original ARM confirms `IsInGameSubMenuNotActive` combines `subMenuIndex == -1` with hidden menu and star-map flags; `IsInPrimaryMenu` additionally requires top-menu, touch-window, dialog and choice flags to be clear. A reconstruction that keeps private copies of these flags would miss live menu state. The original ARM return values are integer-shaped; this does not establish a source-level C++ return declaration. Native smoke covered injected predicate states, but does not prove every production path updates those globals.
+
 ## Evidence boundary
 
 Original Android ARM call targets, JNI signatures, selected exception paths and focused builds support these contracts. Host/ARM builds and instruction-shape scores do not prove that the configured Java class exists on a particular installation, that external actions complete, or that returned/purchased state reaches gameplay. The JNI environment is initialized through the Android bridge, but no complete recovered-app interaction was exercised.
@@ -50,4 +54,4 @@ Original Android ARM call targets, JNI signatures, selected exception paths and 
 
 ## Merged research notes
 
-`NFC_CREDIT_PURCHASE_ARM_2026-10-31.md`, `NFC_DEVICE_INFO_CALL_SHAPE_ARM_2026-11-03.md`, `NFC_MENU_PREDICATES_ARM_2026-11-03.md`, `NFC_DEVICE_INFO_JNI_ARM_2026-10-31.md`, `NFC_DLC_PURCHASE_JNI_ARM_2026-10-31.md`, `NFC_MENU_LINKS_JNI_ARM_2026-10-31.md` and `NFC_RESTORE_FREE_CREDIT_JNI_ARM_2026-10-31.md`.
+`ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md`, `ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md`, `ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md`, `NFC_CREDIT_PURCHASE_ARM_2026-10-31.md`, `NFC_DEVICE_INFO_CALL_SHAPE_ARM_2026-11-03.md`, `NFC_MENU_PREDICATES_ARM_2026-11-03.md`, `NFC_DEVICE_INFO_JNI_ARM_2026-10-31.md`, `NFC_DLC_PURCHASE_JNI_ARM_2026-10-31.md`, `NFC_MENU_LINKS_JNI_ARM_2026-10-31.md` and `NFC_RESTORE_FREE_CREDIT_JNI_ARM_2026-10-31.md`.

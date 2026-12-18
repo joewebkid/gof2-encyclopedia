@@ -36,6 +36,12 @@
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
+- `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 ## Alphabetical terms
 - `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
@@ -251,6 +257,12 @@
 - `TractorBeam::TractorBeam` — [Materials, ship fitting and ambient lighting](materials.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
+- `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 ## Class and function index
 - `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
@@ -376,6 +388,12 @@
 | `NFC::openTermsOfService` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NFC::rateGame` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NFC::showMoreGames` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsDialogVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsDialogNotVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsDialogNotVisible2` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsInGameSubMenuActive` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsInGameSubMenuNotActive` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `IsInPrimaryMenu` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `ndk_iapBoughtConsumable` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
 | `ndk_iapBoughtPremium` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
 | `ndk_resetNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
