@@ -54,6 +54,7 @@
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::length` — [Campaign progression and mission records](campaign.md)
+- `DialogueWindow::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
 - `DrawFBOShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [StarSystem lighting and station surface response](station-lighting.md)
 - `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
@@ -164,6 +165,8 @@
 - `TextureLightShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TouchButton::OnTouchBegin` — [Audio events and FMOD integration](audio.md)
+- `TouchButton::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
 - `ToJNI::renderstep` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `TractorBeam::TractorBeam` — [Materials, ship fitting and ambient lighting](materials.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
@@ -284,6 +287,7 @@
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::length` | Method | [Campaign progression and mission records](campaign.md) |
+| `DialogueWindow::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
 | `DrawFBOShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Method | [StarSystem lighting and station surface response](station-lighting.md) |
 | `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |
@@ -419,6 +423,8 @@
 | `TextureLightShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TouchButton::OnTouchBegin` | Method | [Audio events and FMOD integration](audio.md) |
+| `TouchButton::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
 | `ToJNI::renderstep` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `TractorBeam::TractorBeam` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |

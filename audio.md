@@ -89,6 +89,14 @@ Android ARM `PlayerEgo::PlayEngineSound` (`0x9a550`) and `StopEngineSound` (`0x9
 
 `PlayerEgo::dockToDockingPoint` calls `PlayEngineSound` at `0x9fa7e` and `0x9fc0a` on its docking/undocking path. The exact sound content is intentionally not enumerated. `PlayerFighter::update(int)` at `0xdcfd8` stops the associated player's engine sound in states 3 and 4; otherwise it updates the Player with sound enabled only when state is not 5 and FOV is not `-1`. This is a bounded prelude finding, not a reconstruction of the entire Fighter update or its later combat logic.
 
+## Interface and dialogue feedback
+
+`TouchButton::OnTouchBegin` and `OnTouchEnd` request interface sounds only after their respective hit/release conditions pass. `DialogueWindow::OnTouchEnd` routes voice stops, page-change stops and a dialogue music change through `Globals::sound`; the choice-result order and retained choice window follow the original Android call flow. The individual UI sound IDs and dialogue text/resource IDs are omitted.
+
+In Android `MenuTouchWindow::OnTouchMove` at `0x12a33c`, the options route checks `tryToStopMusicForBGMusic`; when it returns zero, slider 1 updates category 1 volume. Sliders 2 and 3 update their corresponding categories regardless of that result. `OnTouchBegin` uses the ordinary non-positional `FModSound::play` overload for button feedback. Slider values are passed through as floats; live UI/audio behavior remains unverified.
+
+Closing station windows also resets the current music event parameter to zero, with the `resetLight` call order depending on whether the closed window is the star map or mission window; the status window path has no light reset. See [cargo, trade and station offers](trade-cargo.md) for the station interaction context.
+
 ## Related entries
 
 - [Flight HUD and ship control](flight-hud.md)
@@ -98,4 +106,4 @@ Android ARM `PlayerEgo::PlayEngineSound` (`0x9a550`) and `StopEngineSound` (`0x9
 
 ## Merged research notes
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md` was reviewed; exact game sound/image resource IDs and asset-validation details are omitted.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md`, `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md`, `DIALOGUEWINDOW_TOUCH_SOUND_ARM_2026-10-31.md`, `TOUCHBUTTON_TOUCH_SOUND_ARM_2026-10-12.md`, `MENUTOUCH_AUDIO_SLIDER_ARM_2026-11-05.md`, `MODSTATION_TOUCH_END_AUDIO_ARM_2026-11-03.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. Exact game sound/image resource IDs and asset-validation details remain omitted.

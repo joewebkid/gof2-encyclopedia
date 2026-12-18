@@ -54,6 +54,7 @@
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
+- `DialogueWindow::OnTouchEnd` — [Аудиособытия и интеграция FMOD](audio.md)
 - `DrawFBOShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [Освещение StarSystem и реакция поверхности станции](station-lighting.md)
 - `Engine::RenderMesh` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -164,6 +165,8 @@
 - `TextureLightShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TouchButton::OnTouchBegin` — [Аудиособытия и интеграция FMOD](audio.md)
+- `TouchButton::OnTouchEnd` — [Аудиособытия и интеграция FMOD](audio.md)
 - `ToJNI::renderstep` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `TractorBeam::TractorBeam` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -283,6 +286,7 @@
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::length` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DialogueWindow::OnTouchEnd` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `DrawFBOShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Метод | [Освещение StarSystem и реакция поверхности станции](station-lighting.md) |
 | `Engine::RenderMesh` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
@@ -418,6 +422,8 @@
 | `TextureLightShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TouchButton::OnTouchBegin` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `TouchButton::OnTouchEnd` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `ToJNI::renderstep` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `TractorBeam::TractorBeam` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |

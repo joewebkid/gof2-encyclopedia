@@ -89,6 +89,14 @@ flowchart TD
 
 `PlayerEgo::dockToDockingPoint` вызывает `PlayEngineSound` по адресам `0x9fa7e` и `0x9fc0a` в пути стыковки/отстыковки. Конкретное содержимое звуков намеренно не перечисляется. `PlayerFighter::update(int)` по адресу `0xdcfd8` останавливает звук двигателя связанного `Player` в состояниях 3 и 4; в остальных случаях обновляет `Player`, включая звук только если состояние не 5 и FOV не равен `-1`. Это результат для ограниченного пролога метода, а не восстановление всего `Fighter::update` или последующей боевой логики.
 
+## Звуки интерфейса и диалога
+
+`TouchButton::OnTouchBegin` и `OnTouchEnd` запрашивают интерфейсный звук только после успешной проверки нажатия/отпускания. `DialogueWindow::OnTouchEnd` вызывает остановку voice, остановку звука при смене страницы и смену музыки диалога через `Globals::sound`; порядок результатов выбора и сохранение choice window следуют исходному потоку вызовов Android. Отдельные ID звуков интерфейса, текста и ресурсов диалога опущены.
+
+В `MenuTouchWindow::OnTouchMove` Android по адресу `0x12a33c` ветвь параметров проверяет `tryToStopMusicForBGMusic`; если метод возвращает ноль, ползунок 1 обновляет громкость категории 1. Ползунки 2 и 3 обновляют свои категории независимо от результата. `OnTouchBegin` использует обычный вариант `FModSound::play` без позиционных векторов для звука кнопки. Значения ползунков передаются как float; работа UI и аудио вживую не проверялась.
+
+Закрытие окон станции также сбрасывает параметр текущего музыкального события в ноль; порядок вызова `resetLight` зависит от закрываемого окна карты звёзд или миссий, а путь окна статуса не сбрасывает свет. Контекст взаимодействия со станцией см. в статье [Груз, торговля и предложения станции](trade-cargo.md).
+
 ## Связанные статьи
 
 - [Полётный HUD и управление кораблём](flight-hud.md)
@@ -98,4 +106,4 @@ flowchart TD
 
 ## Объединённые исследовательские заметки
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md` и `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md` изучен; точные игровые ID звуковых/графических ресурсов и детали проверки файлов ресурсов опущены.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md`, `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md`, `DIALOGUEWINDOW_TOUCH_SOUND_ARM_2026-10-31.md`, `TOUCHBUTTON_TOUCH_SOUND_ARM_2026-10-12.md`, `MENUTOUCH_AUDIO_SLIDER_ARM_2026-11-05.md`, `MODSTATION_TOUCH_END_AUDIO_ARM_2026-11-03.md` и `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. Точные игровые ID звуковых/графических ресурсов и детали проверки файлов ресурсов опущены.
