@@ -48,6 +48,7 @@
 - `BlurShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::SetInActive` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `BombGun::BombGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `CutScene::initialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
@@ -91,6 +92,8 @@
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `MineGun::MineGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `MineGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
 - `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -124,8 +127,12 @@
 - `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `ResourceMaterial::ResourceMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `RocketGun::RocketGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `RocketGun::seekEnemy` — [Столкновения, оружие и обработка урона](combat.md)
 - `RocketGun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `SentryGun::render` — [Столкновения, оружие и обработка урона](combat.md)
+- `SentryGun::SentryGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `SentryGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Ship::addCargo` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `SimpleShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -170,6 +177,7 @@
 | `BlurShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::SetInActive` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `BombGun::BombGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `CutScene::initialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
@@ -213,6 +221,8 @@
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `MineGun::MineGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `MineGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `ModMainMenu::OnInitialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -246,8 +256,12 @@
 | `PlayerFighter::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `RocketGun::RocketGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::seekEnemy` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `SentryGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `SentryGun::SentryGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `SentryGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Поле | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Ship::addCargo` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `SimpleShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |

@@ -36,7 +36,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 251 of 2,536 rows have an explicit review disposition or published-summary link; 2,285 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 257 of 2,536 rows have an explicit review disposition or published-summary link; 2,279 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

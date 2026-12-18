@@ -93,6 +93,21 @@ A separate Android-layout audit identifies the homing target index in `KIPlayer 
 
 `Level::createSentryGuns` at `0xbc1f4` creates nine sentry objects when equipment sort `0x27` is present, assigns radius/friendship/health state, sets their position to `(50000.0f, 50000.0f, 50000.0f)`, deactivates each one and then appends it to the enemy collection. The order and coordinate literal are established by Android ARM; no live sentry spawn or activation was tested.
 
+## BombGun, rocket companions, mines and sentry pool
+
+## BombGun, rocket companions, mines and sentry pool
+
+A separate workspace evidence pass describes native weapon construction and update behavior alongside later Godot adaptations. Only the original Android behavior below is included; mesh/resource maps, source asset names and Godot scales/material policies are omitted.
+
+| Family | Android-observed native behavior | Boundary |
+| --- | --- | --- |
+| `BombGun` | `Level::createGun` sets `simpleMesh` from item attribute 15. When false, `BombGun::BombGun` (`0x1475cc`) takes the composite path and attaches a secondary `AEGeometry`; the constructor bypasses that path for the `simpleMesh` case, item index 232, or native type 34. | The workspace report audits a bounded set of bomb items; it does not recover their explosion/damage/timing behavior. |
+| `RocketGun` | `RocketGun::RocketGun` at `0x15e8f8` has explosive/EMP branches that create a companion `AEGeometry` and attach its transform under the primary rocket transform. | Establishes construction topology only; final companion material, animation, GPU state and appearance remain unverified. |
+| `MineGun` | Constructor `0x156478` creates one `Explosion` slot and ready flag per `Gun::count`; explosion type is `7` when `gun->damage == 0`, otherwise `0`. `update` at `0x1566ec` starts an explosion for a hit flag and computes rumble percentage as `1 − min(distance, 30000) / 30000`. Rumble frequency is `50`, the timer caps at 2,000 ms and fades linearly. When an explosion ends, ignition is cleared and the pool slot is reset. | Method behavior is recovered from Android code and bounded test reports; live gameplay/render timing is not claimed. |
+| `SentryGun` | Constructor `0x15c380`; update `0x15c3d2`. Its pool start is `gun->itemIndex * 3 − 633`. After `gun->hitSmall`, it scans its three-entry window, revives the first non-dying inactive/dead actor, moves it to the firing position, activates it and increments the level counter. `SentryGun::render` is empty. | This is native pool/update behavior; a Godot deployable-sentry implementation is outside this reference. |
+
+The `MineGun` rumble formula is distinct from later Godot distance/radius conversions. No Godot scale, screen-displacement or imported-animation policy is presented as an Abyss Engine formula. Resource-table identifiers for all four families were deliberately left out.
+
 ## Verification boundary
 
 | Evidence | What it establishes | What remains open |
@@ -111,4 +126,4 @@ A separate Android-layout audit identifies the homing target index in `KIPlayer 
 
 ## Merged research notes
 
-`GUN_ARM_RECOVERY_2026-10-02.md`, the three `PLAYER_EGO`/collision dispatch reports from 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md`, and `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`, `PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md`, `PLAYER_FIGHTER_SHOOTING_ARM_2026-10-23.md`, `PLAYER_EGO_AUTO_TURRET_AIM_ARM_2026-10-14.md`, and `PLAYER_EGO_AUTO_TURRET_SELECTION_ARM_2026-10-14.md`, `LEVEL_FIGHTER_TURRETS_ARM_2026-10-24.md`, `PLAYER_EGO_TURRET_CONSTRUCTION_ARM_2026-10-14.md`, `PLAYER_EGO_TURRET_VIEW_ARM_2026-10-14.md`, and `PLAYER_AUTOTURRET_SCRIPT_TIME_ARM_2026-11-06.md`, `ROCKET_GUN_MATH_CALL_ABI_ARM64_2026-10-26.md`, `NATIVE_ROCKET_TARGET_FIELD_2026-12-01.md`, and `LEVEL_SENTRY_GUNS_ARM_2026-10-24.md`.
+`GUN_ARM_RECOVERY_2026-10-02.md`, the three `PLAYER_EGO`/collision dispatch reports from 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md`, and `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`, `PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md`, `PLAYER_FIGHTER_SHOOTING_ARM_2026-10-23.md`, `PLAYER_EGO_AUTO_TURRET_AIM_ARM_2026-10-14.md`, and `PLAYER_EGO_AUTO_TURRET_SELECTION_ARM_2026-10-14.md`, `LEVEL_FIGHTER_TURRETS_ARM_2026-10-24.md`, `PLAYER_EGO_TURRET_CONSTRUCTION_ARM_2026-10-14.md`, `PLAYER_EGO_TURRET_VIEW_ARM_2026-10-14.md`, and `PLAYER_AUTOTURRET_SCRIPT_TIME_ARM_2026-11-06.md`, `ROCKET_GUN_MATH_CALL_ABI_ARM64_2026-10-26.md`, `NATIVE_ROCKET_TARGET_FIELD_2026-12-01.md`, and `LEVEL_SENTRY_GUNS_ARM_2026-10-24.md`, `gof2_bombgun_fx_recovery_20260720.md`, `gof2_diol_rocket_fx_recovery_20260720.md`, `gof2_secondary_rocket_fx_recovery_20260720.md`, `gof2_minegun_fx_recovery_20260720.md`, and `gof2_minegun_sentrygun_runtime_recovery_20260721.md`.

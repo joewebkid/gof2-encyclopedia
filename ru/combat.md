@@ -93,6 +93,21 @@ flowchart TD
 
 `Level::createSentryGuns` по адресу `0xbc1f4` создаёт девять объектов турелей, если установлено оборудование типа `0x27`, задаёт состояние радиуса/отношения/прочности, устанавливает позицию `(50000.0f, 50000.0f, 50000.0f)`, деактивирует каждый объект и затем добавляет его в коллекцию противников. Порядок и числовая координата подтверждены Android ARM; появление и активация турелей в живой игре не проверялись.
 
+## BombGun, ракетные компаньоны, мины и пул турелей
+
+## BombGun, ракетные компаньоны, мины и пул турелей
+
+Отдельная группа рабочих заметок описывает создание и обновление нативного оружия вместе с более поздними адаптациями Godot. Ниже приведено только исходное поведение Android; карты mesh/resource, имена оригинальных ресурсов и масштабы Godot-адаптации исключены.
+
+| Семейство | Наблюдаемое поведение Android | Граница |
+| --- | --- | --- |
+| `BombGun` | `Level::createGun` задаёт `simpleMesh` по атрибуту предмета 15. Если значение ложно, `BombGun::BombGun` (`0x1475cc`) выбирает составную ветвь и подключает дополнительную `AEGeometry`; исключения — случай `simpleMesh`, индекс предмета 232 или нативный тип 34. | Рабочий отчёт проверяет ограниченную группу бомб, но не восстанавливает их взрыв, урон и тайминг. |
+| `RocketGun` | В `RocketGun::RocketGun` по адресу `0x15e8f8` ветви взрывной/EMP-ракеты создают дополнительную `AEGeometry` и подключают её transform к основному transform ракеты. | Подтверждена только структура создания; материал/анимация компаньона, GPU-состояние и внешний вид не установлены. |
+| `MineGun` | Конструктор `0x156478` создаёт по одному слоту `Explosion` и флагу готовности на каждый `Gun::count`; тип взрыва — `7`, когда `gun->damage == 0`, иначе `0`. `update` по `0x1566ec` запускает взрыв по флагу попадания и вычисляет процент тряски как `1 − min(distance, 30000) / 30000`. Частота тряски — `50`, таймер ограничен 2 000 мс, затем эффект линейно затухает. После завершения взрыва очищается ignition и сбрасывается слот пула. | Поведение метода восстановлено по Android-коду и ограниченным отчётам проверок; игровой тайминг отрисовки не утверждается. |
+| `SentryGun` | Конструктор `0x15c380`; обновление `0x15c3d2`. Начало пула равно `gun->itemIndex * 3 − 633`. После `gun->hitSmall` сканируется окно из трёх записей; оживляется первый неумирающий неактивный/мёртвый актор, перемещается в точку выстрела, активируется и увеличивает счётчик уровня. `SentryGun::render` пустой. | Это поведение нативного пула/обновления; реализация deployable-сентри в Godot вне охвата справочника. |
+
+Формула тряски `MineGun` отличается от последующих конвертаций расстояния/радиуса в Godot. Масштаб Godot, экранное смещение камеры и политика проигрывания импортированной анимации здесь не выдаются за формулы Abyss Engine. Идентификаторы таблиц ресурсов этих четырёх семейств намеренно не приводятся.
+
 ## Границы проверок
 
 | Свидетельство | Что подтверждает | Что остаётся открытым |
@@ -111,4 +126,4 @@ flowchart TD
 
 ## Объединённые исследовательские заметки
 
-`GUN_ARM_RECOVERY_2026-10-02.md`, три отчёта `PLAYER_EGO`/столкновений от 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md` и `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`, `PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md`, `PLAYER_FIGHTER_SHOOTING_ARM_2026-10-23.md`, `PLAYER_EGO_AUTO_TURRET_AIM_ARM_2026-10-14.md` и `PLAYER_EGO_AUTO_TURRET_SELECTION_ARM_2026-10-14.md`, `LEVEL_FIGHTER_TURRETS_ARM_2026-10-24.md`, `PLAYER_EGO_TURRET_CONSTRUCTION_ARM_2026-10-14.md`, `PLAYER_EGO_TURRET_VIEW_ARM_2026-10-14.md` и `PLAYER_AUTOTURRET_SCRIPT_TIME_ARM_2026-11-06.md`, `ROCKET_GUN_MATH_CALL_ABI_ARM64_2026-10-26.md`, `NATIVE_ROCKET_TARGET_FIELD_2026-12-01.md` и `LEVEL_SENTRY_GUNS_ARM_2026-10-24.md`.
+`GUN_ARM_RECOVERY_2026-10-02.md`, три отчёта `PLAYER_EGO`/столкновений от 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md` и `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`, `PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md`, `PLAYER_FIGHTER_SHOOTING_ARM_2026-10-23.md`, `PLAYER_EGO_AUTO_TURRET_AIM_ARM_2026-10-14.md` и `PLAYER_EGO_AUTO_TURRET_SELECTION_ARM_2026-10-14.md`, `LEVEL_FIGHTER_TURRETS_ARM_2026-10-24.md`, `PLAYER_EGO_TURRET_CONSTRUCTION_ARM_2026-10-14.md`, `PLAYER_EGO_TURRET_VIEW_ARM_2026-10-14.md` и `PLAYER_AUTOTURRET_SCRIPT_TIME_ARM_2026-11-06.md`, `ROCKET_GUN_MATH_CALL_ABI_ARM64_2026-10-26.md`, `NATIVE_ROCKET_TARGET_FIELD_2026-12-01.md` и `LEVEL_SENTRY_GUNS_ARM_2026-10-24.md`, `gof2_bombgun_fx_recovery_20260720.md`, `gof2_diol_rocket_fx_recovery_20260720.md`, `gof2_secondary_rocket_fx_recovery_20260720.md`, `gof2_minegun_fx_recovery_20260720.md` и `gof2_minegun_sentrygun_runtime_recovery_20260721.md`.

@@ -48,6 +48,7 @@
 - `BlurShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::SetInActive` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Bloom, glow and blur post-effects](post-effects.md)
+- `BombGun::BombGun` — [Collision, weapons and damage dispatch](combat.md)
 - `CutScene::initialize` — [Main-menu startup and global service calls](startup.md)
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
@@ -91,6 +92,8 @@
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
+- `MineGun::MineGun` — [Collision, weapons and damage dispatch](combat.md)
+- `MineGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
 - `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md)
@@ -124,8 +127,12 @@
 - `PlayerFighter::update` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerTurret::update` — [Collision, weapons and damage dispatch](combat.md)
 - `ResourceMaterial::ResourceMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
+- `RocketGun::RocketGun` — [Collision, weapons and damage dispatch](combat.md)
 - `RocketGun::seekEnemy` — [Collision, weapons and damage dispatch](combat.md)
 - `RocketGun::update` — [Collision, weapons and damage dispatch](combat.md)
+- `SentryGun::render` — [Collision, weapons and damage dispatch](combat.md)
+- `SentryGun::SentryGun` — [Collision, weapons and damage dispatch](combat.md)
+- `SentryGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Shader programs and mesh dispatch](shaders.md)
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
 - `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
@@ -170,6 +177,7 @@
 | `BlurShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::SetInActive` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `BombGun::BombGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
@@ -213,6 +221,8 @@
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
+| `MineGun::MineGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `MineGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
 | `ModMainMenu::OnInitialize` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -246,8 +256,12 @@
 | `PlayerFighter::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
+| `RocketGun::RocketGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::seekEnemy` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `SentryGun::render` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `SentryGun::SentryGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `SentryGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Field | [Shader programs and mesh dispatch](shaders.md) |
 | `Ship::addCargo` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `SimpleShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
