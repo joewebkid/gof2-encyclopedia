@@ -78,6 +78,23 @@ A source self-check reports all 162 briefing and all 162 success values matched 
 
 This encyclopedia describes table structure and verification counts. It does not reproduce the full dialogue text, portrait assets or extracted game resources.
 
+## Dialogue rendering and page advance
+
+The Android ARM `DialogueWindow::loadContent()` entry is `0x1671f4`. In a non-campaign mission-type-12 failure branch, the body substitutes `Level::killCountB` at `Level +0x24` into `#Q1`, then `Level::killCountA` at `+0x20` into `#Q2`; it bypasses ordinary random text selection. The underlying text/resource ID is omitted.
+
+For campaign dialogue kinds other than 0 and 1, the native path uses a dedicated narration portrait, composes the body from shared text fragments, conditionally inserts an extra fragment for campaign missions 38, 40 and 41, and sets the dialogue sound-selection text ID to `-1`. The indices and text payloads are not reproduced. On a selected subset of briefing entries, `loadContent()` calls `Globals::replaceKeyBindingTokens`; the inspected helper returns a copy of the input, while `Globals::getKeyActionName()` returns an empty string. Therefore these call sites do not establish visible key-name substitution.
+
+`DialogueWindow::update(int)` at `0x167f94` reads the saved auto-advance option byte `Globals::options[0x0e]`. The enabled path checks `Globals::sound` through `FModSound::getPlayingProgress` and `isPlaying` before advancing a page. The native method body confirms the option and audio gates; live voice playback and timing remain unverified.
+
+| Behavior | Source-backed detail | Limit |
+| --- | --- | --- |
+| Failure quantities | `#Q1 ← killCountB`, then `#Q2 ← killCountA` | Live UI rendering and actual mission values not exercised. |
+| Campaign narration | Shared-fragment composition; optional branch for missions 38, 40 and 41; sound lookup disabled with `-1` | Text and portrait payloads are omitted; rendering and voice are unverified. |
+| Automatic page advance | Option byte `+0x0e` and sound-progress/is-playing checks | No live audio/touch timing test. |
+| Key-binding token helper | Current helper returns a string copy; key-action-name helper is empty | No visible substitution is established by these calls. |
+
+Merged sources: `DIALOGUEWINDOW_AUTO_ADVANCE_ARM_2026-10-31.md`, `DIALOGUEWINDOW_CAMPAIGN_BINDING_CALL_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_NARRATION_ARM_2026-11-01.md` and `DIALOGUEWINDOW_FAILURE_QUANTITY_ARM_2026-11-01.md`.
+
 ## What remains to reconcile
 
 The public source register tracks individual transition and dialogue notes, but the campaign still needs a complete source-by-source reconciliation of all 162 dispatch entries, achievement loop behavior, mission ownership, side effects and dialogue availability. The large dispatcher remains substantially incomplete according to the cited opening-step report, and an actual campaign playthrough was not verified there.
