@@ -12,6 +12,8 @@
 
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
+| [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)

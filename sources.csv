@@ -1,5 +1,5 @@
 ﻿source_id,relative_path,sha256,bytes,category,disposition,encyclopedia_page
-native_verify,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e23094fd646abcdf13bca7a86c9d8633,7898,Platforms and validation,inventory only; content review pending,
+native_verify,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e23094fd646abcdf13bca7a86c9d8633,7898,Platforms and validation,reviewed and summarized,native-abi.md / ru/native-abi.md
 native_verify,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
 native_verify,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 native_verify,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
@@ -1164,7 +1164,7 @@ native_verify,WANTED_TOUCH_INPUT_ARM_2026-10-25.md,22d4f9a468978001dc61cdc68f0f1
 native_verify,WEAPON_FILE_STACK_ASSET_MOUNT_2026-10-17.md,c3a1f46fffbda676feb18463c7e4133ed08b64bce968b9d02d7159d8e422685a,2325,Flight and combat,inventory only; content review pending,
 native_verify,WEAPON_POSITIONS_ASSET_SMOKE_2026-10-17.md,c1146fc531f0d3b6672ca867869d1739b57fbabbea3fc53b18cff14417337039,2283,Flight and combat,inventory only; content review pending,
 native_verify,WEAPON_POSITIONS_CONTRACT_ARM_2026-10-19.md,b38ddbf71668d4ddfcad82619a00cfbcd0d1862f32ee679aa874a206a240f481,10519,Flight and combat,inventory only; content review pending,
-decomp_checkout,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e23094fd646abcdf13bca7a86c9d8633,7898,Platforms and validation,inventory only; content review pending,
+decomp_checkout,ABI_RUNTIME_GATE_2026-09-27.md,f45009a724dd91d2899f9a340bcbfce2e23094fd646abcdf13bca7a86c9d8633,7898,Platforms and validation,reviewed and summarized,native-abi.md / ru/native-abi.md
 decomp_checkout,ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md,110b8fae32497cbbe0b8d631a25b7188307e57fef3530daa5f32e6862c05d6a1,7283,Engine and other,reviewed and merged,aerandom.md / ru/aerandom.md
 decomp_checkout,ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md,bafb90e7c01c1c0dfed0aa033b31d296c468b31f982631e74d296f303dcd5d23,4230,Rendering,reviewed and summarized,rendering.md / ru/rendering.md
 decomp_checkout,ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md,3acb15a841e580accf50713e4ee11968298ac5b0c163094d5d782b142e67fc51,3679,Rendering,reviewed and summarized,rendering.md / ru/rendering.md

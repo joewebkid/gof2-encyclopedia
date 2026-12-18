@@ -12,6 +12,8 @@
 
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
 
+| [Native ABI](native-abi.md) | ARM32 vtables, hidden returns and isolated runtime probe |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)

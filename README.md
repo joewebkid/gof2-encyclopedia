@@ -26,3 +26,6 @@ How does the engine choose a random number? What can a match between two sets of
 | Resources and platforms | How are resources loaded? Which findings depend on a particular build or ABI? |
 
 Unofficial documentation. No game downloads, proprietary assets or binary distributions.
+
+
+[Native ABI](native-abi.md)
