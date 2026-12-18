@@ -26,6 +26,8 @@
 
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 
+| [Audio events](audio.md) | FMOD setup, language, categories, playback and fade/stop |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -79,3 +81,13 @@
 - `Hud::getAnalogX/Y` — [Flight HUD](flight-hud.md)
 
 - `PlayerEgo::handleShip` — [Flight HUD](flight-hud.md)
+
+- `FModSound::init` — [Audio events](audio.md)
+
+- `FModSound::play` — [Audio events](audio.md)
+
+- `FModSound::updateEvent3DAttributes` — [Audio events](audio.md)
+
+- `FModSound::fadeOutNow` — [Audio events](audio.md)
+
+- `FModSound::stop` — [Audio events](audio.md)

@@ -47,3 +47,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [Flight HUD](flight-hud.md)
+
+
+[Audio events](audio.md)

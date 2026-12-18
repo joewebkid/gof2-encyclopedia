@@ -26,6 +26,8 @@
 
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 
+| [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -79,3 +81,13 @@
 - `Hud::getAnalogX/Y` — [Полётный HUD](flight-hud.md)
 
 - `PlayerEgo::handleShip` — [Полётный HUD](flight-hud.md)
+
+- `FModSound::init` — [Аудиособытия](audio.md)
+
+- `FModSound::play` — [Аудиособытия](audio.md)
+
+- `FModSound::updateEvent3DAttributes` — [Аудиособытия](audio.md)
+
+- `FModSound::fadeOutNow` — [Аудиособытия](audio.md)
+
+- `FModSound::stop` — [Аудиособытия](audio.md)
