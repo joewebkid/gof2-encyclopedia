@@ -23,6 +23,7 @@
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
 | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/вылет, владение модулем, состояние окон, pause/resume и освобождение |
+| [Радиосцена станции и тайминги](station-radio.md) | Запуск кампанийного радио, направление и таймеры прокрутки, формула затухания |
 | [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
@@ -121,11 +122,11 @@
 - `ModStation::OnResume` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnSuspend` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnTouchBegin` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
-- `ModStation::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Груз, торговля и предложения станции](trade-cargo.md)
+- `ModStation::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md), [Груз, торговля и предложения станции](trade-cargo.md)
 - `ModStation::OnTouchMove` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
-- `ModStation::OnUpdate` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnUpdate` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
 - `ModStation::checkPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
-- `ModStation::OnRender2D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnRender2D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
 - `ModStation::OnRender3D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::resetLight` — [Освещение станции](station-lighting.md)
 - `ndk23_newrender` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
@@ -248,6 +249,7 @@
 - `PaintCanvas::MeshCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TextureCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `Radio::Radio` — [Радиосцена станции и тайминги](station-radio.md)
 - `PlayerEgo::hasAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerTurret::reset` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
@@ -405,13 +407,15 @@
 | `ModStation::OnResume` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnSuspend` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnTouchBegin` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
-| `ModStation::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Груз, торговля и предложения станции](trade-cargo.md) |
+| `ModStation::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md); [Груз, торговля и предложения станции](trade-cargo.md) |
 | `ModStation::OnTouchMove` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
-| `ModStation::OnUpdate` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnUpdate` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
 | `ModStation::checkPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
-| `ModStation::OnRender2D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnRender2D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
 | `ModStation::OnRender3D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::resetLight` | Метод | [Освещение станции](station-lighting.md) |
+| `Radio` | Класс | [Радиосцена станции и тайминги](station-radio.md) |
+| `Radio::Radio` | Метод | [Радиосцена станции и тайминги](station-radio.md) |
 | `ndk23_newrender` | Конфигурация сборки | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |

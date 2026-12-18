@@ -26,6 +26,7 @@
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
 | [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
 | [Station module lifecycle and input routing](station-lifecycle.md) | Entry/exit gates, module ownership, state-byte routing, suspend/resume and cleanup |
+| [Station radio scene and timing](station-radio.md) | Campaign radio setup, scroll direction/timers and fade equation |
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
@@ -121,11 +122,11 @@
 - `ModStation::OnResume` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnSuspend` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnTouchBegin` — [Station module lifecycle and input routing](station-lifecycle.md)
-- `ModStation::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md), [Cargo, trade and station offers](trade-cargo.md)
+- `ModStation::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md), [Cargo, trade and station offers](trade-cargo.md)
 - `ModStation::OnTouchMove` — [Station module lifecycle and input routing](station-lifecycle.md)
-- `ModStation::OnUpdate` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnUpdate` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
 - `ModStation::checkPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
-- `ModStation::OnRender2D` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnRender2D` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
 - `ModStation::OnRender3D` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::resetLight` — [Station lighting](station-lighting.md)
 - `ndk23_newrender` — [Android startup and frame lifecycle](android-lifecycle.md)
@@ -248,6 +249,7 @@
 - `PaintCanvas::MeshCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TextureCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [AEM and AEI resource loaders](asset-loaders.md)
+- `Radio::Radio` — [Station radio scene and timing](station-radio.md)
 - `PlayerEgo::hasAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerTurret::reset` — [Native ABI, ownership and call conventions](native-abi.md)
@@ -406,13 +408,15 @@
 | `ModStation::OnResume` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnSuspend` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnTouchBegin` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
-| `ModStation::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Cargo, trade and station offers](trade-cargo.md) |
+| `ModStation::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md); [Cargo, trade and station offers](trade-cargo.md) |
 | `ModStation::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
-| `ModStation::OnUpdate` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnUpdate` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
 | `ModStation::checkPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
-| `ModStation::OnRender2D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnRender2D` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
 | `ModStation::OnRender3D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::resetLight` | Method | [Station lighting](station-lighting.md) |
+| `Radio` | Class | [Station radio scene and timing](station-radio.md) |
+| `Radio::Radio` | Method | [Station radio scene and timing](station-radio.md) |
 | `ndk23_newrender` | Build configuration | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |

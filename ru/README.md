@@ -49,6 +49,9 @@
 [Жизненный цикл модуля станции](station-lifecycle.md)
 
 
+[Радиосцена станции](station-radio.md)
+
+
 [Полётный HUD](flight-hud.md)
 
 
