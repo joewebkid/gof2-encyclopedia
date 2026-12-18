@@ -23,6 +23,7 @@
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
 | [Native ABI](native-abi.md) | ARM32 vtables, hidden returns and isolated runtime probe |
+| [Android NFC bridge](nfc-bridge.md) | Device queries, menu calls and purchase/restore JNI contracts |
 | [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
@@ -36,6 +37,14 @@
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
 ## Alphabetical terms
+- `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
@@ -243,6 +252,14 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::FileExist` — [File access and archive lookup](file-access.md)
@@ -351,6 +368,14 @@
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `NFC` | Class | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::getHeight` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::getWidth` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::isPad` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::openPrivacyPolicy` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::openTermsOfService` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::rateGame` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `NFC::showMoreGames` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `ndk_iapBoughtConsumable` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
 | `ndk_iapBoughtPremium` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
 | `ndk_resetNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |

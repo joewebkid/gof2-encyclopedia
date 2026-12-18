@@ -93,3 +93,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Medal awards and achievement state](medals.md)　·　[StatusWindow](status-window.md)
 
 [Android store integration](android-store.md)
+
+[Android NFC bridge](nfc-bridge.md)

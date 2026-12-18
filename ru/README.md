@@ -93,3 +93,5 @@
 [Награды за медали и состояние достижений](medals.md)　·　[StatusWindow](status-window.md)
 
 [Интеграция Android-магазина](android-store.md)
+
+[Android NFC-мост](nfc-bridge.md)

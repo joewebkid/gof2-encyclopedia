@@ -67,6 +67,14 @@ The source comparison found additional startup states. State 0 can decrement `Sw
 
 Android `OnCreateApplication` at `0xd0738` registers the no-op callback at `0xd0d14` with the just-created `MGame` object as its context. The recovered source previously declared the callback without a definition and registered a null context; the scoped correction supplies the observed no-op `OnCheatActivated` body and passes the game pointer. It preserves the original lack of effects for the registered cheat actions. Focused native/ARM builds and symbol-set comparisons are reported, but the callback was not exercised in a running game and the enclosing startup function remains nonexact.
 
+## Language handoff and integer-return JNI flags
+
+`ndk23_setCountryCode` at `0x943a8–0x943ba` clamps unsigned values 16 and above to zero, then writes `AbyssEngine::Engine::countryCode`. During `OnCreateApplication`, the same field is read as a signed halfword and passed to `GameText::setLanguage(short,int)` with a count of 3401. The Java language-selection bridge maps selected locales to compact codes: English/default 0, German 1, French 2, Italian 3, Spanish 4, Russian 5, Polish 6, Portuguese 7, Korean 14 and Japanese 15; unsupported language codes fall back to zero. The Java country argument is unused by the observed setter.
+
+An extracted host gate confirmed that code 5 selects the Russian text table, an unsupported code falls back to English, and out-of-range values clamp to zero. It used a host archive adapter, not Android's JNI/libzip runtime. The application calls `setContentView` before setting the locale, while renderer initialization may occur on the GL thread; the reports do not prove a happens-before ordering that rules out a first-frame language race.
+
+The DEX declares `getExitFlag`, `getScreenshotFlag`, `getLogoShown`, `isInMainMenu` and five DLC-state getters as `()I`. Their JNI wrappers therefore return `jint`, not normalized `jboolean`. The logo/menu helpers expose full 32-bit flags; the DLC getters return the raw unsigned option bytes at `Globals::options +0x35..+0x39`, or zero when `gEngine` is absent. The screenshot native helper always returns zero. This ABI evidence is static; non-boolean flag values and live Java calls were not exercised.
+
 ## Evidence boundary
 
 These findings combine APK DEX signatures, original Android ARM exports, direct call destinations and focused source comparisons. They explain the native contract and known code gaps. No recovered APK executing this entire JNI and OpenGL lifecycle is confirmed by these reports.
@@ -80,4 +88,4 @@ These findings combine APK DEX signatures, original Android ARM exports, direct 
 
 ## Merged research notes
 
-`ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md`, `ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `ANDROID_CHEAT_CALLBACK_ARM64_2026-10-26.md` and `STARTUP_FRAME_GAPS_REA_2026-11-04.md`.
+`ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md`, `ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `ANDROID_CHEAT_CALLBACK_ARM64_2026-10-26.md`, `JNI_COUNTRY_LANGUAGE_HANDOFF_ARM_2026-10-24.md`, `JNI_INTEGER_FLAG_RETURNS_ARM_2026-10-24.md` and `STARTUP_FRAME_GAPS_REA_2026-11-04.md`.

@@ -23,6 +23,7 @@
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
+| [Android NFC-мост](nfc-bridge.md) | Запросы сведений об устройстве, действия меню и JNI-контракты покупок/восстановления |
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
 | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/вылет, владение модулем, состояние окон, pause/resume и освобождение |
@@ -36,6 +37,14 @@
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
 ## Алфавитный указатель
+- `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
@@ -243,6 +252,14 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::isPad` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openPrivacyPolicy` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::openTermsOfService` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `FileInterfaceAndroid::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::FileExist` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -351,6 +368,14 @@
 - `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `NFC` | Класс | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::getHeight` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::getWidth` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::isPad` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::openPrivacyPolicy` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::openTermsOfService` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::rateGame` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `NFC::showMoreGames` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `ndk_iapBoughtConsumable` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ndk_iapBoughtPremium` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ndk_resetNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
