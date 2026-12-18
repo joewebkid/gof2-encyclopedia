@@ -6,6 +6,7 @@
 
 | Topic | Coverage |
 | --- | --- |
+| [Post-effects](post-effects.md) | Bloom, Glow and Blur buffers, modes, projection and matrix state |
 | [Shader programs](shaders.md) | Program registration, mesh dispatch and reviewed shader interfaces |
 | [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
 | [Audio events](audio.md) | FMOD setup, language, categories, playback and fade/stop |
@@ -26,6 +27,8 @@
 
 ## Alphabetical terms
 
+- `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
+- `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AEFile::findPakFile` — [File access and archive lookup](file-access.md)
 - `AEFile::Open` — [File access and archive lookup](file-access.md)
 - `AEFile::ReadSwitched` — [File access and archive lookup](file-access.md)
@@ -34,6 +37,12 @@
 - `AEGeometry::render()` — [Rendering pipeline](rendering.md)
 - `AERandom` — [AERandom pseudo-random generator](aerandom.md)
 - `ApplicationManager::OnUpdate` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `BloomShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
+- `BloomShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
+- `BlurShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
+- `BlurShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
+- `BlurShader::SetInActive` — [Bloom, glow and blur post-effects](post-effects.md)
+- `BlurShader::UpdateMeshData` — [Bloom, glow and blur post-effects](post-effects.md)
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::length` — [Campaign progression and mission records](campaign.md)
@@ -42,6 +51,8 @@
 - `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderInit` — [Rendering pipeline](rendering.md)
 - `Engine::ShaderSetActive` — [Mesh submission and material flow](mesh-render.md)
+- `Engine::switchBloom` — [Bloom, glow and blur post-effects](post-effects.md)
+- `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadSpacePoints` — [Open-space world, camera and station data](open-space.md)
 - `FModSound::fadeOutNow` — [Audio events and FMOD integration](audio.md)
 - `FModSound::init` — [Audio events and FMOD integration](audio.md)
@@ -50,6 +61,9 @@
 - `FModSound::updateEvent3DAttributes` — [Audio events and FMOD integration](audio.md)
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `GlowPPShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
+- `GlowPPShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
+- `GlowShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Hud::getAnalogX/Y` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchEnd` — [Flight HUD and ship control](flight-hud.md)
@@ -111,6 +125,8 @@
 
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
+| `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AEFile::findPakFile` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Open` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::ReadSwitched` | Method | [File access and archive lookup](file-access.md) |
@@ -119,6 +135,12 @@
 | `AEGeometry::render()` | Method | [Rendering pipeline](rendering.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `BloomShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `BloomShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `BlurShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `BlurShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `BlurShader::SetInActive` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::length` | Method | [Campaign progression and mission records](campaign.md) |
@@ -127,6 +149,8 @@
 | `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::ShaderInit` | Method | [Rendering pipeline](rendering.md) |
 | `Engine::ShaderSetActive` | Method | [Mesh submission and material flow](mesh-render.md) |
+| `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
+| `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FModSound::fadeOutNow` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::init` | Method | [Audio events and FMOD integration](audio.md) |
@@ -135,6 +159,9 @@
 | `FModSound::updateEvent3DAttributes` | Method | [Audio events and FMOD integration](audio.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `GlowPPShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `GlowPPShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `GlowShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |

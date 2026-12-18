@@ -72,3 +72,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Flight controls](flight-controls.md)
 
 [Shader programs](shaders.md)
+
+[Post-effects](post-effects.md)

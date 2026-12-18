@@ -6,6 +6,7 @@
 
 | Раздел | Содержание |
 | --- | --- |
+| [Постэффекты](post-effects.md) | Буферы Bloom/Glow/Blur, режимы, проекция и матрица |
 | [Шейдерные программы](shaders.md) | Регистрация, выбор для сеток и изученные интерфейсы |
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
 | [Добыча астероидов](mining.md) | Слои, победа/поражение и выдача руды/ядер |
@@ -26,6 +27,8 @@
 
 ## Алфавитный указатель
 
+- `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AEFile::findPakFile` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::Open` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::ReadSwitched` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -34,6 +37,12 @@
 - `AEGeometry::render()` — [Графический конвейер](rendering.md)
 - `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
 - `ApplicationManager::OnUpdate` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `BloomShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `BloomShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `BlurShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `BlurShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `BlurShader::SetInActive` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `BlurShader::UpdateMeshData` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
@@ -42,6 +51,8 @@
 - `Engine::RenderMesh` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::ShaderInit` — [Графический конвейер](rendering.md)
 - `Engine::ShaderSetActive` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
 - `FModSound::fadeOutNow` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::init` — [Аудиособытия и интеграция FMOD](audio.md)
@@ -50,6 +61,9 @@
 - `FModSound::updateEvent3DAttributes` — [Аудиособытия и интеграция FMOD](audio.md)
 - `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `GlowPPShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `GlowPPShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `GlowShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Hud::getAnalogX/Y` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -111,6 +125,8 @@
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AEFile::findPakFile` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::Open` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEFile::ReadSwitched` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
@@ -119,6 +135,12 @@
 | `AEGeometry::render()` | Метод | [Графический конвейер](rendering.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `BloomShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `BloomShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `BlurShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `BlurShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `BlurShader::SetInActive` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `BlurShader::UpdateMeshData` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::length` | Метод | [Развитие кампании и записи миссий](campaign.md) |
@@ -127,6 +149,8 @@
 | `Engine::RenderMesh` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::ShaderInit` | Метод | [Графический конвейер](rendering.md) |
 | `Engine::ShaderSetActive` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FModSound::fadeOutNow` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::init` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
@@ -135,6 +159,9 @@
 | `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `GlowPPShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `GlowPPShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `GlowShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |

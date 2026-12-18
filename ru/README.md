@@ -72,3 +72,5 @@
 [Управление полётом](flight-controls.md)
 
 [Шейдерные программы](shaders.md)
+
+[Постэффекты](post-effects.md)
