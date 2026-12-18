@@ -24,6 +24,8 @@
 
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
 
+| [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -67,3 +69,13 @@
 - `PaintCanvas::MeshChangeMaterialIntern` — [Отрисовка сеток](mesh-render.md)
 
 - `StarSystem::initLight`, `Engine::LightSetGlobalSceneColorAmbient` — [Освещение станции](station-lighting.md)
+
+- `Hud::touchBegin` — [Полётный HUD](flight-hud.md)
+
+- `Hud::touchMove` — [Полётный HUD](flight-hud.md)
+
+- `Hud::touchEnd` — [Полётный HUD](flight-hud.md)
+
+- `Hud::getAnalogX/Y` — [Полётный HUD](flight-hud.md)
+
+- `PlayerEgo::handleShip` — [Полётный HUD](flight-hud.md)

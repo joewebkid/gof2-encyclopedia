@@ -24,6 +24,8 @@
 
 | [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
 
+| [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -67,3 +69,13 @@
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh rendering](mesh-render.md)
 
 - `StarSystem::initLight`, `Engine::LightSetGlobalSceneColorAmbient` — [Station lighting](station-lighting.md)
+
+- `Hud::touchBegin` — [Flight HUD](flight-hud.md)
+
+- `Hud::touchMove` — [Flight HUD](flight-hud.md)
+
+- `Hud::touchEnd` — [Flight HUD](flight-hud.md)
+
+- `Hud::getAnalogX/Y` — [Flight HUD](flight-hud.md)
+
+- `PlayerEgo::handleShip` — [Flight HUD](flight-hud.md)

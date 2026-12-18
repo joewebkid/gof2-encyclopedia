@@ -44,3 +44,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [Station lighting](station-lighting.md)
+
+
+[Flight HUD](flight-hud.md)

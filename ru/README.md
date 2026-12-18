@@ -44,3 +44,6 @@
 
 
 [Освещение станции](station-lighting.md)
+
+
+[Полётный HUD](flight-hud.md)

@@ -47,7 +47,7 @@ native_verify,ANDROID_ITEM_INFO_RELEASE_ARM_2026-10-25.md,d137313908fb8c5bede09c
 native_verify,ANDROID_ITEM_INFO_RESET_ARM_2026-10-11.md,6d7196ae1976bc61525283fd6c6c981c127c22e20cc3cac6af09fa83fb201ada,4377,Engine and other,inventory only; content review pending,,engine-core
 native_verify,ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md,f6f0eb9129e1d765a7ed23493218abe68b786bcaf80ed42487201b35e7648273,2956,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md,engine-core
 native_verify,ANDROID_JNI_GOOGLEPLAY_SKU_ARM_2026-10-25.md,3c79d952430567b85a18f09cb67e8b2e8f472e555be51ca887c45cc361891675,2205,Engine and other,inventory only; content review pending,,engine-core
-native_verify,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md,ui
+native_verify,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 native_verify,ANDROID_PREMIUM_IAP_CALLBACK_ARM_2026-10-11.md,c8dd4e2b640f3e6507445df0b3f2474a6d54722d986f6ce78f2b7dda7f5b65f1,2579,Engine and other,inventory only; content review pending,,engine-core
 native_verify,ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md,e26dabd77699431808b988bbc9367d56da34c0409471e0aa6fc16ea4e1e75883,2539,Engine and other,inventory only; content review pending,,engine-core
 native_verify,ARM64_ALPHA_TEST_SHADER_2026-10-26.md,683b2ed10579951759122b60aeed8434a7cb29df7cb976be5761c7317b9365d7,2282,Rendering,inventory only; content review pending,,shaders
@@ -423,7 +423,7 @@ native_verify,HUD_CARGO_MISSION_PANELS_ARM_2026-08-17.md,16f56447f485bf2bc39fb87
 native_verify,HUD_CHALLENGE_ORBIT_LIFETIME_ARM_2026-08-20.md,e456fafc29449b32ebbe793f25964751420fa816a738873efeb9d2c427278177,3613,Engine and other,inventory only; content review pending,,ui
 native_verify,HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md,44e168288826e40b47b35e444bea891a43410f947dc604f5522b61d1c3f8b592,3176,Interface and audio,inventory only; content review pending,,ui
 native_verify,HUD_CHALLENGE_ORBIT_PRESENTATION_SHAPE_ARM_2026-08-23.md,1da50ef7d4d1cd754dce894704e38fc1dc4c7862f130dc78043f5297ded9daf1,4450,Engine and other,inventory only; content review pending,,ui
-native_verify,HUD_CONTROL_CLUSTER_2026-08-16.md,efd3efbaab4eca8cc15ff8cbcee40b4d4935c1c8d6fb248f94e98f0f2af122cc,3901,Engine and other,inventory only; content review pending,,ui
+native_verify,HUD_CONTROL_CLUSTER_2026-08-16.md,efd3efbaab4eca8cc15ff8cbcee40b4d4935c1c8d6fb248f94e98f0f2af122cc,3901,Engine and other,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 native_verify,HUD_CORE_FRAME_2026-07-20.md,a38aa45c12db3ede5982f4374a9ae76bf401946f2e6397c546fdbe6e2ced3e4f,5390,Engine and other,inventory only; content review pending,,ui
 native_verify,HUD_DRAW_PRELUDE_IPAD_QUEUE_2026-08-17.md,6f0d0d6869cf3ff793d918b053c5818ffe687a4435c745ef942299b3fce2af01,3860,Engine and other,inventory only; content review pending,,ui
 native_verify,HUD_DRAW_STACK_LIFETIME_ARM_2026-08-18.md,dc96c25f945750105dc1c406e33e84a87723c6ac5efc69354b7f255079a7cee1,4197,Engine and other,inventory only; content review pending,,ui
@@ -455,10 +455,10 @@ native_verify,HUD_RETICLE_DOCK_CAMERA_ARM_2026-08-18.md,188fc84b0041222bcba35772
 native_verify,HUD_RUNTIME_EVENT_PROGRESS_2026-08-17.md,0aadc09978796a849173f60cfdf385f3cb359ddd3aa4def1a17182d262f07b06,3270,Platforms and validation,inventory only; content review pending,,ui
 native_verify,HUD_RUNTIME_IMAGE_SPAN_2026-08-17.md,e22c48246355a74a75518e8aa797299bad073706bc2f887af4c9440173d5e16a,5026,Platforms and validation,inventory only; content review pending,,ui
 native_verify,HUD_RUNTIME_PREFIX_2026-08-16.md,643a2023834acfcf41b4fbd54f058b6bf8232240d80701a5d7926c5bb91003c7,3136,Platforms and validation,inventory only; content review pending,,ui
-native_verify,HUD_RUNTIME_TAIL_2026-08-17.md,6e4828b9bb5e4986eee75f2b3e4e8e11983cd26d799fc61c841e9e22e7312d4f,4099,Platforms and validation,inventory only; content review pending,,ui
+native_verify,HUD_RUNTIME_TAIL_2026-08-17.md,6e4828b9bb5e4986eee75f2b3e4e8e11983cd26d799fc61c841e9e22e7312d4f,4099,Platforms and validation,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 native_verify,HUD_STATUS_GAMMA_BAR_2026-08-16.md,1fea951cc9823cde04c1c6dffffeee8a94a00807b1c638d544f0fda1e66c58f2,4061,World and campaign,inventory only; content review pending,,ui
 native_verify,HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md,8a60415946c2eeda10ade08053635d078840cad0e78b39d89527337d51092d70,3773,Engine and other,inventory only; content review pending,,ui
-native_verify,HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md,0f5da370278327131fefad2e20b0107d2fe433c551fa8c4a30fe9ca9d5e5b076,4194,Interface and audio,inventory only; content review pending,,ui
+native_verify,HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md,0f5da370278327131fefad2e20b0107d2fe433c551fa8c4a30fe9ca9d5e5b076,4194,Interface and audio,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 native_verify,HUD_TOUCH_MENU_CARGO_ARM_2026-08-19.md,030e0f35ce6b0caef897e62734e1014292240243946ab627863a6f790a935421,2889,World and campaign,inventory only; content review pending,,ui
 native_verify,ICARUS_SPECULAR_2026-12-07.md,59bff2641e8bf438ae2f649b6d783b10fdd877bdc84f325201c60c6ca13ffe94,1709,Engine and other,inventory only; content review pending,,engine-core
 native_verify,IDENTICALITY.md,29b821fff151e3d4672b523ff5f9e87c2d5e2cd28827631034f19289cf237af5,8669,Engine and other,inventory only; content review pending,,engine-core
@@ -837,7 +837,7 @@ native_verify,PLAYER_EGO_EMERGENCY_LIFECYCLE_ARM_2026-10-14.md,55b56380c187e7738
 native_verify,PLAYER_EGO_EMERGENCY_START_ARM_2026-10-14.md,aa30700b17ede697386e28a0b179d157faa174b570e694fcf3df216afeaae760,2402,Flight and combat,inventory only; content review pending,,combat
 native_verify,PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md,56e76e968c9ad3cd00ccde5320d8105ea51d14212034ea844314e504eb794ae7,2754,Flight and combat,inventory only; content review pending,,combat
 native_verify,PLAYER_EGO_EXPLODE_ARM_2026-10-15.md,1bf0f214912f60f6ccb69a31f698a90a608ee8cd48295396d2f69903b7badee4,3644,Flight and combat,inventory only; content review pending,,combat
-native_verify,PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md,99b18377f4f4356d4e4fe3203efef03fa1feeecfbe5d720067e940dedd2bfdf0,2461,Flight and combat,inventory only; content review pending,,combat
+native_verify,PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md,99b18377f4f4356d4e4fe3203efef03fa1feeecfbe5d720067e940dedd2bfdf0,2461,Flight and combat,reviewed and summarized,flight-hud.md / ru/flight-hud.md,combat
 native_verify,PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md,58f863f96a2a72d13152172050b682db3d9e9b5807de207a8167f4b290f084d4,3231,Flight and combat,inventory only; content review pending,,ui
 native_verify,PLAYER_EGO_HULL_BAR_2026-12-03.md,14ed5f8cb7c8d78721b55a818347d789e7c1334338b1f1328c541049173504a6,1481,Flight and combat,inventory only; content review pending,,combat
 native_verify,PLAYER_EGO_JUMP_DRIVE_ARM_2026-10-15.md,f0f6016daf9ee8f35ce2655e4533786d5093ae90a85be2bebc94516fc90dd9ca,2649,Flight and combat,inventory only; content review pending,,combat
@@ -1212,7 +1212,7 @@ decomp_checkout,ANDROID_ITEM_INFO_RELEASE_ARM_2026-10-25.md,d137313908fb8c5bede0
 decomp_checkout,ANDROID_ITEM_INFO_RESET_ARM_2026-10-11.md,6d7196ae1976bc61525283fd6c6c981c127c22e20cc3cac6af09fa83fb201ada,4377,Engine and other,inventory only; content review pending,,engine-core
 decomp_checkout,ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md,f6f0eb9129e1d765a7ed23493218abe68b786bcaf80ed42487201b35e7648273,2956,Engine and other,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md,engine-core
 decomp_checkout,ANDROID_JNI_GOOGLEPLAY_SKU_ARM_2026-10-25.md,3c79d952430567b85a18f09cb67e8b2e8f472e555be51ca887c45cc361891675,2205,Engine and other,inventory only; content review pending,,engine-core
-decomp_checkout,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,reviewed and merged,android-lifecycle.md / ru/android-lifecycle.md,ui
+decomp_checkout,ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md,58060cc91e389d09ef92575ea8da741b825b05c15f957eb7fafca683460921e6,2252,Interface and audio,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 decomp_checkout,ANDROID_PREMIUM_IAP_CALLBACK_ARM_2026-10-11.md,c8dd4e2b640f3e6507445df0b3f2474a6d54722d986f6ce78f2b7dda7f5b65f1,2579,Engine and other,inventory only; content review pending,,engine-core
 decomp_checkout,ARM32_VIBRATION_FRUSTUM_CALLS_2026-11-05.md,e26dabd77699431808b988bbc9367d56da34c0409471e0aa6fc16ea4e1e75883,2539,Engine and other,inventory only; content review pending,,engine-core
 decomp_checkout,ARM64_ALPHA_TEST_SHADER_2026-10-26.md,683b2ed10579951759122b60aeed8434a7cb29df7cb976be5761c7317b9365d7,2282,Rendering,inventory only; content review pending,,shaders
@@ -1514,7 +1514,7 @@ decomp_checkout,HUD_CARGO_MISSION_PANELS_ARM_2026-08-17.md,16f56447f485bf2bc39fb
 decomp_checkout,HUD_CHALLENGE_ORBIT_LIFETIME_ARM_2026-08-20.md,e456fafc29449b32ebbe793f25964751420fa816a738873efeb9d2c427278177,3613,Engine and other,inventory only; content review pending,,ui
 decomp_checkout,HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md,44e168288826e40b47b35e444bea891a43410f947dc604f5522b61d1c3f8b592,3176,Interface and audio,inventory only; content review pending,,ui
 decomp_checkout,HUD_CHALLENGE_ORBIT_PRESENTATION_SHAPE_ARM_2026-08-23.md,1da50ef7d4d1cd754dce894704e38fc1dc4c7862f130dc78043f5297ded9daf1,4450,Engine and other,inventory only; content review pending,,ui
-decomp_checkout,HUD_CONTROL_CLUSTER_2026-08-16.md,efd3efbaab4eca8cc15ff8cbcee40b4d4935c1c8d6fb248f94e98f0f2af122cc,3901,Engine and other,inventory only; content review pending,,ui
+decomp_checkout,HUD_CONTROL_CLUSTER_2026-08-16.md,efd3efbaab4eca8cc15ff8cbcee40b4d4935c1c8d6fb248f94e98f0f2af122cc,3901,Engine and other,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 decomp_checkout,HUD_CORE_FRAME_2026-07-20.md,a38aa45c12db3ede5982f4374a9ae76bf401946f2e6397c546fdbe6e2ced3e4f,5390,Engine and other,inventory only; content review pending,,ui
 decomp_checkout,HUD_DRAW_PRELUDE_IPAD_QUEUE_2026-08-17.md,6f0d0d6869cf3ff793d918b053c5818ffe687a4435c745ef942299b3fce2af01,3860,Engine and other,inventory only; content review pending,,ui
 decomp_checkout,HUD_DRAW_STACK_LIFETIME_ARM_2026-08-18.md,dc96c25f945750105dc1c406e33e84a87723c6ac5efc69354b7f255079a7cee1,4197,Engine and other,inventory only; content review pending,,ui
@@ -1546,10 +1546,10 @@ decomp_checkout,HUD_RETICLE_DOCK_CAMERA_ARM_2026-08-18.md,188fc84b0041222bcba357
 decomp_checkout,HUD_RUNTIME_EVENT_PROGRESS_2026-08-17.md,0aadc09978796a849173f60cfdf385f3cb359ddd3aa4def1a17182d262f07b06,3270,Platforms and validation,inventory only; content review pending,,ui
 decomp_checkout,HUD_RUNTIME_IMAGE_SPAN_2026-08-17.md,e22c48246355a74a75518e8aa797299bad073706bc2f887af4c9440173d5e16a,5026,Platforms and validation,inventory only; content review pending,,ui
 decomp_checkout,HUD_RUNTIME_PREFIX_2026-08-16.md,643a2023834acfcf41b4fbd54f058b6bf8232240d80701a5d7926c5bb91003c7,3136,Platforms and validation,inventory only; content review pending,,ui
-decomp_checkout,HUD_RUNTIME_TAIL_2026-08-17.md,6e4828b9bb5e4986eee75f2b3e4e8e11983cd26d799fc61c841e9e22e7312d4f,4099,Platforms and validation,inventory only; content review pending,,ui
+decomp_checkout,HUD_RUNTIME_TAIL_2026-08-17.md,6e4828b9bb5e4986eee75f2b3e4e8e11983cd26d799fc61c841e9e22e7312d4f,4099,Platforms and validation,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 decomp_checkout,HUD_STATUS_GAMMA_BAR_2026-08-16.md,1fea951cc9823cde04c1c6dffffeee8a94a00807b1c638d544f0fda1e66c58f2,4061,World and campaign,inventory only; content review pending,,ui
 decomp_checkout,HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md,8a60415946c2eeda10ade08053635d078840cad0e78b39d89527337d51092d70,3773,Engine and other,inventory only; content review pending,,ui
-decomp_checkout,HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md,0f5da370278327131fefad2e20b0107d2fe433c551fa8c4a30fe9ca9d5e5b076,4194,Interface and audio,inventory only; content review pending,,ui
+decomp_checkout,HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md,0f5da370278327131fefad2e20b0107d2fe433c551fa8c4a30fe9ca9d5e5b076,4194,Interface and audio,reviewed and summarized,flight-hud.md / ru/flight-hud.md,ui
 decomp_checkout,HUD_TOUCH_MENU_CARGO_ARM_2026-08-19.md,030e0f35ce6b0caef897e62734e1014292240243946ab627863a6f790a935421,2889,World and campaign,inventory only; content review pending,,ui
 decomp_checkout,IDENTICALITY.md,29b821fff151e3d4672b523ff5f9e87c2d5e2cd28827631034f19289cf237af5,8669,Engine and other,inventory only; content review pending,,engine-core
 decomp_checkout,IMAGE2D_TITLE_ARM_2026-11-02.md,9dc48514271f99ea0eab8fda4bb06cc5f3b389660c9e969078c70915d43ea203,6924,Engine and other,inventory only; content review pending,,engine-core
@@ -2019,7 +2019,7 @@ decomp_checkout,PLAYER_EGO_EMERGENCY_LIFECYCLE_ARM_2026-10-14.md,55b56380c187e77
 decomp_checkout,PLAYER_EGO_EMERGENCY_START_ARM_2026-10-14.md,aa30700b17ede697386e28a0b179d157faa174b570e694fcf3df216afeaae760,2402,Flight and combat,inventory only; content review pending,,combat
 decomp_checkout,PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md,56e76e968c9ad3cd00ccde5320d8105ea51d14212034ea844314e504eb794ae7,2754,Flight and combat,inventory only; content review pending,,combat
 decomp_checkout,PLAYER_EGO_EXPLODE_ARM_2026-10-15.md,1bf0f214912f60f6ccb69a31f698a90a608ee8cd48295396d2f69903b7badee4,3644,Flight and combat,inventory only; content review pending,,combat
-decomp_checkout,PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md,99b18377f4f4356d4e4fe3203efef03fa1feeecfbe5d720067e940dedd2bfdf0,2461,Flight and combat,inventory only; content review pending,,combat
+decomp_checkout,PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md,99b18377f4f4356d4e4fe3203efef03fa1feeecfbe5d720067e940dedd2bfdf0,2461,Flight and combat,reviewed and summarized,flight-hud.md / ru/flight-hud.md,combat
 decomp_checkout,PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md,58f863f96a2a72d13152172050b682db3d9e9b5807de207a8167f4b290f084d4,3231,Flight and combat,inventory only; content review pending,,ui
 decomp_checkout,PLAYER_EGO_JUMP_DRIVE_ARM_2026-10-15.md,f0f6016daf9ee8f35ce2655e4533786d5093ae90a85be2bebc94516fc90dd9ca,2649,Flight and combat,inventory only; content review pending,,combat
 decomp_checkout,PLAYER_EGO_KILL_LIBERATOR_ARM_2026-10-24.md,0ee14d4dfcb0a12d8749f8c895096fad8a562d08b2d9d9c668a88f4878c4c423,2570,Flight and combat,inventory only; content review pending,,combat
