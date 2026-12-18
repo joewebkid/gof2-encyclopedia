@@ -189,6 +189,8 @@
 - `AEGeometry::setMatrix` — [Преобразования, геометрия и анимация](transforms.md)
 - `AEGeometry::setPosition` — [Преобразования, геометрия и анимация](transforms.md)
 - `AEGeometry::updateLod` — [Преобразования, геометрия и анимация](transforms.md)
+- `AENormalFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `AEPakFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `FileInterfaceAndroid::Read` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -241,6 +243,8 @@
 | `AEGeometry::setMatrix` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::setPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::updateLod` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `AENormalFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `AEPakFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `ArrayAdd<Material*>` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |

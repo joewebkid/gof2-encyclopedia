@@ -31,7 +31,7 @@ The public `FileOpenType` numeric ABI in Android 2.0.16 is `OPEN_WRITE=0`, `OPEN
 
 `AEFile::FileDelete(String const&)` at `0x711b8–0x7120c` and `SetSaveDirectory(String)` at `0x71288–0x712d4` likewise construct the by-value String argument directly and destroy the temporary after the virtual call. This records the Android call/temporary-lifetime contract, not the side effects of deleting a file or changing a directory in a live game.
 
-These reports include focused source-shape checks and synthetic host tests, but no live Android file-operation run. Metrics are not treated as behavior evidence. Sources: `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` and `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`.
+These reports include focused source-shape checks and synthetic host tests, but no live Android file-operation run. Metrics are not treated as behavior evidence. Sources: `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` and `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`, `AENORMAL_RELEASE_ARM_2026-10-31.md` and `AEPAK_RELEASE_ARM_2026-10-31.md`.
 
 ## Open and interface setup
 
@@ -46,6 +46,12 @@ These reports include focused source-shape checks and synthetic host tests, but 
 `findPakFile` at `0x7075c` compares the requested CRC against the sorted entries and opens the matching path. For a raw entry it passes `false, 0, 0, offset`; for a packed entry it passes `true, packedSize, rawSize, offset`. The resulting `AEPakFile` stores packed size at `+8` and raw size at `+12`.
 
 A synthetic Windows host gate creates raw test records in a temporary directory, sorts them, falls back from missing loose files, reads entries, checks size limits and closes file streams. It passes at `-O0/-O2`. The APK and OBB checked in the source report contained no `.pak` entries. The gate therefore tests the recovered API shape with synthetic raw data, not a confirmed shipped archive. Compressed/windowed entry reading remains unsupported by that gate.
+
+## Low-level file stream release
+
+`AENormalFile::Release()` at Android ARM `0x70140–0x70160` and `AEPakFile::Release()` at `0x700d4–0x700f4` share an ownership sequence. If the stored `FileInterface*` is non-null, each calls the virtual `Close` method through vtable offset `+0x44`, reloads the pointer, invokes its virtual deleting destructor, clears the field and returns `1`. The null path also clears the field and returns `1`.
+
+This explicit close-before-delete order is a native contract for these release methods. It does not prove that every alternate `FileInterface` implementation is idempotent or that live Android ownership was exercised.
 
 ## String and resource reads
 
@@ -76,4 +82,4 @@ Save-file `OpenWrite` and Android FILE behavior are described separately in [the
 
 ## Merged research notes
 
-`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, and `AEFILE_RELEASE_ARM_2026-10-30.md`, `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` and `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`.
+`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, `AEFILE_RELEASE_ARM_2026-10-30.md`, `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md`, `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`, `AENORMAL_RELEASE_ARM_2026-10-31.md` and `AEPAK_RELEASE_ARM_2026-10-31.md`.

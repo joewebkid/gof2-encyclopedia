@@ -189,6 +189,8 @@
 - `AEGeometry::setMatrix` — [Transforms, geometry and animation](transforms.md)
 - `AEGeometry::setPosition` — [Transforms, geometry and animation](transforms.md)
 - `AEGeometry::updateLod` — [Transforms, geometry and animation](transforms.md)
+- `AENormalFile::Release` — [File access and archive lookup](file-access.md)
+- `AEPakFile::Release` — [File access and archive lookup](file-access.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `FileInterfaceAndroid::Read` — [File access and archive lookup](file-access.md)
@@ -224,8 +226,8 @@
 | `AEFile::findPakFile` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Open` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::OpenAppend` | Method | [File access and archive lookup](file-access.md) |
-| `AEFile::OpenRead` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AEFile::OpenRead` | Method | [File access and archive lookup](file-access.md) |
+| `AEFile::OpenRead` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AEFile::OpenWrite` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Read/Write` | Methods | [File access and archive lookup](file-access.md) |
 | `AEFile::ReadSwitched` | Method | [File access and archive lookup](file-access.md) |
@@ -241,6 +243,8 @@
 | `AEGeometry::setMatrix` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::setPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::updateLod` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AENormalFile::Release` | Method | [File access and archive lookup](file-access.md) |
+| `AEPakFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
 | `ApplicationManager::OnUpdate` | Method | [Main-menu startup and global service calls](startup.md) |
 | `ArrayAdd<Material*>` | Function | [Materials, ship fitting and ambient lighting](materials.md) |

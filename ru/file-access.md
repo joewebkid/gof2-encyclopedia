@@ -31,7 +31,7 @@ flowchart TD
 
 `AEFile::FileDelete(String const&)` по адресу `0x711b8–0x7120c` и `SetSaveDirectory(String)` по адресу `0x71288–0x712d4` также напрямую создают временную строку-аргумент для виртуального вызова по значению и уничтожают её после возврата. Это фиксирует Android-контракт вызова и жизни временного объекта, а не последствия удаления файла или смены каталога в живой игре.
 
-Отчёты содержат сфокусированные проверки source-shape и синтетические host-тесты, но не живые операции с файлами на Android. Метрики не выдаются за свидетельство поведения. Источники: `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` и `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`.
+Отчёты содержат сфокусированные проверки source-shape и синтетические host-тесты, но не живые операции с файлами на Android. Метрики не выдаются за свидетельство поведения. Источники: `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` и `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`, `AENORMAL_RELEASE_ARM_2026-10-31.md` и `AEPAK_RELEASE_ARM_2026-10-31.md`.
 
 ## Открытие файла и установка интерфейса
 
@@ -46,6 +46,12 @@ flowchart TD
 `findPakFile` по адресу `0x7075c` сравнивает CRC запроса с отсортированными записями и открывает найденный путь. Для несжатой записи передаются `false, 0, 0, offset`, для сжатой — `true, packedSize, rawSize, offset`. В результирующем `AEPakFile` размер упакованных данных хранится в `+8`, а исходный размер — в `+12`.
 
 Синтетический тест для Windows создаёт временные несжатые записи, сортирует их, проверяет переход от отсутствующего отдельного файла к PAK, читает записи, проверяет ограничения размера и закрывает потоки. Тест проходит при `-O0/-O2`. В APK и OBB, исследованных в исходном отчёте, файлов `.pak` не найдено. Поэтому тест проверяет восстановленный формат API на искусственных несжатых записях, а не найденный в поставке архив. Чтение сжатых или оконных записей этим тестом не подтверждено.
+
+## Освобождение низкоуровневых файловых потоков
+
+`AENormalFile::Release()` в Android ARM по адресу `0x70140–0x70160` и `AEPakFile::Release()` по адресу `0x700d4–0x700f4 используют один порядок владения. Если сохранённый `FileInterface*` ненулевой, каждый метод вызывает виртуальный `Close` через слот таблицы методов `+0x44`, перечитывает указатель, вызывает виртуальный deleting destructor, очищает поле и возвращает `1`. Ветка с нулевым указателем также очищает поле и возвращает `1`.
+
+Явный порядок close перед delete — нативный контракт этих методов освобождения. Он не доказывает идемпотентность всех альтернативных реализаций `FileInterface` или проверку владения на живом Android-устройстве.
 
 ## Чтение строк и ресурсов
 
@@ -76,4 +82,4 @@ flowchart TD
 
 ## Объединённые исследовательские заметки
 
-`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md` и `AEFILE_RELEASE_ARM_2026-10-30.md`; дополнительно `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md` и `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`.
+`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, `AEFILE_RELEASE_ARM_2026-10-30.md`, `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md`, `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`, `AENORMAL_RELEASE_ARM_2026-10-31.md` и `AEPAK_RELEASE_ARM_2026-10-31.md`.
