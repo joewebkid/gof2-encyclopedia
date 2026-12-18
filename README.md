@@ -59,3 +59,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [Trade and cargo](trade-cargo.md)
+
+
+[File access](file-access.md)

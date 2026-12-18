@@ -32,6 +32,8 @@
 
 | [Торговля и груз](trade-cargo.md) | Объединение груза, цены и покупка предложений станции |
 
+| [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -115,3 +117,11 @@
 - `SpaceLounge::OnTouchEnd` — [Торговля и груз](trade-cargo.md)
 
 - `ModStation::OnTouchEnd` — [Торговля и груз](trade-cargo.md)
+
+- `AEFile::Open` — [Файловый доступ](file-access.md)
+
+- `AEFile::findPakFile` — [Файловый доступ](file-access.md)
+
+- `AEFile::Release` — [Файловый доступ](file-access.md)
+
+- `AEFile::ReadSwitched` — [Файловый доступ](file-access.md)

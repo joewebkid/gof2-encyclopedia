@@ -32,6 +32,8 @@
 
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 
+| [File access](file-access.md) | Open modes, archive fallback, string reads and cleanup |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -115,3 +117,11 @@
 - `SpaceLounge::OnTouchEnd` — [Trade and cargo](trade-cargo.md)
 
 - `ModStation::OnTouchEnd` — [Trade and cargo](trade-cargo.md)
+
+- `AEFile::Open` — [File access](file-access.md)
+
+- `AEFile::findPakFile` — [File access](file-access.md)
+
+- `AEFile::Release` — [File access](file-access.md)
+
+- `AEFile::ReadSwitched` — [File access](file-access.md)
