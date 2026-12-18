@@ -87,3 +87,5 @@
 [Запуск главного меню](startup.md)
 
 [Материалы и комплектация](materials.md)
+
+[Окна ChoiceWindow и диалоги медалей](choice-window.md)

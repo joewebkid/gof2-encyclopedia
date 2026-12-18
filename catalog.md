@@ -14,6 +14,7 @@
 | [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
 | [Audio events](audio.md) | FMOD setup, language, categories, playback and fade/stop |
 | [Campaign](campaign.md) | 162-step dispatcher, mission ownership and dialogue counts |
+| [ChoiceWindow](choice-window.md) | Modal construction, shared layout globals, medal display and TouchButton ownership |
 | [Collision and combat](combat.md) | Player collision dispatch, strict bounds, Gun family and evidence limits |
 | [File access](file-access.md) | Open modes, archive fallback, string reads and cleanup |
 | [Flight controls](flight-controls.md) | Pitch/yaw formulas, manoeuvres, waypoint, boost and jump drive |
@@ -32,6 +33,13 @@
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
 ## Alphabetical terms
+- `ArrayReleaseClasses<TouchButton*>` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
 
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
@@ -219,6 +227,13 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `ArrayReleaseClasses<TouchButton*>` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
 - `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
@@ -292,6 +307,14 @@
 - `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
 | Symbol | Kind | Entry |
+| --- | --- | --- |
+| `ArrayReleaseClasses<TouchButton*>` | Function specialization | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow` | Class | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::draw` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::set` | Overloads | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::setHeight` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::setMedal` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `ChoiceWindow::setMiscButton` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::ImageCreateFontFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
