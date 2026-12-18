@@ -74,6 +74,7 @@
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
+- `Globals::getDialogueSoundId` — [Audio events and FMOD integration](audio.md)
 - `Globals::globals` — [Main-menu startup and global service calls](startup.md)
 - `Globals::loadFont` — [Main-menu startup and global service calls](startup.md)
 - `Globals::playMusicAndFadeOutCurrent` — [Main-menu startup and global service calls](startup.md)
@@ -224,6 +225,7 @@
 - `PlayerTurret::reset` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::revive` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::setScaling` — [Native ABI, ownership and call conventions](native-abi.md)
+- `RepairBeam::update` — [Audio events and FMOD integration](audio.md)
 - `ResourceTexture` — [AEM and AEI resource loaders](asset-loaders.md)
 - `TargetFollowCamera::getLocal` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::hit` — [Native ABI, ownership and call conventions](native-abi.md)
@@ -239,11 +241,11 @@
 | `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
-| `Achievements` | Class | [Campaign progression and mission records](campaign.md) |
 | `Achievements::Achievements` | Constructor | [Campaign progression and mission records](campaign.md) |
 | `Achievements::checkForNewMedal` | Method | [Campaign progression and mission records](campaign.md) |
 | `Achievements::getValue` | Method | [Campaign progression and mission records](campaign.md) |
 | `Achievements::initCheckEquipmentAndWeapons` | Method | [Campaign progression and mission records](campaign.md) |
+| `Achievements` | Class | [Campaign progression and mission records](campaign.md) |
 | `AEFile::Close` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::FileDelete` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::FileExist` | Method | [File access and archive lookup](file-access.md) |
@@ -257,7 +259,6 @@
 | `AEFile::ReadSwitched` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEFile::SetSaveDirectory` | Method | [File access and archive lookup](file-access.md) |
-| `AEGeometry` | Class | [Rendering pipeline](rendering.md) |
 | `AEGeometry::addChild` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::getParentPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::getPosition` | Method | [Transforms, geometry and animation](transforms.md) |
@@ -267,6 +268,7 @@
 | `AEGeometry::setMatrix` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::setPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::updateLod` | Method | [Transforms, geometry and animation](transforms.md) |
+| `AEGeometry` | Class | [Rendering pipeline](rendering.md) |
 | `AELoadedTexture` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AENormalFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEPakFile::Release` | Method | [File access and archive lookup](file-access.md) |
@@ -310,6 +312,7 @@
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Globals::getDialogueSoundId` | Method | [Audio events and FMOD integration](audio.md) |
 | `Globals::globals` | Global | [Main-menu startup and global service calls](startup.md) |
 | `Globals::loadFont` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::playMusicAndFadeOutCurrent` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -338,8 +341,8 @@
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
-| `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
 | `MenuTouchWindow::OnTouchMove` | Method | [Audio events and FMOD integration](audio.md) |
+| `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -384,11 +387,12 @@
 | `PlayerEgo::toggleCloaking` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PlayerEgo::updateManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
-| `PlayerTurret` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::reset` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::revive` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::setScaling` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerTurret` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
+| `RepairBeam::update` | Method | [Audio events and FMOD integration](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `ResourceTexture` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `RocketGun::RocketGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -402,14 +406,13 @@
 | `Ship::Ship` | Constructor | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `SimpleShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
-| `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |
 | `StarSystem::initLight` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::render2D` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::StarSystem` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |
 | `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
-| `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::getLocal` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::hit` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::resetShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
@@ -417,14 +420,15 @@
 | `TargetFollowCamera::setRoll` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::setShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `TextureLightShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `ToJNI::renderstep` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `TouchButton::OnTouchBegin` | Method | [Audio events and FMOD integration](audio.md) |
 | `TouchButton::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
-| `ToJNI::renderstep` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `TractorBeam::TractorBeam` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |

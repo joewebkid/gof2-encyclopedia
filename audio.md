@@ -97,6 +97,14 @@ In Android `MenuTouchWindow::OnTouchMove` at `0x12a33c`, the options route check
 
 Closing station windows also resets the current music event parameter to zero, with the `resetLight` call order depending on whether the closed window is the star map or mission window; the status window path has no light reset. See [cargo, trade and station offers](trade-cargo.md) for the station interaction context.
 
+## Dialogue lookup and repair-beam audio
+
+`Globals::getDialogueSoundId(int, Agent*)` at Android ARM `0xe5818` looks up a dialogue key in a native key/sound mapping and retains an agent-specific fallback. `DialogueWindow` and `Radio` are callers. The mapping values and raw table are game data and are not reproduced here.
+
+`RepairBeam::RepairBeam` (`0xa7100`) and `RepairBeam::update` (`0xa72f8`) use the shared `Globals::sound` service for sound play/stop and 3D position updates. The event choice comes from a native ship-to-event mapping; the mapping contents are omitted. Source comparison confirms the static route, but beam rendering, healing and audible output were not validated on a device.
+
+Player construction resolves its sound-registration service through the initialized `Globals::globals` singleton. The original Android image exports that singleton at `0x2181d0` and references it through GOT slot `0x210218`; this corrects a separate null `gGlobals` alias in the reviewed port. These addresses describe symbol linkage, not resource contents.
+
 ## Related entries
 
 - [Flight HUD and ship control](flight-hud.md)
@@ -106,4 +114,4 @@ Closing station windows also resets the current music event parameter to zero, w
 
 ## Merged research notes
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md`, `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md`, `DIALOGUEWINDOW_TOUCH_SOUND_ARM_2026-10-31.md`, `TOUCHBUTTON_TOUCH_SOUND_ARM_2026-10-12.md`, `MENUTOUCH_AUDIO_SLIDER_ARM_2026-11-05.md`, `MODSTATION_TOUCH_END_AUDIO_ARM_2026-11-03.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. Exact game sound/image resource IDs and asset-validation details remain omitted.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md`, `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md`, `DIALOGUEWINDOW_TOUCH_SOUND_ARM_2026-10-31.md`, `TOUCHBUTTON_TOUCH_SOUND_ARM_2026-10-12.md`, `MENUTOUCH_AUDIO_SLIDER_ARM_2026-11-05.md`, `MODSTATION_TOUCH_END_AUDIO_ARM_2026-11-03.md`, `KIPLAYER_ENGINE_SOUND_ARM_2026-11-06.md`, `REPAIRBEAM_TARGET_AUDIO_ARM64_2026-10-26.md`, `GLOBALS_DIALOGUE_SOUND_PAIRS_ARM_2026-10-11.md`, `ARM_PLAYER_EGO_GLOBALS_SOUND_CALLS_2026-10-28.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. Game sound-event tables, exact resource mappings and asset-validation details remain omitted.

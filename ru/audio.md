@@ -97,6 +97,14 @@ flowchart TD
 
 Закрытие окон станции также сбрасывает параметр текущего музыкального события в ноль; порядок вызова `resetLight` зависит от закрываемого окна карты звёзд или миссий, а путь окна статуса не сбрасывает свет. Контекст взаимодействия со станцией см. в статье [Груз, торговля и предложения станции](trade-cargo.md).
 
+## Поиск звука диалога и аудио ремонтного луча
+
+`Globals::getDialogueSoundId(int, Agent*)` по адресу Android ARM `0xe5818` ищет ключ диалога в нативном сопоставлении ключ/звук и сохраняет fallback, зависящий от Agent. Его вызывают `DialogueWindow` и `Radio`. Значения таблицы и сами игровые данные здесь не приводятся.
+
+`RepairBeam::RepairBeam` (`0xa7100`) и `RepairBeam::update` (`0xa72f8`) используют общую службу `Globals::sound` для запуска/остановки звука и обновления 3D-позиции. Выбор события берётся из нативного соответствия типа корабля и события; содержимое соответствия опущено. Сравнение исходников подтверждает статический маршрут, однако рендеринг луча, лечение и слышимый результат на устройстве не проверялись.
+
+При создании Player служба регистрации звуков разрешается через инициализированный singleton `Globals::globals`. Исходный Android образ экспортирует singleton по адресу `0x2181d0` и обращается к нему через GOT slot `0x210218`; это исправляет отдельный null alias `gGlobals` в исследованном порте. Адреса описывают связывание символов, а не содержимое игровых ресурсов.
+
 ## Связанные статьи
 
 - [Полётный HUD и управление кораблём](flight-hud.md)
@@ -106,4 +114,4 @@ flowchart TD
 
 ## Объединённые исследовательские заметки
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md`, `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md`, `DIALOGUEWINDOW_TOUCH_SOUND_ARM_2026-10-31.md`, `TOUCHBUTTON_TOUCH_SOUND_ARM_2026-10-12.md`, `MENUTOUCH_AUDIO_SLIDER_ARM_2026-11-05.md`, `MODSTATION_TOUCH_END_AUDIO_ARM_2026-11-03.md` и `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. Точные игровые ID звуковых/графических ресурсов и детали проверки файлов ресурсов опущены.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md`, `PLAYER_EGO_ENGINE_SOUND_ARM_2026-10-14.md`, `PLAYER_DOCK_ENGINE_SOUND_ARM_2026-11-06.md`, `PLAYER_FIGHTER_UPDATE_AUDIO_ARM_2026-10-21.md`, `PLAYER_EGO_HUD_SOUNDS_ARM_2026-10-20.md`, `DIALOGUEWINDOW_TOUCH_SOUND_ARM_2026-10-31.md`, `TOUCHBUTTON_TOUCH_SOUND_ARM_2026-10-12.md`, `MENUTOUCH_AUDIO_SLIDER_ARM_2026-11-05.md`, `MODSTATION_TOUCH_END_AUDIO_ARM_2026-11-03.md`, `KIPLAYER_ENGINE_SOUND_ARM_2026-11-06.md`, `REPAIRBEAM_TARGET_AUDIO_ARM64_2026-10-26.md`, `GLOBALS_DIALOGUE_SOUND_PAIRS_ARM_2026-10-11.md`, `ARM_PLAYER_EGO_GLOBALS_SOUND_CALLS_2026-10-28.md` и `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`. Таблицы игровых sound-event, точные соответствия ресурсов и детали проверки игровых файлов опущены.
