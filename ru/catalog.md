@@ -56,6 +56,10 @@
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `PlayerEgo::checkForTurret` | Метод | [Столкновения и бой](combat.md) |
+| `PlayerEgo::handleTurretView` | Метод | [Столкновения и бой](combat.md) |
+| `Level::createFighterTurrets` | Метод | [Столкновения и бой](combat.md) |
+| `PlayerTurret::update` | Метод | [Столкновения и бой](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения и бой](combat.md) |
 | `PlayerEgo::stopShooting` | Метод | [Столкновения и бой](combat.md) |
 | `PlayerFighter::update` | Метод | [Столкновения и бой](combat.md) |

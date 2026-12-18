@@ -56,6 +56,10 @@
 
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `PlayerEgo::checkForTurret` | Method | [Collision and combat](combat.md) |
+| `PlayerEgo::handleTurretView` | Method | [Collision and combat](combat.md) |
+| `Level::createFighterTurrets` | Method | [Collision and combat](combat.md) |
+| `PlayerTurret::update` | Method | [Collision and combat](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Method | [Collision and combat](combat.md) |
 | `PlayerEgo::stopShooting` | Method | [Collision and combat](combat.md) |
 | `PlayerFighter::update` | Method | [Collision and combat](combat.md) |

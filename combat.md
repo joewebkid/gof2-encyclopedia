@@ -68,6 +68,23 @@ After selection, the target matrix direction predicts a point 1,500 units ahead;
 
 These paths are separately reconstructed and tested with host fixtures; the reports do not establish live auto-aim accuracy, full fighter-frame behavior or device runtime.
 
+## Turret equipment, host placement and camera
+
+Auto-turret updates have an earlier gate in `PlayerEgo::update` at `0x9ce38`: equipment must be present at `+0x180`, auto-turret enabled at `+0x355`, and, when market-system byte `+0x354` is set, the signed 64-bit script time at `LevelScript +0x08` must reach 10,000. The audited ARM path does not null-check the script pointer. This is a recovered branch condition, not a recommendation to reproduce unsafe assumptions in other code.
+
+`PlayerEgo::checkForTurret` (`0x9b340–0x9b778`) builds the base, yaw and root geometry, attaches child transforms, assigns animation state and updates the retained extra node's visibility. The recovered ARM layout stores base/yaw/root/extra pointers at `+0xdc/+0x28/+0x2c/+0x30`; cloak materials are placed at `+0x38c/+0x390`. These field offsets correct earlier aliases in the reconstruction.
+
+`Level::createFighterTurrets` (`0xbc2dc`) recognizes host kinds `0x2d` and `0x33`, makes the turret invulnerable, copies maximum hitpoints from its host, and provides a host-relative offset to `PlayerTurret::setHost`:
+
+| Host kind | Offset `(x, y, z)` | Group |
+| --- | ---: | ---: |
+| `0x2d` | `(0, 172.25, -460.7)` | 8 |
+| `0x33` | `(0, 470, -83)` | 0 |
+
+`PlayerTurret::update` rotates this offset by the host matrix before placing turret geometry. The source-backed values have not been exercised in a live Android scene.
+
+`PlayerEgo::handleTurretView(int)` at `0x9b96c` composes ship, camera-node and camera-mid matrices, then updates the camera at PlayerEgo `+0x174`. Forward movement is gated by both autopilot/stream and docking-point state. Hit shake uses three `nextInt(12)` samples scaled by `0.001` and clears after 1,000 ms; boost clamps strength at `+0xc8` to 2–8 and uses three `nextInt(2 * strength)` samples scaled by boost percentage and `0.0015`. The path clears angle accumulators at `+0x100/+0x104`, calls roll and assigns the resulting player transform. A deterministic host fixture checked call order, gates and bounds, not live camera feel or device execution.
+
 ## Verification boundary
 
 | Evidence | What it establishes | What remains open |
@@ -86,4 +103,4 @@ These paths are separately reconstructed and tested with host fixtures; the repo
 
 ## Merged research notes
 
-`GUN_ARM_RECOVERY_2026-10-02.md`, the three `PLAYER_EGO`/collision dispatch reports from 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md`, and `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`, `PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md`, `PLAYER_FIGHTER_SHOOTING_ARM_2026-10-23.md`, `PLAYER_EGO_AUTO_TURRET_AIM_ARM_2026-10-14.md`, and `PLAYER_EGO_AUTO_TURRET_SELECTION_ARM_2026-10-14.md`.
+`GUN_ARM_RECOVERY_2026-10-02.md`, the three `PLAYER_EGO`/collision dispatch reports from 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md`, and `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`, `PLAYER_EGO_STOP_SHOOTING_ARM_2026-11-06.md`, `PLAYER_FIGHTER_SHOOTING_ARM_2026-10-23.md`, `PLAYER_EGO_AUTO_TURRET_AIM_ARM_2026-10-14.md`, and `PLAYER_EGO_AUTO_TURRET_SELECTION_ARM_2026-10-14.md`, `LEVEL_FIGHTER_TURRETS_ARM_2026-10-24.md`, `PLAYER_EGO_TURRET_CONSTRUCTION_ARM_2026-10-14.md`, `PLAYER_EGO_TURRET_VIEW_ARM_2026-10-14.md`, and `PLAYER_AUTOTURRET_SCRIPT_TIME_ARM_2026-11-06.md`.
