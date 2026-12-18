@@ -132,6 +132,7 @@
 - `PlayerEgo::toggleCloaking` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PlayerEgo::updateManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerTurret` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `ResourceMaterial::ResourceMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `RocketGun::RocketGun` — [Столкновения, оружие и обработка урона](combat.md)
@@ -155,6 +156,7 @@
 - `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TargetFollowCamera::update` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `TargetFollowCamera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TextureAlphaTestShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
@@ -272,6 +274,7 @@
 | `PlayerEgo::toggleCloaking` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PlayerEgo::updateManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerTurret` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `RocketGun::RocketGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -295,6 +298,7 @@
 | `TargetFollowCamera::resetShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `TargetFollowCamera::setShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `TargetFollowCamera` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TextureAlphaTestShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureCreate` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |

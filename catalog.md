@@ -132,6 +132,7 @@
 - `PlayerEgo::toggleCloaking` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PlayerEgo::updateManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerFighter::update` — [Collision, weapons and damage dispatch](combat.md)
+- `PlayerTurret` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::update` — [Collision, weapons and damage dispatch](combat.md)
 - `ResourceMaterial::ResourceMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
 - `RocketGun::RocketGun` — [Collision, weapons and damage dispatch](combat.md)
@@ -155,6 +156,7 @@
 - `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TargetFollowCamera::update` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `TargetFollowCamera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TextureAlphaTestShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureCreate` — [Materials, ship fitting and ambient lighting](materials.md)
@@ -272,6 +274,7 @@
 | `PlayerEgo::toggleCloaking` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PlayerEgo::updateManeuver` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerFighter::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerTurret` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `RocketGun::RocketGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -295,6 +298,7 @@
 | `TargetFollowCamera::resetShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `TargetFollowCamera::setShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |

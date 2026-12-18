@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 262 of 2,536 inventory rows reviewed or summarized.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 263 of 2,536 inventory rows reviewed or summarized.
 
 ## Completed publication batches
 
@@ -36,7 +36,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 262 of 2,536 rows have an explicit review disposition or published-summary link; 2,274 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 263 of 2,536 rows have an explicit review disposition or published-summary link; 2,273 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

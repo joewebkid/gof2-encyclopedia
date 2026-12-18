@@ -40,11 +40,24 @@ The smoke was compiled with Android NDK r18b for `armeabi-v7a`. ADB identified a
 
 The Android run concerns the reconstructed isolated probe only. It is not a playable GOF2 test. The original game binary was not executed as part of this gate.
 
+## Focused ARM32 class-layout assertions
+
+A selective native source comparison records post-change ARM32 assertions for two classes whose tail fields are used by combat and camera paths. These layout checks support only the named size and offsets; they do not prove that the full classes or all their methods are recovered.
+
+| Class | `sizeof` | Verified fields |
+| --- | ---: | --- |
+| `PlayerTurret` | `0x168` | `isSentryGun +0x125`; `turretHost +0x154`; `turretRange +0x164` |
+| `TargetFollowCamera` | `0x178` | `rumbleStrength +0x120`; `rollAngle +0x130`; `fixed +0x138`; `localMatrix +0x13c` |
+
+The report compares selected upstream differences with a more complete local reconstruction and includes an NDK ARM32 layout probe. Its function source-shape percentages and transfer history are not ABI or runtime correctness scores, so they are not reproduced here. See [combat and turret behavior](combat.md) and [camera damping](flight-controls.md).
+
 ## Symbol accounting is not a runtime score
 
 A focused symbol audit reported 44 local or compiler-generated extra symbols absent by exact name from the Android function table. They include file-local helpers, lambda operators, virtual destructor variants and a String copy-constructor alias. An exact-name difference alone does not make these symbols incorrect. The base `AbstractGun` and `IApplicationModule` vtables are not exported in the original table, while derived module and gun vtables are present.
 
 The probe supports the tested destructors and ownership paths. It does not prove that every Android String call site has identical copy behavior or that the recovered game is safe across all native inputs.
+
+Merged evidence: `gof2_fionera_selective_transfer_20260920_ru.md`; merge history and comparative metrics are excluded.
 
 ## Related entries
 
