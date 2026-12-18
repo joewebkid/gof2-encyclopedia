@@ -10,6 +10,8 @@
 
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
+| [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)

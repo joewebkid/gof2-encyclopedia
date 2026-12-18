@@ -10,6 +10,8 @@
 
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
 
+| [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
