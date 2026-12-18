@@ -126,6 +126,12 @@ The `MineGun` rumble formula is distinct from later Godot distance/radius conver
 
 ## Verification boundary
 
+## Gamma-ray damage rate and floating-point ABI
+
+`Status::getGammaRayDamagePerSecond(int,int)` at Android ARM `0x0acdc0` returns `float`. The table paths produce floating-point values, and the Android softfp convention returns the float bits in `r0`. The recovered declaration, definition, tables and six scoped callers use `float` directly; this replaces an integer declaration with local union reinterpretations. IDA's function declaration and caller-side `COERCE_FLOAT` support the float type, while a jump wrapper at `0x623dc` was inferred as integer, so wrapper typing must not override the body/caller evidence. The prior integer-and-union route reproduced the expected bits at those six call sites; this type correction is not evidence that the game previously applied incorrect gamma damage. Actual gamma behavior has not been tested in-game.
+
+The focused ARM build compiled 209/209 translation units. Source-shape similarity for this function decreased from 80.1% to 75.9% and strict fuzzy similarity from 71.4% to 71.2%; the new source emitted 28 instructions against 31 original. The full cited comparison retained the exact-match set. Similarity scores measure instruction-shape resemblance, not semantic correctness, and the more explicit float interface scores lower in this case.
+
 | Evidence | What it establishes | What remains open |
 | --- | --- | --- |
 | Android ARM disassembly and method reports | Call order, strict bounds, selected damage and force branches. | Every projectile/target pairing and full combat session. |

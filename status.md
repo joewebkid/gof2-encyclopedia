@@ -24,6 +24,8 @@ Asset-backed host fixtures ran extracted production startup and catalog methods 
 
 The sentinel is shared state. `Status::setCampaignMission(Mission*)` checks for the common `Mission::empty` object before deleting the prior campaign mission. These facts describe pointer ownership and control flow, not every lifetime path of every mission type.
 
+`Status::getAgents()` at `0x0ac7a6–0x0ac7aa` returns the pointer stored at `Status +0x20` as `Array<Agent*>*`; `Generator::createAgents(Station*)` is its scoped caller. The ARM return remains a normal 32-bit pointer in `r0`. Returning it as `int` and converting through `long` can truncate a host pointer where both types are 32-bit, so the reconstructed host interface uses the pointer type directly. The reported method comparison remains byte-exact, and the scoped ARM corpus showed no exact-set change. This narrow ABI correction does not establish safety of other pointer-to-integer conversions elsewhere.
+
 ## Station stack and departure
 
 `Status::isOnStack(Station*)` at `0x0a9070` returns the matching stored `Station*`, not a boolean. `Status::departStation(Station*)` at `0x0a924c` retains that identity across `addStationToStack` and uses it for the hub-copy path.
