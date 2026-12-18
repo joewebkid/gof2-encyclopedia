@@ -55,6 +55,21 @@ The three 2026-10-04 reports disagree about the state of `checkForNewMedal` at t
 
 Merged sources: `ACHIEVEMENTS_CHECK_ARM_2026-10-04.md`, `ACHIEVEMENTS_CTOR_FLAGS_ARM_2026-10-04.md` and `ACHIEVEMENTS_VALUE_TABLE_ARM_2026-10-04.md`. The threshold table itself and local verifier reports are excluded.
 
+## Blueprint state and ownership
+
+The Android ARM `BluePrint` methods add several precise object contracts to the campaign state:
+
+| Method | Android ARM address | Observed contract | Limit |
+| --- | ---: | --- | --- |
+| `BluePrint::~BluePrint` | `0x176fdc` | Releases the owned `Array<int>` payload before deleting the array object, clears the field, then destroys `stationName`. | Static lifetime path; native gameplay was not exercised. |
+| `BluePrint::addItem()` | `0x177008` | On the local-station branch, calls `Status::getStation()` once for the index comparison and again before reading the station name. | The implication of a station change between calls is untested. |
+| `BluePrint::isUnlocked()` | `0x17735a` | Returns the unsigned byte at `BluePrint +0x08` directly as an integer. | The name alone does not establish the byte's truth polarity; callers and naming remain potentially confusing. |
+| `BluePrint::getStationName()` | `0x177348` | Returns through `String(const String&, false)` on the observed ARM path. | The ordinary copy result matches, but the call ABI differs. |
+
+The separate `lock` and `unlock` methods store `1` at `+0x08`; that store is confirmed, but the reviewed notes do not resolve whether other code treats the byte as a lock flag or an unlock result. Do not normalize the byte to `bool` or infer polarity solely from `isUnlocked`'s name. The destructor explicitly releases the array contents; a plain object delete would omit that ownership step.
+
+Merged sources: `BLUEPRINT_ADDITEM_STATION_RELOAD_ARM_2026-10-02.md`, `BLUEPRINT_DESTRUCTOR_ARM_2026-10-02.md`, `BLUEPRINT_ISUNLOCKED_ARM_2026-10-02.md` and `BLUEPRINT_STATION_NAME_COPY_ARM_2026-10-02.md`. Build/source-shape reports and unrelated station/item tables are not reproduced.
+
 ## Dialogue tables
 
 `DialogueWindow` uses two 162-entry tables in Android 2.0.16: briefing counts at `0x2037b0` and success counts at `0x203a38`. The original `DialogueWindow::length()` at `0x168044`, `hasBriefingDialogue()` at `0x1671b4`, `hasSuccessDialogue()` at `0x1671d4` and `init()` at `0x166c58` reference these tables.
