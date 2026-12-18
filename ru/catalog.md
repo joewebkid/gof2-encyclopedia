@@ -37,6 +37,7 @@
 | [Встречи и предложения SpaceLounge](space-lounge.md) | Сцена станции, касания/клавиатура, диалоги и транзакции предложений агентам |
 | [Камеры и обработка CutScene](cutscene.md) | Layout времени ARM32, режимы камеры, трансформы по race, fog, турели и замена корабля |
 | [Системы частиц](particles.md) | ABI настроек, базовая эмиссия, lifecycle Sprite, состояние Mesh trail, вызовы manager и границы проверок |
+| [Данные Mesh, загрузка и владение](mesh-internals.md) | AEM-reader, enhanced-анимация, копирование Material, VBO, release и ABI-вызовов merger |
 | [Интерполяция EaseInOutMatrix](easing-matrix.md) | Диапазон ARM32, интерполяция кватерниона/позиции, пределы фазы и границы свидетельств |
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
 | [Торговля и груз](trade-cargo.md) | Объединение груза, цены и покупка предложений станции |
@@ -270,6 +271,7 @@
 - `Ship::Ship` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `SimpleShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Системы частиц](particles.md)
+- `MeshCreateFromFile`, `MeshReadData`, `Mesh::ReadEnhancedDataFromFile`, `MeshCloneMaterial`, `MeshRelease`, `MeshConvertToVBOIntern`, `MeshIntersect` — [Данные Mesh, загрузка и владение](mesh-internals.md)
 - `CutScene::initialize`, `process`, `render3D`, `resetCamera`, `checkForTurret`, `replacePlayerShip`, `update` — [Камеры и обработка CutScene](cutscene.md)
 - `SpaceLounge::OnTouchEnd` — [Встречи и предложения SpaceLounge](space-lounge.md)
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [Встречи и предложения SpaceLounge](space-lounge.md)

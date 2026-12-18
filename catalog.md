@@ -41,6 +41,7 @@
 | [SpaceLounge encounters and offers](space-lounge.md) | Station scene, touch/keyboard actions, dialogue and agent offer transactions |
 | [CutScene cameras and processing](cutscene.md) | ARM32 time layout, camera modes, race-specific transforms, fog, turrets and ship replacement |
 | [Particle systems](particles.md) | Settings ABI, base emission, Sprite lifecycle, Mesh trail state, manager calls and validation limits |
+| [Mesh data, loading and ownership](mesh-internals.md) | AEM readers, enhanced animation, material clone, VBO upload, release and merger call ABI |
 | [EaseInOutMatrix interpolation](easing-matrix.md) | ARM32 range, quaternion/position interpolation, phase clamps and evidence limits |
 
 ## Alphabetical terms
@@ -271,6 +272,7 @@
 - `Ship::Ship` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Particle systems](particles.md)
+- `MeshCreateFromFile`, `MeshReadData`, `Mesh::ReadEnhancedDataFromFile`, `MeshCloneMaterial`, `MeshRelease`, `MeshConvertToVBOIntern`, `MeshIntersect` — [Mesh data, loading and ownership](mesh-internals.md)
 - `CutScene::initialize`, `process`, `render3D`, `resetCamera`, `checkForTurret`, `replacePlayerShip`, `update` — [CutScene cameras and processing](cutscene.md)
 - `SpaceLounge::OnTouchEnd` — [SpaceLounge encounters and offers](space-lounge.md)
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [SpaceLounge encounters and offers](space-lounge.md)
