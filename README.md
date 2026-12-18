@@ -10,7 +10,9 @@ How does the engine choose a random number? What can a match between two sets of
 
 [**AERandom**](aerandom.md)　→　Why the upper bound changes the way the engine draws a number.
 
-[Publication roadmap](roadmap.md)　·　[How to read the evidence](evidence.md)
+[Publication roadmap](roadmap.md)　·　[How to read the evidence](evidence.md)　·　[Source register](sources.md)
+
+[Rendering pipeline](rendering.md)
 
 ### Atlas of planned coverage
 

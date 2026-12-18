@@ -1,0 +1,27 @@
+**English** · [Русский](ru/catalog.md)
+
+# Encyclopedia catalog
+
+## Topic index
+
+| Topic | Coverage |
+| --- | --- |
+| [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
+
+## Alphabetical terms
+
+- `AEGeometry::render()` — [rendering pipeline](rendering.md)
+- `AERandom` — [random number generator](aerandom.md)
+- `Engine::ShaderInit` — [rendering pipeline](rendering.md)
+- `PaintCanvas::CheckNUseRefractFBO` — [rendering pipeline](rendering.md)
+- `PaintCanvas::DrawTransform` — [rendering pipeline](rendering.md)
+
+## Class and function index
+
+| Symbol | Kind | Entry |
+| --- | --- | --- |
+| `AEGeometry` | Class | [Rendering](rendering.md) |
+| `AEGeometry::render()` | Method | [Rendering](rendering.md) |
+| `Engine::ShaderInit` | Method | [Rendering](rendering.md) |
+| `PaintCanvas::DrawTransform` | Method | [Rendering](rendering.md) |
+| `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering](rendering.md) |

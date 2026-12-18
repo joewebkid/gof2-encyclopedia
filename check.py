@@ -1,8 +1,9 @@
 from pathlib import Path
 import re
+import csv
 
 root = Path.cwd()
-pages = set(root.rglob("*.md"))
+pages = set(root.glob("*.md")) | set((root / "ru").glob("*.md"))
 assert pages
 for page in pages:
     rel = page.relative_to(root)
@@ -16,4 +17,9 @@ for page in pages:
     for target in targets[1:]:
         assert target.is_file() and target.is_relative_to(root), (rel, target)
         assert (target.relative_to(root).parts[0] == "ru") == ru, (rel, target)
-print(len(pages), "pages checked")
+inventory = root / "sources.csv"
+with inventory.open(encoding="utf-8-sig", newline="") as handle:
+    rows = list(csv.DictReader(handle))
+assert rows, "source inventory is empty"
+assert all(row["sha256"] and row["relative_path"] for row in rows)
+print(f"{len(pages)} pages and {len(rows)} inventoried sources checked")
