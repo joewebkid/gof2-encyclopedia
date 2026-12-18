@@ -24,3 +24,7 @@ The two decomp copies share 1,058 relative paths. Of these, 1,051 have identical
 
 
 [Coverage by topic](coverage.md)
+
+## Updating the register
+
+Use `python update_inventory.py --source-id <id> --relative-path <path> --disposition <status> --page <article>` to update one exact record while preserving the other rows. The command fails if the source key is missing or ambiguous.
