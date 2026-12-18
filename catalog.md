@@ -12,6 +12,7 @@
 | [Post-effects](post-effects.md) | Bloom, Glow and Blur buffers, modes, projection and matrix state |
 | [Shader programs](shaders.md) | Program registration, mesh dispatch and reviewed shader interfaces |
 | [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
+| [HackingGame minigame](hacking-game.md) | ARM32 state layout, tile randomization, image sizing and screen geometry |
 | [Audio events](audio.md) | FMOD setup, language, categories, playback and fade/stop |
 | [Android store integration](android-store.md) | JNI store callbacks, product-index mapping and item-info ownership |
 | [Campaign](campaign.md) | 162-step dispatcher, mission ownership and dialogue counts |
@@ -126,6 +127,13 @@
 - `Gun::calcCharacterCollision` — [Collision, weapons and damage dispatch](combat.md)
 - `Gun::shootAt` — [Collision, weapons and damage dispatch](combat.md)
 - `Gun::update` — [Collision, weapons and damage dispatch](combat.md)
+- `HackingGame` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::HackingGame(int, int, int, int, int)` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::reInit` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::render2D` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::rotateLeftCW(bool)` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::rotateRightCW(bool)` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::update(int)` — [HackingGame minigame](hacking-game.md)
 - `Hud::getAnalogX/Y` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchEnd` — [Flight HUD and ship control](flight-hud.md)
@@ -345,6 +353,13 @@
 - `GameRecord::load` — [Save files and integrity envelope](save-files.md)
 - `GameSettings` — [Audio events and FMOD integration](audio.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
+- `HackingGame` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::HackingGame(int, int, int, int, int)` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::reInit` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::render2D` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::rotateLeftCW(bool)` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::rotateRightCW(bool)` — [HackingGame minigame](hacking-game.md)
+- `HackingGame::update(int)` — [HackingGame minigame](hacking-game.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
 - `Image2D` — [AEM and AEI resource loaders](asset-loaders.md)
 - `ImageFont` — [AEM and AEI resource loaders](asset-loaders.md)
@@ -537,6 +552,13 @@
 | `Gun::shootAt` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::~Gun` | Destructor | [Native ABI, ownership and call conventions](native-abi.md) |
+| `HackingGame` | Class | [HackingGame minigame](hacking-game.md) |
+| `HackingGame::HackingGame(int, int, int, int, int)` | Constructor | [HackingGame minigame](hacking-game.md) |
+| `HackingGame::reInit` | Method | [HackingGame minigame](hacking-game.md) |
+| `HackingGame::render2D` | Method | [HackingGame minigame](hacking-game.md) |
+| `HackingGame::rotateLeftCW(bool)` | Method | [HackingGame minigame](hacking-game.md) |
+| `HackingGame::rotateRightCW(bool)` | Method | [HackingGame minigame](hacking-game.md) |
+| `HackingGame::update(int)` | Method | [HackingGame minigame](hacking-game.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::initHudMenu` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |

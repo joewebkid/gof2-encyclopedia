@@ -126,6 +126,13 @@
 - `Gun::calcCharacterCollision` — [Столкновения, оружие и обработка урона](combat.md)
 - `Gun::shootAt` — [Столкновения, оружие и обработка урона](combat.md)
 - `Gun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `HackingGame` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::HackingGame(int, int, int, int, int)` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::reInit` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::render2D` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::rotateLeftCW(bool)` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::rotateRightCW(bool)` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::update(int)` — [Мини-игра HackingGame](hacking-game.md)
 - `Hud::getAnalogX/Y` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -345,6 +352,13 @@
 - `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameSettings` — [Аудиособытия и FMOD](audio.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `HackingGame` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::HackingGame(int, int, int, int, int)` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::reInit` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::render2D` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::rotateLeftCW(bool)` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::rotateRightCW(bool)` — [Мини-игра HackingGame](hacking-game.md)
+- `HackingGame::update(int)` — [Мини-игра HackingGame](hacking-game.md)
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Image2D` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `ImageFont` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
@@ -537,6 +551,13 @@
 | `Gun::shootAt` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::~Gun` | Деструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `HackingGame` | Класс | [Мини-игра HackingGame](hacking-game.md) |
+| `HackingGame::HackingGame(int, int, int, int, int)` | Конструктор | [Мини-игра HackingGame](hacking-game.md) |
+| `HackingGame::reInit` | Метод | [Мини-игра HackingGame](hacking-game.md) |
+| `HackingGame::render2D` | Метод | [Мини-игра HackingGame](hacking-game.md) |
+| `HackingGame::rotateLeftCW(bool)` | Метод | [Мини-игра HackingGame](hacking-game.md) |
+| `HackingGame::rotateRightCW(bool)` | Метод | [Мини-игра HackingGame](hacking-game.md) |
+| `HackingGame::update(int)` | Метод | [Мини-игра HackingGame](hacking-game.md) |
 | `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::initHudMenu` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |

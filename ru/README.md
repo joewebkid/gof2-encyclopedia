@@ -12,7 +12,7 @@
 
 [План публикации](roadmap.md)　·　[Как читать доказательства](evidence.md)　·　[Реестр источников](sources.md)
 
-[Графический конвейер](rendering.md)　·　[Преобразования](transforms.md)　·　[EaseInOutMatrix](easing-matrix.md)　·　[Сохранения](save-files.md)　·　[Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+[Графический конвейер](rendering.md)　·　[Преобразования](transforms.md)　·　[EaseInOutMatrix](easing-matrix.md)　·　[HackingGame](hacking-game.md)　·　[Сохранения](save-files.md)　·　[Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 
 ### Будущие разделы
 
