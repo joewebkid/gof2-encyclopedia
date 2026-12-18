@@ -184,6 +184,8 @@
 - `Status::activateNewWanted` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::departStation` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::getCampaignMission` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::getPlanetNames` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::getPlanetTextures` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::hardCoreMode` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::inAlienOrbit` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::inEmptyOrbit` — [Записи Status, маршруты станций и движение wanted](status.md)
@@ -192,6 +194,8 @@
 - `Status::isOnStack` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::moveWanted` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::removeMission` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::resetGame` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `Status::setStation` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -500,6 +504,8 @@
 | `Status::activateNewWanted` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::departStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::getCampaignMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::getPlanetNames` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::getPlanetTextures` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::hardCoreMode` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::inAlienOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::inEmptyOrbit` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
@@ -508,6 +514,8 @@
 | `Status::isOnStack` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::moveWanted` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::removeMission` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::resetGame` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `Status::setStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::getPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |

@@ -6,6 +6,18 @@
 
 `Status` connects mission ownership, station history, campaign routing, wanted records and difficulty state. This entry gathers verified contracts across those paths. It preserves ARM offsets and formulas where the reports establish them; it does not claim complete world simulation or live gameplay validation.
 
+## Planet arrays and station selection
+
+`Status::getPlanetNames()` at `0x000ac5d4` returns the pointer stored at `Status +0x1a8`; `Status::getPlanetTextures()` at `0x000ac5da` returns the pointer at `+0x1ac`. Their recovered types are `Array<String*>*` and `Array<int>*`, respectively. They are pointer fields, not integer encodings of host addresses. `Status::setStation(Station*)` at `0x0a90b8` obtains the system through the station's system index, calls `FileRead::loadStationsBinary(SolarSystem*)` at `0x0a9110`, then resolves the system's input station IDs against returned `Station` objects by ID (`0x0a9194–0x0a91c0`). The input order is not assumed to match loader order.
+
+The paired getter instructions were reported linked-exact and byte-exact. The system-specific station loader remains non-exact (94.0% source-shape in the cited comparison). A host asset-backed fixture executed the production `Galaxy`/`Status` selection path at `-O0` and `-O2`, checked selected systems and planet name/texture order against the separately loaded station catalog, and balanced file opens/closes. It did not execute `Status::resetGame`, render an orbit, load a save or enter flight; missing-file and invalid-station paths remain untested. The exact host fixture scope is documented to distinguish this evidence from a complete application runtime.
+
+## Asset-backed new-game startup
+
+The Android `Status::resetGame()` at `0x0ad304` reads options, resets level jump state, uses the `Globals::items` and `Globals::ships` catalogs, puts `Mission::empty` in the second mission slot, clones catalog ship 10 and selects station 78. It clears cargo, equips catalog item indexes 2, 2, 54, 59, 82 and 73, then adds item 36 with amount 6. The address range for station selection and initial setup is `0x0ad7e8–0x0ad908`. The accompanying recovery report says this replaces earlier null-ship, station-zero and truncated function-pointer behavior. The five reviewed `BluePrint` methods likewise read item templates from `Globals::items`; this does not establish that every other historical `Item::g_items` reader is reconciled.
+
+Asset-backed host fixtures ran extracted production startup and catalog methods at `-O0` and `-O2`, checking the selected ship/station, mission slots, loaded agent and wanted counts, equipment, settings, jump reset and a catalog-derived blueprint calculation. They used local Android catalogs which are not part of this encyclopedia. Explicit fixture boundaries remained for global lifecycle, hints, station destruction and text services. This is not a platform application launch or Android-device test. Missing catalog paths, repeated reset over a populated save and station-to-flight behavior remain open.
+
 ## Mission slots and sentinel
 
 `Status::removeMission(Mission*)` at `0xac518` replaces a removed mission-array entry with the global `Mission::empty` value. The original loads that sentinel through the GOT; it is not equivalent to an arbitrary local pointer. `Status::getCampaignMission()` at `0x0a9672` returns the first `Mission*` in the array at `Status +0x198`. The Android ARM ABI returns the pointer in the normal result register; the reconstructed host declaration uses `intptr_t` to avoid truncating it on 64-bit hosts.
@@ -56,7 +68,8 @@ The selected indexes are 102, 103, 104, 109, 110, 132 and 133. Index 111 follows
 - [Open-space world, camera and station data](open-space.md)
 - [Class and function catalog](catalog.md)
 - [Save files and integrity envelope](save-files.md)
+- [StarSystem construction, orbit and lighting](starsystem.md)
 
 ## Merged research notes
 
-`STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md` and `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`.
+`STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md`, `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`, `STATUS_PLANET_ARRAY_STATION_LOADER_ARM_2026-10-09.md`, `STATUS_STARTUP_CATALOG_ASSETS_2026-10-17.md`, `STATUS_RESET_GAME_ASSET_RUNTIME_ARM_2026-10-17.md` and `STATUS_SET_STATION_ASSET_RUNTIME_2026-10-17.md`.

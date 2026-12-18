@@ -184,6 +184,8 @@
 - `Status::activateNewWanted` — [Status records, station routing and wanted movement](status.md)
 - `Status::departStation` — [Status records, station routing and wanted movement](status.md)
 - `Status::getCampaignMission` — [Status records, station routing and wanted movement](status.md)
+- `Status::getPlanetNames` — [Status records, station routing and wanted movement](status.md)
+- `Status::getPlanetTextures` — [Status records, station routing and wanted movement](status.md)
 - `Status::hardCoreMode` — [Status records, station routing and wanted movement](status.md)
 - `Status::inAlienOrbit` — [Status records, station routing and wanted movement](status.md)
 - `Status::inEmptyOrbit` — [Status records, station routing and wanted movement](status.md)
@@ -192,6 +194,8 @@
 - `Status::isOnStack` — [Status records, station routing and wanted movement](status.md)
 - `Status::moveWanted` — [Status records, station routing and wanted movement](status.md)
 - `Status::removeMission` — [Status records, station routing and wanted movement](status.md)
+- `Status::resetGame` — [Status records, station routing and wanted movement](status.md)
+- `Status::setStation` — [Status records, station routing and wanted movement](status.md)
 - `Status::nextCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -501,6 +505,8 @@
 | `Status::activateNewWanted` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::departStation` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::getCampaignMission` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::getPlanetNames` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::getPlanetTextures` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::hardCoreMode` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::inAlienOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::inEmptyOrbit` | Method | [Status records, station routing and wanted movement](status.md) |
@@ -509,6 +515,8 @@
 | `Status::isOnStack` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::moveWanted` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::removeMission` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::resetGame` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Status::setStation` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::getPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |

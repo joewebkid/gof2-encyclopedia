@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 556 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings. The source corpus remains only partly reviewed; the current audited count is tracked below: 564 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
 
 ## Completed publication batches
 
@@ -32,10 +32,11 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | Station radio | Campaign-step setup, `-0.03` scroll velocity, hold timer and alpha equation | Published EN/RU; live audio and rendering remain unverified |
 | Status and wanted movement | Mission sentinel, station stack/departure, saved routes, orbit masks, hardcore option and achievement counters | Published EN/RU; cross-system pathfinding remains unverified |
 | Save record pointer layout | Typed ARM offsets, native pointer sidecars, preview strings and limits of pointer-width smoke | Published EN/RU; full save/reload remains unverified |
+| Status station selection and new-game setup | Planet-array pointer types, station-ID resolution, resetGame catalog setup and host-fixture boundaries | Published EN/RU; platform runtime and station-to-flight remain unverified |
 
 ## Remaining work
 
-1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,980 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
+1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,972 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
 2. Replace filename-only topic labels with reviewed topic and relevance decisions. Identify internal, remake-specific, obsolete, duplicated, sensitive or unsuitable source documents without publishing their contents.
 3. Consolidate the remaining native reports by subsystem, prioritizing campaign/status, weapons/combat, UI/audio, resources/files, shaders/rendering and engine core.
 4. Add English and Russian articles in the same change. Preserve source-specific build/version scope, addresses, formulas and contradictions. Cross-link class/method catalog entries as articles become available.
@@ -43,7 +44,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 556 of 2,536 rows have a reviewed disposition or published-summary link; 1,980 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 564 of 2,536 rows have a reviewed disposition or published-summary link; 1,972 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 
