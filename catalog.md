@@ -35,13 +35,8 @@
 | [StatusWindow](status-window.md) | Medal-grid placement, selected-medal detail and requirement hints |
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
+| [EaseInOutMatrix interpolation](easing-matrix.md) | ARM32 range, quaternion/position interpolation, phase clamps and evidence limits |
 
-- `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
-- `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 ## Alphabetical terms
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
@@ -87,6 +82,15 @@
 - `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::update` — [Campaign progression and mission records](campaign.md)
 - `DrawFBOShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `EaseInOutMatrix` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::Decrease` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix()` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix(Matrix, Matrix, int)` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::Increase` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::SetRange` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::SetToMaxValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::SetToMinValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [StarSystem lighting and station surface response](station-lighting.md)
 - `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
@@ -318,6 +322,15 @@
 - `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `EaseInOutMatrix` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::Decrease` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix()` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix(Matrix, Matrix, int)` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::Increase` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::SetRange` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::SetToMaxValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::SetToMinValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [File access and archive lookup](file-access.md)
@@ -388,7 +401,6 @@
 - `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
 - `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
-
 
 | Symbol | Kind | Entry |
 | --- | --- | --- |
@@ -470,6 +482,15 @@
 | `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::update` | Method | [Campaign progression and mission records](campaign.md) |
 | `DrawFBOShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `EaseInOutMatrix` | Class | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::Decrease` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::EaseInOutMatrix()` | Constructor | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::EaseInOutMatrix(Matrix, Matrix, int)` | Constructor | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::Increase` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::SetRange` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::SetToMaxValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::SetToMinValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `EaseInOutMatrix::UpdateCurrentValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
 | `Engine::GetDeviceInfo` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Method | [StarSystem lighting and station surface response](station-lighting.md) |
 | `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |

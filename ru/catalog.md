@@ -32,6 +32,7 @@
 | [StatusWindow](status-window.md) | Сетка медалей, панель выбранной медали и подсказки требований |
 | [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
+| [Интерполяция EaseInOutMatrix](easing-matrix.md) | Диапазон ARM32, интерполяция кватерниона/позиции, пределы фазы и границы свидетельств |
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
 | [Торговля и груз](trade-cargo.md) | Объединение груза, цены и покупка предложений станции |
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
@@ -81,6 +82,15 @@
 - `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::update` — [Развитие кампании и записи миссий](campaign.md)
 - `DrawFBOShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `EaseInOutMatrix` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::Decrease` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix()` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix(Matrix, Matrix, int)` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::Increase` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::SetRange` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::SetToMaxValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::SetToMinValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::UpdateCurrentValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [Освещение StarSystem и реакция поверхности станции](station-lighting.md)
 - `Engine::RenderMesh` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -312,6 +322,15 @@
 - `ChoiceWindow::setHeight` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setMedal` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setMiscButton` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `EaseInOutMatrix` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::Decrease` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix()` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::EaseInOutMatrix(Matrix, Matrix, int)` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::Increase` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::SetRange` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::SetToMaxValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::SetToMinValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
+- `EaseInOutMatrix::UpdateCurrentValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `FileInterfaceAndroid::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -382,7 +401,6 @@
 - `TargetFollowCamera::setFixed` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `Transform::InCameraVF` — [Преобразования, геометрия и анимация](transforms.md)
-
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
@@ -464,6 +482,15 @@
 | `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::update` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DrawFBOShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `EaseInOutMatrix` | Класс | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::Decrease` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::EaseInOutMatrix()` | Конструктор | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::EaseInOutMatrix(Matrix, Matrix, int)` | Конструктор | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::Increase` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::SetRange` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::SetToMaxValue` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::SetToMinValue` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
+| `EaseInOutMatrix::UpdateCurrentValue` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
 | `Engine::GetDeviceInfo` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Метод | [Освещение StarSystem и реакция поверхности станции](station-lighting.md) |
 | `Engine::RenderMesh` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
