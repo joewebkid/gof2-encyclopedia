@@ -38,6 +38,16 @@ For `updateEvent3DAttributes` at `0x935a8`, invalid-handle result `0x24` trigger
 
 `fadeOutNow()` at `0x93550` returns if no current music event exists or it is already the fade target. Otherwise it calls `setParamValue(0, currentMusicEvent, 0.1f)`. `FModSound::stop(Event*)` at `0x9357c` returns `this` for a null event and calls `Event::stop(false)` for a live event.
 
+## Listener updates, event cleanup and progress
+
+`FModSound::updateAll(...)` at Android ARM `0x92ff0` passes listener index zero and the position, up, velocity and forward vectors—in that order—to `EventSystem::set3DListenerAttributes`, then calls `EventSystem::update()`. When a tracked event finishes, its parent group receives `freeEventData(event, false)`; the playback path uses the same cleanup call when reusing an occupied slot. These calls and vector layout are source-backed, while live listener behavior has not been exercised.
+
+`FModSound::getPlayingProgress(int)` at `0x93988` reads FMOD event info and returns `positionms / lengthms`, using the corresponding 32-bit millisecond fields. The original path has no zero-length guard; zero-duration behavior is therefore not established. The silent Android adapter reports no event and clears the output fields, so no playback progress is expected from that configuration.
+
+## Reverb preset contract
+
+`enableReverb(int)` at `0x938b8` checks the requested preset against FMOD's preset count and current selection, stores the selection and applies the returned 80-byte properties structure. `disableReverb()` at `0x9392c` applies FMOD's `FMOD_PRESET_OFF` properties and sets the stored preset to `-1`. The recovered off preset is a defined FMOD structure, not an all-zero buffer. Static ARM call targets are confirmed; live audible reverb and full ARM32 shared linking remain unverified.
+
 ## Settings UI bridge and stored audio values
 
 The Android options window is one `MenuTouchWindow` state machine: state 3 is the options overview, state 7 is audio, state 8 is controls, and state 11 is the iPad HUD-layout editor. These state numbers identify control flow, not localized text or UI resources.
@@ -74,4 +84,4 @@ No FMOD project or game audio resources are included. These findings describe na
 
 ## Merged research notes
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md` and `FMOD_FADE_STOP_ARM_2026-11-06.md`; also `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
