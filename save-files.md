@@ -43,6 +43,12 @@ The Android `RecordHandler` constructor at `0xcba2c` loads these filename litera
 
 A separate run of the original application observed the options file under its app data directory. It did not confirm full-save or preview paths using live files. The documentation reports `Globals::recordSlots` as 6 or 12 depending on a platform flag. That count is list-reader capacity and does not prove that slots contain valid saves.
 
+## GameRecord blueprint pointer ownership
+
+In Android ARM `GameRecord::load` at `0x1559f0`, the pointer-sized slot at record offset `0x13c` transfers `Status::standing`; the slot at `0x140` is traversed as an array of `BluePrint*`. The record reader constructs that typed array and assigns the same pointer fields. The recovered native port replaces 32-bit integer pointer handling with typed pointers and separate aligned 64-bit members where required, avoiding pointer truncation on 64-bit builds.
+
+This establishes the observed field roles and pointer treatment, not a complete serialization round trip: adjacent pointer-bearing record slots remain under audit, and the full game executable is not linked. See [campaign progression](campaign.md) for the `BluePrint` destructor and its owned-array release contract.
+
 ## Evidence boundaries
 
 | Finding | Evidence type | Remaining limitation |
@@ -64,4 +70,4 @@ A strong end-to-end confirmation needs a genuine Android 2.0.16 save and preview
 
 ## Merged research notes
 
-`RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, and `RECORD_ALL_SLOTS_ARM_2026-11-03.md`.
+`RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, `RECORD_ALL_SLOTS_ARM_2026-11-03.md` and `GAME_RECORD_STANDING_BLUEPRINT_POINTERS_ARM_2026-10-11.md`.

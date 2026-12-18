@@ -33,6 +33,10 @@ For accepted offers 2, 3, 4, 8, 9 and 10, the original reads an option byte at `
 
 When the player cannot afford the offer, the shortfall is converted to an integer, inserted into game text 203 at placeholder `#C`, and shown in a `ChoiceWindow` without buttons. The cited method records `choiceVisible`. For affordable offers 2 and 9, the confirmation message begins with game text 868 and replaces `#Q`, `#P` and `#C` with quantity, item name and formatted price. Other affordable confirmation actions remain incomplete in the report. Purchase behavior was not verified at runtime.
 
+For the blueprint offer, `SpaceLounge::OnTouchEnd` resolves the selected blueprint index through `Agent`, obtains the catalog item name and formats the agent sale price. For the system offer, it resolves the selected system through `Globals::galaxy`, formats the system name and applies the same credit-price substitution. Both paths reach the common `ChoiceWindow::set(message, true)` tail and set the chat-active state. The original text/resource IDs and catalog values are omitted; the purchase path remains only partially recovered and was not tested in live gameplay.
+
+`Station::getPirateStationIndex`, `getHiddenBlueprintIndex`, `stationHasPirateBase` and `stationHasHiddenBlueprint` consult two static station-ID tables in the Android build. The lookup methods are source-backed, but the ID values are intentionally excluded as game data. End-to-end discovery and persisted unlock state remain unverified.
+
 ## Evidence and remaining work
 
 | Area | Confirmed | Not established |
@@ -51,4 +55,4 @@ When the player cannot afford the offer, the shortfall is converted to an intege
 
 ## Merged research notes
 
-`SHIP_ADD_CARGO_HANDOFF_ARM_2026-10-14.md`, `STATUS_CARGO_PRICE_SOURCES_ARM_2026-11-03.md`, `SPACELOUNGE_TRADE_SHORTFALL_ARM_2026-11-02.md`, `SPACELOUNGE_TRADE_ITEM_CONFIRM_ARM_2026-11-02.md`, and `MODSTATION_TYPE0_14_CARGO_ARM_2026-11-03.md`.
+`SHIP_ADD_CARGO_HANDOFF_ARM_2026-10-14.md`, `STATUS_CARGO_PRICE_SOURCES_ARM_2026-11-03.md`, `SPACELOUNGE_TRADE_SHORTFALL_ARM_2026-11-02.md`, `SPACELOUNGE_TRADE_ITEM_CONFIRM_ARM_2026-11-02.md`, `SPACELOUNGE_BLUEPRINT_SYSTEM_CONFIRM_ARM_2026-11-02.md` and `MODSTATION_TYPE0_14_CARGO_ARM_2026-11-03.md`. `STATION_BLUEPRINT_PIRATE_TABLES_ARM_2026-10-11.md` was reviewed; station ID tables are excluded as game data.

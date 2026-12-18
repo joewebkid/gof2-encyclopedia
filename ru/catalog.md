@@ -212,6 +212,8 @@
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `FileInterfaceAndroid::Read` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileOpenType` — [Доступ к файлам и поиск в архивах](file-access.md)
+- `GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
+- `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameSettings` — [Аудиособытия и FMOD](audio.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -232,6 +234,10 @@
 - `PlayerTurret::setScaling` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `RepairBeam::update` — [Аудиособытия и интеграция FMOD](audio.md)
 - `ResourceTexture` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `Station::getHiddenBlueprintIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Station::getPirateStationIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Station::stationHasHiddenBlueprint` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Station::stationHasPirateBase` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `TargetFollowCamera::getLocal` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::hit` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
@@ -317,6 +323,8 @@
 | `FModSound::play` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::stop` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `GameRecord` | Класс | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `GameRecord::load` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameSettings` | Класс | [Аудиособытия и FMOD](audio.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
@@ -419,6 +427,10 @@
 | `StarSystem::initLight` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `StarSystem::render2D` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `StarSystem::StarSystem` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `Station::getHiddenBlueprintIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Station::getPirateStationIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Station::stationHasHiddenBlueprint` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Station::stationHasPirateBase` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |

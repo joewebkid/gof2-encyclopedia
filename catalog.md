@@ -212,6 +212,8 @@
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `FileInterfaceAndroid::Read` — [File access and archive lookup](file-access.md)
 - `FileOpenType` — [File access and archive lookup](file-access.md)
+- `GameRecord` — [Save files and integrity envelope](save-files.md)
+- `GameRecord::load` — [Save files and integrity envelope](save-files.md)
 - `GameSettings` — [Audio events and FMOD integration](audio.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
@@ -232,6 +234,10 @@
 - `PlayerTurret::setScaling` — [Native ABI, ownership and call conventions](native-abi.md)
 - `RepairBeam::update` — [Audio events and FMOD integration](audio.md)
 - `ResourceTexture` — [AEM and AEI resource loaders](asset-loaders.md)
+- `Station::getHiddenBlueprintIndex` — [Cargo, trade and station offers](trade-cargo.md)
+- `Station::getPirateStationIndex` — [Cargo, trade and station offers](trade-cargo.md)
+- `Station::stationHasHiddenBlueprint` — [Cargo, trade and station offers](trade-cargo.md)
+- `Station::stationHasPirateBase` — [Cargo, trade and station offers](trade-cargo.md)
 - `TargetFollowCamera::getLocal` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::hit` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
@@ -318,6 +324,8 @@
 | `FModSound::play` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::stop` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Method | [Audio events and FMOD integration](audio.md) |
+| `GameRecord` | Class | [Save files and integrity envelope](save-files.md) |
+| `GameRecord::load` | Method | [Save files and integrity envelope](save-files.md) |
 | `GameSettings` | Class | [Audio events and FMOD integration](audio.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
@@ -420,6 +428,10 @@
 | `StarSystem::initLight` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::render2D` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::StarSystem` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `Station::getHiddenBlueprintIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Station::getPirateStationIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Station::stationHasHiddenBlueprint` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Station::stationHasPirateBase` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
