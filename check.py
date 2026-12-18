@@ -1,6 +1,7 @@
 from pathlib import Path
 import re
 import csv
+import hashlib
 
 root = Path.cwd()
 pages = set(root.glob("*.md")) | set((root / "ru").glob("*.md"))
@@ -21,5 +22,11 @@ inventory = root / "sources.csv"
 with inventory.open(encoding="utf-8-sig", newline="") as handle:
     rows = list(csv.DictReader(handle))
 assert rows, "source inventory is empty"
-assert all(row["sha256"] and row["relative_path"] for row in rows)
+assert len(rows) == 2536, len(rows)
+for row in rows:
+    assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"]), row["relative_path"]
+    assert row["relative_path"] and not re.match(r"^[A-Za-z]:|^[/\\]", row["relative_path"])
+    assert not re.search(r"(?i)(users[/\\]|[A-Z]:[/\\])", row["relative_path"]), row["relative_path"]
+    assert "human_dima" not in row["relative_path"].lower()
+    assert row["disposition"] and row["source_id"]
 print(f"{len(pages)} pages and {len(rows)} inventoried sources checked")
