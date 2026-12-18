@@ -74,4 +74,4 @@ No FMOD project or game audio resources are included. These findings describe na
 
 ## Merged research notes
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, and `FMOD_FADE_STOP_ARM_2026-11-06.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md` and `FMOD_FADE_STOP_ARM_2026-11-06.md`; also `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.

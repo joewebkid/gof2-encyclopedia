@@ -74,4 +74,4 @@ flowchart TD
 
 ## Объединённые исследовательские заметки
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md` и `FMOD_FADE_STOP_ARM_2026-11-06.md` и `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md` и `FMOD_FADE_STOP_ARM_2026-11-06.md`; также `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
