@@ -1,0 +1,26 @@
+**English** · [Русский](ru/README.md)
+
+# Galaxy on Fire 2 HD · Encyclopedia
+
+**Abyss Engine**　 /　 Android ARMv7　 /　 Independent research
+
+How does the engine choose a random number? What can a match between two sets of ARM instructions actually prove? This reference connects questions about the game to named functions, evidence and open questions.
+
+### Read the first entry
+
+[**AERandom**](aerandom.md)　→　Why the upper bound changes the way the engine draws a number.
+
+[Publication roadmap](roadmap.md)　·　[How to read the evidence](evidence.md)
+
+### Atlas of planned coverage
+
+| Section | Questions to explore |
+| --- | --- |
+| Engine | How do startup, memory, transforms and scene objects fit together? |
+| Rendering | How does a mesh reach the screen? Where do shaders and bloom enter the frame? |
+| Flight and combat | How do controls, targeting, projectiles and damage interact? |
+| World and campaign | What advances a mission? How do stations, cargo and trade affect saved state? |
+| Interface and sound | How do HUD elements, menus, localization and audio events reach the player? |
+| Resources and platforms | How are resources loaded? Which findings depend on a particular build or ABI? |
+
+Unofficial documentation. No game downloads, proprietary assets or binary distributions.
