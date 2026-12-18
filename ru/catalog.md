@@ -56,6 +56,10 @@
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `PlayerEgo::shoot` | Метод | [Столкновения и бой](combat.md) |
+| `ObjectGun::update` | Метод | [Столкновения и бой](combat.md) |
+| `ObjectGun::render` | Метод | [Столкновения и бой](combat.md) |
+| `Level::createGun` | Метод | [Столкновения и бой](combat.md) |
 | `AEGeometry` | Класс | [Графика](rendering.md) |
 | `AEGeometry::render()` | Метод | [Графика](rendering.md) |
 | `Engine::ShaderInit` | Метод | [Графика](rendering.md) |

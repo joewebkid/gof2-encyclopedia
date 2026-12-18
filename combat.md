@@ -44,6 +44,20 @@ The fixed Gun-family audit covers constructors, projectile lifetime, firing gate
 
 The audit records `Gun::collision` as the largest weighted residual among the fixed family. Its accepted source form follows raw ARM branches for bounds, NaN handling, mine attraction, particle/EMP/direct damage, scatter and damage falloff. `Gun::calcLevelCollision` is an intentional empty Android body in the cited report, so no speculative level-collision behavior is added here.
 
+## Trigger dispatch and projectile presentation
+
+`PlayerEgo::shoot(int,int)` at `0x9b198` has separate turret, secondary and ordinary-weapon paths. In turret mode it multiplies the player and turret geometry matrices and calls the three-argument `Player::shoot` overload for slot 2. Outside turret mode it first tries the secondary-weapon overload for slot 1; if that call fails, it resets the stored secondary index at object offset `+0x10c` to `-1`. The ordinary path then calls the distinct three-argument overload with the selected type and sign-extended weapon value. The recovered call targets and arguments match the cited ARM call sites, but live firing and turret placement remain unverified.
+
+The nearby `ObjectGun` reports constrain projectile visuals and scatter explosions:
+
+| Method or path | ARM observation | Evidence boundary |
+| --- | --- | --- |
+| `ObjectGun::update(int)` at `0x15f964` | Rotates local direction vectors; in non-turret mode, direction comes from the player matrix while up comes from the camera matrix. Turret mode multiplies the player and turret matrices in observed order. | Extracted production fragments passed host `-O0/-O2`; live ARM32 rendering is unverified. |
+| Scatter explosion path at `0x15fc8c–0x15fd3a` | For weapon type 25, flagged hit slots start and update explosions; completion clears the hit/ignition flags, marks the slot ready and resets the effect. | The fixture checks this call/flag sequence, not effect timing or presentation. |
+| Visible-gun path at `0x15ff7e–0x15ffb6` | Copies camera matrix entries 0, 1, 4, 5, 8 and 9 into the corresponding orientation entries; remaining direction entries are negated muzzle components. | Isolated assignment fixture passes; full-frame camera-facing output is unverified. |
+
+`Level::createGun` at `0xbdea4` chooses beam/object/rocket/bomb/mine/sentry construction routes from weapon data and associated resource/sound tables. The article intentionally omits the table contents. A source-extracted host fixture checked the table mapping and selected constructor routes; it did not run real asset-backed constructors, FMOD or an Android shot.
+
 ## Verification boundary
 
 | Evidence | What it establishes | What remains open |
@@ -62,4 +76,4 @@ The audit records `Gun::collision` as the largest weighted residual among the fi
 
 ## Merged research notes
 
-`GUN_ARM_RECOVERY_2026-10-02.md`, `PLAYER_EGO_COLLISION_ARM_2026-10-24.md`, `PLAYER_COLLISION_BOUNDS_ARM_2026-10-24.md`, and `PLAYER_EGO_UPDATE_COLLISION_DISPATCH_ARM_2026-10-24.md`.
+`GUN_ARM_RECOVERY_2026-10-02.md`, the three `PLAYER_EGO`/collision dispatch reports from 2026-10-24, `PLAYER_EGO_SHOOT_ARM_2026-11-06.md`, `OBJECTGUN_UPDATE_MATH_ARM_2026-10-16.md`, `OBJECTGUN_VISIBLE_ORIENTATION_ARM_2026-10-16.md`, `OBJECTGUN_EXPLOSION_FLOW_ARM_2026-10-16.md`, and `LEVEL_CREATE_GUN_RESOURCE_TABLE_ARM_2026-10-24.md`.

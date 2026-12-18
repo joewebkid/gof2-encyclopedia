@@ -56,6 +56,10 @@
 
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `PlayerEgo::shoot` | Method | [Collision and combat](combat.md) |
+| `ObjectGun::update` | Method | [Collision and combat](combat.md) |
+| `ObjectGun::render` | Method | [Collision and combat](combat.md) |
+| `Level::createGun` | Method | [Collision and combat](combat.md) |
 | `AEGeometry` | Class | [Rendering](rendering.md) |
 | `AEGeometry::render()` | Method | [Rendering](rendering.md) |
 | `Engine::ShaderInit` | Method | [Rendering](rendering.md) |
