@@ -21,3 +21,6 @@ The two decomp copies share 1,058 relative paths. Of these, 1,051 have identical
 - [Class and function catalog](catalog.md)
 - [How to read evidence](evidence.md)
 - [Publication roadmap](roadmap.md)
+
+
+[Coverage by topic](coverage.md)

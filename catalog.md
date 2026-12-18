@@ -103,3 +103,5 @@
 - `DialogueWindow::hasBriefingDialogue` — [Campaign](campaign.md)
 
 - `DialogueWindow::hasSuccessDialogue` — [Campaign](campaign.md)
+
+- [Coverage by topic](coverage.md)

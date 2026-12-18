@@ -103,3 +103,5 @@
 - `DialogueWindow::hasBriefingDialogue` — [Кампания](campaign.md)
 
 - `DialogueWindow::hasSuccessDialogue` — [Кампания](campaign.md)
+
+- [Покрытие по темам](coverage.md)
