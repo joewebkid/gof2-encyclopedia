@@ -63,6 +63,10 @@ The source comparison found additional startup states. State 0 can decrement `Sw
 | State 6 | Warm up textures, then enter state 5 on success | Source note says helper returns true and is byte-exact; state entry not observed live. |
 | State 7 | Load one pending texture and up to ten mesh VBOs incrementally | Branch absent in recovered method in the cited report. |
 
+## Cheat callback registration
+
+Android `OnCreateApplication` at `0xd0738` registers the no-op callback at `0xd0d14` with the just-created `MGame` object as its context. The recovered source previously declared the callback without a definition and registered a null context; the scoped correction supplies the observed no-op `OnCheatActivated` body and passes the game pointer. It preserves the original lack of effects for the registered cheat actions. Focused native/ARM builds and symbol-set comparisons are reported, but the callback was not exercised in a running game and the enclosing startup function remains nonexact.
+
 ## Evidence boundary
 
 These findings combine APK DEX signatures, original Android ARM exports, direct call destinations and focused source comparisons. They explain the native contract and known code gaps. No recovered APK executing this entire JNI and OpenGL lifecycle is confirmed by these reports.
@@ -76,4 +80,4 @@ These findings combine APK DEX signatures, original Android ARM exports, direct 
 
 ## Merged research notes
 
-`ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md`, `ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md` and `STARTUP_FRAME_GAPS_REA_2026-11-04.md`.
+`ANDROID_JNI_FRAME_STARTUP_ARM_2026-10-25.md`, `ANDROID_ENGINE_SINGLETON_DLC_HANDOFF_ARM_2026-10-11.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `ANDROID_CHEAT_CALLBACK_ARM64_2026-10-26.md` and `STARTUP_FRAME_GAPS_REA_2026-11-04.md`.

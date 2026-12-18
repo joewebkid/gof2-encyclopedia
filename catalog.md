@@ -13,6 +13,7 @@
 | [Shader programs](shaders.md) | Program registration, mesh dispatch and reviewed shader interfaces |
 | [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
 | [Audio events](audio.md) | FMOD setup, language, categories, playback and fade/stop |
+| [Android store integration](android-store.md) | JNI store callbacks, product-index mapping and item-info ownership |
 | [Campaign](campaign.md) | 162-step dispatcher, mission ownership and dialogue counts |
 | [ChoiceWindow](choice-window.md) | Modal construction, shared layout globals, medal display and TouchButton ownership |
 | [Medals and achievements](medals.md) | Threshold lookup, award state, reward credits and UI handoff |
@@ -35,6 +36,12 @@
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
 
 ## Alphabetical terms
+- `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
 - `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
 - `Achievements::getValue` — [Medal awards and achievement state](medals.md)
 - `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
@@ -236,6 +243,12 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
 - `AMeshMerger::render` — [Mesh submission and material flow](mesh-render.md)
 - `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
 - `Achievements::getValue` — [Medal awards and achievement state](medals.md)
@@ -324,6 +337,12 @@
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `ndk_iapBoughtConsumable` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `ndk_iapBoughtPremium` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `ndk_resetNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `ndk_setNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `OnCheatActivated` | Callback | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `setBaughtCredits` | Method | [Android store integration and JNI callbacks](android-store.md) |
 | `AMeshMerger::render` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `Achievements::checkForNewMedal` | Method | [Medal awards and achievement state](medals.md) |
 | `Achievements::getValue` | Method | [Medal awards and achievement state](medals.md) |

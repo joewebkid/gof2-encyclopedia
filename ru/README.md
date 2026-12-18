@@ -91,3 +91,5 @@
 [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 
 [Награды за медали и состояние достижений](medals.md)　·　[StatusWindow](status-window.md)
+
+[Интеграция Android-магазина](android-store.md)

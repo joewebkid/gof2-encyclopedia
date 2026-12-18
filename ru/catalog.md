@@ -12,6 +12,7 @@
 | [Постэффекты](post-effects.md) | Буферы Bloom/Glow/Blur, режимы, проекция и матрица |
 | [Шейдерные программы](shaders.md) | Регистрация, выбор для сеток и изученные интерфейсы |
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
+| [Интеграция Android-магазина](android-store.md) | JNI-callback’и магазина, индексы продуктов и владение item-info |
 | [Добыча астероидов](mining.md) | Слои, победа/поражение и выдача руды/ядер |
 | [Кампания](campaign.md) | Диспетчер 162 шагов, владение миссиями и таблицы диалогов |
 | [Окна ChoiceWindow](choice-window.md) | Модальные окна, общие layout-переменные, медали и владение TouchButton |
@@ -35,6 +36,12 @@
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
 ## Алфавитный указатель
+- `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
 - `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
 - `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
@@ -236,6 +243,12 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `AMeshMerger::render` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
 - `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
@@ -324,6 +337,12 @@
 - `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `ndk_iapBoughtConsumable` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `ndk_iapBoughtPremium` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `ndk_resetNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `ndk_setNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `OnCheatActivated` | Callback | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `setBaughtCredits` | Метод | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `AMeshMerger::render` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `Achievements::checkForNewMedal` | Метод | [Награды за медали и состояние достижений](medals.md) |
 | `Achievements::getValue` | Метод | [Награды за медали и состояние достижений](medals.md) |

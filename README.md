@@ -91,3 +91,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [ChoiceWindow and medal dialogs](choice-window.md)
 
 [Medal awards and achievement state](medals.md)　·　[StatusWindow](status-window.md)
+
+[Android store integration](android-store.md)

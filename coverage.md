@@ -46,6 +46,8 @@ This index is a planning view generated from filename-based preliminary topics i
 - [Medal awards and achievement state](medals.md) — threshold lookup, award state, reward credits and UI handoff
 - [StatusWindow](status-window.md) — medal-grid placement, selected-medal detail and requirement hints
 
+- [Android store integration](android-store.md) — JNI callbacks, consumable/premium results and item-info ownership; live billing remains unverified
+
 ## Review status snapshot
 
-At the latest register update, 596 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,940 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 608 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,928 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
