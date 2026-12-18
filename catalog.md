@@ -18,6 +18,8 @@
 
 | [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
 
+| [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
+
 ## Alphabetical terms
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -45,3 +47,9 @@
 - `ToJNI::renderstep` — [Android lifecycle](android-lifecycle.md)
 
 - `Level::initStreamOutPosition`, `StarSystem`, `FileRead::loadSpacePoints` — [Open space](open-space.md)
+
+- `StarSystem::StarSystem` — [StarSystem](starsystem.md)
+
+- `StarSystem::render2D` — [StarSystem](starsystem.md)
+
+- `StarSystem::initLight` — [StarSystem](starsystem.md)

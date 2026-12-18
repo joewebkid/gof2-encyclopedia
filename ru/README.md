@@ -35,3 +35,6 @@
 
 
 [Открытый космос](open-space.md)
+
+
+[StarSystem](starsystem.md)

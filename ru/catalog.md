@@ -18,6 +18,8 @@
 
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
 
+| [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
+
 ## Алфавитный указатель
 
 - `AEGeometry::render()` — [rendering pipeline](rendering.md)
@@ -45,3 +47,9 @@
 - `ToJNI::renderstep` — [Жизненный цикл Android](android-lifecycle.md)
 
 - `Level::initStreamOutPosition`, `StarSystem`, `FileRead::loadSpacePoints` — [Открытый космос](open-space.md)
+
+- `StarSystem::StarSystem` — [StarSystem](starsystem.md)
+
+- `StarSystem::render2D` — [StarSystem](starsystem.md)
+
+- `StarSystem::initLight` — [StarSystem](starsystem.md)

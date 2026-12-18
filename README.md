@@ -35,3 +35,6 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 
 
 [Open space](open-space.md)
+
+
+[StarSystem](starsystem.md)
