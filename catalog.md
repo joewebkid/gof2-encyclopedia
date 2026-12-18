@@ -81,6 +81,7 @@
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
 - `Globals::getDialogueSoundId` — [Audio events and FMOD integration](audio.md)
+- `Globals::getInAppPurchaseArrayIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Globals::globals` — [Main-menu startup and global service calls](startup.md)
 - `Globals::loadFont` — [Main-menu startup and global service calls](startup.md)
 - `Globals::playMusicAndFadeOutCurrent` — [Main-menu startup and global service calls](startup.md)
@@ -123,6 +124,7 @@
 - `ModStation::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md), [Cargo, trade and station offers](trade-cargo.md)
 - `ModStation::OnTouchMove` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::checkPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
 - `ModStation::OnRender2D` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnRender3D` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::resetLight` — [Station lighting](station-lighting.md)
@@ -172,6 +174,7 @@
 - `StarSystem::render2D` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::StarSystem` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `Status::calcCargoPrices` — [Cargo, trade and station offers](trade-cargo.md)
+- `Status::getPendingProducts` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::nextCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -354,6 +357,7 @@
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::getDialogueSoundId` | Method | [Audio events and FMOD integration](audio.md) |
+| `Globals::getInAppPurchaseArrayIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Globals::globals` | Global | [Main-menu startup and global service calls](startup.md) |
 | `Globals::loadFont` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::playMusicAndFadeOutCurrent` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -405,6 +409,7 @@
 | `ModStation::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Cargo, trade and station offers](trade-cargo.md) |
 | `ModStation::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::checkPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `ModStation::OnRender2D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnRender3D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::resetLight` | Method | [Station lighting](station-lighting.md) |
@@ -469,6 +474,7 @@
 | `Station::stationHasHiddenBlueprint` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::stationHasPirateBase` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Status::getPendingProducts` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `TargetFollowCamera::getLocal` | Method | [Native ABI, ownership and call conventions](native-abi.md) |

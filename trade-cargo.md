@@ -37,6 +37,16 @@ For the blueprint offer, `SpaceLounge::OnTouchEnd` resolves the selected bluepri
 
 `Station::getPirateStationIndex`, `getHiddenBlueprintIndex`, `stationHasPirateBase` and `stationHasHiddenBlueprint` consult two static station-ID tables in the Android build. The lookup methods are source-backed, but the ID values are intentionally excluded as game data. End-to-end discovery and persisted unlock state remain unverified.
 
+## Mission cargo, rewards and pending deliveries
+
+`ModStation::OnTouchEnd(int,int,void*)` at `0xd7600` has separate non-campaign cargo branches. Type 8 removes the mission's production-good index and amount through `Ship::removeCargo(int,int)` before refreshing the hangar. Type 11 clears passenger count; for a non-campaign mission it adds the production-good amount to the status word at `Status +0xb8`, then removes the first unsaleable cargo item whose index is `0x74` or `0x75`. Type 0 also removes the first unsaleable item with index `0x74` or `0x75`, then adds the production-good amount to `Status +0x9c` even when the cargo pointer is null or no item matches. Type 14 instead removes the first item with index `0x73` without checking its unsaleable flag, and does not update that status word. The type-0/14 handling is skipped for mission types 3, 5 and 11; all described removals pass the actual `Item*` to `Ship::removeCargo(Item*)`.
+
+The shared non-campaign reward continuation increments `Status::missionCount`, obtains reward and bonus, and displays their sum. The ARM comparison with `1,000,001` is unsigned. A sum below the threshold is credited directly. At or above it, campaign steps 55–61 select these amounts in order: `200000, 6666, 6666, 100000, 6666, 6666, 50000`; other steps use `6666`. The selected amount is passed to `Status::changeCredits`, after which the mission is removed, the dialogue pointer at `ModStation +0x9c` is cleared, an existing SpaceLounge is refreshed, the dialogue flag at `+0x69` is cleared and hints are checked. The threshold branch and values come from the original ARM trace; actual reward presentation and credit changes were not exercised in-game.
+
+`Status::getPendingProducts()` at `0x0a8fd2` returns the pending-product array stored at `Status +0x1c`. `ModStation::checkPendingProducts()` at `0x0daabc` processes entries for the current station. A special campaign-step `0x92` / blueprint `0xd2` case deletes the matching product without showing a delivery notice. Otherwise it creates an item from the catalog template named by the blueprint index and pending quantity, adds it to ship cargo, deletes the completed pending product, clears its array slot and raises the station notice byte at `+0x63`; the accumulated notice is displayed through the `ChoiceWindow` at `+0x70`. The message text and resource IDs are omitted. No live delivery or cargo-ownership test was made.
+
+Purchase-result handling in `ModStation::OnUpdate` at `0x000d9c78` reads distinct fields from `GameData`: byte `+0x42` triggers and clears a notice; byte `+0x41` gates successful purchase processing; pointer `+0x58` must refer to a nonzero first integer; and code `+0x48` must be in 50–54 for the credit-result path. Product lookup uses the separate list at `+0x54`, while a distinct `Array<int>` at `+0x60` supplies the amount. The amount is applied through `Status::changeCredits`, followed by autosave, notice handling, clearing `+0x41` and hiding the hangar message. The Android producer/owner of these arrays and pointer is unresolved, the lookup index has no observed bounds check, and no end-to-end billing or purchase-result smoke was run. Store product identifiers and full message payloads are omitted.
+
 ## Evidence and remaining work
 
 | Area | Confirmed | Not established |
@@ -45,6 +55,8 @@ For the blueprint offer, `SpaceLounge::OnTouchEnd` resolves the selected bluepri
 | Price inputs | Source/maximum/local system getters and optional global percentage. | Producer of modifier and actual live price equivalence. |
 | Offer affordability | Option-dependent doubling and shortfall formatting. | Why the pricing option exists and full behavior of every offer. |
 | Item confirmation | Offer 2/9 formatting path and common chat state. | Other affordable offer actions and live purchase behavior. |
+| Mission cargo/rewards | Type-specific cargo conditions, unsigned reward threshold and campaign override values. | In-game reward/credit result and remaining mission continuations. |
+| Pending deliveries and purchase callbacks | Array ownership path, delivery flow and separate purchase data fields. | Live delivery, Android producer of purchase data and end-to-end billing. |
 
 ## Related entries
 
@@ -55,4 +67,4 @@ For the blueprint offer, `SpaceLounge::OnTouchEnd` resolves the selected bluepri
 
 ## Merged research notes
 
-`SHIP_ADD_CARGO_HANDOFF_ARM_2026-10-14.md`, `STATUS_CARGO_PRICE_SOURCES_ARM_2026-11-03.md`, `SPACELOUNGE_TRADE_SHORTFALL_ARM_2026-11-02.md`, `SPACELOUNGE_TRADE_ITEM_CONFIRM_ARM_2026-11-02.md`, `SPACELOUNGE_BLUEPRINT_SYSTEM_CONFIRM_ARM_2026-11-02.md` and `MODSTATION_TYPE0_14_CARGO_ARM_2026-11-03.md`. `STATION_BLUEPRINT_PIRATE_TABLES_ARM_2026-10-11.md` was reviewed; station ID tables are excluded as game data.
+`SHIP_ADD_CARGO_HANDOFF_ARM_2026-10-14.md`, `STATUS_CARGO_PRICE_SOURCES_ARM_2026-11-03.md`, `SPACELOUNGE_TRADE_SHORTFALL_ARM_2026-11-02.md`, `SPACELOUNGE_TRADE_ITEM_CONFIRM_ARM_2026-11-02.md`, `SPACELOUNGE_BLUEPRINT_SYSTEM_CONFIRM_ARM_2026-11-02.md`, `MODSTATION_TYPE0_14_CARGO_ARM_2026-11-03.md`, `MODSTATION_TYPE11_PASSENGER_CARGO_ARM_2026-11-03.md`, `MODSTATION_NONCAMPAIGN_REWARD_ARM_2026-11-03.md`, `MODSTATION_PENDING_PRODUCTS_ARM_2026-10-05.md` and `MODSTATION_PURCHASE_RESULT_ARM_NATIVE_2026-10-11.md`. `STATION_BLUEPRINT_PIRATE_TABLES_ARM_2026-10-11.md` was reviewed; station ID tables are excluded as game data.

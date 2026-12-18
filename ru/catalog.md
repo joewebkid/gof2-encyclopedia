@@ -81,6 +81,7 @@
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::getDialogueSoundId` — [Аудиособытия и интеграция FMOD](audio.md)
+- `Globals::getInAppPurchaseArrayIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Globals::globals` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::loadFont` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::playMusicAndFadeOutCurrent` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -123,6 +124,7 @@
 - `ModStation::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Груз, торговля и предложения станции](trade-cargo.md)
 - `ModStation::OnTouchMove` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::checkPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `ModStation::OnRender2D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnRender3D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::resetLight` — [Освещение станции](station-lighting.md)
@@ -172,6 +174,7 @@
 - `StarSystem::render2D` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::StarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Status::getPendingProducts` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -353,6 +356,7 @@
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Globals::getDialogueSoundId` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `Globals::getInAppPurchaseArrayIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Globals::globals` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Globals::loadFont` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Globals::playMusicAndFadeOutCurrent` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -404,6 +408,7 @@
 | `ModStation::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Груз, торговля и предложения станции](trade-cargo.md) |
 | `ModStation::OnTouchMove` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::checkPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `ModStation::OnRender2D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnRender3D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::resetLight` | Метод | [Освещение станции](station-lighting.md) |
@@ -468,6 +473,7 @@
 | `Station::stationHasHiddenBlueprint` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::stationHasPirateBase` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Status::getPendingProducts` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `TargetFollowCamera::getLocal` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
