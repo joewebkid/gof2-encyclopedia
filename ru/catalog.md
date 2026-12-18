@@ -43,6 +43,7 @@
 - `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `AMeshMerger::render` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Agent::setMissionString` — [Развитие кампании и записи миссий](campaign.md)
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
@@ -235,6 +236,7 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `AMeshMerger::render` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
 - `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
 - `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
@@ -322,6 +324,7 @@
 - `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `AMeshMerger::render` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `Achievements::checkForNewMedal` | Метод | [Награды за медали и состояние достижений](medals.md) |
 | `Achievements::getValue` | Метод | [Награды за медали и состояние достижений](medals.md) |
 | `ModStation::addAchievement` | Метод | [Награды за медали и состояние достижений](medals.md) |

@@ -21,6 +21,8 @@ flowchart LR
 
 ## PaintCanvas dispatch and mesh preparation
 
+`AMeshMerger::render()` at Android ARM `0x1811e4` reads its canvas from `this +0x14` and transform ID from `this +0x1c`, then calls `PaintCanvas::DrawTransform(unsigned, Matrix const*)` with a null matrix. Its destructor accesses the mesh array at `this +0x08`. The corrected reconstruction removes the former extra four-byte pad, restoring these ARM32 field offsets, and replaces an undefined draw helper with the typed canvas call. This is a class-layout and call-contract correction; the method's exact ARM match does not prove device rendering, and full ARM32 shared linking remains unverified.
+
 `PaintCanvas::MeshConvertToVBO(unsigned)` at Android ARM `0x7a292` checks the index against the mesh count, loads the mesh pointer from canvas offset `+0x28`, and calls `AbyssEngine::MeshConvertToVBO`. A focused host smoke verified valid-index dispatch and that an invalid index makes no call. The smoke stubs the converter, so it does not verify GPU buffer creation or upload.
 
 `PaintCanvas::MeshChangeMaterialIntern(Transform*, Material*)` at `0x7a322` visits meshes and child transforms when both arguments are non-null. Its mesh overload at `0x7a372` writes the material pointer at mesh offset `+0x30`, then recurses through the animation transform at `+0x34` while preserving the same material pointer. A recording host fixture covered nested meshes, animation transforms and null guards. It did not cover cyclic malformed graphs or original GPU materials.

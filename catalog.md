@@ -50,6 +50,7 @@
 - `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
 
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
+- `AMeshMerger::render` — [Mesh submission and material flow](mesh-render.md)
 - `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
 - `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
@@ -235,6 +236,7 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `AMeshMerger::render` — [Mesh submission and material flow](mesh-render.md)
 - `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
 - `Achievements::getValue` — [Medal awards and achievement state](medals.md)
 - `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
@@ -322,6 +324,7 @@
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `AMeshMerger::render` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `Achievements::checkForNewMedal` | Method | [Medal awards and achievement state](medals.md) |
 | `Achievements::getValue` | Method | [Medal awards and achievement state](medals.md) |
 | `ModStation::addAchievement` | Method | [Medal awards and achievement state](medals.md) |
