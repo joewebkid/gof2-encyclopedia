@@ -33,12 +33,15 @@
 | [StatusWindow](status-window.md) | Сетка медалей, панель выбранной медали и подсказки требований |
 | [Отрисовка сеток](mesh-render.md) | Передача материала, шейдеры и диспетчеризация отрисовки |
 | [Преобразования](transforms.md) | Базис геометрии, матрицы, границы и отрисовка камерой |
+| [Объёмы столкновений и геометрия](bounding-volumes.md) | Layout ARM32, столкновения/проекция, фигуры Level и флаг culling |
 | [Интерполяция EaseInOutMatrix](easing-matrix.md) | Диапазон ARM32, интерполяция кватерниона/позиции, пределы фазы и границы свидетельств |
 | [StarSystem](starsystem.md) | Создание, орбиты, масштаб и освещение flare |
 | [Торговля и груз](trade-cargo.md) | Объединение груза, цены и покупка предложений станции |
 | [Файлы сохранений](save-files.md) | Хеши Android/iOS, файловый ввод-вывод и пути слотов |
 
 ## Алфавитный указатель
+- `AbyssEngine::CameraIsPointinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `AbyssEngine::CameraIsSphereinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::String::Set` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -51,6 +54,7 @@
 - `AEFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEGeometry` — [Графический конвейер](rendering.md)
 - `AEGeometry::render()` — [Графический конвейер](rendering.md)
+- `AEMath::Absf(float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
 - `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Agent::setMissionString` — [Развитие кампании и записи миссий](campaign.md)
@@ -66,6 +70,21 @@
 - `BlurShader::SetInActive` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `BombGun::BombGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `BoundingAAB` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingAAB::projectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere::getCollisionNormal` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere::outerCollide` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere::projectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::collide(float, float, float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::getCollisionNormal` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::getProjectionVector` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::outerCollide` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::projectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::staticProjectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::update(float, float, float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::~BoundingVolume` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::draw` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::set` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
@@ -151,6 +170,7 @@
 - `Level::createPlayer` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
@@ -292,6 +312,8 @@
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
+- `AbyssEngine::CameraIsPointinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `AbyssEngine::CameraIsSphereinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageCreateFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
@@ -320,6 +342,7 @@
 - `AEGeometry::setPosition` — [Преобразования, геометрия и анимация](transforms.md)
 - `AEGeometry::updateLod` — [Преобразования, геометрия и анимация](transforms.md)
 - `AELoadedTexture` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `AEMath::Absf(float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AENormalFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEPakFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `Agent::getModPricePercentage` — [Груз, торговля и предложения станции](trade-cargo.md)
@@ -332,6 +355,21 @@
 - `BluePrint::getStationName` — [Развитие кампании и записи миссий](campaign.md)
 - `BluePrint::isUnlocked` — [Развитие кампании и записи миссий](campaign.md)
 - `BluePrint::~BluePrint` — [Развитие кампании и записи миссий](campaign.md)
+- `BoundingAAB` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingAAB::projectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere::getCollisionNormal` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere::outerCollide` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingSphere::projectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::collide(float, float, float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::getCollisionNormal` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::getProjectionVector` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::outerCollide` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::projectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::staticProjectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::update(float, float, float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BoundingVolume::~BoundingVolume` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
@@ -379,6 +417,7 @@
 - `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
 - `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
@@ -440,6 +479,8 @@
 
 | Символ | Тип | Статья |
 | --- | --- | --- |
+| `AbyssEngine::CameraIsPointinViewFrustum` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `AbyssEngine::CameraIsSphereinViewFrustum` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `AbyssEngine::ImageCreateFontFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
@@ -477,6 +518,7 @@
 | `AEGeometry::setPosition` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AEGeometry::updateLod` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `AELoadedTexture` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `AEMath::Absf(float)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `AENormalFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AEPakFile::Release` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `AERandom` | Класс | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
@@ -499,6 +541,21 @@
 | `BlurShader::SetInActive` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `BombGun::BombGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `BoundingAAB` | Класс | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingAAB::projectCollisionOnSurface` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingSphere` | Класс | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingSphere::getCollisionNormal` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingSphere::outerCollide` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingSphere::projectCollisionOnSurface` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume` | Класс | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::collide(float, float, float)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::getCollisionNormal` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::getProjectionVector` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::outerCollide` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::projectCollisionOnSurface` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::staticProjectCollisionOnSurface` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::update(float, float, float)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BoundingVolume::~BoundingVolume` | Деструктор | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `Camera::Camera` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `CameraSetPerspective` | Функция | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `ChoiceWindow` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
@@ -600,6 +657,7 @@
 | `Level::createPlayer` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Level::getBoundingVolume(int, AEGeometry*)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |

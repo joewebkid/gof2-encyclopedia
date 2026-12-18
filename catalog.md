@@ -37,9 +37,12 @@
 | [StatusWindow](status-window.md) | Medal-grid placement, selected-medal detail and requirement hints |
 | [Trade and cargo](trade-cargo.md) | Cargo stacking, station prices and offer confirmation |
 | [Transforms](transforms.md) | Geometry basis, matrix operations, bounds and camera draw dispatch |
+| [Bounding volumes and collision geometry](bounding-volumes.md) | ARM32 volume layout, collision/projection, Level shapes and culling gate |
 | [EaseInOutMatrix interpolation](easing-matrix.md) | ARM32 range, quaternion/position interpolation, phase clamps and evidence limits |
 
 ## Alphabetical terms
+- `AbyssEngine::CameraIsPointinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `AbyssEngine::CameraIsSphereinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::String::Set` — [Main-menu startup and global service calls](startup.md)
@@ -52,6 +55,7 @@
 - `AEFile::Release` — [File access and archive lookup](file-access.md)
 - `AEGeometry` — [Rendering pipeline](rendering.md)
 - `AEGeometry::render()` — [Rendering pipeline](rendering.md)
+- `AEMath::Absf(float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AERandom` — [AERandom pseudo-random generator](aerandom.md)
 - `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
 - `Agent::setMissionString` — [Campaign progression and mission records](campaign.md)
@@ -67,6 +71,21 @@
 - `BlurShader::SetInActive` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BlurShader::UpdateMeshData` — [Bloom, glow and blur post-effects](post-effects.md)
 - `BombGun::BombGun` — [Collision, weapons and damage dispatch](combat.md)
+- `BoundingAAB` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingAAB::projectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere::getCollisionNormal` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere::outerCollide` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere::projectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::collide(float, float, float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::getCollisionNormal` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::getProjectionVector` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::outerCollide` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::projectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::staticProjectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::update(float, float, float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::~BoundingVolume` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
@@ -152,6 +171,7 @@
 - `Level::createPlayer` — [Materials, ship fitting and ambient lighting](materials.md)
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
+- `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
@@ -293,6 +313,8 @@
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
+- `AbyssEngine::CameraIsPointinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `AbyssEngine::CameraIsSphereinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageCreateFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
@@ -321,6 +343,7 @@
 - `AEGeometry::setPosition` — [Transforms, geometry and animation](transforms.md)
 - `AEGeometry::updateLod` — [Transforms, geometry and animation](transforms.md)
 - `AELoadedTexture` — [AEM and AEI resource loaders](asset-loaders.md)
+- `AEMath::Absf(float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AENormalFile::Release` — [File access and archive lookup](file-access.md)
 - `AEPakFile::Release` — [File access and archive lookup](file-access.md)
 - `Agent::getModPricePercentage` — [Cargo, trade and station offers](trade-cargo.md)
@@ -333,6 +356,21 @@
 - `BluePrint::getStationName` — [Campaign progression and mission records](campaign.md)
 - `BluePrint::isUnlocked` — [Campaign progression and mission records](campaign.md)
 - `BluePrint::~BluePrint` — [Campaign progression and mission records](campaign.md)
+- `BoundingAAB` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingAAB::projectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere::getCollisionNormal` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere::outerCollide` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingSphere::projectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::collide(float, float, float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::getCollisionNormal` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::getProjectionVector` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::outerCollide` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::projectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::staticProjectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::update(float, float, float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BoundingVolume::~BoundingVolume` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
@@ -380,6 +418,7 @@
 - `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
 - `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
@@ -441,6 +480,8 @@
 
 | Symbol | Kind | Entry |
 | --- | --- | --- |
+| `AbyssEngine::CameraIsPointinViewFrustum` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `AbyssEngine::CameraIsSphereinViewFrustum` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::firstRenderGlow` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
 | `AbyssEngine::ImageCreateFontFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
@@ -478,6 +519,7 @@
 | `AEGeometry::setPosition` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AEGeometry::updateLod` | Method | [Transforms, geometry and animation](transforms.md) |
 | `AELoadedTexture` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
+| `AEMath::Absf(float)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `AENormalFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AEPakFile::Release` | Method | [File access and archive lookup](file-access.md) |
 | `AERandom` | Class | [AERandom pseudo-random generator](aerandom.md) |
@@ -500,6 +542,21 @@
 | `BlurShader::SetInActive` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BlurShader::UpdateMeshData` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `BombGun::BombGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `BoundingAAB` | Class | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingAAB::projectCollisionOnSurface` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingSphere` | Class | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingSphere::getCollisionNormal` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingSphere::outerCollide` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingSphere::projectCollisionOnSurface` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume` | Class | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::collide(float, float, float)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::getCollisionNormal` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::getProjectionVector` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::outerCollide` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::projectCollisionOnSurface` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::staticProjectCollisionOnSurface` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::update(float, float, float)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BoundingVolume::~BoundingVolume` | Destructor | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `Camera::Camera` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `ChoiceWindow` | Class | [ChoiceWindow and medal dialogs](choice-window.md) |
@@ -601,6 +658,7 @@
 | `Level::createPlayer` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Level::getBoundingVolume(int, AEGeometry*)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
