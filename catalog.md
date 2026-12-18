@@ -61,6 +61,8 @@
 - `Engine::switchBloom` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadSpacePoints` — [Open-space world, camera and station data](open-space.md)
+- `FileRead::loadWreckCollision` — [Open-space world, camera and station data](open-space.md)
+- `FileRead::loadStationCollision` — [Open-space world, camera and station data](open-space.md)
 - `FindResource` — [Materials, ship fitting and ambient lighting](materials.md)
 - `FModSound::fadeOutNow` — [Audio events and FMOD integration](audio.md)
 - `FModSound::init` — [Audio events and FMOD integration](audio.md)
@@ -199,6 +201,8 @@
 | `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
+| `FileRead::loadWreckCollision` | Method | [Open-space world, camera and station data](open-space.md) |
+| `FileRead::loadStationCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FindResource` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `FModSound::fadeOutNow` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::init` | Method | [Audio events and FMOD integration](audio.md) |

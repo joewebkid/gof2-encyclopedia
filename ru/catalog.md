@@ -61,6 +61,8 @@
 - `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
+- `FileRead::loadWreckCollision` — [Открытый космос, камера и данные станций](open-space.md)
+- `FileRead::loadStationCollision` — [Открытый космос, камера и данные станций](open-space.md)
 - `FindResource` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `FModSound::fadeOutNow` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::init` — [Аудиособытия и интеграция FMOD](audio.md)
@@ -199,6 +201,8 @@
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `FileRead::loadWreckCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `FileRead::loadStationCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FindResource` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `FModSound::fadeOutNow` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::init` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |

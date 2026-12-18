@@ -36,6 +36,19 @@ For each record, the loader maps position components as `x = raw_a`, `y = raw_c`
 
 The exact game resource file and extracted asset paths are intentionally not distributed with this encyclopedia. Structural details here are summarized from the research notes without including the asset itself.
 
+## Station collision-volume record layout
+
+The Android loaders `FileRead::loadStationCollision` and `FileRead::loadWreckCollision` read a group identifier and a declared payload word count, followed by signed 32-bit record words; the native reader consumes `raw_count + 1` words. `PlayerStation` interprets each record by its leading type tag. The record semantics are source-derived; no resource payloads or per-station geometry values are reproduced here.
+
+| Record tag | Remaining record fields | Native center mapping | Native shape |
+| ---: | --- | --- | --- |
+| `1` | Negated center X, center Z, center Y, half X, half Z, half Y | `(-word[1], word[3], word[2])` | AABB size `(2×word[4], 2×word[6], 2×word[5])` |
+| `0` | Negated center X, center Z, center Y, radius | `(-word[1], word[3], word[2])` | Sphere radius `abs(word[4])` |
+
+The constructor calls establish both the Y/Z reorder and the X sign inversion. AABB construction normalizes negative extents. The reviewed implementation report describes rejecting unknown tags and incomplete trailing records in its parser; that rejection policy belongs to the parser and is not claimed as native runtime behavior. The native format supports station and wreck collision-volume loading, while the actual group contents are intentionally omitted.
+
+Source: `gof2_collision_volume_recovery_20260722_ru.md`; `PlayerStation.c`, `BoundingAAB.cpp`, `FileRead::loadStationCollision` and `FileRead::loadWreckCollision`. The Godot adapter, extracted volume data, resource manifests, group identifiers and dataset totals are excluded.
+
 ## StarSystem rendering evidence
 
 The workspace research identifies native `StarSystem` geometry, lens flare and texture-resource mapping as separate investigation areas. It cites Android IDA and native source locations, but the available summary is incomplete here. This entry does not invent the precise mesh layout or texture IDs. Those details should be added only after the underlying source note is fully reviewed and reconciled with the native documentation corpus.
