@@ -6,6 +6,7 @@
 
 | Раздел | Содержание |
 | --- | --- |
+| [Шейдерные программы](shaders.md) | Регистрация, выбор для сеток и изученные интерфейсы |
 | [Аудиособытия](audio.md) | FMOD, язык, категории, воспроизведение и остановка |
 | [Добыча астероидов](mining.md) | Слои, победа/поражение и выдача руды/ядер |
 | [Кампания](campaign.md) | Диспетчер 162 шагов, владение миссиями и таблицы диалогов |
@@ -36,8 +37,9 @@
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::length` — [Развитие кампании и записи миссий](campaign.md)
+- `DrawFBOShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [Освещение StarSystem и реакция поверхности станции](station-lighting.md)
-- `Engine::RenderMesh` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `Engine::RenderMesh` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::ShaderInit` — [Графический конвейер](rendering.md)
 - `Engine::ShaderSetActive` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
@@ -46,6 +48,7 @@
 - `FModSound::play` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::stop` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::updateEvent3DAttributes` — [Аудиособытия и интеграция FMOD](audio.md)
+- `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Hud::getAnalogX/Y` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -61,6 +64,8 @@
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
 - `ModStation::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `ndk23_newrender` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `NoTexShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ObjectGun::render` — [Столкновения, оружие и обработка урона](combat.md)
 - `ObjectGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
@@ -83,7 +88,9 @@
 - `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `RocketGun::seekEnemy` — [Столкновения, оружие и обработка урона](combat.md)
 - `RocketGun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `ShaderBaseStruct::shaderIndexIntern` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Ship::addCargo` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `SimpleShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SpaceLounge::OnTouchEnd` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `StarSystem` — [Открытый космос, камера и данные станций](open-space.md)
 - `StarSystem::initLight` — [Создание StarSystem, орбиты и освещение](starsystem.md)
@@ -92,7 +99,13 @@
 - `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::nextCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
+- `TextureAlphaTestShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureAlphaTestShader::UseShader` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureLightShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureVtxColorShader::ConnectShaderComponents` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ToJNI::renderstep` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
 ## Указатель классов и функций
 
@@ -109,8 +122,9 @@
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::length` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DrawFBOShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Метод | [Освещение StarSystem и реакция поверхности станции](station-lighting.md) |
-| `Engine::RenderMesh` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `Engine::RenderMesh` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::ShaderInit` | Метод | [Графический конвейер](rendering.md) |
 | `Engine::ShaderSetActive` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
@@ -119,6 +133,7 @@
 | `FModSound::play` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::stop` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
@@ -134,6 +149,8 @@
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `ModStation::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `ndk23_newrender` | Конфигурация сборки | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ObjectGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ObjectGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
@@ -156,7 +173,9 @@
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::seekEnemy` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `ShaderBaseStruct::shaderIndexIntern` | Поле | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Ship::addCargo` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `SimpleShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `StarSystem` | Класс | [Открытый космос, камера и данные станций](open-space.md) |
 | `StarSystem::initLight` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
@@ -165,6 +184,12 @@
 | `Status::calcCargoPrices` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Status::nextCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `TextureAlphaTestShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TextureAlphaTestShader::UseShader` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TextureLightShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TextureVtxColorShader::ConnectShaderComponents` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TextureVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ToJNI::renderstep` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 
 - [Покрытие по темам](coverage.md)

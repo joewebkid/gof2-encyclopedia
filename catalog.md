@@ -6,6 +6,7 @@
 
 | Topic | Coverage |
 | --- | --- |
+| [Shader programs](shaders.md) | Program registration, mesh dispatch and reviewed shader interfaces |
 | [Asteroid mining](mining.md) | Layer mini-game, win/loss and ore/core handoff |
 | [Audio events](audio.md) | FMOD setup, language, categories, playback and fade/stop |
 | [Campaign](campaign.md) | 162-step dispatcher, mission ownership and dialogue counts |
@@ -36,8 +37,9 @@
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::length` — [Campaign progression and mission records](campaign.md)
+- `DrawFBOShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [StarSystem lighting and station surface response](station-lighting.md)
-- `Engine::RenderMesh` — [Mesh submission and material flow](mesh-render.md)
+- `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderInit` — [Rendering pipeline](rendering.md)
 - `Engine::ShaderSetActive` — [Mesh submission and material flow](mesh-render.md)
 - `FileRead::loadSpacePoints` — [Open-space world, camera and station data](open-space.md)
@@ -46,6 +48,7 @@
 - `FModSound::play` — [Audio events and FMOD integration](audio.md)
 - `FModSound::stop` — [Audio events and FMOD integration](audio.md)
 - `FModSound::updateEvent3DAttributes` — [Audio events and FMOD integration](audio.md)
+- `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Hud::getAnalogX/Y` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
@@ -61,6 +64,8 @@
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
 - `ModStation::OnTouchEnd` — [Cargo, trade and station offers](trade-cargo.md)
 - `ndk23_newrender` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `NoTexShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ObjectGun::render` — [Collision, weapons and damage dispatch](combat.md)
 - `ObjectGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Rendering pipeline](rendering.md)
@@ -83,7 +88,9 @@
 - `PlayerTurret::update` — [Collision, weapons and damage dispatch](combat.md)
 - `RocketGun::seekEnemy` — [Collision, weapons and damage dispatch](combat.md)
 - `RocketGun::update` — [Collision, weapons and damage dispatch](combat.md)
+- `ShaderBaseStruct::shaderIndexIntern` — [Shader programs and mesh dispatch](shaders.md)
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
+- `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `SpaceLounge::OnTouchEnd` — [Cargo, trade and station offers](trade-cargo.md)
 - `StarSystem` — [Open-space world, camera and station data](open-space.md)
 - `StarSystem::initLight` — [StarSystem construction, orbit and lighting](starsystem.md)
@@ -92,7 +99,13 @@
 - `Status::calcCargoPrices` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::nextCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
+- `TextureAlphaTestShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureAlphaTestShader::UseShader` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureLightShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureVtxColorShader::ConnectShaderComponents` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ToJNI::renderstep` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
 ## Class and function index
 
@@ -109,8 +122,9 @@
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasSuccessDialogue` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::length` | Method | [Campaign progression and mission records](campaign.md) |
+| `DrawFBOShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Method | [StarSystem lighting and station surface response](station-lighting.md) |
-| `Engine::RenderMesh` | Method | [Mesh submission and material flow](mesh-render.md) |
+| `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::ShaderInit` | Method | [Rendering pipeline](rendering.md) |
 | `Engine::ShaderSetActive` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
@@ -119,6 +133,7 @@
 | `FModSound::play` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::stop` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::updateEvent3DAttributes` | Method | [Audio events and FMOD integration](audio.md) |
+| `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
@@ -134,6 +149,8 @@
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
 | `ModStation::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `ndk23_newrender` | Build configuration | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ObjectGun::render` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ObjectGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
@@ -156,7 +173,9 @@
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::seekEnemy` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `ShaderBaseStruct::shaderIndexIntern` | Field | [Shader programs and mesh dispatch](shaders.md) |
 | `Ship::addCargo` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `SimpleShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |
 | `StarSystem::initLight` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
@@ -165,6 +184,12 @@
 | `Status::calcCargoPrices` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Status::nextCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
+| `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureLightShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureVtxColorShader::ConnectShaderComponents` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ToJNI::renderstep` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 
 - [Coverage by topic](coverage.md)

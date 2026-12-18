@@ -21,6 +21,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | --- | --- | --- |
 | Combat and weapons | Collision dispatch, bounds, shooting, projectiles, turrets and fighter firing gates | Published in English and Russian; runtime limits stated |
 | Flight controls | Pitch/yaw formulas, manoeuvres, waypoint, boost and jump-drive charging | Published in English and Russian; source rows linked |
+| Shader dispatch | Mesh-mode selection, shader registration and selected program interfaces | Published EN/RU; embedded sources are not reproduced |
 
 ## Remaining work
 
@@ -32,7 +33,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 198 of 2,536 rows have an explicit review disposition or published-summary link; 2,338 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 212 of 2,536 rows have an explicit review disposition or published-summary link; 2,324 remain pending. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

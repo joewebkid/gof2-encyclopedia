@@ -70,3 +70,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Collision and combat](combat.md)
 
 [Flight controls](flight-controls.md)
+
+[Shader programs](shaders.md)
