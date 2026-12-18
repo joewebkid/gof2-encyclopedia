@@ -75,6 +75,14 @@ Source: `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`, Android and iO
 
 No FMOD project or game audio resources are included. These findings describe native event-system behavior rather than audible output quality.
 
+## ARM64 port boundary and engine-sound dispatch
+
+The reviewed ARM64 configuration uses an explicit silent compatibility adapter because the original Android ARMv7 FMOD Ex event library is unavailable as an ARM64 binary in that port. In this mode, `FModSound::init` skips the event bank, leaves the system/music/initialized state empty, and event lookups produce no sound. This is a port scaffold rather than recovered FMOD playback behavior; host smoke evidence covers the no-bank path, not an Android device.
+
+The original Android ARM `FModSound` constructor at `0x92b70` calls `AEFile::GetAppRootDir` at `0x92b8a` and stores the returned pointer as borrowed state. Its lifetime has not been verified. A separate 64-bit object-size review found the original 32-bit allocation was too small for the larger 64-bit object; the ARM64 port allocates the platform-sized object while preserving the original ARMv7 route.
+
+On ARM64, `KIPlayer::PauseEngineSound`, `PlayEngineSound`, `ResumeEngineSound` and `StopEngineSound` check the player and engine-sound event before calling the corresponding typed `Player` methods. The Android ARM entry points are `0xa617e`, `0xa6192`, `0xa61a8` and `0xa61be`, respectively. Resume passes `false`; play passes the event ID and a null third argument. This repairs dispatch routing but does not enable ARM64 sound output.
+
 ## Related entries
 
 - [Flight HUD and ship control](flight-hud.md)
@@ -84,4 +92,4 @@ No FMOD project or game audio resources are included. These findings describe na
 
 ## Merged research notes
 
-`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
+`FMOD_INIT_LANGUAGE_ARM_2026-11-06.md`, `FMOD_PLAY_ARM_2026-11-06.md`, `FMOD_EVENT_LOOKUP_ARM_2026-11-06.md`, `FMOD_MUSIC_CATEGORY_ARM_2026-11-06.md`, `FMOD_FADE_STOP_ARM_2026-11-06.md`, `FMOD_PLAYING_PROGRESS_ARM_2026-11-02.md`, `FMOD_REVERB_ARM_2026-11-06.md`, `FMOD_LISTENER_EVENT_CLEANUP_ARM_2026-11-06.md`, `ARM64_SILENT_AUDIO_ADAPTER_2026-10-26.md`, `FMOD_APP_ROOT_ARM64_LINK_2026-10-25.md`, `KIPLAYER_AUDIO_DISPATCH_ARM64_2026-10-26.md` and `gof2_menutouchwindow_settings_hud_audio_evidence_ru.md`.
