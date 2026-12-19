@@ -71,6 +71,16 @@ The previous-shipment field resolves a conflicting `Status` interpretation: `Sta
 
 A native pointer-width smoke stored and retrieved 29 distinct high-bit pointer markers and checked four adjacent scalar values. Its test-only compile configuration omitted `GameRecord::load` and supplied minimal String stubs. The markers were not dereferenced: this proves storage width and adjacent-field integrity for the tested accessors, not allocation ownership, loading, serialization, or a save/reload cycle. The complete executable remains unlinked; additional raw pointer fields (including the wingmen slot at `+0x14c`) and `Array<bool>`/`Array<uint8_t>` runtime behavior remain under audit.
 
+## Record reader wiring and byte-array writes
+
+`RecordHandler::recordStoreRead` at `0x0cbd34` reads ship and item definitions through the live `Globals::ships` and `Globals::items` arrays. The Android writer also distinguishes the saved reroute counter at `Status+0x88` from the previous `Ship*` at `Status+0x8c`. The reader uses typed `Mission*`, `Array<bool>*` and `Array<int>*` slots within the 32-bit ARM `GameRecord`; on 64-bit native builds the pointer values are kept in aligned sidecars to avoid overwriting adjacent fields. The field order and widths in the serialized file are unchanged.
+
+Record I/O forwards the 1-, 2-, 4- and 8-byte scalar operations to existing `AEFile::Read/Write` overloads; raw float-bit writes preserve all four bytes and string forwarding retains the wide/narrow flag. The historical helper name `Read_bool` is used for both wide-string reads (flag 1) and one-byte item flags (flag 0), so its wrapper dispatches on that flag. This establishes symbol wiring, not a complete save/load cycle; later audit snapshots still reported unresolved declared-only helper calls and an unlinked final executable.
+
+`RecordHandler::writeByteArrayAsRecord` and `writeByteArrayAsOptionsFile` call the raw three-argument `AEFile::Write(byteCount, buffer, handle)` at Android `0x0cdd06–0x0cdd0a` and `0x0cde12–0x0cde16`. The previous C++ overload expression converted the non-null buffer pointer to `bool` and selected a one-byte writer, truncating whole-buffer writes. A source-extracted host fixture checked seven distinct bytes for primary, backup and options writes at `-O0/-O2`. This gate does not validate successful open, hash computation/validation, all record fields or live Android save compatibility.
+
+The pointer-slot layout and caller corrections remain separate from a genuine serialization round trip. In particular, the fixture proves the tested write overload and buffer bytes at a controlled file boundary, not the integrity of a real saved game.
+
 ## Evidence boundaries
 
 | Finding | Evidence type | Remaining limitation |
@@ -94,3 +104,5 @@ A strong end-to-end confirmation needs a genuine Android 2.0.16 save and preview
 ## Merged research notes
 
 `RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, `RECORD_ALL_SLOTS_ARM_2026-11-03.md`, `GAME_RECORD_STANDING_BLUEPRINT_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_ARRAY_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_POINTER_NATIVE_RUNTIME_SMOKE_2026-10-11.md`, `GAME_RECORD_PREVIEW_STRINGS_ARM_2026-10-11.md`, `GAME_RECORD_PREVIOUS_SHIP_STATUS_OFFSETS_ARM_2026-10-11.md`, `GAME_RECORD_PRODUCT_AGENT_POINTERS_ARM_2026-10-11.md` and `GAME_RECORD_STATION_STACK_WANTED_ABI_ARM_2026-10-11.md`.
+
+Additional merged sources: `RECORD_CORE_POINTERS_SAVE_WRITER_ARM_2026-10-11.md`, `RECORD_FILE_IO_WIRING_ARM_2026-10-11.md`, `RECORD_READER_DEFINITION_TABLES_ARM_2026-10-11.md`, `RECORD_READER_HELPER_CALLS_ARM_2026-10-11.md`, `RECORD_HANDLER_BYTE_ARRAY_WRITE_ARM_2026-10-24.md`.

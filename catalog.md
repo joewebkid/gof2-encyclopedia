@@ -1199,6 +1199,8 @@
 | `PulseShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Radio` | Class | [Station radio scene and timing](station-radio.md) |
 | `Radio::Radio` | Method | [Station radio scene and timing](station-radio.md) |
+| `RecordHandler::writeByteArrayAsOptionsFile` | Method | [Save files and integrity envelope](save-files.md) |
+| `RecordHandler::writeByteArrayAsRecord` | Method | [Save files and integrity envelope](save-files.md) |
 | `RecordHandler::recordStoreRead` | Method | [Save files and integrity envelope](save-files.md) |
 | `RepairBeam::update` | Method | [Audio events and FMOD integration](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |

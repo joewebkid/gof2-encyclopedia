@@ -1200,6 +1200,8 @@
 | `PulseShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Radio` | Класс | [Радиосцена станции и тайминги](station-radio.md) |
 | `Radio::Radio` | Метод | [Радиосцена станции и тайминги](station-radio.md) |
+| `RecordHandler::writeByteArrayAsOptionsFile` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `RecordHandler::writeByteArrayAsRecord` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RecordHandler::recordStoreRead` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RepairBeam::update` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |

@@ -71,6 +71,16 @@ flowchart LR
 
 Native pointer-smoke записал и прочитал 29 различных указателей с высокими битами и проверил четыре соседних скалярных значения. Специальная конфигурация только этого теста исключала `GameRecord::load` и добавляла минимальные заглушки String. Маркеры не разыменовывались: тест подтверждает ширину хранения и целостность соседних полей для проверенных accessors, но не владение объектами, загрузку, сериализацию или цикл сохранения/чтения. Полная программа всё ещё не слинкована; дополнительные raw pointer-поля (включая слот wingmen по `+0x14c`) и runtime-поведение `Array<bool>`/`Array<uint8_t>` остаются на проверке.
 
+## Вызовы чтения записи и запись byte-массивов
+
+`RecordHandler::recordStoreRead` по адресу `0x0cbd34` читает определения кораблей и предметов через актуальные массивы `Globals::ships` и `Globals::items`. Android writer различает счётчик перенаправления в `Status+0x88` и указатель предыдущего `Ship*` в `Status+0x8c`. Reader использует типизированные слоты `Mission*`, `Array<bool>*` и `Array<int>*` в 32-битном ARM `GameRecord`; на 64-битном native-сборке указатели хранятся в выровненных sidecar-полях, чтобы не перезаписывать соседние данные. Порядок полей и ширина значений в сериализованном файле не меняются.
+
+Вызовы Record I/O перенаправляют scalar-операции размером 1, 2, 4 и 8 байт в существующие перегрузки `AEFile::Read/Write`; запись сырых float-битов сохраняет все четыре байта, а передача строк — wide/narrow-флаг. Историческое имя helper’а `Read_bool` используется и для wide-string чтения (флаг 1), и для однобайтных item-флагов (флаг 0), поэтому обёртка выбирает тип операции по этому флагу. Это подтверждает связывание символов, но не полный save/load цикл; поздние снимки аудита всё ещё сообщали неразрешённые helper-вызовы и отсутствие финальной ссылки исполняемого файла.
+
+`RecordHandler::writeByteArrayAsRecord` и `writeByteArrayAsOptionsFile` вызывают raw-трёхаргументную `AEFile::Write(byteCount, buffer, handle)` по Android-адресам `0x0cdd06–0x0cdd0a` и `0x0cde12–0x0cde16`. Прежняя C++-перегрузка преобразовывала ненулевой указатель buffer в `bool` и выбирала однобайтовую запись, обрезая весь буфер. Host-fixture извлечённого тела проверял семь различных байт для primary, backup и options при `-O0/-O2`. Этот gate не подтверждает успешное открытие, вычисление/проверку hash, все поля записи или совместимость сохранений в Android.
+
+Layout pointer-слотов и исправление caller’ов — отдельные проверки, не заменяющие настоящий цикл сериализации. В частности, fixture доказывает выбранную перегрузку и байты на контролируемой файловой границе, а не целостность реального сохранения игры.
+
 ## Границы свидетельств
 
 | Вывод | Тип свидетельства | Что остаётся проверить |
@@ -94,3 +104,5 @@ Native pointer-smoke записал и прочитал 29 различных у
 ## Объединённые исследовательские заметки
 
 `RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, `RECORD_ALL_SLOTS_ARM_2026-11-03.md`, `GAME_RECORD_STANDING_BLUEPRINT_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_ARRAY_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_POINTER_NATIVE_RUNTIME_SMOKE_2026-10-11.md`, `GAME_RECORD_PREVIEW_STRINGS_ARM_2026-10-11.md`, `GAME_RECORD_PREVIOUS_SHIP_STATUS_OFFSETS_ARM_2026-10-11.md`, `GAME_RECORD_PRODUCT_AGENT_POINTERS_ARM_2026-10-11.md` и `GAME_RECORD_STATION_STACK_WANTED_ABI_ARM_2026-10-11.md`.
+
+Дополнительные объединённые источники: `RECORD_CORE_POINTERS_SAVE_WRITER_ARM_2026-10-11.md`, `RECORD_FILE_IO_WIRING_ARM_2026-10-11.md`, `RECORD_READER_DEFINITION_TABLES_ARM_2026-10-11.md`, `RECORD_READER_HELPER_CALLS_ARM_2026-10-11.md`, `RECORD_HANDLER_BYTE_ARRAY_WRITE_ARM_2026-10-24.md`.
