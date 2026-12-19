@@ -1289,6 +1289,8 @@
 | `PlayerEgo::setLevel` | Метод | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
 | `PlayerFighter::initPush`, `PlayerFighter::update` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerFighter::reset`, `cloak`, `setCloakingPossible`, `handleCloaking`, `revive`, `setShootError` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerFighter::push`, `setMissionCrate`, `setPosition` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerFighter::setLevel` | Метод | [Системы частиц](particles.md) |
 | `Globals::getShipGroup` | Метод | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
 | `Globals::getWreckCollision`, `Globals::getRandomEnemyFighter` | Методы | [Столкновения, оружие и диспетчеризация урона](combat.md) |
 | `Globals::init` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
