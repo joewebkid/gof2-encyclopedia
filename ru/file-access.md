@@ -119,6 +119,12 @@ Android ARM `FileRead::loadShipParts` по `0x11fad0–0x11fc2c` читает п
 
 Объединённый источник: `CORE_CATALOG_ASSET_FILE_STACK_2026-10-17.md`.
 
+## Владение записями Item и инициализация полей
+
+`FileRead::loadItemsBinary` в Android ARM по адресу `0x120afc` создаёт каждый `Item` из трёх отдельных массивов целых чисел с префиксом длины: ingredients, quantities и attributes. `AEFile::ReadSwitched(String&)` читает big-endian длину в `u16` байтах, затем это количество UTF-8 байтов и завершает временный буфер нулём; switched signed 32-битные числа переставляют байты. `Item::init` использует нечётные индексы массива attributes: `data[1]` — index, `[3]` — type, `[5]` — sort, `[7]` — tech level, `[9]` и `[11]` — min/max price system, `[13]` — occurrence, `[15]/[17]` — минимальная/максимальная цена. Начальная цена равна целочисленной середине `minPrice + (maxPrice - minPrice) / 2`; amount, station amount, blueprint amount и missing-ingredient count начинаются с нуля, `unsaleable` — false. Это связывает массивы загрузчика с типизированными полями runtime; ID предметов, имена, значения конкретных записей и payload ресурсов не воспроизводятся.
+
+Заметка workspace за июнь 2026 предлагала другую схему `items.bin` в виде marker/field-value записей и предварительные значения enum. Эта гипотеза противоречит позднее изученным телам `FileRead::loadItemsBinary` и `Item::init` и считается устаревшей; она не служит свидетельством опубликованной схемы. Доступные тела загрузчика охватывают 233 записи, но не проверяют повреждённые потоки и не дают fixture с реальным ресурсом.
+
 ## Память FileInterfaceAndroid и начальные handles
 
 Раскладка `FileInterfaceAndroid` на Android ARM32 занимает 56 байт (`0x38`) с выравниванием 4; указатели `appRootDir` и `zipDirectory` находятся по смещениям 48 и 52. Рассмотренная 64-битная раскладка занимает 88 байт с выравниванием 8, указатели расположены по 72 и 80. Две фабрики `Engine` выделяли `0x38` перед placement construction; путь 64-bit теперь выделяет `sizeof(FileInterfaceAndroid)`, тогда как ARM32 сохраняет `0x38`, а его сгенерированные секции хранения и relocations не изменились.

@@ -119,6 +119,12 @@ Android ARM `FileRead::loadShipParts` at `0x11fad0–0x11fc2c` reads its first t
 
 Merged source: `CORE_CATALOG_ASSET_FILE_STACK_2026-10-17.md`.
 
+## Item record ownership and initialized fields
+
+`FileRead::loadItemsBinary` at Android ARM `0x120afc` constructs each `Item` from three separately length-prefixed integer arrays: ingredients, quantities and attributes. `AEFile::ReadSwitched(String&)` uses a big-endian `u16` byte length, then reads that many UTF-8 bytes and terminates the temporary buffer; switched signed 32-bit values are byte-swapped. `Item::init` uses the attribute array at odd indexes: `data[1]` is the index, `[3]` type, `[5]` sort, `[7]` tech level, `[9]` and `[11]` min/max price system, `[13]` occurrence, and `[15]/[17]` minimum/maximum price. Its starting price is integer midpoint `minPrice + (maxPrice - minPrice) / 2`; amount, station amount, blueprint amount and missing-ingredient count start at zero, with `unsaleable` false. This maps loader-created arrays to typed runtime fields; no item identifiers, names, per-record values or resource payloads are reproduced.
+
+A June 2026 workspace note proposed a different `items.bin` marker/field-value record shape and tentative enum meanings. That hypothesis conflicts with the later reviewed `FileRead::loadItemsBinary` and `Item::init` bodies and is superseded; it is not evidence for the published schema. The available loader body covers 233 records but does not validate malformed streams or provide a resource-backed parse fixture.
+
 ## FileInterfaceAndroid storage and default handles
 
 The Android ARM32 layout of `FileInterfaceAndroid` is 56 bytes (`0x38`), aligned to 4, with `appRootDir` and `zipDirectory` at offsets 48 and 52. The reviewed 64-bit layout is 88 bytes, aligned to 8, with those pointers at 72 and 80. Two `Engine` factory sites still allocated `0x38` before placement construction; the 64-bit path now allocates `sizeof(FileInterfaceAndroid)`, while ARM32 retains `0x38` and its emitted storage/relocations remain unchanged.
