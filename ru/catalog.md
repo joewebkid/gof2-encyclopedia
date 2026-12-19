@@ -178,7 +178,7 @@
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
-- `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md)
+- `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md); [Развитие кампании и записи миссий](campaign.md)
 - `MenuTouchWindow::OnTouchMove` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MGame::OnUpdate` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -186,6 +186,11 @@
 - `MineGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
+- `MissionsWindow` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::init` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::OnTouchBegin/Move/End` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::update` — [Развитие кампании и записи миссий](campaign.md)
 - `ModMainMenu` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `ModMainMenu::OnInitialize` — [Запуск главного меню и вызовы глобальных служб](startup.md), [Жизненный цикл главного меню и касания](main-menu.md)
 - `ModMainMenu::OnRelease` — [Запуск главного меню и вызовы глобальных служб](startup.md), [Жизненный цикл главного меню и касания](main-menu.md)
@@ -208,7 +213,7 @@
 - `ModStation::OnResume` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnSuspend` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnTouchBegin` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
-- `ModStation::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md), [Груз, торговля и предложения станции](trade-cargo.md)
+- `ModStation::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md), [Груз, торговля и предложения станции](trade-cargo.md); [Развитие кампании и записи миссий](campaign.md)
 - `ModStation::OnTouchMove` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
 - `ModStation::resetLight` — [Освещение станции](station-lighting.md)
@@ -321,6 +326,7 @@
 - `Transform::InCameraVF` — [Преобразования, геометрия и анимация](transforms.md)
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 
+- `WantedWindow::OnTouchEnd` — [Развитие кампании и записи миссий](campaign.md)
 ## Указатель классов и функций
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
@@ -429,10 +435,14 @@
 - `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
-- `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
 - `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `MissionsWindow` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::init` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::OnTouchBegin/Move/End` — [Развитие кампании и записи миссий](campaign.md)
+- `MissionsWindow::update` — [Развитие кампании и записи миссий](campaign.md)
 - `ModMainMenu` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `ModMainMenu::OnInitialize` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `ModMainMenu::OnRelease` — [Жизненный цикл главного меню и касания](main-menu.md)
@@ -672,7 +682,7 @@
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MenuTouchWindow` | Класс | [Аудиособытия и FMOD](audio.md) |
-| `MenuTouchWindow::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md); [Развитие кампании и записи миссий](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
@@ -682,6 +692,13 @@
 | `MineGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
+| `MissionsWindow` | Класс | [Развитие кампании и записи миссий](campaign.md) |
+| `MissionsWindow::draw` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `MissionsWindow::init` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `MissionsWindow::OnTouchBegin` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `MissionsWindow::OnTouchEnd` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `MissionsWindow::OnTouchMove` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `MissionsWindow::update` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `ModMainMenu` | Класс | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `ModMainMenu::OnInitialize` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `ModMainMenu::OnRelease` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
@@ -705,7 +722,7 @@
 | `ModStation::OnResume` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnSuspend` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnTouchBegin` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
-| `ModStation::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md); [Груз, торговля и предложения станции](trade-cargo.md) |
+| `ModStation::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md); [Груз, торговля и предложения станции](trade-cargo.md); [Развитие кампании и записи миссий](campaign.md) |
 | `ModStation::OnTouchMove` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
 | `ModStation::resetLight` | Метод | [Освещение станции](station-lighting.md) |
@@ -835,3 +852,5 @@
 | `TractorBeam::TractorBeam` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `Transform::InCameraVF` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `WantedWindow::OnTouchEnd` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+- `WantedWindow::OnTouchEnd` — [Развитие кампании и записи миссий](campaign.md)

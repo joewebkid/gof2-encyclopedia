@@ -179,7 +179,7 @@
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
-- `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md)
+- `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md); [Campaign progression and mission records](campaign.md)
 - `MenuTouchWindow::OnTouchMove` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MGame::OnUpdate` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -187,6 +187,11 @@
 - `MineGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
+- `MissionsWindow` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::draw` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::init` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::OnTouchBegin/Move/End` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::update` — [Campaign progression and mission records](campaign.md)
 - `ModMainMenu` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `ModMainMenu::OnInitialize` — [Main-menu startup and global service calls](startup.md), [Main-menu lifecycle and touch routing](main-menu.md)
 - `ModMainMenu::OnRelease` — [Main-menu startup and global service calls](startup.md), [Main-menu lifecycle and touch routing](main-menu.md)
@@ -209,7 +214,7 @@
 - `ModStation::OnResume` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnSuspend` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnTouchBegin` — [Station module lifecycle and input routing](station-lifecycle.md)
-- `ModStation::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md), [Cargo, trade and station offers](trade-cargo.md)
+- `ModStation::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md), [Cargo, trade and station offers](trade-cargo.md); [Campaign progression and mission records](campaign.md)
 - `ModStation::OnTouchMove` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
 - `ModStation::resetLight` — [Station lighting](station-lighting.md)
@@ -322,6 +327,7 @@
 - `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 
+- `WantedWindow::OnTouchEnd` — [Campaign progression and mission records](campaign.md)
 ## Class and function index
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
@@ -430,10 +436,14 @@
 - `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
-- `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
 - `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
+- `MissionsWindow` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::draw` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::init` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::OnTouchBegin/Move/End` — [Campaign progression and mission records](campaign.md)
+- `MissionsWindow::update` — [Campaign progression and mission records](campaign.md)
 - `ModMainMenu` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `ModMainMenu::OnInitialize` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `ModMainMenu::OnRelease` — [Main-menu lifecycle and touch routing](main-menu.md)
@@ -673,7 +683,7 @@
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
-| `MenuTouchWindow::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md); [Campaign progression and mission records](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
@@ -683,6 +693,13 @@
 | `MineGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
+| `MissionsWindow` | Class | [Campaign progression and mission records](campaign.md) |
+| `MissionsWindow::draw` | Method | [Campaign progression and mission records](campaign.md) |
+| `MissionsWindow::init` | Method | [Campaign progression and mission records](campaign.md) |
+| `MissionsWindow::OnTouchBegin` | Method | [Campaign progression and mission records](campaign.md) |
+| `MissionsWindow::OnTouchEnd` | Method | [Campaign progression and mission records](campaign.md) |
+| `MissionsWindow::OnTouchMove` | Method | [Campaign progression and mission records](campaign.md) |
+| `MissionsWindow::update` | Method | [Campaign progression and mission records](campaign.md) |
 | `ModMainMenu` | Class | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `ModMainMenu::OnInitialize` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `ModMainMenu::OnRelease` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
@@ -706,7 +723,7 @@
 | `ModStation::OnResume` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnSuspend` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnTouchBegin` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
-| `ModStation::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md); [Cargo, trade and station offers](trade-cargo.md) |
+| `ModStation::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md); [Cargo, trade and station offers](trade-cargo.md); [Campaign progression and mission records](campaign.md) |
 | `ModStation::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
 | `ModStation::resetLight` | Method | [Station lighting](station-lighting.md) |
@@ -836,3 +853,5 @@
 | `TractorBeam::TractorBeam` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `Transform::InCameraVF` | Method | [Transforms, geometry and animation](transforms.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `WantedWindow::OnTouchEnd` | Method | [Campaign progression and mission records](campaign.md) |
+- `WantedWindow::OnTouchEnd` — [Campaign progression and mission records](campaign.md)

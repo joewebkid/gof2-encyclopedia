@@ -164,6 +164,35 @@ The public source register tracks individual transition and dialogue notes, but 
 | Full story text and runtime presentation | Not reproduced or fully verified here. |
 | Complete native campaign playthrough | Not established by these reports. |
 
+## MissionsWindow: initialization, map state and input contract
+
+`MissionsWindow` is the station mission screen that multiplexes campaign and freelance scroll panels, the wanted board and a `StarMap`. Its Android ARMv7 entry points include `init()` at `0x14fa68`, `update(int)` at `0x1509b0`, `draw()` at `0x1504dc`, `OnTouchBegin` at `0x150bdc`, `OnTouchMove` at `0x150ca8` and `OnTouchEnd` at `0x150d74`. The corresponding Android ARM64 layout evidence is kept distinct where noted; offsets must not be transferred between ABIs without confirmation.
+
+Initialization selects screen dimensions from `Globals::iPad`, `iPadHD`, `iPadLarge`, `w` and `h`. The recovered ARM branch uses 914 by the integer conversion of 703.12 for iPad HD, 1300×1000 for the large iPad case and 650×500 for the other iPad case. It creates tab controls with text IDs 3219 and 129 through `Globals::layout`, reads post-campaign visibility from `Globals::options[0x35]` and `[0x37]`, and uses the 164-word title table at ELF address `0x20285c`. Mission substitutions are `#Q` for outstanding production quantity, `#*` for the target station and `#C` for freelance reward. Other observed text IDs are 650/670 for completed-campaign variants, 174 for an empty freelance slot, 424 for accept/reject and 423 for the map button. Character images are resolved through `Globals::imageFactory`.
+
+The constructor at ARM64 address `0x14fa10` calls `PaintCanvas::GetTextHeight(Globals::Canvas, Globals::font)` and stores half the result minus one. This is separate from the ARMv7 initialization addresses above. `draw()` sets the canvas to opaque white, renders the header and campaign/freelance panel text IDs 129, 555 and 556, and positions the freelance agent, station and mission-type lines at successive `Layout::field_0x4` vertical steps. `update(dt)` forwards the supplied delta time to an active wanted board or map and, in ordinary mode, to both mission scroll windows. For production mission types 167 and 174 after campaign completion it checks the same two option bytes and replaces `#Q` with the remaining production amount. These contracts are source/disassembly findings; they do not prove the screen's complete runtime behavior.
+
+```mermaid
+flowchart TD
+  I[init: dimensions, layout and globals] --> P[Campaign / freelance panels]
+  I --> M[Map pointer and four state bytes reset]
+  U[update(dt)] -->|map active| S[StarMap::update(dt)]
+  U -->|wanted board| W[WantedWindow update]
+  U -->|ordinary mode| C[Campaign and freelance scroll windows]
+  T[OnTouchBegin / Move] --> L[Globals::layout]
+  E[OnTouchEnd] -->|map active| R[StarMap::OnTouchEnd]
+  E -->|close accepted| X[return 1 to station / parent]
+  E -->|other action| Z[return 0; keep window open]
+```
+
+At ARMv7 initialization (`0x14fc5a`–`0x14fc5e`), the original clears the map pointer at `+0x08` and four state bytes beginning at `+0x20`: the choice flag, a draw-related flag, map-active flag and hangar-dirty flag. The ARM64 object uses a different observed location: update reads the map-active byte at `+0x3e`, the pointer at `+0x10`, then tail-branches to `StarMap::update` at `0x1dee28`. Its initialization emits a four-byte zero store at `+0x3c` covering that active byte. A station update dispatch at ARM64 `0x168fe0` selects `MissionsWindow::update`; a captured null `StarMap` receiver faulted at `0x230`, and the tail branch explains the missing window frame in that backtrace. This incident and the recovered reset explain a concrete stale-state/null-map failure mode, not general proof of device stability.
+
+Input has an ABI-visible close contract. Android ARMv7 exports both `WantedWindow::OnTouchEnd` (`0x0e22ac`) and `MissionsWindow::OnTouchEnd` (`0x150d74`) as returning `int`, despite a Ghidra high-level `void` inference. A consumed Back/close action returns 1; ordinary interactions return 0. `MenuTouchWindow` state 9 closes only on a nonzero child result. Mission-window touch-begin/move forward to `Globals::layout`; map-end forwards to `StarMap::OnTouchEnd` and restores the observed dimensions afterward. Rejecting a freelance mission restores `Mission::empty` rather than a null slot. In the wanted-board path, selection/list and map actions are non-closing; only the layout's accepted close returns 1. Treat the caller chain as part of the ABI contract.
+
+The reviewed checks include static native/ARM64 builds, ARMv7 translation-unit compilation, function-shape comparisons and, for the later map-state report, an O0/O2 host fixture exercising initialization/update with dirty memory, reopen and map/wanted dispatch. They are bounded checks, not Android device acceptance or a complete operational UI test. Earlier reports specifically record remaining unbound translation-unit pointers in portions of `draw()`/touch code at their respective checkpoints; do not infer that every limitation was eliminated by these focused changes. See [station lifecycle and input routing](station-lifecycle.md), [Status routing](status.md) and [the function catalog](catalog.md).
+
+Merged sources: `MISSIONSWINDOW_DRAW_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_FONT_HEIGHT_ARM64_2026-10-26.md`, `MISSIONSWINDOW_GAMETEXT_BINDING_ARM_2026-11-01.md`, `MISSIONSWINDOW_INIT_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_MAP_STATE_ARM_2026-11-30.md`, `MISSIONSWINDOW_TOUCH_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_TOUCH_END_RETURN_ABI_ARM_2026-08-23.md` and `MISSIONSWINDOW_UPDATE_ARM_2026-11-01.md`.
+
 ## Related entries
 
 - [Status records, station routing and wanted movement](status.md)
