@@ -81,6 +81,18 @@ Native pointer-smoke записал и прочитал 29 различных у
 
 Layout pointer-слотов и исправление caller’ов — отдельные проверки, не заменяющие настоящий цикл сериализации. В частности, fixture доказывает выбранную перегрузку и байты на контролируемой файловой границе, а не целостность реального сохранения игры.
 
+## Перенос в backup, миграция и дополнительные поля
+
+`RecordHandler::changeSaveDirectoryToBackupDirectory` по Android-адресу `0x0d0258` читает `Globals::recordSlots` для размера массивов записей и перечитывает его вокруг файловых операций. Экспортируемое значение объявлено как указатель, но хранит небольшое число слотов (6 или 12 при инициализации). Перед записью метод устанавливает `Engine::backupSaveGames = 1`. Host-smoke проверил заполненные и отсутствующие слоты, запись current/backup, обновление hash следующего слота, порядок backup-флага и нулевое число слотов через in-memory methods; файлового I/O не было. Необычный `addHash(i+1)` в исходном переносе backup сохранён.
+
+`convertSDVersionSaves` и перенос в backup освобождают временные массивы в успешном хвосте через `ArrayReleaseArrays<signed char*>`. Это освобождает payload массива без удаления байтовых элементов и без изменения размера на пустой элемент. Host-проверки извлечённого кода охватывают заполненные record/preview slots и сопоставление выходов; реальный формат, ошибки отсутствующих слотов и выполнение Android остаются непроверенными. Снижение source-shape принято ради подтверждённого вызова очистки; это не заявляется как общее улучшение совпадения.
+
+Конструктор `RecordHandler` сначала создаёт три поля строк, затем присваивает временные копии для ролей имени настроек, основной записи и preview. Оригинал не инициализирует `currentMission` и `currentAgent`; восстановленная версия оставляет их нулевыми, избегая неинициализированного чтения на native-сборке. Это остающееся отличие call-shape не объявляется идентичным поведением для всех путей. Реальный save-fixture не использовался.
+
+`GameRecord::load` перед заменой указателей уничтожает старые массивы `Status`: три поля `Array<bool>` и одно `Array<int>` вызывают типизированные ARM-деструкторы с последующим освобождением. Наблюдавшийся путь не устанавливает поведение для всех отсутствующих или повреждённых массивов сохранения.
+
+Расширенный tag сохранения равен `0x6e6a78`. При его наличии байт `GameRecord+0x109` восстанавливает gas-cloud hint в индексе `0x2d` массива `Globals::hints`; writer сериализует актуальные `Globals::hints` и `Globals::options`. Флаги версии/DLC и пустая миссия также берутся из актуальных глобалов. Эти контракты полей/tag подтверждены исходником, но реальное сохранение не переписывалось и не проходило полный round-trip.
+
 ## Границы свидетельств
 
 | Вывод | Тип свидетельства | Что остаётся проверить |
@@ -106,3 +118,5 @@ Layout pointer-слотов и исправление caller’ов — отде
 `RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, `RECORD_ALL_SLOTS_ARM_2026-11-03.md`, `GAME_RECORD_STANDING_BLUEPRINT_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_ARRAY_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_POINTER_NATIVE_RUNTIME_SMOKE_2026-10-11.md`, `GAME_RECORD_PREVIEW_STRINGS_ARM_2026-10-11.md`, `GAME_RECORD_PREVIOUS_SHIP_STATUS_OFFSETS_ARM_2026-10-11.md`, `GAME_RECORD_PRODUCT_AGENT_POINTERS_ARM_2026-10-11.md` и `GAME_RECORD_STATION_STACK_WANTED_ABI_ARM_2026-10-11.md`.
 
 Дополнительные объединённые источники: `RECORD_CORE_POINTERS_SAVE_WRITER_ARM_2026-10-11.md`, `RECORD_FILE_IO_WIRING_ARM_2026-10-11.md`, `RECORD_READER_DEFINITION_TABLES_ARM_2026-10-11.md`, `RECORD_READER_HELPER_CALLS_ARM_2026-10-11.md`, `RECORD_HANDLER_BYTE_ARRAY_WRITE_ARM_2026-10-24.md`.
+
+Дополнительные объединённые источники: `GAMERECORD_ARRAY_DELETE_ARM_2026-11-06.md`, `RECORD_BACKUP_TRANSFER_ARM_2026-11-03.md`, `RECORD_HANDLER_CONSTRUCTOR_STRINGS_ARM_2026-11-03.md`, `RECORD_HINT_AND_VERSION_WIRING_ARM_2026-10-11.md`, `RECORD_MIGRATION_ARRAY_CLEANUP_ARM_2026-10-24.md`.

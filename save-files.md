@@ -81,6 +81,18 @@ Record I/O forwards the 1-, 2-, 4- and 8-byte scalar operations to existing `AEF
 
 The pointer-slot layout and caller corrections remain separate from a genuine serialization round trip. In particular, the fixture proves the tested write overload and buffer bytes at a controlled file boundary, not the integrity of a real saved game.
 
+## Backup transfer, migration and extended fields
+
+`RecordHandler::changeSaveDirectoryToBackupDirectory` at Android `0x0d0258` reads `Globals::recordSlots` to size the record arrays and rereads it around record I/O. The exported value is pointer-shaped in the recovered declaration but stores a small record count (6 or 12 during initialization). The method sets `Engine::backupSaveGames = 1` before writing. A host smoke checked populated and missing slots, current/backup writes, next-slot hash updates, flag order and the zero-slot case using in-memory methods; it did not perform file I/O. The original keeps an unusual `addHash(i+1)` during backup transfer, and that behavior is retained.
+
+Both `convertSDVersionSaves` and backup transfer release their temporary arrays with `ArrayReleaseArrays<signed char*>` at their Android success tails. This releases array payloads without deleting the byte elements or resizing to an empty element. Source-extracted host checks cover populated record/preview slots and output mapping; real format, absent-slot failure paths and Android execution remain unverified. A source-shape decrease was accepted for the source-backed cleanup call, not presented as an overall match improvement.
+
+The `RecordHandler` constructor default-constructs three string fields and then assigns temporary copies for the options, game and preview save-name roles. The original does not initialize `currentMission` and `currentAgent`; the reconstruction keeps them zero-initialized to avoid a native uninitialized read. This remaining call-shape difference is not claimed to be identical behavior on every path. No genuine save fixture was used.
+
+`GameRecord::load` destroys replaced status arrays before assigning new pointers: three `Array<bool>` fields and one `Array<int>` field are destroyed and then deallocated using their typed ARM call targets. The original now-observed path does not establish save behavior for every absent or malformed array.
+
+The extended save tag is `0x6e6a78`. When present, byte `GameRecord+0x109` restores the gas-cloud hint at `Globals::hints` index `0x2d`; the writer serializes the live `Globals::hints` and `Globals::options` values. Version/DLC flags and the empty mission likewise come from their live globals. These field/tag contracts are source-backed, but no real game save was rewritten or round-tripped.
+
 ## Evidence boundaries
 
 | Finding | Evidence type | Remaining limitation |
@@ -106,3 +118,5 @@ A strong end-to-end confirmation needs a genuine Android 2.0.16 save and preview
 `RECORD_HANDLER_HASH_ARM_2026-10-11.md`, `RECORD_HANDLER_HASH_ENVELOPE_HOST_2026-10-24.md`, `RECORD_IOS_HASH_ENVELOPE_2026-10-24.md`, `AEFILE_ANDROID_SAVE_IO_HOST_2026-10-24.md`, `RECORD_ANDROID_SAVE_PATHS_ARM_LIVE_2026-10-24.md`, `RECORD_ALL_SLOTS_ARM_2026-11-03.md`, `GAME_RECORD_STANDING_BLUEPRINT_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_ARRAY_POINTERS_ARM_2026-10-11.md`, `GAME_RECORD_POINTER_NATIVE_RUNTIME_SMOKE_2026-10-11.md`, `GAME_RECORD_PREVIEW_STRINGS_ARM_2026-10-11.md`, `GAME_RECORD_PREVIOUS_SHIP_STATUS_OFFSETS_ARM_2026-10-11.md`, `GAME_RECORD_PRODUCT_AGENT_POINTERS_ARM_2026-10-11.md` and `GAME_RECORD_STATION_STACK_WANTED_ABI_ARM_2026-10-11.md`.
 
 Additional merged sources: `RECORD_CORE_POINTERS_SAVE_WRITER_ARM_2026-10-11.md`, `RECORD_FILE_IO_WIRING_ARM_2026-10-11.md`, `RECORD_READER_DEFINITION_TABLES_ARM_2026-10-11.md`, `RECORD_READER_HELPER_CALLS_ARM_2026-10-11.md`, `RECORD_HANDLER_BYTE_ARRAY_WRITE_ARM_2026-10-24.md`.
+
+Additional merged sources: `GAMERECORD_ARRAY_DELETE_ARM_2026-11-06.md`, `RECORD_BACKUP_TRANSFER_ARM_2026-11-03.md`, `RECORD_HANDLER_CONSTRUCTOR_STRINGS_ARM_2026-11-03.md`, `RECORD_HINT_AND_VERSION_WIRING_ARM_2026-10-11.md`, `RECORD_MIGRATION_ARRAY_CLEANUP_ARM_2026-10-24.md`.
