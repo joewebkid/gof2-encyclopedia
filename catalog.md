@@ -30,6 +30,7 @@
 | [Native font loading and text rendering](fonts.md) | UTF-16 glyph metrics, font texture ownership, clipping, traversal and line splitting |
 | [ObjectGun rendering and mesh replacement](object-gun.md) | Canvas routing, render gates, orientation math and mesh replacement |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
+| [Render systems and call contracts](render-systems.md) | Shared canvas, shaders, game-object rendering and source-backed call routes |
 | [PaintCanvas transforms and projection](paint-canvas.md) | 2D region coordinates, matrix order, projection, resource lifecycle and draw dispatch |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
@@ -455,6 +456,21 @@
 - `WantedWindow::OnTouchEnd` — [Campaign progression and mission records](campaign.md)
 
 ## Class and function index
+
+| `BeamGun::update` | Method | [Render systems and call contracts](render-systems.md) |
+| `Globals::Canvas` | Global pointer | [Render systems and call contracts](render-systems.md) |
+| `Globals::getLine` | Method | [Render systems and call contracts](render-systems.md) |
+| `Hud::draw` | Method | [Render systems and call contracts](render-systems.md) |
+| `LensFlare::render2D` | Method | [Render systems and call contracts](render-systems.md) |
+| `Level::Level` | Constructor | [Render systems and call contracts](render-systems.md) |
+| `MiningGame::render2D` | Method | [Render systems and call contracts](render-systems.md) |
+| `PlayerEgo::render` | Method | [Render systems and call contracts](render-systems.md) |
+| `PlayerFighter::render` | Method | [Render systems and call contracts](render-systems.md) |
+| `ResourceTexture` | Class | [Render systems and call contracts](render-systems.md) |
+| `Sprite::draw` | Method | [Render systems and call contracts](render-systems.md) |
+| `StarSystem::render` | Method | [Render systems and call contracts](render-systems.md) |
+| `Trail::render` | Method | [Render systems and call contracts](render-systems.md) |
+
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [AEM and AEI resource loaders](asset-loaders.md)

@@ -14,6 +14,8 @@
 
 [Графический конвейер](rendering.md)　·　[Преобразования](transforms.md)　·　[Mesh](mesh-internals.md)　·　[Частицы](particles.md)　·　[CutScene](cutscene.md)　·　[EaseInOutMatrix](easing-matrix.md)　·　[HackingGame](hacking-game.md)　·　[Объёмы столкновений](bounding-volumes.md)　·　[SpaceLounge](space-lounge.md)　·　[Сохранения](save-files.md)　·　[Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 
+[Системы отрисовки и контракты вызовов](render-systems.md)
+
 ### Будущие разделы
 
 | Раздел | Вопросы для исследования |

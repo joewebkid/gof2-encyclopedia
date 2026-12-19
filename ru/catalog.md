@@ -25,6 +25,7 @@
 | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) | Метрики UTF-16-глифов, владение текстурой, отсечение, направление и разбиение строк |
 | [Отрисовка ObjectGun и замена сетки](object-gun.md) | Вызовы Canvas, гейты отрисовки, математика ориентации и замена сетки |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
+| [Системы отрисовки и контракты вызовов](render-systems.md) | Общий Canvas, шейдеры, рендеринг игровых объектов и подтверждённые цели вызовов |
 | [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, матрицы, проекция, жизненный цикл ресурсов и отрисовка |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
 | [Android NFC-мост](nfc-bridge.md) | Запросы устройства и ABI результата, предикаты меню/ввода, callback покупок и JNI-запросы восстановления/кредитов |
@@ -454,6 +455,21 @@
 - `WantedWindow::OnTouchEnd` — [Развитие кампании и записи миссий](campaign.md)
 
 ## Указатель классов и функций
+
+| `BeamGun::update` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Globals::Canvas` | Глобальный указатель | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Globals::getLine` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Hud::draw` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `LensFlare::render2D` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Level::Level` | Конструктор | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `MiningGame::render2D` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `PlayerEgo::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `PlayerFighter::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `ResourceTexture` | Класс | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Sprite::draw` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `StarSystem::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Trail::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AbyssEngine::ImageCreateFontFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
