@@ -64,6 +64,8 @@
 - `AEFile::ReadSwitched` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEGeometry` — [Графический конвейер](rendering.md)
+- `AbyssEngine::String` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `AbyssEngine::String::String`, `operator[]`, `Set`, `~String` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `AEGeometry::render()` — [Графический конвейер](rendering.md)
 - `AEMath::Absf(float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
@@ -798,6 +800,10 @@
 | `AbyssEngine::ImageFontRelease` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::SpriteSystemCreate` | Function | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `AbyssEngine::String` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `AbyssEngine::String::String` | Конструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `AbyssEngine::String::operator[]` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `AbyssEngine::String::~String` | Деструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `AbyssEngine::TextureCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `Achievements` | Класс | [Развитие кампании и записи миссий](campaign.md) |

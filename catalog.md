@@ -65,6 +65,8 @@
 - `AEFile::ReadSwitched` — [File access and archive lookup](file-access.md)
 - `AEFile::Release` — [File access and archive lookup](file-access.md)
 - `AEGeometry` — [Rendering pipeline](rendering.md)
+- `AbyssEngine::String` — [Native ABI, ownership and call conventions](native-abi.md)
+- `AbyssEngine::String::String`, `operator[]`, `Set`, `~String` — [Native ABI, ownership and call conventions](native-abi.md)
 - `AEGeometry::render()` — [Rendering pipeline](rendering.md)
 - `AEMath::Absf(float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AERandom` — [AERandom pseudo-random generator](aerandom.md)
@@ -799,6 +801,10 @@
 | `AbyssEngine::ImageFontRelease` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::SpriteSystemCreate` | Function | [Shader programs and mesh dispatch](shaders.md) |
 | `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
+| `AbyssEngine::String` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
+| `AbyssEngine::String::String` | Constructor | [Native ABI, ownership and call conventions](native-abi.md) |
+| `AbyssEngine::String::operator[]` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
+| `AbyssEngine::String::~String` | Destructor | [Native ABI, ownership and call conventions](native-abi.md) |
 | `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `Achievements` | Class | [Campaign progression and mission records](campaign.md) |

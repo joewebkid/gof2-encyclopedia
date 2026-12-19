@@ -26,6 +26,12 @@ For nontrivial or multiword returns, the ARM caller may pass a hidden destinatio
 
 These contracts were cross-checked against the local ARM probe's disassembly and the original instruction bodies. They are ARM32 calling-convention facts for those methods, not a general claim that every class return follows the same lowering.
 
+## `AbyssEngine::String` object layout
+
+The Android ARM32 `String` is reported as a 12-byte polymorphic object: vtable pointer at `+0x00`, UTF-16 data pointer at `+0x04`, and code-unit length at `+0x08` (excluding the terminator). The local `AEString.h` declaration agrees with the data/length order and virtual destructor. The referenced Android entries are constructor `0x72398`, `operator[]` `0x72378`, `Set(char const*)` `0x724b4`, complete destructor `0x72594` and deleting destructor `0x725b8`; the reported vtable base is `0x21cc8c`.
+
+This establishes the documented object shape and selected entry points, not byte-exact recovery of every String overload or every allocation/lifetime path. Other ABIs may use different object sizes and calling conventions. See [Native font loading and text rendering](fonts.md) for UTF-16 consumer behavior.
+
 ## Lifetime probe and device result
 
 The isolated `gof2_abi_runtime_smoke` compiles production `String.cpp`, `IApplicationModule.cpp`, `AbstractGun.cpp` and `Array.h`. It repeats 100 rounds covering `Array<bool>` growth/copy/assignment/removal, owned `Array<String*>` release, String construction/copy/assignment/substring/destruction, Vector return, module vtable calls and virtual destruction.
@@ -85,5 +91,7 @@ Merged evidence: `gof2_fionera_selective_transfer_20260920_ru.md` and `gof2_fion
 - [Class and function catalog](catalog.md)
 
 ## Research note
+
+The Android String layout and entry points were cross-checked from the local class declaration against `gof2_kaamo_fionera_decomp_evidence_20260721_ru.md`; third-party discussion and unverified claims in that intake are excluded.
 
 `ABI_RUNTIME_GATE_2026-09-27.md`, including the 2026-10-15 ARM32 device follow-up, in the native research corpus.
