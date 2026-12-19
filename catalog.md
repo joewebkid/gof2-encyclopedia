@@ -423,6 +423,7 @@
 - `PlayerEgo::boost` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::handleAutoTurret` — [Collision, weapons and damage dispatch](combat.md)
+- `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` — [PlayerEgo flight, docking and survival systems](player-ego.md)
 - `PlayerEgo::handleShip` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::handleTurretView` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::initManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -1280,6 +1281,7 @@
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Methods | [PlayerEgo flight, docking and survival systems](player-ego.md) |
 | `PlayerEgo::handleShip` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `PlayerEgo::handleTurretView` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::hasAutoTurret` | Method | [Flight HUD and ship control](flight-hud.md) |

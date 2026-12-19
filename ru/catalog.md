@@ -422,6 +422,7 @@
 - `PlayerEgo::boost` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::handleAutoTurret` — [Столкновения, оружие и обработка урона](combat.md)
+- `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` — [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md)
 - `PlayerEgo::handleShip` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::handleTurretView` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::initManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -1281,6 +1282,7 @@
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Методы | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
 | `PlayerEgo::handleShip` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `PlayerEgo::handleTurretView` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::hasAutoTurret` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |

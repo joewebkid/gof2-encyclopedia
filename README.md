@@ -115,3 +115,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Radar, target lock and HUD feedback](radar.md)
 
 - [Wanted board](wanted.md) — native list, selection and touch lifecycle.
+
+- [PlayerEgo flight, docking and survival](player-ego.md) — movement, asteroid approach, cloak, emergency and revival contracts.
