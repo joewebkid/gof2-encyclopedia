@@ -58,7 +58,7 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Audio events](audio.md)
 
 
-[Campaign](campaign.md)
+[Campaign](campaign.md)　·　[Mission generation](mission-generation.md)
 
 
 [Status and wanted movement](status.md)

@@ -58,7 +58,7 @@
 [Аудиособытия](audio.md)
 
 
-[Кампания](campaign.md)
+[Кампания](campaign.md)　·　[Генерация миссий](mission-generation.md)
 
 
 [Status и движение wanted](status.md)

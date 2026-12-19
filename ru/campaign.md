@@ -195,6 +195,7 @@ flowchart TD
 
 ## Связанные статьи
 
+- [Генерация миссий, предложения агентов и показ награды](mission-generation.md)
 - [Записи Status, маршруты станций и движение wanted](status.md)
 - [Файлы сохранений и контрольная сумма](save-files.md)
 - [Запуск Android и жизненный цикл кадра](android-lifecycle.md)

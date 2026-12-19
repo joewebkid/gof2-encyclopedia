@@ -139,6 +139,7 @@
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
+- `Globals::getAgentMissionText` — [Mission generation and station reward UI](mission-generation.md)
 - `Globals::getDialogueSoundId` — [Audio events and FMOD integration](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Globals::globals` — [Main-menu startup and global service calls](startup.md)
@@ -170,11 +171,17 @@
 - `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `KIPlayer::setActive` — [Collision, weapons and damage dispatch](combat.md)
 - `KIPlayer::setPosition` — [Collision, weapons and damage dispatch](combat.md)
+- `Layout::drawMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
+- `Layout::showMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
+- `Level::createCampaignMission` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createGun` — [Collision, weapons and damage dispatch](combat.md)
+- `Level::createMission` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createPlayer` — [Materials, ship fitting and ambient lighting](materials.md)
+- `Level::createRadioMessages` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
+- `Level::createStaticObject` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
@@ -187,6 +194,8 @@
 - `MineGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `MiningGame::isInCurrentLayer` — [Asteroid mining and result handoff](mining.md)
 - `MiningGame::update` — [Asteroid mining and result handoff](mining.md)
+- `Mission::setTargetName` — [Mission generation and station reward UI](mission-generation.md)
+- `Mission::setTargetSystemName` — [Mission generation and station reward UI](mission-generation.md)
 - `MissionsWindow` — [Campaign progression and mission records](campaign.md)
 - `MissionsWindow::draw` — [Campaign progression and mission records](campaign.md)
 - `MissionsWindow::init` — [Campaign progression and mission records](campaign.md)
@@ -417,6 +426,7 @@
 - `GameRecord` — [Save files and integrity envelope](save-files.md)
 - `GameRecord::load` — [Save files and integrity envelope](save-files.md)
 - `GameSettings` — [Audio events and FMOD integration](audio.md)
+- `Globals::getAgentMissionText` — [Mission generation and station reward UI](mission-generation.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
 - `HackingGame` — [HackingGame minigame](hacking-game.md)
 - `HackingGame::HackingGame(int, int, int, int, int)` — [HackingGame minigame](hacking-game.md)
@@ -434,11 +444,19 @@
 - `IsInGameSubMenuActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `Layout::drawMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
+- `Layout::showMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
+- `Level::createCampaignMission` — [Mission generation and station reward UI](mission-generation.md)
+- `Level::createMission` — [Mission generation and station reward UI](mission-generation.md)
+- `Level::createRadioMessages` — [Mission generation and station reward UI](mission-generation.md)
+- `Level::createStaticObject` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
 - `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
+- `Mission::setTargetName` — [Mission generation and station reward UI](mission-generation.md)
+- `Mission::setTargetSystemName` — [Mission generation and station reward UI](mission-generation.md)
 - `MissionsWindow` — [Campaign progression and mission records](campaign.md)
 - `MissionsWindow::draw` — [Campaign progression and mission records](campaign.md)
 - `MissionsWindow::init` — [Campaign progression and mission records](campaign.md)
@@ -638,6 +656,7 @@
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Globals::getAgentMissionText` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Globals::getDialogueSoundId` | Method | [Audio events and FMOD integration](audio.md) |
 | `Globals::getInAppPurchaseArrayIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Globals::globals` | Global | [Main-menu startup and global service calls](startup.md) |
@@ -673,11 +692,17 @@
 | `IsInPrimaryMenu` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `KIPlayer::setActive` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `KIPlayer::setPosition` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Layout::drawMissionRewardMessage` | Method | [Mission generation and station reward UI](mission-generation.md) |
+| `Layout::showMissionRewardMessage` | Method | [Mission generation and station reward UI](mission-generation.md) |
+| `Level::createCampaignMission` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Level::createMission` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createPlayer` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
+| `Level::createRadioMessages` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Level::createStaticObject` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::getBoundingVolume(int, AEGeometry*)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
@@ -693,6 +718,8 @@
 | `MineGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `MiningGame::isInCurrentLayer` | Method | [Asteroid mining and result handoff](mining.md) |
 | `MiningGame::update` | Method | [Asteroid mining and result handoff](mining.md) |
+| `Mission::setTargetName` | Method | [Mission generation and station reward UI](mission-generation.md) |
+| `Mission::setTargetSystemName` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `MissionsWindow` | Class | [Campaign progression and mission records](campaign.md) |
 | `MissionsWindow::draw` | Method | [Campaign progression and mission records](campaign.md) |
 | `MissionsWindow::init` | Method | [Campaign progression and mission records](campaign.md) |

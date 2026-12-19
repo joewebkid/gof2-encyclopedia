@@ -195,6 +195,7 @@ Merged sources: `MISSIONSWINDOW_DRAW_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDO
 
 ## Related entries
 
+- [Mission generation, offers and reward presentation](mission-generation.md)
 - [Status records, station routing and wanted movement](status.md)
 - [Save files and integrity envelope](save-files.md)
 - [Android startup and frame lifecycle](android-lifecycle.md)

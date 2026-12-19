@@ -138,6 +138,7 @@
 - `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Globals::getAgentMissionText` — [Генерация миссий и награда станции](mission-generation.md)
 - `Globals::getDialogueSoundId` — [Аудиособытия и интеграция FMOD](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Globals::globals` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -169,11 +170,17 @@
 - `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `KIPlayer::setActive` — [Столкновения, оружие и обработка урона](combat.md)
 - `KIPlayer::setPosition` — [Столкновения, оружие и обработка урона](combat.md)
+- `Layout::drawMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
+- `Layout::showMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
+- `Level::createCampaignMission` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::createMission` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createPlayer` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `Level::createRadioMessages` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `Level::createStaticObject` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
@@ -186,6 +193,8 @@
 - `MineGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `MiningGame::isInCurrentLayer` — [Добыча астероидов и передача результата](mining.md)
 - `MiningGame::update` — [Добыча астероидов и передача результата](mining.md)
+- `Mission::setTargetName` — [Генерация миссий и награда станции](mission-generation.md)
+- `Mission::setTargetSystemName` — [Генерация миссий и награда станции](mission-generation.md)
 - `MissionsWindow` — [Развитие кампании и записи миссий](campaign.md)
 - `MissionsWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
 - `MissionsWindow::init` — [Развитие кампании и записи миссий](campaign.md)
@@ -416,6 +425,7 @@
 - `GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameSettings` — [Аудиособытия и FMOD](audio.md)
+- `Globals::getAgentMissionText` — [Генерация миссий и награда станции](mission-generation.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `HackingGame` — [Мини-игра HackingGame](hacking-game.md)
 - `HackingGame::HackingGame(int, int, int, int, int)` — [Мини-игра HackingGame](hacking-game.md)
@@ -433,11 +443,19 @@
 - `IsInGameSubMenuActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `Layout::drawMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
+- `Layout::showMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
+- `Level::createCampaignMission` — [Генерация миссий и награда станции](mission-generation.md)
+- `Level::createMission` — [Генерация миссий и награда станции](mission-generation.md)
+- `Level::createRadioMessages` — [Генерация миссий и награда станции](mission-generation.md)
+- `Level::createStaticObject` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
 - `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Mission::setTargetName` — [Генерация миссий и награда станции](mission-generation.md)
+- `Mission::setTargetSystemName` — [Генерация миссий и награда станции](mission-generation.md)
 - `MissionsWindow` — [Развитие кампании и записи миссий](campaign.md)
 - `MissionsWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
 - `MissionsWindow::init` — [Развитие кампании и записи миссий](campaign.md)
@@ -637,6 +655,7 @@
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Globals::getAgentMissionText` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Globals::getDialogueSoundId` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `Globals::getInAppPurchaseArrayIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Globals::globals` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -672,11 +691,17 @@
 | `IsInPrimaryMenu` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `KIPlayer::setActive` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `KIPlayer::setPosition` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Layout::drawMissionRewardMessage` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
+| `Layout::showMissionRewardMessage` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
+| `Level::createCampaignMission` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::createMission` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createPlayer` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `Level::createRadioMessages` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Level::createStaticObject` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::getBoundingVolume(int, AEGeometry*)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
@@ -692,6 +717,8 @@
 | `MineGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `MiningGame::isInCurrentLayer` | Метод | [Добыча астероидов и передача результата](mining.md) |
 | `MiningGame::update` | Метод | [Добыча астероидов и передача результата](mining.md) |
+| `Mission::setTargetName` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
+| `Mission::setTargetSystemName` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `MissionsWindow` | Класс | [Развитие кампании и записи миссий](campaign.md) |
 | `MissionsWindow::draw` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `MissionsWindow::init` | Метод | [Развитие кампании и записи миссий](campaign.md) |
