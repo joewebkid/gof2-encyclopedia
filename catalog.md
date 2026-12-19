@@ -25,6 +25,7 @@
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
 | [Native ABI](native-abi.md) | ARM32 vtables, hidden returns and isolated runtime probe |
+| [String storage and operations](strings.md) | UTF-16 object layout, conversion, append, substring, reverse and evidence limits |
 | [Android NFC bridge](nfc-bridge.md) | Device queries and result ABI, menu/input gates, purchase callbacks and restore/free-credit JNI contracts |
 | [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
 | [Native font loading and text rendering](fonts.md) | UTF-16 glyph metrics, font texture ownership, clipping, traversal and line splitting |
@@ -56,7 +57,8 @@
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::SpriteSystemCreate` — [Shader programs and mesh dispatch](shaders.md)
 - `Level::initParticleSystems` — [Particle systems](particles.md)
-- `AbyssEngine::String::Set` — [Main-menu startup and global service calls](startup.md)
+- `AbyssEngine::String` — [String storage and operations](strings.md); [Native ABI, ownership and call conventions](native-abi.md)
+- `AbyssEngine::String::Set`, `operator+=`, `SubString`, `Reverse`, `operator[]` — [String storage and operations](strings.md)
 - `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
 - `Achievements::getValue` — [Medal awards and achievement state](medals.md)
 - `AEFile::findPakFile` — [File access and archive lookup](file-access.md)
@@ -65,8 +67,6 @@
 - `AEFile::ReadSwitched` — [File access and archive lookup](file-access.md)
 - `AEFile::Release` — [File access and archive lookup](file-access.md)
 - `AEGeometry` — [Rendering pipeline](rendering.md)
-- `AbyssEngine::String` — [Native ABI, ownership and call conventions](native-abi.md)
-- `AbyssEngine::String::String`, `operator[]`, `Set`, `~String` — [Native ABI, ownership and call conventions](native-abi.md)
 - `AEGeometry::render()` — [Rendering pipeline](rendering.md)
 - `AEMath::Absf(float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AERandom` — [AERandom pseudo-random generator](aerandom.md)
@@ -800,11 +800,14 @@
 | `AbyssEngine::ImageCreateRegionFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::ImageFontRelease` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::SpriteSystemCreate` | Function | [Shader programs and mesh dispatch](shaders.md) |
-| `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
-| `AbyssEngine::String` | Class | [Native ABI, ownership and call conventions](native-abi.md) |
-| `AbyssEngine::String::String` | Constructor | [Native ABI, ownership and call conventions](native-abi.md) |
-| `AbyssEngine::String::operator[]` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
-| `AbyssEngine::String::~String` | Destructor | [Native ABI, ownership and call conventions](native-abi.md) |
+| `AbyssEngine::String::Set` | Overloads | [String storage and operations](strings.md) |
+| `AbyssEngine::String` | Class | [String storage and operations](strings.md); [Native ABI](native-abi.md) |
+| `AbyssEngine::String::String` | Constructors | [String storage and operations](strings.md) |
+| `AbyssEngine::String::operator[]` | Method | [String storage and operations](strings.md) |
+| `AbyssEngine::String::operator+=` | Overloads | [String storage and operations](strings.md) |
+| `AbyssEngine::String::SubString` | Method | [String storage and operations](strings.md) |
+| `AbyssEngine::String::Reverse` | Method | [String storage and operations](strings.md) |
+| `AbyssEngine::String::~String` | Destructor | [String storage and operations](strings.md) |
 | `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `Achievements` | Class | [Campaign progression and mission records](campaign.md) |

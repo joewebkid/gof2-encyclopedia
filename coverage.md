@@ -20,6 +20,8 @@ This index is a planning view generated from filename-based preliminary topics i
 
 - [Native font loading and text rendering](fonts.md) — UTF-16 glyph advance, font texture ownership, clipping and text line splitting
 
+- [String storage and operations](strings.md) — Android ARM32 UTF-16 layout, numeric/float conversion, append, substring and reverse behavior
+
 - [Mission generation](mission-generation.md) — stage-one dispatch, mission branches, agent offer text and reward banner
 - [PaintCanvas transforms and projection](paint-canvas.md) — DrawRegion2D coordinate/matrix contracts, projection precision and recursive texture-region picking
 

@@ -29,6 +29,7 @@
 | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) | Состояние клавиш, нормализация pointer, joystick/touch-гейты, submenu-predicate и аккумулятор колеса мыши |
 | [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, матрицы, проекция, жизненный цикл ресурсов и отрисовка |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
+| [Хранение и операции String](strings.md) | UTF-16-раскладка, преобразования, добавление, подстрока, реверс и границы свидетельств |
 | [Android NFC-мост](nfc-bridge.md) | Запросы устройства и ABI результата, предикаты меню/ввода, callback покупок и JNI-запросы восстановления/кредитов |
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
@@ -55,7 +56,8 @@
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::SpriteSystemCreate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Level::initParticleSystems` — [Системы частиц](particles.md)
-- `AbyssEngine::String::Set` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `AbyssEngine::String` — [Хранение и операции String](strings.md); [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `AbyssEngine::String::Set`, `operator+=`, `SubString`, `Reverse`, `operator[]` — [Хранение и операции String](strings.md)
 - `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
 - `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
 - `AEFile::findPakFile` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -64,8 +66,6 @@
 - `AEFile::ReadSwitched` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEFile::Release` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `AEGeometry` — [Графический конвейер](rendering.md)
-- `AbyssEngine::String` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
-- `AbyssEngine::String::String`, `operator[]`, `Set`, `~String` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `AEGeometry::render()` — [Графический конвейер](rendering.md)
 - `AEMath::Absf(float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AERandom` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
@@ -799,11 +799,14 @@
 | `AbyssEngine::ImageCreateRegionFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::ImageFontRelease` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::SpriteSystemCreate` | Function | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
-| `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
-| `AbyssEngine::String` | Класс | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
-| `AbyssEngine::String::String` | Конструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
-| `AbyssEngine::String::operator[]` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
-| `AbyssEngine::String::~String` | Деструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
+| `AbyssEngine::String::Set` | Перегрузки | [Хранение и операции String](strings.md) |
+| `AbyssEngine::String` | Класс | [Хранение и операции String](strings.md); [Нативный ABI](native-abi.md) |
+| `AbyssEngine::String::String` | Конструкторы | [Хранение и операции String](strings.md) |
+| `AbyssEngine::String::operator[]` | Метод | [Хранение и операции String](strings.md) |
+| `AbyssEngine::String::operator+=` | Перегрузки | [Хранение и операции String](strings.md) |
+| `AbyssEngine::String::SubString` | Метод | [Хранение и операции String](strings.md) |
+| `AbyssEngine::String::Reverse` | Метод | [Хранение и операции String](strings.md) |
+| `AbyssEngine::String::~String` | Деструктор | [Хранение и операции String](strings.md) |
 | `AbyssEngine::TextureCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `Achievements` | Класс | [Развитие кампании и записи миссий](campaign.md) |

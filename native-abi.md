@@ -30,7 +30,7 @@ These contracts were cross-checked against the local ARM probe's disassembly and
 
 The Android ARM32 `String` is reported as a 12-byte polymorphic object: vtable pointer at `+0x00`, UTF-16 data pointer at `+0x04`, and code-unit length at `+0x08` (excluding the terminator). The local `AEString.h` declaration agrees with the data/length order and virtual destructor. The referenced Android entries are constructor `0x72398`, `operator[]` `0x72378`, `Set(char const*)` `0x724b4`, complete destructor `0x72594` and deleting destructor `0x725b8`; the reported vtable base is `0x21cc8c`.
 
-This establishes the documented object shape and selected entry points, not byte-exact recovery of every String overload or every allocation/lifetime path. Other ABIs may use different object sizes and calling conventions. See [Native font loading and text rendering](fonts.md) for UTF-16 consumer behavior.
+This establishes the documented object shape and selected entry points, not byte-exact recovery of every String overload or every allocation/lifetime path. Other ABIs may use different object sizes and calling conventions. See [String storage and operations](strings.md) for method behavior and [Native font loading and text rendering](fonts.md) for UTF-16 consumers.
 
 ## Lifetime probe and device result
 
