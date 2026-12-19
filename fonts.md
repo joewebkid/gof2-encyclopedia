@@ -14,6 +14,8 @@ This entry consolidates Android font-resource handling, text metrics, line layou
 
 The audited `FontCreate` chain is: resolve `ResourceFont`; read its texture resource and font-set index; find or create the texture; reuse an existing font handle when available; call `ImageCreateFontFromFile`; attach the handle at `ImageFont+0x08`; append the font through `ArrayAdd<ImageFont*>`; then update resource/output handles and default-font selection. This is the ownership and call sequence; the font payload itself is excluded.
 
+`ImageCreateFontFromFile` reads the selected font set as a glyph count, UTF-16 code units and four unsigned 16-bit values per glyph for the rectangle/quad dimensions. The width is also the glyph mesh's horizontal advance before font spacing. The renderer performs a linear code-unit lookup; the reviewed HD path has no kerning-pair table. Atlas coordinates, code tables and image payloads are intentionally omitted.
+
 ## Metrics and glyph advance
 
 The Android implementation processes UTF-16 code units and linearly searches `ImageFont::codes[0..glyphCount)` for each glyph. The reviewed draw and width paths show no kerning-pair lookup.
@@ -58,4 +60,4 @@ Static call-target recovery, source-body comparisons and host fixtures support t
 
 ## Merged research notes
 
-`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md` and `gof2_font_native_render_contract_20260723_ru.md`.
+`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md`, `gof2_font_native_render_contract_20260723_ru.md`, `gof2_font_atlas_catalog_20260723_ru.md` and `gof2_font_atlas_reconstruction_notes_ru.md`. Atlas records and Godot-specific rendering claims from the latter notes are excluded.

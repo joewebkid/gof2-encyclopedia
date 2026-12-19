@@ -14,6 +14,8 @@
 
 Изученная цепочка `FontCreate`: найти `ResourceFont`; прочитать ID texture-ресурса и индекс набора шрифтов; найти или создать texture; при наличии использовать существующий font handle; вызвать `ImageCreateFontFromFile`; записать handle в `ImageFont+0x08`; добавить шрифт через `ArrayAdd<ImageFont*>`; обновить resource/output handles и выбор шрифта по умолчанию. Это последовательность владения и вызовов; payload шрифта исключён.
 
+`ImageCreateFontFromFile` читает выбранный набор шрифта как число глифов, UTF-16 code units и четыре беззнаковых 16-битных значения на глиф для прямоугольника/размеров quad. Ширина также служит горизонтальным шагом glyph mesh до добавления spacing. Renderer выполняет линейный поиск по code unit; в изученном HD-пути нет таблицы kerning-пар. Координаты атласов, таблицы кодов и содержимое изображений намеренно опущены.
+
 ## Метрики и шаг глифа
 
 Android-код обрабатывает кодовые единицы UTF-16 и линейно ищет каждый символ в `ImageFont::codes[0..glyphCount)`. В изученных функциях рисования и измерения не обнаружен поиск пар кернинга.
@@ -58,4 +60,4 @@ Shader-путь Android копирует для каждого видимого 
 
 ## Объединённые исследовательские заметки
 
-`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md` и `gof2_font_native_render_contract_20260723_ru.md`.
+`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md`, `gof2_font_native_render_contract_20260723_ru.md`, `gof2_font_atlas_catalog_20260723_ru.md` и `gof2_font_atlas_reconstruction_notes_ru.md`. Данные атласов и утверждения о рендеринге Godot из последних заметок исключены.
