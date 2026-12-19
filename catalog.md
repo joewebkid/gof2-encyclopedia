@@ -1286,6 +1286,7 @@
 | `PlayerEgo::handleAutoTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Methods | [PlayerEgo flight, docking and survival systems](player-ego.md) |
 | `PlayerEgo::setLevel` | Method | [PlayerEgo flight, docking and survival systems](player-ego.md) |
+| `PlayerEgo::setTargetFollowCamera`, `getTargetFollowCamera` | Methods | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerFighter::initPush`, `PlayerFighter::update` | Methods | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerFighter::reset`, `cloak`, `setCloakingPossible`, `handleCloaking`, `revive`, `setShootError` | Methods | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerFighter::push`, `setMissionCrate`, `setPosition` | Methods | [Collision, weapons and damage dispatch](combat.md) |

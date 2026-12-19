@@ -1287,6 +1287,7 @@
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Методы | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
 | `PlayerEgo::setLevel` | Метод | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
+| `PlayerEgo::setTargetFollowCamera`, `getTargetFollowCamera` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerFighter::initPush`, `PlayerFighter::update` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerFighter::reset`, `cloak`, `setCloakingPossible`, `handleCloaking`, `revive`, `setShootError` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerFighter::push`, `setMissionCrate`, `setPosition` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
