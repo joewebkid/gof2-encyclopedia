@@ -100,6 +100,12 @@ No font atlas, glyph records, language-specific counts or sample glyph geometry 
 
 When managed loading is requested without a caller-provided record, the loader creates an `AELoadedTexture`, stores metadata and uploaded-byte accounting, appends the record to the canvas-owned collection, and returns its collection index. A managed upload error can leave a record marked invalid; an unmanaged GL error updates the engine error state and returns an error code. This is native ownership behavior, not a statement that every texture family has been exercised in a live GL context.
 
+## Native format versus importer policy
+
+Native evidence establishes the AEM/AEI stream layout, version and texture-format branches, resource/material lookup, image-region construction and ownership paths described above. An export to OBJ/GLB is a derived representation: it can omit or transform native pivots, child-mesh hierarchy, enhanced animation/bounds and material state.
+
+Coordinate remapping, unit scaling, importer fallback materials, reconstructed asset maps and engine-specific scene setup are decisions in a consuming tool such as Godot. They are not native loader contracts. A useful importer may preserve source provenance and native metadata in sidecars, but that does not make the exported geometry or material visually identical to the original. The Godot project task that motivated this distinction is a plan, not independent evidence for additional native behavior.
+
 ## Evidence and limits
 
 | Evidence | What it establishes | Limit |
