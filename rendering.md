@@ -79,6 +79,25 @@ One bounded Android ARM pass confirmed texture links for a contiguous group of 1
 
 Android ARM `Engine::LightSetMaterialColorAlpha` at `0x856b4` calls the resolved `glMaterialfv` target at `0x856c0–0x856e2` and again at `0x856f8`, then tail-branches to the same target at `0x85714`. The recovered C++ function's instruction shape matched, but its local function pointer was left zero-initialized in `.bss`; `SetColor` reaches it on the lit, non-shader path. The correction initializes that pointer to the project's existing compatibility function, with a data relocation in the rebuilt objects. This fixes target initialization without claiming identical dynamic-linker storage or proving live rendering; the lit path has not been executed in a live GL frame.
 
+## MovingStars streak geometry and update cycle
+
+`MovingStars` owns 50 billboard/transform pairs. Construction seeds all life counters to `-1`, creates each transform and places it initially at `(100000,100000,100000)`. `update(delta, matrix, boost, speedFactor)` changes the streak mesh only when the boost state changes: normal extents are `x/y = ±70`, `z = ±500`; boost uses `zStretch = int(speedFactor * 4500)`, `z = ±(500 + zStretch)`, `widthStretch = int(speedFactor * -20)`, and `x/y` extents `pos = 70 + widthStretch`, `neg = -70 - widthStretch`. Boost velocity is `int(speedFactor * 1000) + 1000`; normal respawn velocity is `nextInt(500) + 500`. A respawn samples local `x` from `nextInt(20000)-10000`, `y` from `nextInt(18000)-9000`, sets `z=20000`, transforms the point by the supplied matrix, and assigns a 500 ms boost or 2000 ms normal life. Per-frame movement subtracts each basis-axis component times its velocity from translation. The constructor and update bodies are source-backed; the reference's shader/material and visible screen appearance are not established by this geometry description.
+
+```mermaid
+flowchart TD
+  U[update(delta, matrix, boost, speed)] --> B{Boost state changed?}
+  B -->|yes| G[Rebuild streak extents and velocity]
+  B -->|no| L[Keep current mesh extents]
+  G --> T[Advance live transforms]
+  L --> T
+  T --> D{Expired or initial life?}
+  D -->|no| M[Move along local basis]
+  D -->|yes| R[Sample local respawn point]
+  R --> X[Transform point and reset life]
+```
+
+This records the method-level contract from `MovingStars::MovingStars`, `update`, `translate` and `render`; it does not prove a rendered frame or timing parity on a live Android device.
+
 ## Related entries
 
 - [How evidence is graded](evidence.md)
