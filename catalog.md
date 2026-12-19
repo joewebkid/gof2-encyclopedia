@@ -740,7 +740,9 @@
 - `PaintCanvas::Initialize` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshClear2DMask` — [Shader programs and mesh dispatch](shaders.md)
-- `PaintCanvas::MeshCreate` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::MeshCreate` — [PaintCanvas transforms and projection](paint-canvas.md); [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::SpriteSystemCreate`, `PaintCanvas::TransformCreate` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `Mesh::Mesh(Mesh*)` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::MeshSet2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::ResetPersMatrix` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::SetGameOrientation` — [PaintCanvas transforms and projection](paint-canvas.md)
@@ -1164,6 +1166,9 @@
 | `PaintCanvas::MeshClear2DMask` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `PaintCanvas::MeshConvertToVBO` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `PaintCanvas::SpriteSystemCreate` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::TransformCreate` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `Mesh::Mesh(Mesh*)` | Copy constructor | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::MeshSet2DMask` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `PaintCanvas::ResetPersMatrix` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::SetGameOrientation` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |

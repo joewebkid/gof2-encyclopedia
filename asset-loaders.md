@@ -35,6 +35,29 @@ Legacy branches include integer-encoded attributes, while newer branches use flo
 
 This description records the loader architecture, not any mesh, material or texture table entries. It does not publish resource identifiers, paths, geometry, animation keys or extracted assets.
 
+## Native AEM decoding details
+
+The Android loader family includes `MeshCreate` (`0x6c4d4`), `MeshReadData` (`0x6c608`), `MeshCreateFromFile` (`0x6d074`) and `Mesh::ReadEnhancedDataFromFile` (`0x6bbec`). The format gate distinguishes `AEMesh`, `V2AEMesh`, `V3AEMesh`, `V4AEMesh` and `V5AEMesh`; the sampled GOF2 HD corpus is V4. The version mask selects stream decoding independently of the per-mesh `vertexFormat` bits.
+
+| Stream | Older compressed branch | V4/V5 float branch |
+| --- | --- | --- |
+| Position | `AEMesh` reads signed 16-bit XYZ; V2/V3 use a legacy branch whose exact position semantics require broader sample proof | Three float32 values per vertex |
+| UV | Signed 16-bit values scaled by `1 / 4096` | Two float32 values; V flip is `1-v` only when `Engine::enableShader` is set |
+| Normal | Signed 16-bit values scaled by `1 / 32768`; zero normal falls back to `(0,1,0)` | Three float32 values |
+| Color | Unsigned bytes normalized by `1 / 255` | Four float32 values |
+
+`MeshReadData` routes the file handle through every read. Enhanced data carries bounds and animation groups, followed by a child-mesh count and recursive child streams. Enhanced keyframes use `Transform::InsertKeyFrame(values, channelMask, time)`; positive key times update the engine animation duration. The V5 seven-channel block and all channel names are not fully semantically resolved. Tangent construction uses the UV determinant reciprocal and `binormal = cross(normal, normalized_tangent)`; these source findings do not establish rendered appearance.
+
+The loader/source-shape audits verify selected decode and ownership behavior, but the large parser bodies are not byte-exact and do not claim a live Android runtime test. Their normalized instruction similarity scores are compiler-shape observations, not a measure of format correctness. See [Mesh internals](mesh-internals.md).
+
+## Resource mesh creation and cloning
+
+`PaintCanvas::MeshCreate(resId, out, forceClone)` (`0x79d5c`) resolves a resource record: its cached runtime handle is at `Resource+0x08`, and its payload begins at `+0x0c`. A cached mesh is reused unless it has an animation `Transform` (`Mesh+0x34`) or cloning is forced. Those cases call `Mesh::Mesh(Mesh*)` (`0x6ba90`); animated transforms are deep-copied while raw mesh/VBO storage is shared and the clone is marked shared. A new resource creates its material, loads the AEM path through `MeshCreateFromFile`, and converts it to VBO when `Engine::vboSupported` is true. Failed lookup or file creation leaves the caller's output unchanged.
+
+Resource material binding is external to the AEM stream: `ResourceMesh` selects a material resource, whose eight texture references are resolved through the texture loader. The native material-index condition `materialIndex <= materials.count` is unusual but source-backed and is recorded as observed behavior. These pointer and allocation rules describe the native engine; they are not instructions to reproduce raw ownership in another runtime. The resource creation and copy bodies remain non-exact in ARM source-shape comparisons.
+
+`PaintCanvas::TransformCreate(resId, out)` (`0x7af64`) also builds a resource tree: mesh children are appended to `Transform::meshes` and nested transforms recursively to `Transform::children`. This confirms hierarchy attachment, but not a live scene render. See [PaintCanvas](paint-canvas.md) and [Transforms](transforms.md).
+
 ## AEI image header and atlas regions
 
 The Android and iOS image readers agree on an eight-byte `AEimage` signature and a common metadata sequence containing an image-type byte, atlas dimensions, a region count and rectangle records. Pixel payload follows that metadata. The native reader dispatches by type to raw, block-compressed or cubemap upload paths; Android additionally has an ETC1 route. The mipmap state begins from `type & 0x02`, with Android-specific type branches that clear it.

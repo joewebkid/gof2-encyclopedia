@@ -87,6 +87,16 @@ The audited `DrawImage2D` overloads restore the image, bind its texture, set the
 
 Focused source comparisons, native/AArch64 static builds and extracted 64-bit host smoke checks are documented in the source reports. They do not prove a linked game shared library, APK startup, device rendering or full resource ownership across the game.
 
+## Sprite, mesh and transform resource builders
+
+The audited `SpriteSystemCreate` overloads append the created system to the first empty slot of the canvas array (or append at its end). The material overload stores the created material index in the sprite-system node. `MeshCreate` has separate dynamic and resource overloads: the dynamic overload forwards the original vertex count, triangle count and mesh type; the material overload binds the created material to `Mesh+0x30`.
+
+The resource mesh overload at `0x79d5c` caches its handle at resource offset `+0x08`, creates the payload material and loads the file through the typed engine loader. On VBO-capable engines it sets the native VBO flag and calls `MeshConvertToVBO`. Cached meshes are cloned only for an animation transform or explicit `forceClone`; output and cache fields are written after successful creation. The native `materialIndex <= materials.count` check is retained as an observed condition, not presented as a recommended bounds-check pattern. See [AEM and AEI resource loaders](asset-loaders.md) for format and copy semantics.
+
+`TransformCreate(resId, out)` (`0x7af64`) preserves resource hierarchy by attaching each created mesh to `Transform::meshes` and recursively attaching child transforms to `Transform::children`. The no-resource overload allocates a transform and appends it to the canvas array. These relationships are confirmed by the Android body and host/source inspection; live scene rendering and GPU behavior are not established. The associated focused ARM source-shape metrics are not byte-match claims.
+
+Sources: `GOF2_AEM_AEI_NATIVE_LOADER_SPEC.md`, `gof2_aem_mesh_loader_vbo_audit_20260825_ru.md`, `gof2_paintcanvas_particle_resource_builder_audit_20260825_ru.md` and `gof2_paintcanvas_resource_mesh_clone_audit_20260826_ru.md`.
+
 ## Scene traversal, sprites and render state
 
 `DrawTransform(Transform*, const Matrix&, Matrix&)` at `0x798e4` returns for a null or invisible transform. Otherwise it composes parent and local world matrices, includes the rotation matrix when keyframes exist, and submits each mesh with the combined world matrix, incoming view matrix, transform ID and local UV matrix. Children are frustum-tested against the combined parent transform when a current camera is valid; rejected children and children with no valid camera increment `culledCount`. The indexed wrapper owns the parent-level culling gate.

@@ -739,7 +739,9 @@
 - `PaintCanvas::Initialize` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshClear2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
-- `PaintCanvas::MeshCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::MeshCreate` — [Преобразования и проекция PaintCanvas](paint-canvas.md); [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::SpriteSystemCreate`, `PaintCanvas::TransformCreate` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `Mesh::Mesh(Mesh*)` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::MeshSet2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::ResetPersMatrix` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::SetGameOrientation` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
@@ -1164,6 +1166,9 @@
 | `PaintCanvas::MeshClear2DMask` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `PaintCanvas::MeshConvertToVBO` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `PaintCanvas::SpriteSystemCreate` | Перегрузки | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::TransformCreate` | Перегрузки | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `Mesh::Mesh(Mesh*)` | Конструктор копирования | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::MeshSet2DMask` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `PaintCanvas::ResetPersMatrix` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::ResetPersMatrix` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
