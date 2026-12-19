@@ -23,6 +23,7 @@
 | [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
+| [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, порядок матриц, точность проекции и выбор текстурной области |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
 | [Android NFC-мост](nfc-bridge.md) | Запросы устройства и ABI результата, предикаты меню/ввода, callback покупок и JNI-запросы восстановления/кредитов |
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
@@ -275,9 +276,11 @@
 - `ObjectGun::render` — [Столкновения, оружие и обработка урона](combat.md)
 - `ObjectGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
+- `PaintCanvas::DrawRegion2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::DrawTransform` — [Графический конвейер](rendering.md)
 - `PaintCanvas::gCanvas` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
@@ -287,6 +290,10 @@
 - `PaintCanvas::MeshClear2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshConvertToVBO` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PaintCanvas::MeshSet2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `PaintCanvas::ResetPersMatrix` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::SetProjectionMatrix3d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::TransformGet2DPickedTextureRegion` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::TransformGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::Vibrate` — [Преобразования, геометрия и анимация](transforms.md)
 - `PlayerEgo::boost` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Столкновения, оружие и обработка урона](combat.md)
@@ -556,16 +563,22 @@
 - `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
+- `PaintCanvas::DrawRegion2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::Image2DCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshClear2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::MeshSet2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `PaintCanvas::ResetPersMatrix` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::SetProjectionMatrix3d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::TextureCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::TransformGet2DPickedTextureRegion` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::TransformGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::Vibrate` — [Преобразования, геометрия и анимация](transforms.md)
 - `PlayerEgo::hasAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -880,9 +893,11 @@
 | `ObjectGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `ObjectGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `OnCheatActivated` | Callback | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `PaintCanvas::CameraGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::CameraIsSphereinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
+| `PaintCanvas::DrawRegion2D` | Overloads | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::DrawTransform` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::gCanvas` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `PaintCanvas::HasVibration` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
@@ -894,8 +909,12 @@
 | `PaintCanvas::MeshConvertToVBO` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::MeshSet2DMask` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `PaintCanvas::ResetPersMatrix` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::SetProjectionMatrix3d` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::TextureCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `PaintCanvas::TransformGet2DPickedTextureRegion` | Overloads | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::TransformGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::Vibrate` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |

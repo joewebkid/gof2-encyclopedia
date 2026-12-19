@@ -28,6 +28,7 @@
 | [Android NFC bridge](nfc-bridge.md) | Device queries and result ABI, menu/input gates, purchase callbacks and restore/free-credit JNI contracts |
 | [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
+| [PaintCanvas transforms and projection](paint-canvas.md) | 2D region coordinates, matrix order, projection precision and texture-region picking |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
 | [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
@@ -276,9 +277,11 @@
 - `ObjectGun::render` — [Collision, weapons and damage dispatch](combat.md)
 - `ObjectGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Rendering pipeline](rendering.md)
+- `PaintCanvas::DrawRegion2D` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::DrawTransform` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::gCanvas` — [Main-menu startup and global service calls](startup.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
@@ -288,6 +291,10 @@
 - `PaintCanvas::MeshClear2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshConvertToVBO` — [Mesh submission and material flow](mesh-render.md)
 - `PaintCanvas::MeshSet2DMask` — [Shader programs and mesh dispatch](shaders.md)
+- `PaintCanvas::ResetPersMatrix` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::SetProjectionMatrix3d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::TransformGet2DPickedTextureRegion` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::TransformGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
 - `PlayerEgo::boost` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Collision, weapons and damage dispatch](combat.md)
@@ -557,16 +564,22 @@
 - `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
+- `PaintCanvas::DrawRegion2D` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::Image2DCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshClear2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::MeshSet2DMask` — [Shader programs and mesh dispatch](shaders.md)
+- `PaintCanvas::ResetPersMatrix` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::SetProjectionMatrix3d` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::TextureCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::TransformGet2DPickedTextureRegion` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::TransformGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
 - `PlayerEgo::hasAutoTurret` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::setAutoTurret` — [Flight HUD and ship control](flight-hud.md)
@@ -881,9 +894,11 @@
 | `ObjectGun::render` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `ObjectGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `OnCheatActivated` | Callback | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `PaintCanvas::CameraGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::CameraIsSphereinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
+| `PaintCanvas::DrawRegion2D` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::DrawTransform` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::gCanvas` | Global | [Main-menu startup and global service calls](startup.md) |
 | `PaintCanvas::HasVibration` | Method | [Transforms, geometry and animation](transforms.md) |
@@ -895,8 +910,12 @@
 | `PaintCanvas::MeshConvertToVBO` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::MeshSet2DMask` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `PaintCanvas::ResetPersMatrix` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::SetProjectionMatrix3d` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::TextureCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `PaintCanvas::TransformGet2DPickedTextureRegion` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::TransformGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::Vibrate` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
