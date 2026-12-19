@@ -101,11 +101,17 @@ Android выделяет `0x134` байт под `HangarWindow`. Провере�
 
 Проверенный отчёт по 32-символьному семейству `HangarWindow` фиксирует среднее source-shape 99.00625% и strict/fuzzy similarity 87.775%, 13 linked-exact и 6 byte-exact функций. Отдельная зафиксированная метрика unique-body даёт 99.34% без весов и 98.007046% с весами по исходному числу инструкций для 30 уникальных тел. Это разные метрики и области измерения, а не идентичность бинарника или доказательство работы hangar-сессии. Большие тела `render` и `OnTouchEnd` остаются nonexact.
 
+## Контракты размещения текста Hangar
+
+Отчёт Android HD по Hangar фиксирует несколько native-якорей текста без включения изображения или payload ресурсов. `Layout::drawHeader(String,bool)` по адресу `0xd4100` размещает начало заголовка в `(windowX + Layout+0x28 + Layout+0x44, windowY + Layout+0x18)`. `Layout::drawBox` по `0xd4384` вертикально центрирует стиль 1 по `Layout+0x5c`, стиль 6 — по фактической высоте рамки и применяет X-смещение `Layout+0x28` к стилю 7; `flags & 2` выбирает выравнивание вправо. `ListItemWindow::draw` по `0x133104` вычисляет `textHalfHeight = GetTextHeight(Globals::font)/2 - 1`, затем помещает значение строки по `rowY + Layout+0x1c/2 - textHalfHeight` и выравнивает вправо через `GetTextWidth`.
+
+`Layout::drawFooter(bool,bool)` по `0xd3c3c` центрирует массу относительно всей ширины окна; в обычном режиме текст кредитов заканчивается на `windowX + windowWidth - 10`. Эти формулы подтверждены телами методов. Референсное изображение Android HD из заметки не является pixel-golden, а калибровка Godot не доказывает native-поведение; полный Hangar-рендеринг и вывод на устройстве остаются непроверенными. Текстовые/графические payload и частные пути к референсам исключены. См. [Нативная загрузка шрифтов и отрисовка текста](fonts.md).
+
 В `OnTouchEnd` обычные слоты действий открывают detail, выбирают элементы, выполняют транзакции, продают или показывают окно кредита; проход действий продолжается через общую native-очистку, а не возвращается сразу. Help text использует явные ветви вкладок и краткоживущие `String` temporaries. Отмена blueprint восстанавливает pending state, а покупка списывается только в подтверждённой успешной ветви, которая также сбрасывает выбор. Логика обмена корабля различает активный/текущий корабль и корпус, возвращаемый на станцию, и переносит cargo/equipment/mods согласно наблюдаемому маршруту. Конкретные таблицы предметов/кредитов и текстовые payload UI опущены.
 
 Это выводы по подтверждённым полям, ветвям и ABI. Указанные host-сборки и ARM-сравнения не доказывают работу touch на устройстве или полные торговые транзакции в запущенной игре.
 
-`HANGAR_ARM32_LAYOUT_TOUCH_MOVE_2026-08-24.md`, `HANGAR_TOUCH_BEGIN_SOURCE_SHAPE_ARM_2026-08-24.md`, `HANGAR_TOUCH_END_ECONOMY_SHIP_SWAP_2026-08-24.md`, `HANGAR_TOUCH_END_LIST_DIALOG_SOURCE_SHAPE_2026-08-24.md`, `HANGAR_TOUCH_RETURN_ABI_ARM_2026-08-23.md`, `HANGARWINDOW_ARM_SOURCE_SHAPE_2026-09-25.md` и `HANGARWINDOW_UNIQUE_ARM_98_2026-10-08.md`.
+`HANGAR_ARM32_LAYOUT_TOUCH_MOVE_2026-08-24.md`, `HANGAR_TOUCH_BEGIN_SOURCE_SHAPE_ARM_2026-08-24.md`, `HANGAR_TOUCH_END_ECONOMY_SHIP_SWAP_2026-08-24.md`, `HANGAR_TOUCH_END_LIST_DIALOG_SOURCE_SHAPE_2026-08-24.md`, `HANGAR_TOUCH_RETURN_ABI_ARM_2026-08-23.md`, `HANGARWINDOW_ARM_SOURCE_SHAPE_2026-09-25.md`, `HANGARWINDOW_UNIQUE_ARM_98_2026-10-08.md` и `gof2_hangar_text_render_contract_20260723_ru.md`.
 
 ## Создание станции в Level и landmarks вылета
 

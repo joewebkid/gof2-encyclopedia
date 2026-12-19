@@ -101,11 +101,17 @@ Android allocates `HangarWindow` as `0x134` bytes. Its verified ARM32 member map
 
 The verified 32-symbol `HangarWindow` family report records an unweighted mean of 99.00625% source-shape and 87.775% strict/fuzzy similarity, with 13 linked-exact and 6 byte-exact functions. A separate frozen unique-body measurement reports 99.34% unweighted and 98.007046% weighted source-shape for its 30 unique bodies. These are distinct metrics/scopes, not binary identity or proof of a functioning hangar session. Large `render` and `OnTouchEnd` bodies remain nonexact.
 
+## Hangar text placement contracts
+
+The Android HD Hangar reports expose several native text anchors without requiring an image or resource payload. `Layout::drawHeader(String,bool)` at `0xd4100` places the header origin at `windowX + Layout+0x28 + Layout+0x44`, `windowY + Layout+0x18`. `Layout::drawBox` at `0xd4384` vertically centers style 1 using `Layout+0x5c`, style 6 using the box's actual height, and applies the `Layout+0x28` X offset to style 7; `flags & 2` selects right alignment. `ListItemWindow::draw` at `0x133104` computes `textHalfHeight = GetTextHeight(Globals::font)/2 - 1`, then places the row value at `rowY + Layout+0x1c/2 - textHalfHeight` and right-aligns it using `GetTextWidth`.
+
+`Layout::drawFooter(bool,bool)` at `0xd3c3c` centers mass across the full window width; in the ordinary mode, the credits text ends at `windowX + windowWidth - 10`. These formulas are source-backed method contracts. The report's Android HD reference image is not a pixel-golden and its Godot calibration is not native evidence; complete Hangar rendering and device output remain unverified. Text/image payloads and private reference locations are excluded. See [Native font loading and text rendering](fonts.md).
+
 For `OnTouchEnd`, ordinary list action slots open detail, select items, transact, trigger sale or open a credit dialog; the action walk continues through native common cleanup instead of returning immediately. Help text uses explicit per-tab branches and short-lived `String` temporaries. Blueprint cancellation restores pending state, while only the confirmed success route spends the purchase amount and resets selection. Ship-swap logic distinguishes the active/current ship from the station-returned hull and transfers cargo/equipment/mods according to the observed route. Specific item/credit tables and UI text payloads are omitted.
 
 These are source-backed field/branch and ABI conclusions. Reported host builds and ARM comparisons do not prove touch behavior on device or full shop transactions in a running game.
 
-`HANGAR_ARM32_LAYOUT_TOUCH_MOVE_2026-08-24.md`, `HANGAR_TOUCH_BEGIN_SOURCE_SHAPE_ARM_2026-08-24.md`, `HANGAR_TOUCH_END_ECONOMY_SHIP_SWAP_2026-08-24.md`, `HANGAR_TOUCH_END_LIST_DIALOG_SOURCE_SHAPE_2026-08-24.md`, `HANGAR_TOUCH_RETURN_ABI_ARM_2026-08-23.md`, `HANGARWINDOW_ARM_SOURCE_SHAPE_2026-09-25.md` and `HANGARWINDOW_UNIQUE_ARM_98_2026-10-08.md`.
+`HANGAR_ARM32_LAYOUT_TOUCH_MOVE_2026-08-24.md`, `HANGAR_TOUCH_BEGIN_SOURCE_SHAPE_ARM_2026-08-24.md`, `HANGAR_TOUCH_END_ECONOMY_SHIP_SWAP_2026-08-24.md`, `HANGAR_TOUCH_END_LIST_DIALOG_SOURCE_SHAPE_2026-08-24.md`, `HANGAR_TOUCH_RETURN_ABI_ARM_2026-08-23.md`, `HANGARWINDOW_ARM_SOURCE_SHAPE_2026-09-25.md`, `HANGARWINDOW_UNIQUE_ARM_98_2026-10-08.md` and `gof2_hangar_text_render_contract_20260723_ru.md`.
 
 ## Level station creation and stream-out landmarks
 

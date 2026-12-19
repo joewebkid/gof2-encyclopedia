@@ -1311,6 +1311,10 @@
 | `HangarWindow::OnTouchBegin` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `HangarWindow::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `HangarWindow::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `Layout::drawHeader` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `Layout::drawBox` | Overloads | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `Layout::drawFooter` | Overloads | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ListItemWindow::draw` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MenuTouchWindow::startGOF2` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MenuTouchWindow::render3D` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |

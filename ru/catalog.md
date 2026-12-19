@@ -1312,6 +1312,10 @@
 | `HangarWindow::OnTouchBegin` | Метод | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
 | `HangarWindow::OnTouchMove` | Метод | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
 | `HangarWindow::OnTouchEnd` | Метод | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
+| `Layout::drawHeader` | Метод | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
+| `Layout::drawBox` | Перегрузки | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
+| `Layout::drawFooter` | Перегрузки | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
+| `ListItemWindow::draw` | Метод | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
 | `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MenuTouchWindow::startGOF2` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MenuTouchWindow::render3D` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
