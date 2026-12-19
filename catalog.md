@@ -410,6 +410,7 @@
 - `StarSystem::initLight` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::render2D` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::StarSystem` — [StarSystem construction, orbit and lighting](starsystem.md)
+- `StarSystem::switchSunForSupernovaIntro` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `SolarSystem::currentOrbitHasWarpGate` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `SolarSystem::getName` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `SolarSystem::hasHiddenBlueprint` — [StarSystem construction, orbit and lighting](starsystem.md)
@@ -1199,6 +1200,7 @@
 | `StarSystem::initLight` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::render2D` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::StarSystem` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `StarSystem::switchSunForSupernovaIntro` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `Station::getHiddenBlueprintIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::getPirateStationIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Station::stationHasHiddenBlueprint` | Method | [Cargo, trade and station offers](trade-cargo.md) |

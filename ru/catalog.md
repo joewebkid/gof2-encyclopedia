@@ -409,6 +409,7 @@
 - `StarSystem::initLight` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::render2D` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::StarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `StarSystem::switchSunForSupernovaIntro` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `SolarSystem::currentOrbitHasWarpGate` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `SolarSystem::getName` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `SolarSystem::hasHiddenBlueprint` — [Создание StarSystem, орбиты и освещение](starsystem.md)
@@ -1200,6 +1201,7 @@
 | `StarSystem::initLight` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `StarSystem::render2D` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `StarSystem::StarSystem` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `StarSystem::switchSunForSupernovaIntro` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `Station::getHiddenBlueprintIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::getPirateStationIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Station::stationHasHiddenBlueprint` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |

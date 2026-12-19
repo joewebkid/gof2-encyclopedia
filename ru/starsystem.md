@@ -77,6 +77,14 @@ flowchart TD
 
 Отдельный host-fixture скомпилировал неизменённые тела `FileRead::loadSystemsBinary`, конструктора/деструктора `SolarSystem` и `SolarSystem::stationIsInSystem` с read-only файловой границей. При `-O0` и `-O2` он загрузил 34 записи систем по порядку индексов; выбранные имена, координаты карты, ID jumpgate, членство станций и видимость совпали с независимой декодированной сверкой для выбранных систем. Все 135 ID станций относились к системе, указанной в записи станции. Без подключённых данных загрузчик вернул null. Совместное чтение станций и систем сбалансировало 42 open и 42 close. Это ограниченная host-проверка каталога, не игровая сцена и не полный исполняемый файл; ARM-сравнение загрузчика остаётся неточным.
 
+## Положение солнца, переход сверхновой и границы проверки света
+
+Первый sun draw в `StarSystem::StarSystem(int)` получает `nextInt(4096)`, вычитает 2048 для pitch и объединяет его с `sunSlot * 0xaaa` для yaw. Каждый угол последовательно умножается на `2^-16` и `0.2288818359375f` перед `AEGeometry::setRotation`; затем геометрия перемещается вперёд на `-20000.0f`. То же расстояние используется для солнца и других тел орбиты. Source-shaped host/device gate выполнил второй случайный выбор и построил первое положение солнца для одной Pan-конфигурации, но остановился до создания следующей планеты. Остальные станции/текстуры, поворот несолнца, полный lifecycle конструктора и играбельный кадр остаются непроверенными.
+
+`StarSystem::switchSunForSupernovaIntro` по адресу `0x134ea0` меняет mesh/масштаб солнца, получает transform через `Globals::Canvas` и задаёт animation state в порядке `0, 3, 1`, передавая null вторым аргументом. ARM заново получает геометрию солнца и transform перед каждым вызовом, а после замены сетки заново читает `sunStreak`; метод также читает `Globals::status`. Сфокусированное ARM-сравнение достигло 100% source-shape/strict fuzzy (108/108 инструкций), но не linked/byte-exact. Переход не проверялся на устройстве; неверный handle transform может вернуть null, а в оригинале нет такой проверки.
+
+Ограниченный Pan-gate выполнил production `StarSystem::initLight` через Engine light setters и `PaintCanvas::FogEnable`, затем зафиксировал возврат конструктора `StarSystem`. Проверялось состояние fixed-function света и ветвь Pan без тумана на Windows SwiftShader и Android ARMv7/Adreno при `-O0/-O2`. Не проверены shader-enabled передача состояния, варианты цвета fog, другие системы и этап 0 `Level`. Отдельный ETC1-gate проверил загрузчик и четырёхбайтовый шаг таблицы, но остановился перед первой текстурой станции; сам sun-ресурс и его бинарное содержимое здесь не воспроизводятся.
+
 ## Связанные статьи
 
 - [Камера открытого космоса и данные станций](open-space.md)
@@ -88,6 +96,4 @@ flowchart TD
 
 `STARSYSTEM_SEED_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_GEOMETRY_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_PLANET_ARM_2026-10-20.md`, `STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md`, `STARSYSTEM_FLARE_HANDOFF_ARM_2026-10-14.md`, `STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md`, `STARSYSTEM_ALL_PLANETS_LIGHT_ARM_2026-10-20.md` и `STARSYSTEM_ORBIT_GEOMETRY_ARM_2026-11-30.md`.
 
-## Объединённые исследовательские заметки
-
-SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md` в корпусе исследований нативного проекта.
+Дополнительные объединённые источники: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`.

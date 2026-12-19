@@ -77,6 +77,14 @@ The discovery functions inspect status flag arrays at offsets `0x4c` and `0x58` 
 
 A separate host fixture compiled the unmodified `FileRead::loadSystemsBinary`, `SolarSystem` constructor/destructor and `SolarSystem::stationIsInSystem` bodies with a read-only file boundary. At `-O0` and `-O2`, it loaded 34 system records in index order; selected names, map coordinates, jumpgate IDs, station membership and visibility matched an independent decoded comparison for selected systems. All 135 station IDs were contained in the system named by their station record. Without the mounted data, the loader returned null. Combined station/system reads balanced 42 opens and 42 closes. This is a bounded host catalog check, not a game scene or complete executable; the loader's ARM comparison is nonexact.
 
+## Sun pose, supernova transition and executed light boundary
+
+The first sun draw in `StarSystem::StarSystem(int)` consumes `nextInt(4096)`, subtracts 2048 for pitch, and combines it with `sunSlot * 0xaaa` for yaw. Each angle is multiplied in sequence by `2^-16` and `0.2288818359375f` before `AEGeometry::setRotation`; the geometry then moves forward by `-20000.0f`. The same forward distance is used by sun and non-sun orbit bodies. A source-shaped host/device gate executed the second random draw and first sun pose for one Pan fixture, but stopped before building the next planet. Other station/texture cases, non-sun rotation, full constructor lifetime and a playable frame remain open.
+
+`StarSystem::switchSunForSupernovaIntro` at `0x134ea0` changes the sun mesh/scale, obtains the transform through `Globals::Canvas`, and sets animation state in order `0, 3, 1`, passing null as the second argument. ARM reloads the sun geometry and transform for each call and reloads `sunStreak` after mesh replacement; the method reads `Globals::status` as well. Focused ARM comparison reached 100% source-shape/strict fuzzy (108/108 instructions), but not linked- or byte-exact. The transition was not exercised on device; invalid transform handles can return null and the original has no guard.
+
+A bounded Pan gate executed production `StarSystem::initLight` through Engine light setters and `PaintCanvas::FogEnable`, then observed the `StarSystem` constructor return. It checked the fixed-function light state and Pan no-fog branch under Windows SwiftShader and Android ARMv7/Adreno at `-O0/-O2`. Shader-enabled propagation, fog-color variants, other systems and `Level` stage 0 were not covered. A separate ETC1 gate verified the uploader and original four-byte table stride, but stopped before the first station texture; the sun resource itself and its binary contents are intentionally not reproduced here.
+
 ## Related entries
 
 - [Open-space camera and station data](open-space.md)
@@ -88,6 +96,4 @@ A separate host fixture compiled the unmodified `FileRead::loadSystemsBinary`, `
 
 `STARSYSTEM_SEED_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_GEOMETRY_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_PLANET_ARM_2026-10-20.md`, `STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md`, `STARSYSTEM_FLARE_HANDOFF_ARM_2026-10-14.md`, `STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md`, `STARSYSTEM_ALL_PLANETS_LIGHT_ARM_2026-10-20.md`, and `STARSYSTEM_ORBIT_GEOMETRY_ARM_2026-11-30.md`.
 
-## Research notes merged into this entry
-
-SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md` in the native research corpus.
+Additional merged sources: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`.
