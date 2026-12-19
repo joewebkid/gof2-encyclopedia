@@ -1225,3 +1225,8 @@
 | `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MenuTouchWindow::startGOF2` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MenuTouchWindow::render3D` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::OnTouchBegin` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::callDlcMenu` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::startValkyrie` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::startSupernova` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |

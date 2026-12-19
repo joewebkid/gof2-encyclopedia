@@ -1224,3 +1224,8 @@
 | `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MenuTouchWindow::startGOF2` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MenuTouchWindow::render3D` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::OnTouchBegin` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::callDlcMenu` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::startValkyrie` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::startSupernova` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |

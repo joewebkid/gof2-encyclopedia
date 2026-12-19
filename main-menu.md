@@ -92,4 +92,18 @@ These records report static builds and unchanged ARMv7 object hashes, alongside 
 
 `ARM64_MENU_DISPATCH_2026-10-26.md`, `ARM64_MENU_SLIDERS_STARMAP_2026-10-26.md` and `ARM64_MENU_START_DISPATCH_2026-10-26.md`.
 
+## Touch dispatch, cinematic controls and DLC handoff
+
+The original `MenuTouchWindow::OnTouchBegin` (`0x139bd4`) and `OnTouchMove` (`0x13a33c`) pass both incoming coordinates to the selected `TouchButton`, `TouchSlider`, `ChoiceWindow`, `Layout`, `ScrollTouchWindow` or `MissionsWindow` method. The AArch64 recovery replaced wrappers that forwarded only the first coordinate and removed an unresolved integer-division wrapper. This establishes argument routing, not device interaction.
+
+For `callDlcMenu` (`0x12d064`), the source reads `Globals::appManager` twice, obtains application data, updates two flag bytes, reads the choice window, sets its message flags, retrieves two text entries and calls `ChoiceWindow::set`. The repeated global reads match the original sequence; the reconstruction does not assume the pointer is stable across an external call. The Java store side and meaning of one application-data byte remain unknown, and a live DLC/store route was not tested.
+
+In cinematic state `0xb`, touch begin checks the iPad/layout flags before considering the two controls. The steer slot is assigned only for a non-null touch ID, empty slot, first coordinate at most `0xd1`, distinct second slot and second coordinate strictly inside the steer-anchor interval; the branch sets state `1`. If that test fails, the fire slot is assigned only for a non-null ID distinct from the first slot, an empty second slot and coordinates strictly inside fire-anchor bounds; it sets state `0x100`. Otherwise state becomes zero without assigning a slot. The anchor fields correspond to `GameSettings::steerAnchorX` and `fireAnchorX` at `+0x54` and `+0x58`.
+
+At `OnTouchEnd` entry, `pendingActivate` and `dragging` are cleared before the choice-window route and menu-state dispatch. In cinematic state `0xb`, iPad/layout guards precede touch-ID comparison; a non-null ID clears either matching slot, and the cinematic state halfword is cleared even for a null ID. This order differs from an earlier reconstruction that cleared all cinematic fields before the early-return/layout guards. Device gesture behavior remains unverified.
+
+The Valkyrie and Supernova preset functions select distinct campaign starts, ships and initial state using typed Status/Ship/Item/Galaxy/sound/achievement/record/application calls. Repeated ship and credit operations and equipment-slot writes are preserved as observed call order. Specific equipment/resource index tables are omitted here; a source regression test and static ARM comparison do not prove a full station-to-flight runtime.
+
+`MENU_TOUCH_DISPATCH_ARM64_2026-10-26.md`, `MENUTOUCH_CALL_DLC_MENU_ARM_2026-10-11.md`, `MENUTOUCH_CINEMATIC_BEGIN_ARM_2026-11-05.md`, `MENUTOUCH_CINEMATIC_END_ARM_2026-11-05.md` and `MENUTOUCH_DLC_PRESETS_ARM_2026-10-17.md`.
+
 `MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` and `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.

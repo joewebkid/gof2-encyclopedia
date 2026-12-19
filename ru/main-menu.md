@@ -92,4 +92,18 @@ y = (screenHeight / 2) + (logoHeight / 2) + 10
 
 `ARM64_MENU_DISPATCH_2026-10-26.md`, `ARM64_MENU_SLIDERS_STARMAP_2026-10-26.md` и `ARM64_MENU_START_DISPATCH_2026-10-26.md`.
 
+## Маршрутизация касаний, cinematic controls и DLC-переход
+
+Исходные `MenuTouchWindow::OnTouchBegin` (`0x139bd4`) и `OnTouchMove` (`0x13a33c`) передают обе входные координаты выбранному методу `TouchButton`, `TouchSlider`, `ChoiceWindow`, `Layout`, `ScrollTouchWindow` или `MissionsWindow`. Восстановление AArch64 заменило обёртки, передававшие только первую координату, и убрало неопределённую обёртку integer division. Это подтверждает маршрутизацию аргументов, но не взаимодействие на устройстве.
+
+Для `callDlcMenu` (`0x12d064`) исходный код дважды читает `Globals::appManager`, получает application data, меняет два флаговых байта, читает choice window, задаёт его message flags, получает две текстовые записи и вызывает `ChoiceWindow::set`. Повторные чтения global соответствуют исходной последовательности; реконструкция не предполагает, что указатель не меняется между внешними вызовами. Java-часть магазина и смысл одного байта application data остаются неизвестными; реальный DLC/store-путь не тестировался.
+
+В cinematic state `0xb` обработчик начала касания проверяет iPad/layout-флаги до двух управляющих областей. Слот steer назначается только при ненулевом ID касания, пустом слоте, первой координате не больше `0xd1`, отличающемся содержимом второго слота и второй координате строго внутри steer-anchor interval; ветвь устанавливает state `1`. Если первая проверка не пройдена, слот fire назначается только при ненулевом ID, отличном от первого слота, пустом втором слоте и координатах строго внутри fire-anchor bounds; тогда задаётся state `0x100`. Иначе state становится нулём без назначения слота. Поля anchor соответствуют `GameSettings::steerAnchorX` и `fireAnchorX` по `+0x54` и `+0x58`.
+
+В начале `OnTouchEnd` сбрасываются `pendingActivate` и `dragging`, затем проверяется маршрут choice window и выполняется диспетчеризация menu state. В cinematic state `0xb` перед сравнением ID проверяются iPad/layout guards; ненулевой ID очищает каждый совпавший слот, а halfword cinematic state очищается даже при null ID. Порядок отличается от ранней реконструкции, очищавшей все cinematic-поля до early-return/layout guards. Поведение жеста на устройстве не проверено.
+
+Функции preset-старта Valkyrie и Supernova выбирают разные состояния начала кампании, корабли и начальное состояние, используя типизированные вызовы Status/Ship/Item/Galaxy/sound/achievement/record/application. Повторные операции с кораблём и кредитами, а также записи equipment slots сохранены в наблюдаемом порядке. Конкретные таблицы индексов equipment/resources здесь опущены; source regression test и статическое ARM-сравнение не доказывают полный runtime-путь от станции до полёта.
+
+`MENU_TOUCH_DISPATCH_ARM64_2026-10-26.md`, `MENUTOUCH_CALL_DLC_MENU_ARM_2026-10-11.md`, `MENUTOUCH_CINEMATIC_BEGIN_ARM_2026-11-05.md`, `MENUTOUCH_CINEMATIC_END_ARM_2026-11-05.md` и `MENUTOUCH_DLC_PRESETS_ARM_2026-10-17.md`.
+
 `MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` и `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.
