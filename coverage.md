@@ -16,6 +16,8 @@ This index is a planning view generated from filename-based preliminary topics i
 
 ## Current published coverage
 
+- [Layout windows and UI metrics](ui-layout.md) — Android `Layout` constructor metrics, windows, footers, fades, help/tips, scrollbars and formatting
+
 - [ObjectGun rendering and mesh replacement](object-gun.md) — Render gates, matrix ABI, turret orientation and mesh replacement
 
 - [Native font loading and text rendering](fonts.md) — UTF-16 glyph advance, font texture ownership, clipping and text line splitting

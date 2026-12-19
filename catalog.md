@@ -25,6 +25,7 @@
 | [Configuration parsing](configuration.md) | ConfigReader sections, callback dispatch and key-map validation |
 | [Engine state defaults](engine-state.md) | Constructor fields, light reset, legacy capability gate and matrix calls |
 | [Cross-version evidence](cross-version.md) | Bounded J2ME v1.0.4 versus Android HD corroboration and divergences |
+| [Layout windows and UI metrics](ui-layout.md) | ARM32 window metrics, frame composition, fade, tip/help, scrolling and number formatting |
 | [Localization](localization.md) | Android language-code selection, GameText table loading, UTF-8 conversion and fallback behavior |
 | [Hangar windows and item cards](hangar.md) | HangarWindow/ListItemWindow contracts, card rules, action routing and Godot runtime boundaries |
 | [World-data and assembly formats](data-formats.md) | iOS HD parser layouts and separate J2ME composite assembly structures |
@@ -265,6 +266,30 @@
 - `Layout::drawMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
 - `Layout::tagString` — [Station module lifecycle and input routing](station-lifecycle.md); [String storage and operations](strings.md)
 - `Layout::showMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
+- `Layout::Layout` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawBG` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawBGBorder` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawBox` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawEmptyFooter` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawFade` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawFooter` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawFooterNoBackButton` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawFooterStation` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawHeader` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawHelpWindow` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawMask` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawScrollBar` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawTip` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::drawWindow` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::formatNumber` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::getFooterTransitionWidth` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::getHelpButtonOffset` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::getPulseValue` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::initHelpWindow` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::initTip` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::reload` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::resetWindowDimensions` — [Layout windows and UI metrics](ui-layout.md)
+- `Layout::startFade` — [Layout windows and UI metrics](ui-layout.md)
 - `Level::createCampaignMission` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createGun` — [Collision, weapons and damage dispatch](combat.md)
@@ -1126,6 +1151,30 @@
 | `KIPlayer::setDead` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `KIPlayer::setPosition` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Layout::drawMissionRewardMessage` | Method | [Mission generation and station reward UI](mission-generation.md) |
+| `Layout::Layout` | Constructor | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawBG` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawBGBorder` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawBox` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawEmptyFooter` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawFade` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawFooter` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawFooterNoBackButton` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawFooterStation` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawHeader` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawHelpWindow` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawMask` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawScrollBar` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawTip` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::drawWindow` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::formatNumber` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::getFooterTransitionWidth` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::getHelpButtonOffset` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::getPulseValue` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::initHelpWindow` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::initTip` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::reload` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::resetWindowDimensions` | Method | [Layout windows and UI metrics](ui-layout.md) |
+| `Layout::startFade` | Method | [Layout windows and UI metrics](ui-layout.md) |
 | `Layout::showMissionRewardMessage` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createCampaignMission` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |

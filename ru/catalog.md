@@ -24,6 +24,7 @@
 | [Разбор конфигурации](configuration.md) | Секции ConfigReader, диспетчеризация callbacks и проверка карты клавиш |
 | [Начальные значения Engine](engine-state.md) | Поля конструктора, сброс света, legacy-гейт и матричные вызовы |
 | [Межверсионные свидетельства](cross-version.md) | Ограниченное сопоставление J2ME v1.0.4 с Android HD: подтверждения и различия |
+| [Окна Layout и метрики интерфейса](ui-layout.md) | Метрики ARM32, рамки окон, fade, tip/help, прокрутка и числа |
 | [Локализация](localization.md) | Коды языков Android, загрузка таблиц GameText, преобразование UTF-8 и резервные значения |
 | [Окна Hangar и карточки предметов](hangar.md) | Контракты HangarWindow/ListItemWindow, карточки, маршруты действий и границы runtime Godot |
 | [Форматы данных мира и сборки моделей](data-formats.md) | Схемы парсеров iOS HD и отдельные структуры составной сборки J2ME |
@@ -264,6 +265,30 @@
 - `Layout::drawMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
 - `Layout::tagString` — [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md); [Хранение и операции String](strings.md)
 - `Layout::showMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
+- `Layout::Layout` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawBG` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawBGBorder` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawBox` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawEmptyFooter` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawFade` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawFooter` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawFooterNoBackButton` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawFooterStation` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawHeader` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawHelpWindow` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawMask` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawScrollBar` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawTip` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::drawWindow` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::formatNumber` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::getFooterTransitionWidth` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::getHelpButtonOffset` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::getPulseValue` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::initHelpWindow` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::initTip` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::reload` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::resetWindowDimensions` — [Окна Layout и метрики интерфейса](ui-layout.md)
+- `Layout::startFade` — [Окна Layout и метрики интерфейса](ui-layout.md)
 - `Level::createCampaignMission` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
@@ -1125,6 +1150,30 @@
 | `KIPlayer::setDead` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `KIPlayer::setPosition` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Layout::drawMissionRewardMessage` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
+| `Layout::Layout` | Конструктор | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawBG` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawBGBorder` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawBox` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawEmptyFooter` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawFade` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawFooter` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawFooterNoBackButton` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawFooterStation` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawHeader` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawHelpWindow` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawMask` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawScrollBar` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawTip` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::drawWindow` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::formatNumber` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::getFooterTransitionWidth` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::getHelpButtonOffset` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::getPulseValue` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::initHelpWindow` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::initTip` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::reload` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::resetWindowDimensions` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
+| `Layout::startFade` | Метод | [Окна Layout и метрики интерфейса](ui-layout.md) |
 | `Layout::showMissionRewardMessage` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createCampaignMission` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
