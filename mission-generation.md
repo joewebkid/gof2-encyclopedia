@@ -37,6 +37,24 @@ A 2026 source-reconstruction report records four bodies—`createMission`, `crea
 
 A noted edge case is special mission 184 referencing static identifier 18830, for which the reviewed static factory reconstruction has no source-known branch. The report treats the existing null-object path as an unresolved runtime risk; this encyclopedia does not invent an object implementation.
 
+## Freelance templates and station agent offers
+
+A mixed-version freelance-mission survey contains both GOF2 generator notes and a much larger GOF1 adapter/variant study. Only its GOF2 findings belong here; GOF1 template names, port code, extracted resources and design proposals are outside this encyclopedia. In the standalone GOF2 path, the selector draws from 0–14, skips 8 and applies a race-based limit to 10. It tracks used types and performs subsequent replacements to avoid repeats. Before campaign index 16, the available set is narrowed to `{0, 7, 4, 12, 11}`. Reported difficulty is usually 1–2 and later 1–9. These are source-derived generator rules; they do not prove which offers a player sees in every station/runtime state.
+
+| GOF2 mission type | Source-backed template behavior in the reviewed survey |
+| --- | --- |
+| 0 | Cargo mission; chooses an item and amount by difficulty. |
+| 1, 4 | Includes fallback variants where type 13 has no route; type 4 is also used by the adapter for combat/special routes. |
+| 2 | Quantity range 2–5. |
+| 3, 5 | Uses defined goods; quantity depends on difficulty. |
+| 6, 7 | Used by the adapter for bounty and debris-clearing roles. |
+| 8 | Selects goods with exclusions; 5–19 units and tech-level difficulty. |
+| 9, 10, 11 | Adapter roles include escort, interception and passengers; type 11 passenger count depends on difficulty. |
+| 12, 13, 14 | Type 12 is in the early pool; 13 considers routes/race; 14 lies in the draw range. Exact player-facing names are not established. |
+| 15 | Selects a resource by station asteroid probabilities, 30–119 units; it is outside the stated 0–14 draw. |
+
+A separate bounded host fixture links production `Generator::createAgents`, `createAgent` and `createMission` bodies. A station transition with real stock produced three agents and three mission offers under its seeded boundary; a station with six existing catalog agents retained their pointers and refreshed seller state. Across 31 seeds, ordinary stock produced 3–5 offers and at most one wingman offer. File operations balanced in the tested cases. The fixture does not establish wall-clock RNG continuity, every mission type, exceptional cleanup, Android-device behavior or the full station-to-flight transition. Reported focused function matches are nonexact.
+
 ## Mission targets and agent text
 
 On Android ARM, `Mission::setTargetName(String)` at `0x15bcc2` assigns the string member at object offset `+0x1c`; `Mission::setTargetSystemName(const String&)` at `0x15bbac` assigns the member at `+0x4c`. Both original bodies tail-branch to `String::operator=(const String&)` and return its result register. The recovered declarations therefore return `String&`, though the reported Clang 7 `-Oz` build emits a call and epilogue instead of reproducing the two-instruction tail branch. No compiler-specific assembly workaround was reported, and live mission text was not validated.
@@ -67,3 +85,5 @@ The tested slices are intentionally bounded because the remaining production bra
 ## Merged research notes
 
 `GLOBALS_AGENT_MISSION_TEXT_ARM_2026-11-02.md`, `LAYOUT_MISSION_REWARD_ARM_2026-10-14.md`, `LEVEL_MISSION_GENERATION_ARM_2026-10-01.md`, `LEVEL_STAGE1_EMPTY_MISSION_PREFIX_ARM_2026-10-20.md`, `LEVEL_STAGE1_MISSION_DISPATCH_ARM_2026-10-20.md`, `LEVEL_STAGE1_MISSION_OVERRIDES_ARM_2026-10-24.md` and `MISSION_TARGET_SETTERS_ARM_2026-11-06.md`.
+
+Additional merged sources: `FREELANCE_MISSIONS_RU_2026-12-17.md`, `GENERATOR_AGENT_STOCK_MISSIONS_ASSET_HOST_2026-10-17.md`.
