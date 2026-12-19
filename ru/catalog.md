@@ -48,6 +48,7 @@
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `AbyssEngine::SpriteSystemCreate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `AbyssEngine::String::Set` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
 - `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
@@ -89,13 +90,26 @@
 - `BoundingVolume::staticProjectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `BoundingVolume::update(float, float, float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `BoundingVolume::~BoundingVolume` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BumpRimCubeShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpRimCubeShader_new::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderCloak::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderParticle::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderRefract::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderV2::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderV3::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderV4::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::draw` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::set` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setHeight` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setMedal` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setMiscButton` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `CubeMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `CubeNormalMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `CutScene::initialize` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `CutScene::initialize`, `process`, `render3D`, `resetCamera`, `checkForTurret`, `replacePlayerShip`, `update` — [Камеры и обработка CutScene](cutscene.md)
 - `DialogueWindow::draw` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasBriefingDialogue` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Развитие кампании и записи миссий](campaign.md)
@@ -105,6 +119,8 @@
 - `DialogueWindow::OnTouchEnd` — [Аудиособытия и интеграция FMOD](audio.md)
 - `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Развитие кампании и записи миссий](campaign.md)
 - `DialogueWindow::update` — [Развитие кампании и записи миссий](campaign.md)
+- `DNSShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `DNSShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `DrawFBOShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `EaseInOutMatrix` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `EaseInOutMatrix::Decrease` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
@@ -119,7 +135,9 @@
 - `Engine::LightSetGlobalSceneColorAmbient` — [Освещение StarSystem и реакция поверхности станции](station-lighting.md)
 - `Engine::RenderMesh` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::ShaderInit` — [Графический конвейер](rendering.md)
+- `Engine::ShaderRegister` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::ShaderSetActive` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `Engine::ShaderUpdate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
@@ -135,6 +153,8 @@
 - `GameRecord::GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameRecord::~GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
+- `GenericShader1::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `GenericShader2::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -148,6 +168,7 @@
 - `GlowPPShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `GlowPPShader::RenderEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `GlowShader::Init` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `GreenShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Gun::calcCharacterCollision` — [Столкновения, оружие и обработка урона](combat.md)
 - `Gun::shootAt` — [Столкновения, оружие и обработка урона](combat.md)
 - `Gun::update` — [Столкновения, оружие и обработка урона](combat.md)
@@ -162,6 +183,7 @@
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchMove` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Системы частиц](particles.md)
 - `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
@@ -183,12 +205,15 @@
 - `Level::createStaticObject` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
+- `MaskShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `MaskShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MenuTouchWindow::callDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md); [Развитие кампании и записи миссий](campaign.md)
 - `MenuTouchWindow::OnTouchMove` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `MeshCreateFromFile`, `MeshReadData`, `Mesh::ReadEnhancedDataFromFile`, `MeshCloneMaterial`, `MeshRelease`, `MeshConvertToVBOIntern`, `MeshIntersect` — [Данные Mesh, загрузка и владение](mesh-internals.md)
 - `MGame::OnUpdate` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `MineGun::MineGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `MineGun::update` — [Столкновения, оружие и обработка урона](combat.md)
@@ -258,7 +283,10 @@
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::MaterialCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `PaintCanvas::MeshClear2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshConvertToVBO` — [Передача геометрии и материала на отрисовку](mesh-render.md)
+- `PaintCanvas::MeshSet2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::Vibrate` — [Преобразования, геометрия и анимация](transforms.md)
 - `PlayerEgo::boost` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Столкновения, оружие и обработка урона](combat.md)
@@ -278,23 +306,27 @@
 - `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerTurret` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `PulseShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `PulseShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ResourceMaterial::ResourceMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `RocketGun::RocketGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `RocketGun::seekEnemy` — [Столкновения, оружие и обработка урона](combat.md)
 - `RocketGun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `SandboxShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SentryGun::render` — [Столкновения, оружие и обработка урона](combat.md)
 - `SentryGun::SentryGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `SentryGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `ShaderBaseStruct::Update` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Ship::addCargo` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Ship::Ship` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `SimpleRefractionShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SimpleShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
-- `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Системы частиц](particles.md)
-- `MeshCreateFromFile`, `MeshReadData`, `Mesh::ReadEnhancedDataFromFile`, `MeshCloneMaterial`, `MeshRelease`, `MeshConvertToVBOIntern`, `MeshIntersect` — [Данные Mesh, загрузка и владение](mesh-internals.md)
-- `CutScene::initialize`, `process`, `render3D`, `resetCamera`, `checkForTurret`, `replacePlayerShip`, `update` — [Камеры и обработка CutScene](cutscene.md)
 - `SpaceLounge::OnTouchEnd` — [Встречи и предложения SpaceLounge](space-lounge.md)
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [Встречи и предложения SpaceLounge](space-lounge.md)
+- `SpecCubeAlphaMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `SpecCubeMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `StarSystem` — [Открытый космос, камера и данные станций](open-space.md)
 - `StarSystem::initLight` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::render2D` — [Создание StarSystem, орбиты и освещение](starsystem.md)
@@ -327,10 +359,13 @@
 - `TargetFollowCamera::resetShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `TargetFollowCamera::update` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `TexOnlyShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureAlphaTestShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `TextureLightShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `TextureVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ToJNI::renderstep` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
@@ -339,9 +374,10 @@
 - `TouchButton::TouchButton`, `init`, `draw`, `setText`, `touchedInside` — [ChoiceWindow, TouchButton и результаты медалей](choice-window.md)
 - `TractorBeam::TractorBeam` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `Transform::InCameraVF` — [Преобразования, геометрия и анимация](transforms.md)
+- `VertexColorAlphaTextureShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
-
 - `WantedWindow::OnTouchEnd` — [Развитие кампании и записи миссий](campaign.md)
+
 ## Указатель классов и функций
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
@@ -349,6 +385,7 @@
 - `AbyssEngine::ImageCreateFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::ImageFontRelease` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `AbyssEngine::SpriteSystemCreate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `AbyssEngine::TextureCreateFromFile` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `AbyssEngine::TextureCreateFromFileIntern` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `Achievements` — [Развитие кампании и записи миссий](campaign.md)
@@ -401,6 +438,16 @@
 - `BoundingVolume::staticProjectCollisionOnSurface` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `BoundingVolume::update(float, float, float)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `BoundingVolume::~BoundingVolume` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `BumpRimCubeShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpRimCubeShader_new::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderCloak::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderParticle::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderRefract::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderV2::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderV3::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderV4::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Camera::Camera` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `CameraSetPerspective` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `ChoiceWindow` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
@@ -409,6 +456,10 @@
 - `ChoiceWindow::setHeight` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setMedal` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
 - `ChoiceWindow::setMiscButton` — [Окна ChoiceWindow и диалоги медалей](choice-window.md)
+- `CubeMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `CubeNormalMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `DNSShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `DNSShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `EaseInOutMatrix` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `EaseInOutMatrix::Decrease` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `EaseInOutMatrix::EaseInOutMatrix()` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
@@ -419,6 +470,8 @@
 - `EaseInOutMatrix::SetToMinValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `EaseInOutMatrix::UpdateCurrentValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `Engine::ShaderRegister` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `Engine::ShaderUpdate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `FileInterfaceAndroid::Close` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [Доступ к файлам и поиск в архивах](file-access.md)
 - `FileInterfaceAndroid::FileExist` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -431,7 +484,10 @@
 - `GameRecord` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameRecord::load` — [Файлы сохранений и контрольная сумма](save-files.md)
 - `GameSettings` — [Аудиособытия и FMOD](audio.md)
+- `GenericShader1::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `GenericShader2::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Globals::getAgentMissionText` — [Генерация миссий и награда станции](mission-generation.md)
+- `GreenShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Gun::~Gun` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `HackingGame` — [Мини-игра HackingGame](hacking-game.md)
 - `HackingGame::HackingGame(int, int, int, int, int)` — [Мини-игра HackingGame](hacking-game.md)
@@ -456,6 +512,8 @@
 - `Level::createRadioMessages` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createStaticObject` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
+- `MaskShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `MaskShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
 - `MenuTouchWindow::callDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
@@ -502,7 +560,10 @@
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::Image2DCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `PaintCanvas::MeshClear2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::MeshSet2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::TextureCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::Vibrate` — [Преобразования, геометрия и анимация](transforms.md)
@@ -511,10 +572,17 @@
 - `PlayerTurret::reset` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::revive` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::setScaling` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `PulseShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `PulseShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Radio::Radio` — [Радиосцена станции и тайминги](station-radio.md)
 - `RepairBeam::update` — [Аудиособытия и интеграция FMOD](audio.md)
 - `ResourceTexture` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `SandboxShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `setBaughtCredits` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `ShaderBaseStruct::Update` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `SimpleRefractionShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `SpecCubeAlphaMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `SpecCubeMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Station::getHiddenBlueprintIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Station::getPirateStationIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Station::stationHasHiddenBlueprint` — [Груз, торговля и предложения станции](trade-cargo.md)
@@ -525,10 +593,11 @@
 - `TargetFollowCamera::hit` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
+- `TexOnlyShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `TextureShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Transform::InCameraVF` — [Преобразования, геометрия и анимация](transforms.md)
-
-| Символ | Тип | Статья |
-| --- | --- | --- |
+- `VertexColorAlphaTextureShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 | `AbyssEngine::CameraIsPointinViewFrustum` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `AbyssEngine::CameraIsSphereinViewFrustum` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `AbyssEngine::firstRender` | Глобальная переменная | [Эффекты Bloom, Glow и Blur](post-effects.md) |
@@ -537,6 +606,7 @@
 | `AbyssEngine::ImageCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::ImageCreateRegionFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::ImageFontRelease` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `AbyssEngine::SpriteSystemCreate` | Function | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `AbyssEngine::String::Set` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `AbyssEngine::TextureCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
@@ -606,6 +676,16 @@
 | `BoundingVolume::staticProjectCollisionOnSurface` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `BoundingVolume::update(float, float, float)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `BoundingVolume::~BoundingVolume` | Деструктор | [Объёмы столкновений и геометрия](bounding-volumes.md) |
+| `BumpRimCubeShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpRimCubeShader_new::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShaderCloak::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShaderParticle::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShaderRefract::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShaderV2::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShaderV3::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShaderV4::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Camera::Camera` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `CameraSetPerspective` | Функция | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `ChoiceWindow` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
@@ -614,6 +694,8 @@
 | `ChoiceWindow::setHeight` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `ChoiceWindow::setMedal` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `ChoiceWindow::setMiscButton` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `CubeMapping::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `CubeNormalMapping::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `CutScene::initialize` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `DialogueWindow::draw` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::hasBriefingDialogue` | Метод | [Развитие кампании и записи миссий](campaign.md) |
@@ -624,6 +706,8 @@
 | `DialogueWindow::OnTouchEnd` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `DialogueWindow::update` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `DNSShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `DNSShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `DrawFBOShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `EaseInOutMatrix` | Класс | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
 | `EaseInOutMatrix::Decrease` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
@@ -638,7 +722,9 @@
 | `Engine::LightSetGlobalSceneColorAmbient` | Метод | [Освещение StarSystem и реакция поверхности станции](station-lighting.md) |
 | `Engine::RenderMesh` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::ShaderInit` | Метод | [Графический конвейер](rendering.md) |
+| `Engine::ShaderRegister` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::ShaderSetActive` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `Engine::ShaderUpdate` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `FileInterfaceAndroid::Close` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
@@ -664,6 +750,8 @@
 | `GameRecord::load` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameRecord::~GameRecord` | Деструктор | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameSettings` | Класс | [Аудиособытия и FMOD](audio.md) |
+| `GenericShader1::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `GenericShader2::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `gEngine` | Глобальная переменная | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -677,6 +765,7 @@
 | `GlowPPShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `GlowPPShader::RenderEffect` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `GlowShader::Init` | Метод | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `GreenShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Gun::calcCharacterCollision` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::shootAt` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -716,6 +805,8 @@
 | `Level::createStaticObject` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::getBoundingVolume(int, AEGeometry*)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |
 | `Level::initStreamOutPosition` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `MaskShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `MaskShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MenuTouchWindow` | Класс | [Аудиособытия и FMOD](audio.md) |
@@ -798,8 +889,11 @@
 | `PaintCanvas::Image2DCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
+| `PaintCanvas::MeshChangeShaderAnimValue` | Overloads | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `PaintCanvas::MeshClear2DMask` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `PaintCanvas::MeshConvertToVBO` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `PaintCanvas::MeshSet2DMask` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `PaintCanvas::TextureCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::Vibrate` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
@@ -826,6 +920,8 @@
 | `PlayerTurret::revive` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::setScaling` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PulseShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `PulseShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Radio` | Класс | [Радиосцена станции и тайминги](station-radio.md) |
 | `Radio::Radio` | Метод | [Радиосцена станции и тайминги](station-radio.md) |
 | `RecordHandler::recordStoreRead` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
@@ -835,15 +931,20 @@
 | `RocketGun::RocketGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::seekEnemy` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `RocketGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `SandboxShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `SentryGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `SentryGun::SentryGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `SentryGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `setBaughtCredits` | Метод | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Поле | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `ShaderBaseStruct::Update` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Ship::addCargo` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Ship::Ship` | Конструктор | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `SimpleRefractionShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `SimpleShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `SpecCubeAlphaMapping::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `SpecCubeMapping::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `StarSystem` | Класс | [Открытый космос, камера и данные станций](open-space.md) |
 | `StarSystem::initLight` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `StarSystem::render2D` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
@@ -885,10 +986,13 @@
 | `TargetFollowCamera::setRoll` | Метод | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `TargetFollowCamera::setShipHandling` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `TexOnlyShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureAlphaTestShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureCreate` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `TextureLightShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TextureShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `TextureShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `TextureVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ToJNI::renderstep` | Метод | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
@@ -896,6 +1000,6 @@
 | `TouchButton::OnTouchEnd` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `TractorBeam::TractorBeam` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `Transform::InCameraVF` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `VertexColorAlphaTextureShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `WantedWindow::OnTouchEnd` | Метод | [Развитие кампании и записи миссий](campaign.md) |
-- `WantedWindow::OnTouchEnd` — [Развитие кампании и записи миссий](campaign.md)

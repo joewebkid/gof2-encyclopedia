@@ -49,6 +49,7 @@
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
+- `AbyssEngine::SpriteSystemCreate` — [Shader programs and mesh dispatch](shaders.md)
 - `AbyssEngine::String::Set` — [Main-menu startup and global service calls](startup.md)
 - `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
 - `Achievements::getValue` — [Medal awards and achievement state](medals.md)
@@ -90,13 +91,26 @@
 - `BoundingVolume::staticProjectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `BoundingVolume::update(float, float, float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `BoundingVolume::~BoundingVolume` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BumpRimCubeShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpRimCubeShader_new::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderCloak::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderParticle::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderRefract::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderV2::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderV3::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderV4::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::draw` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::set` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `CubeMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `CubeNormalMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `CutScene::initialize` — [Main-menu startup and global service calls](startup.md)
+- `CutScene::initialize`, `process`, `render3D`, `resetCamera`, `checkForTurret`, `replacePlayerShip`, `update` — [CutScene cameras and processing](cutscene.md)
 - `DialogueWindow::draw` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasBriefingDialogue` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::hasSuccessDialogue` — [Campaign progression and mission records](campaign.md)
@@ -106,6 +120,8 @@
 - `DialogueWindow::OnTouchEnd` — [Audio events and FMOD integration](audio.md)
 - `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` — [Campaign progression and mission records](campaign.md)
 - `DialogueWindow::update` — [Campaign progression and mission records](campaign.md)
+- `DNSShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `DNSShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `DrawFBOShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `EaseInOutMatrix` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::Decrease` — [EaseInOutMatrix interpolation](easing-matrix.md)
@@ -120,7 +136,9 @@
 - `Engine::LightSetGlobalSceneColorAmbient` — [StarSystem lighting and station surface response](station-lighting.md)
 - `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderInit` — [Rendering pipeline](rendering.md)
+- `Engine::ShaderRegister` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderSetActive` — [Mesh submission and material flow](mesh-render.md)
+- `Engine::ShaderUpdate` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::switchBloom` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadSpacePoints` — [Open-space world, camera and station data](open-space.md)
@@ -136,6 +154,8 @@
 - `GameRecord::GameRecord` — [Save files and integrity envelope](save-files.md)
 - `GameRecord::load` — [Save files and integrity envelope](save-files.md)
 - `GameRecord::~GameRecord` — [Save files and integrity envelope](save-files.md)
+- `GenericShader1::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `GenericShader2::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
@@ -149,6 +169,7 @@
 - `GlowPPShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
 - `GlowPPShader::RenderEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `GlowShader::Init` — [Bloom, glow and blur post-effects](post-effects.md)
+- `GreenShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `Gun::calcCharacterCollision` — [Collision, weapons and damage dispatch](combat.md)
 - `Gun::shootAt` — [Collision, weapons and damage dispatch](combat.md)
 - `Gun::update` — [Collision, weapons and damage dispatch](combat.md)
@@ -163,6 +184,7 @@
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchMove` — [Flight HUD and ship control](flight-hud.md)
+- `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Particle systems](particles.md)
 - `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
@@ -184,12 +206,15 @@
 - `Level::createStaticObject` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
+- `MaskShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `MaskShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MenuTouchWindow::callDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md); [Campaign progression and mission records](campaign.md)
 - `MenuTouchWindow::OnTouchMove` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
+- `MeshCreateFromFile`, `MeshReadData`, `Mesh::ReadEnhancedDataFromFile`, `MeshCloneMaterial`, `MeshRelease`, `MeshConvertToVBOIntern`, `MeshIntersect` — [Mesh data, loading and ownership](mesh-internals.md)
 - `MGame::OnUpdate` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `MineGun::MineGun` — [Collision, weapons and damage dispatch](combat.md)
 - `MineGun::update` — [Collision, weapons and damage dispatch](combat.md)
@@ -259,7 +284,10 @@
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::MaterialCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh submission and material flow](mesh-render.md)
+- `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
+- `PaintCanvas::MeshClear2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshConvertToVBO` — [Mesh submission and material flow](mesh-render.md)
+- `PaintCanvas::MeshSet2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
 - `PlayerEgo::boost` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Collision, weapons and damage dispatch](combat.md)
@@ -279,23 +307,27 @@
 - `PlayerFighter::update` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerTurret` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::update` — [Collision, weapons and damage dispatch](combat.md)
+- `PulseShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `PulseShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `ResourceMaterial::ResourceMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
 - `RocketGun::RocketGun` — [Collision, weapons and damage dispatch](combat.md)
 - `RocketGun::seekEnemy` — [Collision, weapons and damage dispatch](combat.md)
 - `RocketGun::update` — [Collision, weapons and damage dispatch](combat.md)
+- `SandboxShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `SentryGun::render` — [Collision, weapons and damage dispatch](combat.md)
 - `SentryGun::SentryGun` — [Collision, weapons and damage dispatch](combat.md)
 - `SentryGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
 - `ShaderBaseStruct::shaderIndexIntern` — [Shader programs and mesh dispatch](shaders.md)
+- `ShaderBaseStruct::Update` — [Shader programs and mesh dispatch](shaders.md)
 - `Ship::addCargo` — [Cargo, trade and station offers](trade-cargo.md)
 - `Ship::Ship` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `SimpleRefractionShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
-- `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Particle systems](particles.md)
-- `MeshCreateFromFile`, `MeshReadData`, `Mesh::ReadEnhancedDataFromFile`, `MeshCloneMaterial`, `MeshRelease`, `MeshConvertToVBOIntern`, `MeshIntersect` — [Mesh data, loading and ownership](mesh-internals.md)
-- `CutScene::initialize`, `process`, `render3D`, `resetCamera`, `checkForTurret`, `replacePlayerShip`, `update` — [CutScene cameras and processing](cutscene.md)
 - `SpaceLounge::OnTouchEnd` — [SpaceLounge encounters and offers](space-lounge.md)
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [SpaceLounge encounters and offers](space-lounge.md)
+- `SpecCubeAlphaMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `SpecCubeMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `StarSystem` — [Open-space world, camera and station data](open-space.md)
 - `StarSystem::initLight` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::render2D` — [StarSystem construction, orbit and lighting](starsystem.md)
@@ -328,10 +360,13 @@
 - `TargetFollowCamera::resetShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TargetFollowCamera::setShipHandling` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `TargetFollowCamera::update` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `TexOnlyShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `TextureLightShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ToJNI::renderstep` — [Android startup and frame lifecycle](android-lifecycle.md)
@@ -340,9 +375,10 @@
 - `TouchButton::TouchButton`, `init`, `draw`, `setText`, `touchedInside` — [ChoiceWindow, TouchButton and medal results](choice-window.md)
 - `TractorBeam::TractorBeam` — [Materials, ship fitting and ambient lighting](materials.md)
 - `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
+- `VertexColorAlphaTextureShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
-
 - `WantedWindow::OnTouchEnd` — [Campaign progression and mission records](campaign.md)
+
 ## Class and function index
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `AbyssEngine::CameraIsSphereinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)
@@ -350,6 +386,7 @@
 - `AbyssEngine::ImageCreateFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageCreateRegionFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::ImageFontRelease` — [AEM and AEI resource loaders](asset-loaders.md)
+- `AbyssEngine::SpriteSystemCreate` — [Shader programs and mesh dispatch](shaders.md)
 - `AbyssEngine::TextureCreateFromFile` — [AEM and AEI resource loaders](asset-loaders.md)
 - `AbyssEngine::TextureCreateFromFileIntern` — [AEM and AEI resource loaders](asset-loaders.md)
 - `Achievements` — [Campaign progression and mission records](campaign.md)
@@ -402,6 +439,16 @@
 - `BoundingVolume::staticProjectCollisionOnSurface` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `BoundingVolume::update(float, float, float)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `BoundingVolume::~BoundingVolume` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `BumpRimCubeShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpRimCubeShader_new::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderCloak::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderParticle::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderRefract::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderV2::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderV3::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderV4::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `Camera::Camera` — [Native ABI, ownership and call conventions](native-abi.md)
 - `CameraSetPerspective` — [Native ABI, ownership and call conventions](native-abi.md)
 - `ChoiceWindow` — [ChoiceWindow and medal dialogs](choice-window.md)
@@ -410,6 +457,10 @@
 - `ChoiceWindow::setHeight` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::setMedal` — [ChoiceWindow and medal dialogs](choice-window.md)
 - `ChoiceWindow::setMiscButton` — [ChoiceWindow and medal dialogs](choice-window.md)
+- `CubeMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `CubeNormalMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `DNSShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `DNSShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `EaseInOutMatrix` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::Decrease` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::EaseInOutMatrix()` — [EaseInOutMatrix interpolation](easing-matrix.md)
@@ -420,6 +471,8 @@
 - `EaseInOutMatrix::SetToMinValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `Engine::ShaderRegister` — [Shader programs and mesh dispatch](shaders.md)
+- `Engine::ShaderUpdate` — [Shader programs and mesh dispatch](shaders.md)
 - `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::FileDelete` — [File access and archive lookup](file-access.md)
 - `FileInterfaceAndroid::FileExist` — [File access and archive lookup](file-access.md)
@@ -432,7 +485,10 @@
 - `GameRecord` — [Save files and integrity envelope](save-files.md)
 - `GameRecord::load` — [Save files and integrity envelope](save-files.md)
 - `GameSettings` — [Audio events and FMOD integration](audio.md)
+- `GenericShader1::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `GenericShader2::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `Globals::getAgentMissionText` — [Mission generation and station reward UI](mission-generation.md)
+- `GreenShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `Gun::~Gun` — [Native ABI, ownership and call conventions](native-abi.md)
 - `HackingGame` — [HackingGame minigame](hacking-game.md)
 - `HackingGame::HackingGame(int, int, int, int, int)` — [HackingGame minigame](hacking-game.md)
@@ -457,6 +513,8 @@
 - `Level::createRadioMessages` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createStaticObject` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
+- `MaskShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `MaskShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
 - `MenuTouchWindow::callDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
@@ -503,7 +561,10 @@
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::Image2DCreate` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
+- `PaintCanvas::MeshClear2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshCreate` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::MeshSet2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::TextureCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
@@ -512,10 +573,17 @@
 - `PlayerTurret::reset` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::revive` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::setScaling` — [Native ABI, ownership and call conventions](native-abi.md)
+- `PulseShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `PulseShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `Radio::Radio` — [Station radio scene and timing](station-radio.md)
 - `RepairBeam::update` — [Audio events and FMOD integration](audio.md)
 - `ResourceTexture` — [AEM and AEI resource loaders](asset-loaders.md)
+- `SandboxShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `setBaughtCredits` — [Android store integration and JNI callbacks](android-store.md)
+- `ShaderBaseStruct::Update` — [Shader programs and mesh dispatch](shaders.md)
+- `SimpleRefractionShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `SpecCubeAlphaMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `SpecCubeMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `Station::getHiddenBlueprintIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Station::getPirateStationIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Station::stationHasHiddenBlueprint` — [Cargo, trade and station offers](trade-cargo.md)
@@ -526,10 +594,11 @@
 - `TargetFollowCamera::hit` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
+- `TexOnlyShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
-
-| Symbol | Kind | Entry |
-| --- | --- | --- |
+- `VertexColorAlphaTextureShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 | `AbyssEngine::CameraIsPointinViewFrustum` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `AbyssEngine::CameraIsSphereinViewFrustum` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `AbyssEngine::firstRender` | Global | [Bloom, glow and blur post-effects](post-effects.md) |
@@ -538,6 +607,7 @@
 | `AbyssEngine::ImageCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::ImageCreateRegionFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::ImageFontRelease` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `AbyssEngine::SpriteSystemCreate` | Function | [Shader programs and mesh dispatch](shaders.md) |
 | `AbyssEngine::String::Set` | Method | [Main-menu startup and global service calls](startup.md) |
 | `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
@@ -607,6 +677,16 @@
 | `BoundingVolume::staticProjectCollisionOnSurface` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `BoundingVolume::update(float, float, float)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `BoundingVolume::~BoundingVolume` | Destructor | [Bounding volumes and collision geometry](bounding-volumes.md) |
+| `BumpRimCubeShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpRimCubeShader_new::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShaderCloak::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShaderParticle::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShaderRefract::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShaderV2::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShaderV3::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShaderV4::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Camera::Camera` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `CameraSetPerspective` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `ChoiceWindow` | Class | [ChoiceWindow and medal dialogs](choice-window.md) |
@@ -615,6 +695,8 @@
 | `ChoiceWindow::setHeight` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
 | `ChoiceWindow::setMedal` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
 | `ChoiceWindow::setMiscButton` | Method | [ChoiceWindow and medal dialogs](choice-window.md) |
+| `CubeMapping::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `CubeNormalMapping::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `CutScene::initialize` | Method | [Main-menu startup and global service calls](startup.md) |
 | `DialogueWindow::draw` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::hasBriefingDialogue` | Method | [Campaign progression and mission records](campaign.md) |
@@ -625,6 +707,8 @@
 | `DialogueWindow::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
 | `DialogueWindow::pickGermanGenericTextBecauseWeSaved100EurosWithThat` | Method | [Campaign progression and mission records](campaign.md) |
 | `DialogueWindow::update` | Method | [Campaign progression and mission records](campaign.md) |
+| `DNSShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `DNSShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `DrawFBOShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `EaseInOutMatrix` | Class | [EaseInOutMatrix interpolation](easing-matrix.md) |
 | `EaseInOutMatrix::Decrease` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
@@ -639,7 +723,9 @@
 | `Engine::LightSetGlobalSceneColorAmbient` | Method | [StarSystem lighting and station surface response](station-lighting.md) |
 | `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::ShaderInit` | Method | [Rendering pipeline](rendering.md) |
+| `Engine::ShaderRegister` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::ShaderSetActive` | Method | [Mesh submission and material flow](mesh-render.md) |
+| `Engine::ShaderUpdate` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::switchBloom` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::switchGlow` | Field | [Bloom, glow and blur post-effects](post-effects.md) |
 | `FileInterfaceAndroid::Close` | Method | [File access and archive lookup](file-access.md) |
@@ -665,6 +751,8 @@
 | `GameRecord::load` | Method | [Save files and integrity envelope](save-files.md) |
 | `GameRecord::~GameRecord` | Destructor | [Save files and integrity envelope](save-files.md) |
 | `GameSettings` | Class | [Audio events and FMOD integration](audio.md) |
+| `GenericShader1::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `GenericShader2::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -678,6 +766,7 @@
 | `GlowPPShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `GlowPPShader::RenderEffect` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `GlowShader::Init` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
+| `GreenShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Gun::calcCharacterCollision` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::shootAt` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -717,6 +806,8 @@
 | `Level::createStaticObject` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::getBoundingVolume(int, AEGeometry*)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
 | `Level::initStreamOutPosition` | Method | [Open-space world, camera and station data](open-space.md) |
+| `MaskShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `MaskShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
@@ -799,8 +890,11 @@
 | `PaintCanvas::Image2DCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Method | [Mesh submission and material flow](mesh-render.md) |
+| `PaintCanvas::MeshChangeShaderAnimValue` | Overloads | [Shader programs and mesh dispatch](shaders.md) |
+| `PaintCanvas::MeshClear2DMask` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `PaintCanvas::MeshConvertToVBO` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `PaintCanvas::MeshSet2DMask` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `PaintCanvas::TextureCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::Vibrate` | Method | [Transforms, geometry and animation](transforms.md) |
@@ -827,6 +921,8 @@
 | `PlayerTurret::revive` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::setScaling` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PulseShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `PulseShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Radio` | Class | [Station radio scene and timing](station-radio.md) |
 | `Radio::Radio` | Method | [Station radio scene and timing](station-radio.md) |
 | `RecordHandler::recordStoreRead` | Method | [Save files and integrity envelope](save-files.md) |
@@ -836,15 +932,20 @@
 | `RocketGun::RocketGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::seekEnemy` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `RocketGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `SandboxShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `SentryGun::render` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `SentryGun::SentryGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `SentryGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `setBaughtCredits` | Method | [Android store integration and JNI callbacks](android-store.md) |
 | `ShaderBaseStruct::shaderIndexIntern` | Field | [Shader programs and mesh dispatch](shaders.md) |
+| `ShaderBaseStruct::Update` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Ship::addCargo` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Ship::Ship` | Constructor | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `SimpleRefractionShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `SimpleShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `SpaceLounge::OnTouchEnd` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `SpecCubeAlphaMapping::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `SpecCubeMapping::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `StarSystem` | Class | [Open-space world, camera and station data](open-space.md) |
 | `StarSystem::initLight` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `StarSystem::render2D` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
@@ -886,10 +987,13 @@
 | `TargetFollowCamera::setRoll` | Method | [Native ABI, ownership and call conventions](native-abi.md) |
 | `TargetFollowCamera::setShipHandling` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `TargetFollowCamera::update` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
+| `TexOnlyShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `TextureLightShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ToJNI::renderstep` | Method | [Android startup and frame lifecycle](android-lifecycle.md) |
@@ -897,6 +1001,6 @@
 | `TouchButton::OnTouchEnd` | Method | [Audio events and FMOD integration](audio.md) |
 | `TractorBeam::TractorBeam` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `Transform::InCameraVF` | Method | [Transforms, geometry and animation](transforms.md) |
+| `VertexColorAlphaTextureShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `WantedWindow::OnTouchEnd` | Method | [Campaign progression and mission records](campaign.md) |
-- `WantedWindow::OnTouchEnd` — [Campaign progression and mission records](campaign.md)
