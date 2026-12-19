@@ -159,6 +159,9 @@
 - `Engine::ShaderUpdate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `Engine::DoPostEffect`, `SetPostEffect` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `Engine::ActivateTextureFBO`, `ActivateRefractFBO` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `Engine::ActivateRender2TextureFBO`, `ActivateRender2FracFBO`, `DeactivateRender2TextureFBO`, `DeactivateRender2FracFBO` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadAgents` — [Доступ к файлам](file-access.md)
 - `FileRead::loadItemsBinary` — [Доступ к файлам](file-access.md)
 - `ConfigReader::ConfigReader`, `ParseFile`, `GetNewLine` — [Разбор конфигурации](configuration.md)
@@ -972,6 +975,9 @@
 | `Engine::ShaderUpdate` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::switchBloom` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `Engine::switchGlow` | Поле | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `Engine::DoPostEffect`, `SetPostEffect` | Методы | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `Engine::ActivateTextureFBO`, `ActivateRefractFBO` | Методы | [Эффекты Bloom, Glow и Blur](post-effects.md) |
+| `Engine::ActivateRender2TextureFBO`, `ActivateRender2FracFBO`, `DeactivateRender2TextureFBO`, `DeactivateRender2FracFBO` | Методы | [Эффекты Bloom, Glow и Blur](post-effects.md) |
 | `FileInterfaceAndroid::Close` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::FileDelete` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::FileExist` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |

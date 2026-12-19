@@ -37,6 +37,14 @@ The long `BlurShader::RenderEffect` overload at `0x8a7a8` clears all 16 projecti
 
 This is the recovered `Matrix` layout, not a 16-float matrix with an extra homogeneous element. The current `SetWorldViewMatrix` path reads the first 12 entries; a visible effect from the last three corrected values has not been demonstrated. Display dimensions are converted to signed integers before floating-point division in the Android path.
 
+## Engine effect selection and refractive FBO
+
+`Engine::DoPostEffect` at `0x8675c` reads the registered shader indices for Glow, Bloom and Blur. Effect bits 2, 1 and 4 select those families in that order. The Blur branch dispatches through the original virtual slots with the strength at `Engine+0x3c8` and center vector at `Engine+0x3cc`. The method clears each completed bit from the remaining local flags and swaps source/target roles after a composite pass. These details matter when only later effects are active or effects are combined. `Engine::SetPostEffect` at `0x865fc` recognizes request codes `0x01400002`, `0x01400001` and `0x01400000`; the one-shot flag is byte-wide.
+
+The initial source for a skipped first effect is `postEffectFBO`, not the refractive target. Six short Engine wrappers route activation to `FBOContainer::Activate`, render-to-target begin to `BeginCapture`, and end to `EndCapture`; each first checks whether the selected FBO pointer is null. `Engine::InitGL` at `0x6db20` gates refractive-target creation on `enableShader` and byte `EnablePostEffect` (initialized to 1), then calls `FBOContainer::Create(width, height, true, false)` for `refractFBO`. ARM evidence assigns texture-filter selection to the first boolean. These source-level corrections and host dispatch smokes do not prove live FBO creation or visible post-processing.
+
+Merged sources: `ENGINE_POSTEFFECT_DISPATCH_ARM_2026-11-03.md`, `ENGINE_FBO_DISPATCH_ARM64_LINK_2026-10-25.md` and `ENGINE_INITGL_REFRACT_FBO_ARM_2026-11-03.md`.
+
 ## Evidence and limits
 
 | Evidence | What it establishes | What remains open |
