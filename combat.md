@@ -176,6 +176,7 @@ The focused ARM build compiled 209/209 translation units. Source-shape similarit
 - [Transforms, geometry and animation](transforms.md)
 - [Mesh submission and material flow](mesh-render.md)
 - [Asteroid mining](mining.md)
+- [Radar, target lock and HUD feedback](radar.md)
 - [Class and function catalog](catalog.md)
 
 ## Merged research notes

@@ -20,6 +20,7 @@
 | [ChoiceWindow](choice-window.md) | Modal construction, shared layout globals, medal display and TouchButton ownership |
 | [Medals and achievements](medals.md) | Threshold lookup, award state, reward credits and UI handoff |
 | [Collision and combat](combat.md) | Player collision dispatch, strict bounds, Gun family and evidence limits |
+| [Radar and target lock](radar.md) | Target-family routing, lock timers, scanner cargo preview, HP/EMP and music state |
 | [File access](file-access.md) | Open modes, archive fallback, string reads and cleanup |
 | [Configuration parsing](configuration.md) | ConfigReader sections, callback dispatch and key-map validation |
 | [Engine state defaults](engine-state.md) | Constructor fields, light reset, legacy capability gate and matrix calls |
@@ -1300,10 +1301,10 @@
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PulseShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `PulseShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
-| `Radar` | Class | [Collision, weapons and damage dispatch](combat.md) |
-| `Radar::draw` | Method | [Collision, weapons and damage dispatch](combat.md) |
-| `Radar::drawCurrentLock` | Method | [Collision, weapons and damage dispatch](combat.md) |
-| `Radar::stationLocked` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Radar` | Class | [Collision, weapons and damage dispatch](combat.md); [Radar, target lock and HUD feedback](radar.md) |
+| `Radar::draw` | Method | [Radar, target lock and HUD feedback](radar.md) |
+| `Radar::drawCurrentLock` | Method | [Radar, target lock and HUD feedback](radar.md) |
+| `Radar::stationLocked` | Method | [Radar, target lock and HUD feedback](radar.md) |
 | `Radio` | Class | [Station radio scene and timing](station-radio.md) |
 | `Radio::Radio` | Method | [Station radio scene and timing](station-radio.md) |
 | `RecordHandler::writeByteArrayAsOptionsFile` | Method | [Save files and integrity envelope](save-files.md) |

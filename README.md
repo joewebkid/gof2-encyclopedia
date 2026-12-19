@@ -111,3 +111,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Hangar windows, item cards and transactions](hangar.md)
 
 [World-data and assembly formats](data-formats.md)
+
+[Radar, target lock and HUD feedback](radar.md)
