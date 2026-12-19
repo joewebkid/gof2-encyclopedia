@@ -52,6 +52,14 @@ A bounded first-asteroid `Level::init` fixture continued through production aste
 
 Merged sources: `EXPLOSION_GLOBALS_FIRST_ASTEROID_ARM_2026-10-20.md` and `EXPLOSION_MATRIX_CALLS_ARM64_2026-10-26.md`.
 
+## Fire streaks and PlayerGasCloud explosion
+
+Android ARM maps `Explosion::addFireStreaks` to `0xa811c`; `PlayerFighter::PlayerFighter` at `0xdc2f8` calls `Explosion(0)` and then this method after route/loot setup. A bounded first-friend fixture ran the production `Explosion(0)` and `addFireStreaks` bodies in one process after Player/EMP/route checks, testing repeat-call idempotence and selected generated-state properties. It did not execute the linked `PlayerFighter` constructor, loot generation, enemy insertion, rendering or Explosion destruction; the allocated object survived until process exit. Asset/resource identities are omitted.
+
+`PlayerGasCloud` constructor (`0x1763cc`) and render (`0x176e18`) use `Globals::Canvas`; its explosion method (`0x176660`) also reads `Globals::items` and `Globals::rnd`. The ARM call at `0x176698` deactivates the player before marking the cloud exploded. It reads item attribute 56 and uses bounded random calls with limits 10,000 (three times), 200 and 14,000. Recovered constants `130.0`, `100.0`, `5000.0` and `200.0` control shard count, attribute scaling, position spread and lifetime. This recovery applies to the explosion path only: `PlayerGasCloud::update` and cargo handling remain incomplete, and running-game effects were not tested.
+
+Merged sources: `LEVEL_STAGE1_FIRST_FRIEND_EXPLOSION_ARM_2026-10-24.md` and `PLAYER_GAS_CLOUD_EXPLOSION_ARM_2026-10-11.md`.
+
 ### Player weapon-position consumers
 
 Android 2.0.16 `FileRead::loadWeaponPositions(int)` reads raw 16-bit record fields and three raw 16-bit coordinates per weapon-position entry; type `3` adds three raw 32-bit floats. The consumer path in `Level::createPlayer()` at `0xaf360–0xaf36c` loads four nullable position lists, destroys the `FileRead` object, then continues using the returned lists. Slot `3` is a position/scale pair list: pair index `k` uses vector `k` for position and `k+1` for scale, and appends one geometry per pair in file order.

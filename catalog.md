@@ -219,6 +219,8 @@
 - `Gun::shootAt` — [Collision, weapons and damage dispatch](combat.md)
 - `Gun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `Explosion::Explosion`, `setScaling`, `start`, `update`, `render` — [Collision, weapons and damage dispatch](combat.md)
+- `Explosion::addFireStreaks` — [Collision, weapons and damage dispatch](combat.md)
+- `PlayerGasCloud::PlayerGasCloud`, `explode`, `render` — [Collision, weapons and damage dispatch](combat.md)
 - `HackingGame` — [HackingGame minigame](hacking-game.md)
 - `HackingGame::HackingGame(int, int, int, int, int)` — [HackingGame minigame](hacking-game.md)
 - `HackingGame::reInit` — [HackingGame minigame](hacking-game.md)
@@ -1045,6 +1047,8 @@
 | `Gun::shootAt` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Explosion::Explosion`, `setScaling`, `start`, `update`, `render` | Methods | [Collision, weapons and damage dispatch](combat.md) |
+| `Explosion::addFireStreaks` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerGasCloud::PlayerGasCloud`, `explode`, `render` | Methods | [Collision, weapons and damage dispatch](combat.md) |
 | `Gun::~Gun` | Destructor | [Native ABI, ownership and call conventions](native-abi.md) |
 | `HackingGame` | Class | [HackingGame minigame](hacking-game.md) |
 | `HackingGame::HackingGame(int, int, int, int, int)` | Constructor | [HackingGame minigame](hacking-game.md) |
