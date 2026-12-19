@@ -21,6 +21,7 @@
 | [Medals and achievements](medals.md) | Threshold lookup, award state, reward credits and UI handoff |
 | [Collision and combat](combat.md) | Player collision dispatch, strict bounds, Gun family and evidence limits |
 | [File access](file-access.md) | Open modes, archive fallback, string reads and cleanup |
+| [Configuration parsing](configuration.md) | ConfigReader sections, callback dispatch and key-map validation |
 | [Flight controls](flight-controls.md) | Pitch/yaw formulas, manoeuvres, waypoint, boost and jump drive |
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
@@ -156,6 +157,8 @@
 - `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadAgents` — [File access](file-access.md)
 - `FileRead::loadItemsBinary` — [File access](file-access.md)
+- `ConfigReader::ConfigReader`, `ParseFile`, `GetNewLine` — [Configuration parsing](configuration.md)
+- `ConfigReader::TIMER`, `KEYMAP`, `VIBRATION` callbacks — [Configuration parsing](configuration.md)
 - `FileRead::loadNamesBinary` — [String storage and operations](strings.md)
 - `FileRead::loadShipParts` — [File access](file-access.md)
 - `FileRead::loadShipsBinary` — [File access](file-access.md)
@@ -973,6 +976,8 @@
 | `FileOpenType` | Enum | [File access and archive lookup](file-access.md) |
 | `FileRead::loadAgents` | Method | [File access](file-access.md) |
 | `FileRead::loadItemsBinary` | Method | [File access](file-access.md) |
+| `ConfigReader::ConfigReader`, `ParseFile`, `GetNewLine` | Methods | [Configuration parsing](configuration.md) |
+| `ConfigReader::TIMER`, `KEYMAP`, `VIBRATION` | Callbacks | [Configuration parsing](configuration.md) |
 | `FileRead::loadNamesBinary` | Method | [String storage and operations](strings.md) |
 | `FileRead::loadShipParts` | Method | [File access](file-access.md) |
 | `FileRead::loadShipsBinary` | Method | [File access](file-access.md) |

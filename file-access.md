@@ -113,6 +113,12 @@ Android ARM `FileRead::loadShipParts` at `0x11fad0–0x11fc2c` reads its first t
 | Switched string success/failure | ARM return behavior and source-extracted host test | Does not establish every resource reader's behavior. |
 | Release ownership | ARM order and repeated host release test | Reentrancy and live device ownership unverified. |
 
+## Core item and ship catalogs
+
+`FileRead::loadItemsBinary` at `0x120afc` and `FileRead::loadShipsBinary` at `0x120ca8` open their catalog streams, read fixed record counts (233 items and 64 ships), construct one object per record and close the handle. A production-body host fixture at `-O0` and `-O2` verified ordered parsing and cleanup for the available catalog inputs. It did not execute game startup or station-to-flight play; malformed/truncated catalogs and actual packaging in a runnable host remain unverified. Catalog payloads and private asset hashes are omitted.
+
+Merged source: `CORE_CATALOG_ASSET_FILE_STACK_2026-10-17.md`.
+
 ## Related entries
 
 - [Save files and integrity envelope](save-files.md)

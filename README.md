@@ -101,3 +101,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Android store integration](android-store.md)
 
 [Android NFC bridge](nfc-bridge.md)
+
+[Configuration parsing](configuration.md)

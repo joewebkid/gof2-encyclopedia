@@ -101,3 +101,4 @@
 [Интеграция Android-магазина](android-store.md)
 
 [Android NFC-мост](nfc-bridge.md)
+[Разбор конфигурации](configuration.md)

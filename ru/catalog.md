@@ -20,6 +20,7 @@
 | [Медали и достижения](medals.md) | Поиск порогов, состояние наград, кредиты и передача в UI |
 | [Столкновения и бой](combat.md) | Проверки столкновений игрока, границы, семейство Gun и пределы доказательств |
 | [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
+| [Разбор конфигурации](configuration.md) | Секции ConfigReader, диспетчеризация callbacks и проверка карты клавиш |
 | [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) | Метрики UTF-16-глифов, владение текстурой, отсечение, направление и разбиение строк |
@@ -155,6 +156,8 @@
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadAgents` — [Доступ к файлам](file-access.md)
 - `FileRead::loadItemsBinary` — [Доступ к файлам](file-access.md)
+- `ConfigReader::ConfigReader`, `ParseFile`, `GetNewLine` — [Разбор конфигурации](configuration.md)
+- Callbacks `ConfigReader::TIMER`, `KEYMAP`, `VIBRATION` — [Разбор конфигурации](configuration.md)
 - `FileRead::loadNamesBinary` — [Хранение и операции String](strings.md)
 - `FileRead::loadShipParts` — [Доступ к файлам](file-access.md)
 - `FileRead::loadShipsBinary` — [Доступ к файлам](file-access.md)
@@ -972,6 +975,8 @@
 | `FileOpenType` | Перечисление | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileRead::loadAgents` | Метод | [Доступ к файлам](file-access.md) |
 | `FileRead::loadItemsBinary` | Метод | [Доступ к файлам](file-access.md) |
+| `ConfigReader::ConfigReader`, `ParseFile`, `GetNewLine` | Методы | [Разбор конфигурации](configuration.md) |
+| Callbacks `ConfigReader::TIMER`, `KEYMAP`, `VIBRATION` | Callbacks | [Разбор конфигурации](configuration.md) |
 | `FileRead::loadNamesBinary` | Метод | [Хранение и операции String](strings.md) |
 | `FileRead::loadShipParts` | Метод | [Доступ к файлам](file-access.md) |
 | `FileRead::loadShipsBinary` | Метод | [Доступ к файлам](file-access.md) |
