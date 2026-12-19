@@ -44,6 +44,8 @@ Four reviewed ship-table reports contain per-ship mesh/material/texture mappings
 
 A separate Android ARM pass confirmed texture links for one contiguous group of 14 station material records; the referenced entries were registered as texture resources. Their IDs and payloads are omitted. Other records still carry literal zero texture arguments, but the evidence does not establish that every zero is a defect. This bounded group does not prove complete material coverage for all stations.
 
+A later source review recovered nonzero material and texture arguments for five additional material records whose prior material values were zero placeholders. Those resource identifiers are omitted. After the corrected ARM64 package was installed, the earlier invalid-pointer crash was not observed on the next run; execution instead reached player construction and failed on a null `Globals::gGlobals` sound-resource call. The report treats the old crash explanation as strongly supported by the payload bit pattern and ID-only `FindResource` lookup, but the exact runtime lookup chain was not captured. The corrected records also do not prove that every referenced texture is available at runtime.
+
 ## Related entries
 
 - [File access](file-access.md)

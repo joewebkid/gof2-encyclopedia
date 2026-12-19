@@ -314,6 +314,10 @@
 - `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NoTexShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpMapping::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
+- `Engine::DrawLine2D` — [Shader programs and mesh dispatch](shaders.md)
+- `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
@@ -1140,6 +1144,10 @@
 | `NFC::rateGame` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NFC::showMoreGames` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpMapping::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpMapping::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `Engine::DrawLine2D` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ObjectGun` | Class | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `ObjectGun::ObjectGun` | Constructor | [ObjectGun rendering and mesh replacement](object-gun.md) |

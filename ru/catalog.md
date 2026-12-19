@@ -313,6 +313,10 @@
 - `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NoTexShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpMapping::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `Engine::DrawLine2D` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
@@ -1139,6 +1143,10 @@
 | `NFC::rateGame` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NFC::showMoreGames` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpMapping::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpMapping::UpdateMeshData` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `Engine::DrawLine2D` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ObjectGun` | Класс | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `ObjectGun::ObjectGun` | Конструктор | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
