@@ -106,7 +106,7 @@
 - `BumpShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderCloak::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderParticle::Init` — [Shader programs and mesh dispatch](shaders.md)
-- `BumpShaderRefract::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderRefract::Init` — [Shader programs and mesh dispatch](shaders.md); [Rendering pipeline](rendering.md)
 - `BumpShaderV2::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderV3::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderV4::Init` — [Shader programs and mesh dispatch](shaders.md)
@@ -578,7 +578,7 @@
 - `BumpShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderCloak::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderParticle::Init` — [Shader programs and mesh dispatch](shaders.md)
-- `BumpShaderRefract::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `BumpShaderRefract::Init` — [Shader programs and mesh dispatch](shaders.md); [Rendering pipeline](rendering.md)
 - `BumpShaderV2::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderV3::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `BumpShaderV4::Init` — [Shader programs and mesh dispatch](shaders.md)
@@ -674,7 +674,7 @@
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
 - `MenuTouchWindow::callDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
-- `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md), [Campaign transitions](campaign.md)
+- `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md); [Flight controls, manoeuvres and jump drive](flight-controls.md); [Campaign transitions](campaign.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
 - `Mission::setTargetName` — [Mission generation and station reward UI](mission-generation.md)
 - `Mission::setTargetSystemName` — [Mission generation and station reward UI](mission-generation.md)
@@ -903,7 +903,7 @@
 | `BumpShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `BumpShaderCloak::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `BumpShaderParticle::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
-| `BumpShaderRefract::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `BumpShaderRefract::Init` | Method | [Shader programs and mesh dispatch](shaders.md); [Rendering pipeline](rendering.md) |
 | `BumpShaderV2::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `BumpShaderV3::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `BumpShaderV4::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
@@ -1239,6 +1239,10 @@
 | `PlayerTurret::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PulseShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `PulseShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `Radar` | Class | [Collision, weapons and damage dispatch](combat.md) |
+| `Radar::draw` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Radar::drawCurrentLock` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Radar::stationLocked` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Radio` | Class | [Station radio scene and timing](station-radio.md) |
 | `Radio::Radio` | Method | [Station radio scene and timing](station-radio.md) |
 | `RecordHandler::writeByteArrayAsOptionsFile` | Method | [Save files and integrity envelope](save-files.md) |

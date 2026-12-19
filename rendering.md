@@ -25,6 +25,7 @@ flowchart LR
 | `PaintCanvas::ChangeCubeTexture` | `0x7c288` | Selects cube texture, binds texture unit 7 and restores unit 0. | Local and original resource-pointer reload scheduling differ. |
 | `Engine::AfterGLInit` | `0x8428c` | Calls typed `AbyssEngine::MeshCreate` at `0x842b2`; writes GL vendor/renderer into 12-byte ARM32 `String` statics. `Engine::~Engine` calls `MeshRelease` at `0x841c6`. | Host-extracted call checks are not a live GL-context startup. |
 | `Engine::SetTextures` | `0x84c44–0x84d66` | Reads externally visible byte flags and environment state. The first texture entry binds as `GL_TEXTURE_2D`; the second target has a separate shader/enable-flag branch. | Exact second-slot behavior and complete material equivalence remain unverified. |
+| `BumpShaderRefract::Init` / ARM64 update | shader initializer; `UpdateMeshData` call path at `0x8f964` | `u_UvMatrix` is bound during initialization and must receive `Engine::uvMatrix`; an ARM64 path uploaded the camera/model-view matrix instead. | Source-confirmed uniform correction; disappearance of all visual artifacts is not established. |
 
 ## Shader construction evidence
 
@@ -40,6 +41,36 @@ The original `Engine::AfterGLInit` uses the namespaced `AbyssEngine::MeshCreate`
 
 A bounded trace of the first 90 binds found two GL names used with both `GL_TEXTURE_2D` and `GL_TEXTURE_CUBE_MAP` before the first-slot correction; in the corresponding after sample, both were used only as 2D. The process stayed alive and the trace had no `glBindTexture` errors, but the captured frame remained black after an unrelated store dialog was dismissed. Different sample timing and bind counts mean this only supports removal of that observed conflict, not overall rendering correctness.
 
+### Refraction UV matrix across ARM targets
+
+`BumpShaderRefract::Init` binds `uViewMatrix` to the GLSL uniform `u_UvMatrix`. Android ARM64's update path supplied `Engine::worldViewMatrixGL` (camera/model-view) where it must supply `Engine::uvMatrix`; Android ARMv7 already uses the UV matrix and remains unchanged. The field offsets are architecture-specific:
+
+| Engine matrix | ARMv7 | AArch64 |
+| --- | ---: | ---: |
+| MVP | `+0x104` | `+0x13c` |
+| Camera/model-view | `+0x184` | `+0x1bc` |
+| UV | `+0x1c4` | `+0x1fc` |
+
+The cited focused production-body harness used distinct camera/UV sentinels and covered CPU/VBO, dirty/clean and missing-uniform cases at O0/O2; the incorrect camera substitution failed its negative control. That validates the matrix-source contract, not the disappearance of every in-game artifact. Neighboring consumers were checked separately; a model-view uniform in the energy-shield path is intentional.
+
+### Retina-phone HUD metrics
+
+The native layout constructor uses a separate profile gate, `retina && !hd && !n9 && !ipad && !ipadLarge`. For that profile the reviewed ARM stores correct the following `Layout` metrics; other device profiles are unchanged:
+
+| Offset | Previous value | Native phone value |
+| ---: | ---: | ---: |
+| `+0x174` | 42 | 60 |
+| `+0x178` | 60 | 44 |
+| `+0x17c` | 155 | 170 |
+| `+0x184` | 210 | 232 |
+| `+0x18c` | 320 | 348 |
+| `+0x190` | -8 | -2 |
+| `+0x1a8` | 24 | 32 |
+| `+0x1e8` | 6 | 1 |
+| `+0x1ec` | 26 | 38 |
+
+The recovered consumers apply `+0x1e8` to bar-outline Y, subtract `+0x1ec` from cargo background X, and use `+0x178/+0x17c` for the report segment. The original status-bar coordinate vector and generic image/region/atlas coordinate equations were independently checked and not changed. The constructor metrics were checked at O0/O2 for the ordinary, Retina, iPad HD and N9 profiles; this does not demonstrate all text/button collisions are resolved in a rendered game.
+
 ## Material links at a station
 
 One bounded Android ARM pass confirmed texture links for a contiguous group of 14 station material records, whose referenced entries were registered as texture resources. The encyclopedia omits their resource IDs and payloads. Other material entries still contain literal zero texture arguments; the report does not determine whether every such zero is erroneous. The recovered station group cannot establish that all materials or station variants are complete.
@@ -52,4 +83,4 @@ One bounded Android ARM pass confirmed texture links for a contiguous group of 1
 
 ## Primary research notes
 
-`AEGEOMETRY_RENDER_ARM_2026-10-16.md`, `ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md`, `ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md`, `ENGINE_AFTERGLINIT_MESH_ABI_ARM64_2026-10-25.md`, `ENGINE_RENDER_GLOBALS_ARM_2026-10-30.md`, and `ENGINE_SET_TEXTURES_FIRST_SLOT_ARM_2026-10-30.md`.
+`AEGEOMETRY_RENDER_ARM_2026-10-16.md`, `ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md`, `ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md`, `ENGINE_AFTERGLINIT_MESH_ABI_ARM64_2026-10-25.md`, `ENGINE_RENDER_GLOBALS_ARM_2026-10-30.md`, `ENGINE_SET_TEXTURES_FIRST_SLOT_ARM_2026-10-30.md`, and `NATIVE_HUD_REFRACTION_FIXES_2026-11-29.md`.

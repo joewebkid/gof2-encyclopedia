@@ -105,7 +105,7 @@
 - `BumpShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderCloak::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderParticle::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
-- `BumpShaderRefract::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderRefract::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md); [Графический конвейер](rendering.md)
 - `BumpShaderV2::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderV3::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderV4::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -577,7 +577,7 @@
 - `BumpShader::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderCloak::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderParticle::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
-- `BumpShaderRefract::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `BumpShaderRefract::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md); [Графический конвейер](rendering.md)
 - `BumpShaderV2::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderV3::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `BumpShaderV4::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -673,7 +673,7 @@
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
 - `MenuTouchWindow::callDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
-- `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md), [Переходы кампании](campaign.md)
+- `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md); [Управление полётом, манёвры и jump drive](flight-controls.md); [Переходы кампании](campaign.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Mission::setTargetName` — [Генерация миссий и награда станции](mission-generation.md)
 - `Mission::setTargetSystemName` — [Генерация миссий и награда станции](mission-generation.md)
@@ -902,7 +902,7 @@
 | `BumpShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `BumpShaderCloak::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `BumpShaderParticle::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
-| `BumpShaderRefract::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `BumpShaderRefract::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md); [Графический конвейер](rendering.md) |
 | `BumpShaderV2::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `BumpShaderV3::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `BumpShaderV4::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
@@ -1240,6 +1240,10 @@
 | `PlayerTurret::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PulseShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `PulseShader::UpdateMeshData` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `Radar` | Класс | [Столкновения, оружие и диспетчеризация урона](combat.md) |
+| `Radar::draw` | Метод | [Столкновения, оружие и диспетчеризация урона](combat.md) |
+| `Radar::drawCurrentLock` | Метод | [Столкновения, оружие и диспетчеризация урона](combat.md) |
+| `Radar::stationLocked` | Метод | [Столкновения, оружие и диспетчеризация урона](combat.md) |
 | `Radio` | Класс | [Радиосцена станции и тайминги](station-radio.md) |
 | `Radio::Radio` | Метод | [Радиосцена станции и тайминги](station-radio.md) |
 | `RecordHandler::writeByteArrayAsOptionsFile` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
