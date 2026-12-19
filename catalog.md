@@ -24,6 +24,7 @@
 | [Configuration parsing](configuration.md) | ConfigReader sections, callback dispatch and key-map validation |
 | [Engine state defaults](engine-state.md) | Constructor fields, light reset, legacy capability gate and matrix calls |
 | [Cross-version evidence](cross-version.md) | Bounded J2ME v1.0.4 versus Android HD corroboration and divergences |
+| [Localization](localization.md) | Android language-code selection, GameText table loading, UTF-8 conversion and fallback behavior |
 | [Flight controls](flight-controls.md) | Pitch/yaw formulas, manoeuvres, waypoint, boost and jump drive |
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
@@ -212,6 +213,7 @@
 - `Globals::getRandomName` — [String storage and operations](strings.md)
 - `Globals::globals` — [Main-menu startup and global service calls](startup.md)
 - `GameText::setLanguage` — [Main-menu startup and global service calls](startup.md)
+- `GameText::GameText`, `GameText::setLanguage`, `GameText::ReadLangFile` — [Android language tables and text lookup](localization.md)
 - `Globals::loadFont` — [Main-menu startup and global service calls](startup.md)
 - `Globals::playMusicAndFadeOutCurrent` — [Main-menu startup and global service calls](startup.md)
 - `Globals::startNewSoundResourceList` — [Main-menu startup and global service calls](startup.md)

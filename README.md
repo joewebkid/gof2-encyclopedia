@@ -105,3 +105,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Configuration parsing](configuration.md)
 
 [Engine state defaults](engine-state.md)　·　[Cross-version evidence](cross-version.md)
+
+[Android language tables and GameText](localization.md)

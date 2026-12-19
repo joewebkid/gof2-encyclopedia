@@ -23,6 +23,7 @@
 | [Разбор конфигурации](configuration.md) | Секции ConfigReader, диспетчеризация callbacks и проверка карты клавиш |
 | [Начальные значения Engine](engine-state.md) | Поля конструктора, сброс света, legacy-гейт и матричные вызовы |
 | [Межверсионные свидетельства](cross-version.md) | Ограниченное сопоставление J2ME v1.0.4 с Android HD: подтверждения и различия |
+| [Локализация](localization.md) | Коды языков Android, загрузка таблиц GameText, преобразование UTF-8 и резервные значения |
 | [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) | Метрики UTF-16-глифов, владение текстурой, отсечение, направление и разбиение строк |
@@ -211,6 +212,7 @@
 - `Globals::getRandomName` — [Хранение и операции String](strings.md)
 - `Globals::globals` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `GameText::setLanguage` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `GameText::GameText`, `GameText::setLanguage`, `GameText::ReadLangFile` — [Языковые таблицы Android и поиск текста](localization.md)
 - `Globals::loadFont` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::playMusicAndFadeOutCurrent` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::startNewSoundResourceList` — [Запуск главного меню и вызовы глобальных служб](startup.md)

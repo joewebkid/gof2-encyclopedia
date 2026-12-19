@@ -75,6 +75,14 @@ An extracted host gate confirmed that code 5 selects the Russian text table, an 
 
 The DEX declares `getExitFlag`, `getScreenshotFlag`, `getLogoShown`, `isInMainMenu` and five DLC-state getters as `()I`. Their JNI wrappers therefore return `jint`, not normalized `jboolean`. The logo/menu helpers expose full 32-bit flags; the DLC getters return the raw unsigned option bytes at `Globals::options +0x35..+0x39`, or zero when `gEngine` is absent. The screenshot native helper always returns zero. This ABI evidence is static; non-boolean flag values and live Java calls were not exercised.
 
+## GameData application-data layout
+
+Android ARM `OnCreateApplication` at `0xd0738` allocates `0xc8` bytes for `GameData`. The JNI/frame bridge, menu, Hangar and `MGame` share this object; older code accessed it through short values, padded byte shadows and literal ARM offsets. On 64-bit hosts, wider pointers and virtual `String` objects made that shadow layout overlap.
+
+ARM stores confirm request/result fields at `+0x3c` and `+0x40`, purchase-related fields at `+0x48` and `+0x4c`, plus a packed late-field group at `+0x6d`, `+0x71`, `+0x75` and `+0x77`. `ndk23_newrender` converts request byte `+0x3d` into ready byte `+0x40` and clears the first pending flag in the observed set `+0x3c/+0x3e/+0x3f/+0xa0..+0xa3`. A separate `ModStation::OnUpdate` path observes `+0x54/+0x58/+0x60`; it is not inferred from the frame bridge.
+
+The recovered native interface uses typed byte aliases and a packed late-field group; ARM32 assertions check size `0xc8` and selected offsets, while a host assertion checks that the request byte lies after wider String storage. This establishes layout compatibility for the checked fields, not complete store/billing behavior. Several application-data fragment getters and end-to-end request flows remain outside the cited gate.
+
 ## Evidence boundary
 
 These findings combine APK DEX signatures, original Android ARM exports, direct call destinations and focused source comparisons. They explain the native contract and known code gaps. No recovered APK executing this entire JNI and OpenGL lifecycle is confirmed by these reports.
@@ -85,6 +93,9 @@ These findings combine APK DEX signatures, original Android ARM exports, direct 
 - [Rendering pipeline](rendering.md)
 - [Save files and integrity envelope](save-files.md)
 - [Class and function catalog](catalog.md)
+- [Language tables and text lookup](localization.md)
+
+Merged source: `GAME_DATA_APPDATA_LAYOUT_ARM_NATIVE_2026-10-11.md`.
 
 ## Merged research notes
 
