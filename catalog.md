@@ -27,6 +27,7 @@
 | [Native ABI](native-abi.md) | ARM32 vtables, hidden returns and isolated runtime probe |
 | [Android NFC bridge](nfc-bridge.md) | Device queries and result ABI, menu/input gates, purchase callbacks and restore/free-credit JNI contracts |
 | [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
+| [Native font loading and text rendering](fonts.md) | UTF-16 glyph metrics, font texture ownership, clipping, traversal and line splitting |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
 | [PaintCanvas transforms and projection](paint-canvas.md) | 2D region coordinates, matrix order, projection precision and texture-region picking |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
@@ -185,6 +186,14 @@
 - `Hud::touchBegin` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchMove` — [Flight HUD and ship control](flight-hud.md)
+- `ImageCreateFontFromFile` — [Native font loading and text rendering](fonts.md)
+- `ImageFontDrawString` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetHeight` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetSpacing` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetWidth` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetYOffset` — [Native font loading and text rendering](fonts.md)
+- `ImageFontSetSpacing` — [Native font loading and text rendering](fonts.md)
+- `ImageFontSetYOffset` — [Native font loading and text rendering](fonts.md)
 - `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Particle systems](particles.md)
 - `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
@@ -280,10 +289,24 @@
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
+- `PaintCanvas::CameraSetCurrent` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::CameraSetPerspective` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::DrawRegion2D` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::DrawString` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::DrawStringColor` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::DrawTransform` — [Rendering pipeline](rendering.md)
+- `PaintCanvas::FontCreate` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontGetHeight` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontGetSpacing` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontGetWidth` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontSetSpacing` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontSetYOffset` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::gCanvas` — [Main-menu startup and global service calls](startup.md)
+- `PaintCanvas::GetLine` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::GetLineArray` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::GetTextHeight` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::GetTextWidth` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::MaterialCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh submission and material flow](mesh-render.md)
@@ -506,7 +529,15 @@
 - `HackingGame::update(int)` — [HackingGame minigame](hacking-game.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
 - `Image2D` — [AEM and AEI resource loaders](asset-loaders.md)
+- `ImageCreateFontFromFile` — [Native font loading and text rendering](fonts.md)
 - `ImageFont` — [AEM and AEI resource loaders](asset-loaders.md)
+- `ImageFontDrawString` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetHeight` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetSpacing` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetWidth` — [Native font loading and text rendering](fonts.md)
+- `ImageFontGetYOffset` — [Native font loading and text rendering](fonts.md)
+- `ImageFontSetSpacing` — [Native font loading and text rendering](fonts.md)
+- `ImageFontSetYOffset` — [Native font loading and text rendering](fonts.md)
 - `IsDialogNotVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsDialogNotVisible2` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsDialogVisible` — [Android NFC bridge and Java static calls](nfc-bridge.md)
@@ -567,7 +598,21 @@
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
+- `PaintCanvas::CameraSetCurrent` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::CameraSetPerspective` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::DrawRegion2D` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::DrawString` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::DrawStringColor` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontCreate` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontGetHeight` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontGetSpacing` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontGetWidth` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontSetSpacing` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::FontSetYOffset` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::GetLine` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::GetLineArray` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::GetTextHeight` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::GetTextWidth` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::Image2DCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
@@ -797,7 +842,15 @@
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchMove` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Image2D` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
+| `ImageCreateFontFromFile` | Function | [Native font loading and text rendering](fonts.md) |
 | `ImageFont` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
+| `ImageFontDrawString` | Function | [Native font loading and text rendering](fonts.md) |
+| `ImageFontGetHeight` | Function | [Native font loading and text rendering](fonts.md) |
+| `ImageFontGetSpacing` | Function | [Native font loading and text rendering](fonts.md) |
+| `ImageFontGetWidth` | Function | [Native font loading and text rendering](fonts.md) |
+| `ImageFontGetYOffset` | Function | [Native font loading and text rendering](fonts.md) |
+| `ImageFontSetSpacing` | Function | [Native font loading and text rendering](fonts.md) |
+| `ImageFontSetYOffset` | Function | [Native font loading and text rendering](fonts.md) |
 | `IsDialogNotVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `IsDialogNotVisible2` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `IsDialogVisible` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
@@ -897,10 +950,24 @@
 | `PaintCanvas::CameraGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::CameraIsSphereinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
+| `PaintCanvas::CameraSetCurrent` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::CameraSetPerspective` | Overloads | [Native font loading and text rendering](fonts.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::DrawRegion2D` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::DrawString` | Overloads | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::DrawStringColor` | Method | [Native font loading and text rendering](fonts.md) |
 | `PaintCanvas::DrawTransform` | Method | [Rendering pipeline](rendering.md) |
+| `PaintCanvas::FontCreate` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::FontGetHeight` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::FontGetSpacing` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::FontGetWidth` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::FontSetSpacing` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::FontSetYOffset` | Method | [Native font loading and text rendering](fonts.md) |
 | `PaintCanvas::gCanvas` | Global | [Main-menu startup and global service calls](startup.md) |
+| `PaintCanvas::GetLine` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::GetLineArray` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::GetTextHeight` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::GetTextWidth` | Overloads | [Native font loading and text rendering](fonts.md) |
 | `PaintCanvas::HasVibration` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Method | [Materials, ship fitting and ambient lighting](materials.md) |

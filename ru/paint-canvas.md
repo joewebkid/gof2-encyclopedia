@@ -56,6 +56,10 @@ element14 = float(((double(far) + double(far)) * double(near)) / double(float(ne
 
 Целевые метрики source-shape и strict-fuzzy для изученных методов улучшились, но некоторые функции не exact. Агрегатные показатели корпуса не передают улучшения отдельных методов. Отчёты явно оставляют непроверенными живую отрисовку областей, вид проекции, выбор области касанием и полную ARM32 shared-сборку.
 
+## Передача выбранной камеры
+
+`PaintCanvas::CameraSetCurrent` по `0x7b7ec` передаёт первые три слова выбранной камеры как битовые шаблоны FOV, near plane и far plane в `SetProjectionMatrix3d` по PLT `0x5fd90`. В ARM32 отдельный bridge восстанавливает эти float без изменения битов и делает tail-call типизированного метода. Вариант AArch64 вызывает типизированную функцию напрямую. Перегрузки `CameraSetPerspective` по `0x7b99e` и `0x7ba1e` передают ширину/высоту дисплея и повторно применяют текущую камеру, если обновлялась именно она. Это контракты вызова и аргументов; переключение камеры в игре не проверялось.
+
 - [Графический конвейер](rendering.md)
 - [Передача сетки и материала](mesh-render.md)
 - [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -63,4 +67,4 @@ element14 = float(((double(far) + double(far)) * double(near)) / double(float(ne
 
 ## Объединённые исследовательские заметки
 
-`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md` и `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`.
+`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md` и `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md` и `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`..

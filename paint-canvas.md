@@ -56,6 +56,10 @@ The recursive path applies `((x >> shift) >> shift)` and `((z >> shift) >> shift
 
 Focused source-shape and strict-fuzzy metrics improved for the audited methods, but several remain non-exact. Aggregate corpus metrics do not convey the per-method changes. The reports explicitly leave live region drawing, projection appearance, touch picking and full ARM32 shared linking unverified.
 
+## Camera selection handoff
+
+`PaintCanvas::CameraSetCurrent` at `0x7b7ec` forwards the selected camera's first three words as the bit patterns of FOV, near plane and far plane to `SetProjectionMatrix3d` at PLT `0x5fd90`. On ARM32 an explicit bridge reconstructs those floats without changing their bits and tail-calls the typed method. The AArch64 route uses a typed call. `CameraSetPerspective` overloads at `0x7b99e` and `0x7ba1e` pass display width/height and reapply the current camera when the updated camera is active. These are call and argument contracts; live camera switching was not tested.
+
 - [Rendering pipeline](rendering.md)
 - [Mesh submission and material flow](mesh-render.md)
 - [Shader programs and mesh dispatch](shaders.md)
@@ -63,4 +67,4 @@ Focused source-shape and strict-fuzzy metrics improved for the audited methods, 
 
 ## Merged research notes
 
-`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md`, and `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`.
+`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md`, and `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md` and `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`..

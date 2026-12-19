@@ -22,6 +22,7 @@
 | [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
 | [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
+| [Нативная загрузка шрифтов и отрисовка текста](fonts.md) | Метрики UTF-16-глифов, владение текстурой, отсечение, направление и разбиение строк |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
 | [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, порядок матриц, точность проекции и выбор текстурной области |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
@@ -184,6 +185,14 @@
 - `Hud::touchBegin` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchMove` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `ImageCreateFontFromFile` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontDrawString` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetHeight` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetYOffset` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontSetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontSetYOffset` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `IParticleSystem::emit`, `emitManual`, `interpolateColor`; `ParticleSystemSprite::updateSingle`, `updateAreaExitParticle`, `setAlpha`; `ParticleSystemMesh::emitTrail`, `updateTrailEdges` — [Системы частиц](particles.md)
 - `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
@@ -279,10 +288,24 @@
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
+- `PaintCanvas::CameraSetCurrent` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::CameraSetPerspective` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
 - `PaintCanvas::DrawRegion2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::DrawString` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::DrawStringColor` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::DrawTransform` — [Графический конвейер](rendering.md)
+- `PaintCanvas::FontCreate` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontGetHeight` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontGetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontGetWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontSetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontSetYOffset` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::gCanvas` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `PaintCanvas::GetLine` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::GetLineArray` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::GetTextHeight` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::GetTextWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::MaterialCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
@@ -505,7 +528,15 @@
 - `HackingGame::update(int)` — [Мини-игра HackingGame](hacking-game.md)
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Image2D` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `ImageCreateFontFromFile` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `ImageFont` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `ImageFontDrawString` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetHeight` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontGetYOffset` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontSetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `ImageFontSetYOffset` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `IsDialogNotVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsDialogNotVisible2` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsDialogVisible` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
@@ -566,7 +597,21 @@
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
+- `PaintCanvas::CameraSetCurrent` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::CameraSetPerspective` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::DrawRegion2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::DrawString` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::DrawStringColor` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontCreate` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontGetHeight` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontGetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontGetWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontSetSpacing` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::FontSetYOffset` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::GetLine` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::GetLineArray` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::GetTextHeight` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::GetTextWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::Image2DCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -796,7 +841,15 @@
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchMove` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Image2D` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `ImageCreateFontFromFile` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `ImageFont` | Класс | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `ImageFontDrawString` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `ImageFontGetHeight` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `ImageFontGetSpacing` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `ImageFontGetWidth` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `ImageFontGetYOffset` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `ImageFontSetSpacing` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `ImageFontSetYOffset` | Функция | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `IsDialogNotVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `IsDialogNotVisible2` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `IsDialogVisible` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
@@ -896,10 +949,24 @@
 | `PaintCanvas::CameraGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::CameraIsSphereinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `PaintCanvas::CameraSetCurrent` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::CameraSetPerspective` | Набор функций | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::DrawRegion2D` | Overloads | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::DrawString` | Набор функций | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::DrawStringColor` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `PaintCanvas::DrawTransform` | Метод | [Графический конвейер](rendering.md) |
+| `PaintCanvas::FontCreate` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::FontGetHeight` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::FontGetSpacing` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::FontGetWidth` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::FontSetSpacing` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::FontSetYOffset` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `PaintCanvas::gCanvas` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `PaintCanvas::GetLine` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::GetLineArray` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::GetTextHeight` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::GetTextWidth` | Набор функций | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `PaintCanvas::HasVibration` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::MaterialCreate` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |

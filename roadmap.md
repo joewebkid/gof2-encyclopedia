@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings, including station MissionsWindow and mission-generation findings. The source corpus remains only partly reviewed; 1,029 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings, including station MissionsWindow and mission-generation findings. The source corpus remains only partly reviewed; 1,041 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
 
 ## Completed publication batches
 
@@ -56,10 +56,11 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | Mission generation and reward presentation | Stage-one mission dispatch, creation branches, agent-offer text, target fields and reward banner | Published EN/RU; end-to-end gameplay and full device UI remain unverified |
 | Shader interfaces and rendering state | Embedded program families, input bindings, dirty-byte ABI, engine shader arrays/update calls and canvas/sprite integration | Expanded EN/RU; GLSL payloads and visual-parity claims excluded |
 | PaintCanvas coordinate and projection paths | DrawRegion2D arguments/matrices, crop vertex clearing, projection precision and picked-region recursion | Published EN/RU; live rendering and device picking remain unverified |
+| Native font loading and glyph rendering | Android font-resource flow, UTF-16 metrics, glyph advances, clipping and DrawString contracts | Published EN/RU; assets excluded, runtime text output unverified |
 
 ## Remaining work
 
-1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,507 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
+1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,495 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
 2. Replace filename-only topic labels with reviewed topic and relevance decisions. Identify internal, remake-specific, obsolete, duplicated, sensitive or unsuitable source documents without publishing their contents.
 3. Consolidate the remaining native reports by subsystem, prioritizing campaign/status, weapons/combat, UI/audio, resources/files, shaders/rendering and engine core.
 4. Add English and Russian articles in the same change. Preserve source-specific build/version scope, addresses, formulas and contradictions. Cross-link class/method catalog entries as articles become available.
@@ -67,7 +68,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 1,029 of 2,536 rows have a reviewed disposition or published-summary link; 1,507 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 1,041 of 2,536 rows have a reviewed disposition or published-summary link; 1,495 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

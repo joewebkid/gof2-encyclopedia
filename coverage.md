@@ -16,6 +16,8 @@ This index is a planning view generated from filename-based preliminary topics i
 
 ## Current published coverage
 
+- [Native font loading and text rendering](fonts.md) — UTF-16 glyph advance, font texture ownership, clipping and text line splitting
+
 - [Mission generation](mission-generation.md) — stage-one dispatch, mission branches, agent offer text and reward banner
 - [PaintCanvas transforms and projection](paint-canvas.md) — DrawRegion2D coordinate/matrix contracts, projection precision and recursive texture-region picking
 
@@ -70,4 +72,4 @@ This index is a planning view generated from filename-based preliminary topics i
 
 ## Review status snapshot
 
-At the latest register update, 1,029 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,507 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 1,041 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,495 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
