@@ -12,6 +12,8 @@ This entry consolidates Android font-resource handling, text metrics, line layou
 
 `PaintCanvas::SetTexture(texture, slot)` delegates to `Engine::SetTextures`. Both `DrawString` overloads bind the font texture from `ImageFont +0x08` using slot `0xffffffff`, then call the matching `ImageFontDrawString` overload. The repository declarations for these callees are typed; earlier unresolved call-name placeholders are not part of the original contract.
 
+The audited `FontCreate` chain is: resolve `ResourceFont`; read its texture resource and font-set index; find or create the texture; reuse an existing font handle when available; call `ImageCreateFontFromFile`; attach the handle at `ImageFont+0x08`; append the font through `ArrayAdd<ImageFont*>`; then update resource/output handles and default-font selection. This is the ownership and call sequence; the font payload itself is excluded.
+
 ## Metrics and glyph advance
 
 The Android implementation processes UTF-16 code units and linearly searches `ImageFont::codes[0..glyphCount)` for each glyph. The reviewed draw and width paths show no kerning-pair lookup.
@@ -21,6 +23,8 @@ advance = int(glyphMesh->positions[3]) + font->spacing
 ```
 
 The cast to integer is the observed glyph-width rounding step. One narrow special case is present: for a space (`0x20`) whose glyph advance is exactly 11, the renderer subtracts two more pixels. `ImageFontGetHeight` takes the first glyph mesh height and maps a value of 24 to 19. These are native method behaviors, not scale factors for other renderers.
+
+The focused runtime audit locates Android ARMv7 entry points as follows: `ImageFontDrawString` overloads at `0x71b80` and `0x71bc0`; width by count at `0x7213e`; height at `0x721ba`; Y-offset at `0x721da`; range width at `0x721e6`; spacing setters/getters at `0x72266/0x7226c`; `ImageFontSetYOffset` at `0x72278`; `PaintCanvas::SetWorldViewMatrix` at `0x78810`; and `PaintCanvas::FontCreate` at `0x79b14`. The substring width cursor is a 16-bit value in the recovered source shape.
 
 Font width, creation and draw methods do not apply a scale multiplier. Coordinates enter as integer pixels and become floats when glyph quads are placed. `FontSetSpacing`/`FontGetSpacing` at `0x79c18`/`0x79c30` delegate to `ImageFontSetSpacing`/`ImageFontGetSpacing`. `FontSetYOffset`/`FontGetYOffset` at `0x79c48`/`0x79c60` delegate to the corresponding `ImageFont` methods; the ARM32 bridge preserves the signed-short field access.
 
@@ -35,6 +39,8 @@ Normal glyph traversal starts at the final UTF-16 element and moves backward. It
 ## Color and draw behavior
 
 In shader mode, glyph meshes are copied into `PaintCanvas::quad2dMesh`; the current engine RGBA values are written to all four vertices, then the batch is flushed at its capacity threshold. Without shader mode, glyph meshes are submitted individually after setting their world/view matrix. The color comes from current engine state in either case.
+
+The Android shader path copies four translated vertex positions and eight UV words per visible glyph, writes current RGBA to all four vertices, and enables six indices. Its batch cursor is `PaintCanvas+0x0c`; batches flush at 100 glyphs and once more for the final remainder, using an identity world-view matrix and `MeshDraw`. The fixed-function path instead builds a local 15-float affine matrix per glyph, writes X and baseline translation, sets the world/view matrix and submits the glyph mesh. These are call/data-flow findings; they do not prove GPU output.
 
 `DrawString` itself does not add a shadow, alter alpha or apply gamma. `DrawStringColor` separately parses `|` color tags. Callers establish shadows through color/state and separate draw calls; this behavior should not be attributed to the base glyph routine.
 
@@ -52,4 +58,4 @@ Static call-target recovery, source-body comparisons and host fixtures support t
 
 ## Merged research notes
 
-`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, and `gof2_font_native_render_contract_20260723_ru.md`.
+`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md` and `gof2_font_native_render_contract_20260723_ru.md`.

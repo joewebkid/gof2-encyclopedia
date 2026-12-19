@@ -12,6 +12,8 @@
 
 `PaintCanvas::SetTexture(texture, slot)` передаёт вызов в `Engine::SetTextures`. Обе перегрузки `DrawString` привязывают текстуру шрифта из `ImageFont +0x08` со слотом `0xffffffff`, затем вызывают соответствующую перегрузку `ImageFontDrawString`. Объявления этих вызываемых функций в репозитории теперь типизированы; прежние неразрешённые имена-подстановки не являются частью оригинального контракта.
 
+Изученная цепочка `FontCreate`: найти `ResourceFont`; прочитать ID texture-ресурса и индекс набора шрифтов; найти или создать texture; при наличии использовать существующий font handle; вызвать `ImageCreateFontFromFile`; записать handle в `ImageFont+0x08`; добавить шрифт через `ArrayAdd<ImageFont*>`; обновить resource/output handles и выбор шрифта по умолчанию. Это последовательность владения и вызовов; payload шрифта исключён.
+
 ## Метрики и шаг глифа
 
 Android-код обрабатывает кодовые единицы UTF-16 и линейно ищет каждый символ в `ImageFont::codes[0..glyphCount)`. В изученных функциях рисования и измерения не обнаружен поиск пар кернинга.
@@ -21,6 +23,8 @@ advance = int(glyphMesh->positions[3]) + font->spacing
 ```
 
 Преобразование в целое — наблюдаемый шаг округления ширины глифа. Есть узкое исключение: если это пробел (`0x20`) и ширина его глифа равна ровно 11, рендерер вычитает ещё два пикселя. `ImageFontGetHeight` берёт высоту сетки первого глифа и заменяет значение 24 на 19. Это поведение нативных методов, а не коэффициенты масштаба для других рендереров.
+
+Focused runtime-аудит указывает ARMv7 entry points Android: перегрузки `ImageFontDrawString` по `0x71b80` и `0x71bc0`; width по count `0x7213e`; height `0x721ba`; Y-offset `0x721da`; range width `0x721e6`; spacing setter/getter `0x72266/0x7226c`; `ImageFontSetYOffset` `0x72278`; `PaintCanvas::SetWorldViewMatrix` `0x78810`; `PaintCanvas::FontCreate` `0x79b14`. В исходной форме курсор substring width имеет тип 16-bit.
 
 Методы измерения, создания и отрисовки шрифта не применяют коэффициент масштаба. Координаты передаются как целые пиксели и преобразуются во float при размещении глифов. `FontSetSpacing`/`FontGetSpacing` по `0x79c18`/`0x79c30` вызывают `ImageFontSetSpacing`/`ImageFontGetSpacing`. `FontSetYOffset`/`FontGetYOffset` по `0x79c48`/`0x79c60` передают вызов соответствующим методам `ImageFont`; ARM32 bridge сохраняет обращение к полю типа signed short.
 
@@ -35,6 +39,8 @@ advance = int(glyphMesh->positions[3]) + font->spacing
 ## Цвет и отрисовка
 
 В shader-режиме сетки глифов копируются в `PaintCanvas::quad2dMesh`; текущие RGBA-значения Engine записываются во все четыре вершины, затем batch отправляется на отрисовку при достижении порога вместимости. Без shader-режима сетки глифов передаются по одной после установки world/view matrix. В обоих случаях цвет берётся из текущего состояния Engine.
+
+Shader-путь Android копирует для каждого видимого глифа четыре преобразованные позиции вершин и восемь UV-слов, записывает текущий RGBA во все четыре вершины и активирует шесть индексов. Batch cursor находится по `PaintCanvas+0x0c`; batches сбрасываются каждые 100 глифов и ещё раз для остатка, используя identity world-view matrix и `MeshDraw`. Fixed-function путь вместо этого строит локальную 15-float affine matrix для каждого глифа, записывает X и baseline translation, задаёт world/view matrix и отправляет glyph mesh. Это данные о вызовах и потоках данных; они не доказывают GPU-вывод.
 
 Сам `DrawString` не добавляет тень, не меняет alpha и не применяет gamma. `DrawStringColor` отдельно разбирает цветовые теги `|`. Тень задают вызывающие функции через цвет/состояние и отдельные вызовы отрисовки; её нельзя приписывать базовому методу глифов.
 
@@ -52,4 +58,4 @@ advance = int(glyphMesh->positions[3]) + font->spacing
 
 ## Объединённые исследовательские заметки
 
-`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md` и `gof2_font_native_render_contract_20260723_ru.md`.
+`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md` и `gof2_font_native_render_contract_20260723_ru.md`.
