@@ -523,6 +523,7 @@
 - `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
 - `VertexColorAlphaTextureShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `VertexColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `WantedWindow::draw`, `init`, `selectWanted`, `getWantedAtPosition`, `getRelativeScrollStartPos`, `getRelativeScrollHeight`, `OnTouchBegin`, `OnTouchMove` — [Wanted board and selection window](wanted.md)
 - `WantedWindow::OnTouchEnd` — [Campaign progression and mission records](campaign.md)
 
 ## Class and function index

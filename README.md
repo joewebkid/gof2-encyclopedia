@@ -113,3 +113,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [World-data and assembly formats](data-formats.md)
 
 [Radar, target lock and HUD feedback](radar.md)
+
+- [Wanted board](wanted.md) — native list, selection and touch lifecycle.

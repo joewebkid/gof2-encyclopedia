@@ -522,6 +522,7 @@
 - `Transform::InCameraVF` — [Преобразования, геометрия и анимация](transforms.md)
 - `VertexColorAlphaTextureShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `VertexColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `WantedWindow::draw`, `init`, `selectWanted`, `getWantedAtPosition`, `getRelativeScrollStartPos`, `getRelativeScrollHeight`, `OnTouchBegin`, `OnTouchMove` — [Доска разыскиваемых и окно выбора](wanted.md)
 - `WantedWindow::OnTouchEnd` — [Развитие кампании и записи миссий](campaign.md)
 
 ## Указатель классов и функций
