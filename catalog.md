@@ -410,6 +410,12 @@
 - `StarSystem::initLight` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::render2D` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `StarSystem::StarSystem` — [StarSystem construction, orbit and lighting](starsystem.md)
+- `SolarSystem::currentOrbitHasWarpGate` — [StarSystem construction, orbit and lighting](starsystem.md)
+- `SolarSystem::getName` — [StarSystem construction, orbit and lighting](starsystem.md)
+- `SolarSystem::hasHiddenBlueprint` — [StarSystem construction, orbit and lighting](starsystem.md)
+- `SolarSystem::hasPirateBase` — [StarSystem construction, orbit and lighting](starsystem.md)
+- `SolarSystem::isFullyDiscovered` — [StarSystem construction, orbit and lighting](starsystem.md)
+- `SolarSystem::~SolarSystem` — [StarSystem construction, orbit and lighting](starsystem.md)
 - `Status::activateNewWanted` — [Status records, station routing and wanted movement](status.md)
 - `Status::calcCargoPrices` — [Cargo, trade and station offers](trade-cargo.md)
 - `Status::departStation` — [Status records, station routing and wanted movement](status.md)
@@ -475,6 +481,12 @@
 | `ResourceTexture` | Class | [Render systems and call contracts](render-systems.md) |
 | `Sprite::draw` | Method | [Render systems and call contracts](render-systems.md) |
 | `StarSystem::render` | Method | [Render systems and call contracts](render-systems.md) |
+| `SolarSystem::currentOrbitHasWarpGate` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `SolarSystem::getName` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `SolarSystem::hasHiddenBlueprint` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `SolarSystem::hasPirateBase` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `SolarSystem::isFullyDiscovered` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
+| `SolarSystem::~SolarSystem` | Destructor | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `Trail::render` | Method | [Render systems and call contracts](render-systems.md) |
 
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Bounding volumes and collision geometry](bounding-volumes.md)

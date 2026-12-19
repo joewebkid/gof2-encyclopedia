@@ -55,6 +55,24 @@ Some continuous constructor gates executed real production constructors and asse
 | Lens flare dispatch | ARM call flow and recording host fixture. |
 | Full game scene and all assets | Not established by these method-level gates. |
 
+## SolarSystem ownership, names and discovery flags
+
+Android ARM evidence places `SolarSystem` constructor setup at `0x1555dc`: it initializes the name member, stores the system ID, constructs a temporary `AbyssEngine::String(const String&, false)` from the input, assigns it to the member, then destroys the temporary. `SolarSystem::getName()` at `0x1556f0` returns through the same two-argument copy constructor with `reverse=false`. The getter reached linked-exact comparison in the cited recovery; the constructor remained non-exact, with independent scalar-store ordering as the residual difference. These findings do not establish another platform's implementation.
+
+The destructor at `0x155694` releases the three owned `Array<int>` payloads at offsets 56, 60 and 64, then deletes and clears their array objects. ARM source comparison reached linked-exact status for both destructor aliases. Gameplay allocation instrumentation was not run, so this is a source-backed ownership sequence rather than a live lifetime trace.
+
+The discovery methods use initialized runtime globals: `currentOrbitHasWarpGate()` reads current station state through `Globals::status` at `0x155818`; `isFullyDiscovered()` reads visited-station flags through `Globals::galaxy` during iteration at `0x15585c`. Earlier reconstruction roots were uninitialized. ARM-focused comparisons reached linked-exact for both methods; the original assumes initialized globals, and no new null-guard behavior is implied.
+
+Android data tables referenced by `hasPirateBase()` (`0x155720`), `hasHiddenBlueprint()` (`0x155790`) and `getAttackRace()` (`0x155708`) were recovered at `0x1fb7e8`, `0x203114` and `0x1fb878`, respectively:
+
+| Table | Values in Android 2.0.16 | Use |
+| --- | --- | --- |
+| Pirate-base station IDs | `1, 33, 47, 86` | `hasPirateBase()` |
+| Hidden-blueprint station IDs | `132, 133, 134, 129, 123` | `hasHiddenBlueprint()` |
+| Attack-race lookup | `1, 0, 3, 2` | `getAttackRace()` |
+
+The discovery functions inspect status flag arrays at offsets `0x4c` and `0x58` (lengths 4 and 5 in the recovered layout). The method comparisons reached linked-exact after correction, but instruction matching alone would not have detected incorrect table contents. The evidence is specific to the stated Android build; other platform tables are not established. No gameplay discovery sequence was run.
+
 ## Related entries
 
 - [Open-space camera and station data](open-space.md)
@@ -65,3 +83,7 @@ Some continuous constructor gates executed real production constructors and asse
 ## Merged research notes
 
 `STARSYSTEM_SEED_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_GEOMETRY_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_PLANET_ARM_2026-10-20.md`, `STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md`, `STARSYSTEM_FLARE_HANDOFF_ARM_2026-10-14.md`, `STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md`, `STARSYSTEM_ALL_PLANETS_LIGHT_ARM_2026-10-20.md`, and `STARSYSTEM_ORBIT_GEOMETRY_ARM_2026-11-30.md`.
+
+## Research notes merged into this entry
+
+SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md` in the native research corpus.

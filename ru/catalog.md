@@ -409,6 +409,12 @@
 - `StarSystem::initLight` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::render2D` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::StarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `SolarSystem::currentOrbitHasWarpGate` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `SolarSystem::getName` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `SolarSystem::hasHiddenBlueprint` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `SolarSystem::hasPirateBase` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `SolarSystem::isFullyDiscovered` — [Создание StarSystem, орбиты и освещение](starsystem.md)
+- `SolarSystem::~SolarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `Status::activateNewWanted` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::calcCargoPrices` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Status::departStation` — [Записи Status, маршруты станций и движение wanted](status.md)
@@ -474,6 +480,12 @@
 | `ResourceTexture` | Класс | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `Sprite::draw` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `StarSystem::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `SolarSystem::currentOrbitHasWarpGate` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `SolarSystem::getName` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `SolarSystem::hasHiddenBlueprint` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `SolarSystem::hasPirateBase` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `SolarSystem::isFullyDiscovered` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
+| `SolarSystem::~SolarSystem` | Деструктор | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `Trail::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 
 - `AbyssEngine::CameraIsPointinViewFrustum` — [Объёмы столкновений и геометрия](bounding-volumes.md)
