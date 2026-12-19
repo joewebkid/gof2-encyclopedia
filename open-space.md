@@ -6,6 +6,18 @@
 
 The native evidence connects camera setup, star-system rendering and station docking geometry. A separate workspace report also describes a Godot remake, but remake settings are not treated here as original-game behavior. Exact exterior spawn placement for a station is still unresolved in the cited research.
 
+## Level scene build: asteroids, gas clouds and landmarks
+
+`Level::createAsteroids` at Android ARM `0xaf6f8` seeds `AERandom` from the current station index, then draws bounded values for field count, center, probability selection and placement. The count range is 40–79; the field uses a radius-100,000 `BoundingSphere`, three LOD meshes and squared distance thresholds 60,000², 100,000² and 120,000². Probability data is an interleaved list of `(kind, threshold)` pairs. A bounded asset gate passed through the full field for one supplied probability result; it did not validate the Galaxy probability service or every asteroid variant. Resource identifiers and records are omitted.
+
+`Level::createGasClouds` at `0xafd2c` reads Galaxy/Status probability data before testing for ship equipment of sort `0x21`; it returns without changing the array when the item is absent or the orbit is alien. In the equipped branch, count is the truncated value of `boss ? 3 : 0` plus `prob[1] / 100.0f * (nextInt(4) + 4)`. Candidate coordinates independently use `nextInt(160000)-80000`; positions must be more than 25,000 from the origin and 30,000 from the asteroid center. The first boss cloud uses `(92000,0,36000)`. A bounded Pan gate inserted synthetic equipment/probability data and exercised ordinary, absent-equipment, alien and boss branches; it did not validate live distributions, cloud update/render or combat.
+
+`Level::createSpace` allocates four landmark slots. It creates a station in slot 0, a warp-gated jumpgate in slot 1, and a second jumpgate in slot 2; the latter's collision radius is cleared. A wormhole may occupy slot 3 when the system is alien and the game is not won. Skybox setup assigns the background/main handles to their separate Level fields, selects ordinary, intro, alien, supernova and fog branches, and applies station-seeded rotations before resetting RNG. Resource IDs and tables are intentionally excluded. Source-extracted host checks cover the listed branch families, but do not complete every game service or prove visual parity.
+
+`Level::init` also sources `initStreamOutPosition` directly from the Android ARM store at `0xadf84`, reads `Mission::empty` for a missing mission and tests the two option bytes at `Globals::options[0x35]` and `[0x37]`. This establishes the data sources, not every surrounding entry-placement branch. After `createSpace`, its common tail copies the system RGB channels into `Level` and stores observed one-third minima; individual system color payloads are not reproduced.
+
+For ordinary launch, `Level::init` calls `PlayerEgo::setPosition(10,10,10000)`; campaign mission 1 overrides it to `(0,0,-110000)`. A later bounded Pan gate returned from production stage zero with result `0`, stage field `+0x134` set to 1, ordinary position applied and original file operations balanced. Its fixture used empty gun slots and test services, so it does not establish an armed ship or playable frame. The subsequent stage-one path creates the asteroid field and gas clouds before mission dispatch; the full stage-one mission remains bounded by separate branch fixtures.
+
 ## Camera framing constants
 
 | Condition | Field of view | Near plane | Far plane | Source boundary |
@@ -73,3 +85,5 @@ The workspace research identifies native `StarSystem` geometry, lens flare and t
 ## Workspace research notes
 
 `gof2_open_space_camera_starsystem_findings_ru.md` and `gof2_station_launch_spawn_and_space_points_ru.md`. The broader runtime map and station/HUD report were consulted only to separate native evidence from Godot-specific implementation.
+
+Level scene and stage-zero sources: `LEVEL_ASTEROID_FIELD_PAN_ARM_2026-10-20.md`, `LEVEL_ASTEROID_FIRST_GEOMETRY_ARM_2026-10-20.md`, `LEVEL_CREATE_ASTEROIDS_ARM_2026-10-20.md`, `LEVEL_CREATE_SPACE_JUMPGATES_ARM_2026-10-17.md`, `LEVEL_ENTRY_POSITION_ARM_2026-10-17.md`, `LEVEL_GAS_CLOUDS_ARM_2026-10-20.md`, `LEVEL_INIT_GLOBAL_SOURCES_ARM_2026-10-17.md`, `LEVEL_INIT_STAGE0_PAN_RETURN_ARM_2026-10-20.md`, `LEVEL_PAN_CREATE_SPACE_RETURN_2026-10-20.md`, `LEVEL_SKYBOX_SETUP_ARM_2026-10-17.md`, `LEVEL_SKYBOX_TRANSITIONS_ARM_2026-10-24.md`, `LEVEL_SPACE_TAIL_WORMHOLE_ARM_2026-10-17.md`, `LEVEL_STAGE0_HOST_ALLOCATIONS_2026-10-17.md`.

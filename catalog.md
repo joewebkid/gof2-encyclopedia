@@ -268,6 +268,9 @@
 - `Level::createCampaignMission` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createGun` — [Collision, weapons and damage dispatch](combat.md)
+- `Level::createAsteroids` — [Open-space world, camera and station data](open-space.md)
+- `Level::createGasClouds` — [Open-space world, camera and station data](open-space.md)
+- `Level::createRoute` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createMission` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createPlayer` — [Materials, ship fitting and ambient lighting](materials.md); [player lifecycle](player-ego.md)
 - `Level::createRadioMessages` — [Mission generation and station reward UI](mission-generation.md)
@@ -441,6 +444,8 @@
 - `PlayerEgo::stopShooting` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::toggleCloaking` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PlayerEgo::updateManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `PlayerJumpgate::PlayerJumpgate` — [Open-space world, camera and station data](open-space.md)
+- `PlayerWormHole::update` — [Open-space world, camera and station data](open-space.md)
 - `PlayerFixedObject::setMoving` — [Mission generation and station reward UI](mission-generation.md)
 - `PlayerFixedObject::setPosition` — [Mission generation and station reward UI](mission-generation.md)
 - `PlayerFighter::update` — [Collision, weapons and damage dispatch](combat.md)
@@ -545,6 +550,8 @@
 | `Level::Level` | Constructor | [Render systems and call contracts](render-systems.md) |
 | `MiningGame::render2D` | Method | [Render systems and call contracts](render-systems.md) |
 | `PlayerEgo::render` | Method | [Render systems and call contracts](render-systems.md) |
+| `PlayerJumpgate::PlayerJumpgate` | Method | [Open-space world, camera and station data](open-space.md) |
+| `PlayerWormHole::update` | Method | [Open-space world, camera and station data](open-space.md) |
 | `PlayerFixedObject::setMoving` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `PlayerFixedObject::setPosition` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `PlayerFighter::render` | Method | [Render systems and call contracts](render-systems.md) |
@@ -1123,6 +1130,9 @@
 | `Level::createCampaignMission` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Level::createAsteroids` | Method | [Open-space world, camera and station data](open-space.md) |
+| `Level::createGasClouds` | Method | [Open-space world, camera and station data](open-space.md) |
+| `Level::createRoute` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createMission` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createPlayer` | Method | [Materials, ship fitting and ambient lighting](materials.md); [PlayerEgo lifecycle](player-ego.md) |
 | `Level::createRadioMessages` | Method | [Mission generation and station reward UI](mission-generation.md) |

@@ -267,6 +267,9 @@
 - `Level::createCampaignMission` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::createAsteroids` — [Открытый космос, камера и данные станций](open-space.md)
+- `Level::createGasClouds` — [Открытый космос, камера и данные станций](open-space.md)
+- `Level::createRoute` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createMission` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createPlayer` — [Материалы, комплектация корабля и ambient-свет](materials.md); [жизненный цикл игрока](player-ego.md)
 - `Level::createRadioMessages` — [Генерация миссий и награда станции](mission-generation.md)
@@ -440,6 +443,8 @@
 - `PlayerEgo::stopShooting` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::toggleCloaking` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PlayerEgo::updateManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerJumpgate::PlayerJumpgate` — [Открытый космос, камера и данные станций](open-space.md)
+- `PlayerWormHole::update` — [Открытый космос, камера и данные станций](open-space.md)
 - `PlayerFixedObject::setMoving` — [Генерация миссий и награда станции](mission-generation.md)
 - `PlayerFixedObject::setPosition` — [Генерация миссий и награда станции](mission-generation.md)
 - `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
@@ -544,6 +549,8 @@
 | `Level::Level` | Конструктор | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `MiningGame::render2D` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `PlayerEgo::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `PlayerJumpgate::PlayerJumpgate` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `PlayerWormHole::update` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `PlayerFixedObject::setMoving` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `PlayerFixedObject::setPosition` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `PlayerFighter::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
@@ -1122,6 +1129,9 @@
 | `Level::createCampaignMission` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::createAsteroids` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `Level::createGasClouds` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `Level::createRoute` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createMission` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createPlayer` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md); [жизненный цикл PlayerEgo](player-ego.md) |
 | `Level::createRadioMessages` | Метод | [Генерация миссий и награда станции](mission-generation.md) |

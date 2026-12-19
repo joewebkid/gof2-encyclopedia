@@ -49,6 +49,10 @@ Small and large outpost reports cover selected faction-one branches, turret-loop
 
 `Level::createScene` mode zero releases the allocated enemy array and clears its pointer before returning to the caller, which restores mission mode 3. The cited gate tested an empty array; populated-object destruction is outside its boundary. Overall, stage one remains a collection of recovered slices and fixtures rather than an end-to-end verified mission.
 
+## Procedural route distance bounds
+
+`Level::createRoute(int)` at Android ARM `0xc0ce0` uses `AERandom::nextInt(30000)` for the first waypoint's Z and for each subsequent relative Z increment. The first Z is therefore `50000..79999`; each later Z adds another `50000..79999` to the prior Z. X/Y generation and draw order are unchanged by this finding. The two reviewed callers are procedural player-route branches for mission cases 4 and 12. An exception during `Route` construction deletes the allocated route; coordinates and full runtime mission outcomes were not tested.
+
 ## Freelance templates and station agent offers
 
 A mixed-version freelance-mission survey contains both GOF2 generator notes and a much larger GOF1 adapter/variant study. Only its GOF2 findings belong here; GOF1 template names, port code, extracted resources and design proposals are outside this encyclopedia. In the standalone GOF2 path, the selector draws from 0–14, skips 8 and applies a race-based limit to 10. It tracks used types and performs subsequent replacements to avoid repeats. Before campaign index 16, the available set is narrowed to `{0, 7, 4, 12, 11}`. Reported difficulty is usually 1–2 and later 1–9. These are source-derived generator rules; they do not prove which offers a player sees in every station/runtime state.
@@ -103,3 +107,5 @@ The tested slices are intentionally bounded because the remaining production bra
 Additional merged sources: `FREELANCE_MISSIONS_RU_2026-12-17.md`, `GENERATOR_AGENT_STOCK_MISSIONS_ASSET_HOST_2026-10-17.md`, `GENERATOR_AGENT_CREATION_ASSET_HOST_2026-10-17.md`.
 
 Stage-one spawn research notes: `LEVEL_STAGE1_HOSTILE_ROUTE_ARM_2026-10-20.md`, `LEVEL_STAGE1_SCENE_ZERO_ARM_2026-10-20.md`, `LEVEL_STAGE1_FIRST_FRIEND_DISPATCH_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_PLAYER_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_ROUTE_CLONE_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_LOOT_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_FIGHTER_CTOR_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_SHIP_RETURN_HOST_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FREIGHTER_PLAYER_CTOR_HOST_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FREIGHTER_SHIP_RETURN_HOST_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FREIGHTER_MOTION_HOST_2026-10-24.md`, `LEVEL_STAGE1_FOUR_ORDINARY_FREIGHTERS_HOST_2026-10-24.md`, `LEVEL_STAGE1_ORDINARY_FRIEND_LOOP_HOST_2026-10-24.md`, `LEVEL_STAGE1_PREDEAD_FIGHTER_SETDEAD_ARM_HOST_2026-10-24.md`, `LEVEL_STAGE1_SMALL_OUTPOST_ARM_HOST_2026-10-24.md`, `LEVEL_STAGE1_SELECTED_SMALL_OUTPOST_HOST_2026-10-24.md`, `LEVEL_STAGE1_LARGE_OUTPOST_TURRETS_HOST_2026-10-24.md`, `LEVEL_STAGE1_ALTERNATE_LARGE_OUTPOST_ARM_HOST_2026-10-24.md`, `LEVEL_STAGE1_SECOND_FRIEND_SHIP_HOST_2026-10-24.md`.
+
+Procedural route source: `LEVEL_CREATE_ROUTE_ARM_2026-10-24.md`.

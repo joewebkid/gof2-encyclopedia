@@ -49,6 +49,10 @@ flowchart TD
 
 `Level::createScene` в режиме 0 освобождает выделенный массив врагов и очищает указатель перед возвратом вызывающему коду; тот восстанавливает mission mode 3. Упомянутая проверка охватывала пустой массив; удаление заполненных объектов вне её границы. В целом стадия 1 подтверждена набором восстановленных фрагментов и fixture, а не end-to-end игровой миссией.
 
+## Ограничения расстояния процедурного маршрута
+
+`Level::createRoute(int)` в Android ARM по `0xc0ce0` использует `AERandom::nextInt(30000)` для Z первой waypoint и каждого последующего относительного приращения Z. Поэтому первое значение Z лежит в `50000..79999`, а каждый следующий шаг добавляет ещё `50000..79999` к предыдущему. Генерация X/Y и порядок draws этим наблюдением не меняются. Два изученных вызывающих пути — процедурные маршруты игрока для ветвей миссий 4 и 12. При исключении во время создания `Route` выделенный маршрут удаляется; координаты и полный игровой результат миссии не проверялись.
+
 ## Шаблоны freelance и предложения агентов станции
 
 Исследование свободных миссий для нескольких версий содержит как заметки о генераторе GOF2, так и гораздо больший анализ адаптера/вариантов GOF1. Здесь оставлены только выводы о GOF2; имена шаблонов GOF1, код переноса, извлечённые ресурсы и проектные предложения не включены. В самостоятельном пути GOF2 селектор выбирает в диапазоне 0–14, пропускает 8 и ограничивает 10 по расе. Он учитывает уже использованные типы и затем заменяет повторы. До индекса кампании 16 доступный набор сужается до `{0, 7, 4, 12, 11}`. Обычно сообщается сложность 1–2, позднее 1–9. Это правила генератора, выведенные из исходника; они не доказывают, какие предложения игрок видит на каждой станции и в каждом состоянии runtime.
@@ -103,3 +107,5 @@ flowchart TD
 Дополнительные объединённые источники: `FREELANCE_MISSIONS_RU_2026-12-17.md`, `GENERATOR_AGENT_STOCK_MISSIONS_ASSET_HOST_2026-10-17.md` и `GENERATOR_AGENT_CREATION_ASSET_HOST_2026-10-17.md`.
 
 Источники по spawn стадии 1: `LEVEL_STAGE1_HOSTILE_ROUTE_ARM_2026-10-20.md`, `LEVEL_STAGE1_SCENE_ZERO_ARM_2026-10-20.md`, `LEVEL_STAGE1_FIRST_FRIEND_DISPATCH_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_PLAYER_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_ROUTE_CLONE_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_LOOT_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_FIGHTER_CTOR_ARM_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FRIEND_SHIP_RETURN_HOST_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FREIGHTER_PLAYER_CTOR_HOST_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FREIGHTER_SHIP_RETURN_HOST_2026-10-24.md`, `LEVEL_STAGE1_FIRST_FREIGHTER_MOTION_HOST_2026-10-24.md`, `LEVEL_STAGE1_FOUR_ORDINARY_FREIGHTERS_HOST_2026-10-24.md`, `LEVEL_STAGE1_ORDINARY_FRIEND_LOOP_HOST_2026-10-24.md`, `LEVEL_STAGE1_PREDEAD_FIGHTER_SETDEAD_ARM_HOST_2026-10-24.md`, `LEVEL_STAGE1_SMALL_OUTPOST_ARM_HOST_2026-10-24.md`, `LEVEL_STAGE1_SELECTED_SMALL_OUTPOST_HOST_2026-10-24.md`, `LEVEL_STAGE1_LARGE_OUTPOST_TURRETS_HOST_2026-10-24.md`, `LEVEL_STAGE1_ALTERNATE_LARGE_OUTPOST_ARM_HOST_2026-10-24.md`, `LEVEL_STAGE1_SECOND_FRIEND_SHIP_HOST_2026-10-24.md`.
+
+Источник процедурного маршрута: `LEVEL_CREATE_ROUTE_ARM_2026-10-24.md`.
