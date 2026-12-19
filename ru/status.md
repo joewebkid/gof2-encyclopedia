@@ -18,6 +18,12 @@ Android `Status::resetGame()` по адресу `0x0ad304` читает наст
 
 Host-fixture с каталогами выполнил извлечённые производственные методы старта и загрузки при `-O0` и `-O2`. Он проверил корабль и станцию, слоты миссий, количество загруженных записей agents и wanted, экипировку, настройки, сброс прыжка и расчёт blueprint по каталогу. Использовались локальные каталоги Android, не включённые в энциклопедию. Fixture явно подменял границы жизненного цикла Globals, hints, удаления станции и текстовых сервисов. Это не запуск платформенного приложения и не тест на Android-устройстве. Обработка отсутствующих каталогов, повторный сброс поверх заполненного сохранения и переход со станции в полёт остаются открытыми.
 
+## Указатели Galaxy и жизненный цикл станции
+
+`Galaxy::getSystem(int)` по адресу `0x175e98` возвращает null для отрицательного индекса, иначе — `SolarSystem*` из массива систем Galaxy. `Status::getSystem()` по адресу `0x0abd60` возвращает указатель из поля `Status +0x1a4`, куда его записывает `Status::setStation`. В ARM32 поле указателя занимает четыре байта по этому смещению. Это контракты указателей, а не целочисленные индексы. Типы host-объявлений должны сохранять указатели; расширение полей на host может изменить layout структуры и не доказывает безопасность кода, который предполагает сырые 32-битные смещения.
+
+У `Galaxy::getStation(int)` отдельная ветвь отрицательного ID: она возвращает `playerStation` через `Globals::status` по смещению `0x78`. Для неотрицательного ID Android 2.0.16 по адресу `0x175eb0–0x175ede` создаёт `FileRead` в heap, вызывает `loadStation(id)`, уничтожает reader и освобождает его выделение до возврата указателя станции. Host-fixture с извлечённым телом проверил ID `-1` при null в `Status::gStatus` и положительный ID `0`; при запуске с подключёнными файлами сбалансированы 48 open и 48 close. Это не подтверждает поведение для всех неверных ID, ошибок I/O, полного `resetGame` или игры на Android. Очистка выделения внутри `FileRead::loadStation` остаётся отдельной нерешённой границей.
+
 ## Слоты миссий и sentinel
 
 `Status::removeMission(Mission*)` по адресу `0xac518` заменяет удалённую запись массива миссий значением глобального `Mission::empty`. Исходник загружает этот sentinel через GOT; он не эквивалентен произвольному локальному указателю. `Status::getCampaignMission()` по адресу `0x0a9672` возвращает первый `Mission*` из массива по `Status +0x198`. В Android ARM ABI указатель возвращается обычным регистром результата; восстановленное объявление для host использует `intptr_t`, чтобы не обрезать его на 64-битных системах.
@@ -75,3 +81,5 @@ isEmptyOrbit = (1u << offset) & 0xC0000187u
 ## Объединённые исследовательские заметки
 
 `STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md`, `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`, `STATUS_PLANET_ARRAY_STATION_LOADER_ARM_2026-10-09.md`, `STATUS_STARTUP_CATALOG_ASSETS_2026-10-17.md`, `STATUS_RESET_GAME_ASSET_RUNTIME_ARM_2026-10-17.md` и `STATUS_SET_STATION_ASSET_RUNTIME_2026-10-17.md`.
+
+В эту статью сведены `GALAXY_GET_STATION_LIFETIME_ARM_2026-10-17.md`, `GALAXY_STATION_POINTER_ABI_2026-10-09.md` и `GALAXY_SYSTEM_POINTER_ABI_2026-10-09.md`.

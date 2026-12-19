@@ -154,6 +154,10 @@
 - `FileRead::loadStationsBinary` — [Station data loading and file order](file-access.md)
 - `FileRead::loadStationCollision` — [Open-space world, camera and station data](open-space.md)
 - `FileRead::loadWreckCollision` — [Open-space world, camera and station data](open-space.md)
+- `Galaxy::getStation` — [Status records, station routing and wanted movement](status.md)
+- `Galaxy::getSystem` — [Status records, station routing and wanted movement](status.md)
+- `Globals::getRandomPlanetName` — [AERandom pseudo-random generator](aerandom.md)
+- `Status::getSystem` — [Status records, station routing and wanted movement](status.md)
 - `FindResource` — [Materials, ship fitting and ambient lighting](materials.md)
 - `FModSound::fadeOutNow` — [Audio events and FMOD integration](audio.md)
 - `FModSound::init` — [Audio events and FMOD integration](audio.md)
@@ -898,6 +902,10 @@
 | `FileRead::loadStationsBinary` | Method | [Station data loading and file order](file-access.md) |
 | `FileRead::loadStationCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FileRead::loadWreckCollision` | Method | [Open-space world, camera and station data](open-space.md) |
+| `Galaxy::getStation` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Galaxy::getSystem` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Globals::getRandomPlanetName` | Method | [AERandom pseudo-random generator](aerandom.md) |
+| `Status::getSystem` | Method | [Status records, station routing and wanted movement](status.md) |
 | `FindResource` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `FModSound::fadeOutNow` | Method | [Audio events and FMOD integration](audio.md) |
 | `FModSound::init` | Method | [Audio events and FMOD integration](audio.md) |

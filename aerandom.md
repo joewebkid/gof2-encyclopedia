@@ -36,6 +36,10 @@ For a power-of-two bound, Android advances once and scales the generated high bi
 
 The 2026-10-15 work replaced overflowing signed arithmetic in the rejection expression with defined unsigned 32-bit arithmetic and tested it with a trapping host build. The 2026-10-16 work likewise made the power-of-two test's negation unsigned, preserving ARM wraparound for `INT_MIN`. The report says no known gameplay caller in that audit passes `INT_MIN`; this is an edge-case implementation check, not evidence that gameplay depends on that input.
 
+## Random planet-name selection
+
+Android 2.0.16 `Globals::getRandomPlanetName()` at `0xe4a8c` obtains `nextInt(100)` from the initialized `Globals::rnd`, loads the selected station and copies its name. An earlier reconstruction used a translation-unit-local null placeholder for the random generator; the ARM call sequence and `Globals::init` initialization evidence identify the live global pointer as the intended source. No claim is made here about the exact generated-name distribution or live file behavior. Native build and focused comparison results are evidence about source recovery, not an Android runtime observation.
+
 ## Limits
 
 - The bounded method remains below exact source-shape and strict comparison scores.
@@ -51,4 +55,4 @@ The 2026-10-15 work replaced overflowing signed arithmetic in the rejection expr
 
 ## Research notes merged into this entry
 
-`ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md`, `AERANDOM_ARM_ORACLE_2026-10-15.md`, and `AERANDOM_BOUND_ARM_2026-10-16.md` in the native research corpus.
+`ABYSSENGINE_AERANDOM_SOURCE_SHAPE_2026-09-27.md`, `AERANDOM_ARM_ORACLE_2026-10-15.md`, and `AERANDOM_BOUND_ARM_2026-10-16.md` and `GLOBALS_RANDOM_PLANET_RNG_ARM_2026-10-11.md` in the native research corpus.

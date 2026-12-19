@@ -153,6 +153,10 @@
 - `FileRead::loadStationsBinary` — [Загрузчики станций и порядок файлов](file-access.md)
 - `FileRead::loadStationCollision` — [Открытый космос, камера и данные станций](open-space.md)
 - `FileRead::loadWreckCollision` — [Открытый космос, камера и данные станций](open-space.md)
+- `Galaxy::getStation` — [Записи Status и движение wanted](status.md)
+- `Galaxy::getSystem` — [Записи Status и движение wanted](status.md)
+- `Globals::getRandomPlanetName` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
+- `Status::getSystem` — [Записи Status и движение wanted](status.md)
 - `FindResource` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `FModSound::fadeOutNow` — [Аудиособытия и интеграция FMOD](audio.md)
 - `FModSound::init` — [Аудиособытия и интеграция FMOD](audio.md)
@@ -897,6 +901,10 @@
 | `FileRead::loadStationsBinary` | Метод | [Загрузчики станций и порядок файлов](file-access.md) |
 | `FileRead::loadStationCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FileRead::loadWreckCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `Galaxy::getStation` | Метод | [Записи Status и движение wanted](status.md) |
+| `Galaxy::getSystem` | Метод | [Записи Status и движение wanted](status.md) |
+| `Globals::getRandomPlanetName` | Метод | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
+| `Status::getSystem` | Метод | [Записи Status и движение wanted](status.md) |
 | `FindResource` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `FModSound::fadeOutNow` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `FModSound::init` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
