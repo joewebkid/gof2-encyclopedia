@@ -75,6 +75,10 @@ The recovered consumers apply `+0x1e8` to bar-outline Y, subtract `+0x1ec` from 
 
 One bounded Android ARM pass confirmed texture links for a contiguous group of 14 station material records, whose referenced entries were registered as texture resources. The encyclopedia omits their resource IDs and payloads. Other material entries still contain literal zero texture arguments; the report does not determine whether every such zero is erroneous. The recovered station group cannot establish that all materials or station variants are complete.
 
+### Material alpha and the GL call target
+
+Android ARM `Engine::LightSetMaterialColorAlpha` at `0x856b4` calls the resolved `glMaterialfv` target at `0x856c0–0x856e2` and again at `0x856f8`, then tail-branches to the same target at `0x85714`. The recovered C++ function's instruction shape matched, but its local function pointer was left zero-initialized in `.bss`; `SetColor` reaches it on the lit, non-shader path. The correction initializes that pointer to the project's existing compatibility function, with a data relocation in the rebuilt objects. This fixes target initialization without claiming identical dynamic-linker storage or proving live rendering; the lit path has not been executed in a live GL frame.
+
 ## Related entries
 
 - [How evidence is graded](evidence.md)
@@ -84,3 +88,5 @@ One bounded Android ARM pass confirmed texture links for a contiguous group of 1
 ## Primary research notes
 
 `AEGEOMETRY_RENDER_ARM_2026-10-16.md`, `ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md`, `ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md`, `ENGINE_AFTERGLINIT_MESH_ABI_ARM64_2026-10-25.md`, `ENGINE_RENDER_GLOBALS_ARM_2026-10-30.md`, `ENGINE_SET_TEXTURES_FIRST_SLOT_ARM_2026-10-30.md`, and `NATIVE_HUD_REFRACTION_FIXES_2026-11-29.md`.
+
+Additional merged source: `ENGINE_LIGHT_MATERIAL_ALPHA_GL_TARGET_ARM_2026-11-03.md`.
