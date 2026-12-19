@@ -37,6 +37,10 @@ The selected station planet uses a separate range and orientation path. An earli
 
 The sun and each following planet use the `plane.aem` mesh. The planet images already contain a bright limb and dark side; the planet's phase is carried by quad orientation. World-space lighting for ships and flare projection use the negated sun direction. The native render path does not contain a station shadow-map pass or station-occlusion sample in the cited report.
 
+## Star map mesh selection
+
+Android `StarMap::initStarSystem` constructs the map geometry with a resource index derived from the system's `textureIndex`: `mapMeshResourceId = 18180 + textureIndex` (equivalently, the ARM call passes `textureIndex + 0x4704` to `AEGeometry`). A bounded cross-check against the Android resource tables covered all 20 entries in the main family and found the same material binding. The family formula is a native resource-selection contract; the asset payloads and per-entry catalog are not reproduced here. Valkyrie/Supernova and a selected-system special branch use separate handling, so the main-family formula must not be generalized to them. The third-party PC mod hook corroborates a similar interception point only; its addresses and calling convention are not Android evidence.
+
 ## Light and flare handoff
 
 `StarSystem::render2D` at `0x1354e8` obtains the camera and local matrix through `Globals::Canvas`, adds `lightDirection * 65536.0f` to translation entries `3, 7, 11`, calls `LensFlare::update(0)`, and draws only when `PaintCanvas::GetScreenPosition` succeeds. The recovered path previously used a different canvas pointer and ignored the projection result.
@@ -100,4 +104,4 @@ A bounded Pan gate executed production `StarSystem::initLight` through Engine li
 
 `STARSYSTEM_SEED_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_GEOMETRY_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_PLANET_ARM_2026-10-20.md`, `STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md`, `STARSYSTEM_FLARE_HANDOFF_ARM_2026-10-14.md`, `STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md`, `STARSYSTEM_ALL_PLANETS_LIGHT_ARM_2026-10-20.md`, and `STARSYSTEM_ORBIT_GEOMETRY_ARM_2026-11-30.md`.
 
-Additional merged sources: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`. `STARSYSTEM_KIPLAYER_RELEASE_ARM64_2026-10-26.md`.
+Additional merged sources: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`, `STARSYSTEM_KIPLAYER_RELEASE_ARM64_2026-10-26.md` and `gof2_kaamo_modapi_105_intake_20260821_ru.md`.

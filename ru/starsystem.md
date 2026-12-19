@@ -37,6 +37,10 @@ flowchart TD
 
 Солнце и все следующие планеты используют сетку `plane.aem`. Изображения планет уже содержат светлый край и тёмную сторону; фаза планеты задаётся ориентацией текстурированной плоскости. Для освещения кораблей и проекции lens flare используется направление солнца с обратным знаком. В описанном нативном пути нет прохода shadow map для станции или выборки тени от станции.
 
+## Выбор сетки карты звёздной системы
+
+Android `StarMap::initStarSystem` создаёт геометрию карты, выбирая ресурс по `textureIndex` системы: `mapMeshResourceId = 18180 + textureIndex` (эквивалентно вызову ARM `textureIndex + 0x4704` для `AEGeometry`). Ограниченная сверка с таблицами ресурсов Android охватила все 20 записей основного семейства и подтвердила общее назначение материала. Эта формула — native-контракт выбора ресурса; содержимое файлов и каталог отдельных записей здесь не приводятся. Для Valkyrie/Supernova и отдельной ветви выбранной системы есть другой маршрут, поэтому формулу основного семейства нельзя обобщать на них. Хук стороннего PC-мода лишь подтверждает похожую точку перехвата; его адреса и calling convention не являются свидетельствами для Android.
+
 ## Передача освещения и lens flare
 
 `StarSystem::render2D` по адресу `0x1354e8` получает камеру и её локальную матрицу через `Globals::Canvas`, прибавляет `lightDirection * 65536.0f` к компонентам переноса `3, 7, 11`, вызывает `LensFlare::update(0)` и отрисовывает flare только при успешном `PaintCanvas::GetScreenPosition`. В восстановленной версии ранее использовался другой указатель canvas, а результат проекции игнорировался.
@@ -100,4 +104,4 @@ flowchart TD
 
 `STARSYSTEM_SEED_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_GEOMETRY_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_PLANET_ARM_2026-10-20.md`, `STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md`, `STARSYSTEM_FLARE_HANDOFF_ARM_2026-10-14.md`, `STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md`, `STARSYSTEM_ALL_PLANETS_LIGHT_ARM_2026-10-20.md` и `STARSYSTEM_ORBIT_GEOMETRY_ARM_2026-11-30.md`.
 
-Дополнительные объединённые источники: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`. `STARSYSTEM_KIPLAYER_RELEASE_ARM64_2026-10-26.md`.
+Дополнительные объединённые источники: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`, `STARSYSTEM_KIPLAYER_RELEASE_ARM64_2026-10-26.md` и `gof2_kaamo_modapi_105_intake_20260821_ru.md`.

@@ -418,6 +418,7 @@
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [Встречи и предложения SpaceLounge](space-lounge.md)
 - `SpecCubeAlphaMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SpecCubeMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `StarMap::initStarSystem` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem` — [Открытый космос, камера и данные станций](open-space.md)
 - `StarSystem::initLight` — [Создание StarSystem, орбиты и освещение](starsystem.md)
 - `StarSystem::render2D` — [Создание StarSystem, орбиты и освещение](starsystem.md)
@@ -1324,3 +1325,4 @@
 | `MenuTouchWindow::callDlcMenu` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MenuTouchWindow::startValkyrie` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MenuTouchWindow::startSupernova` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `StarMap::initStarSystem` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
