@@ -635,9 +635,12 @@
 - `HackingGame::rotateRightCW(bool)` — [HackingGame minigame](hacking-game.md)
 - `HackingGame::update(int)` — [HackingGame minigame](hacking-game.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::init` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::drawPauseButton` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::drawChallengeModeScore` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::drawOrbitInformation` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::drawMenu` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::touchedElement`, `touchBegin`, `touchMove`, `touchEnd`, `closeHudMenu` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::hudEvent` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::hudEventMedal` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::addToEventQueue`, `updateQueue`, `drawEventQueue`, `drawEventString`, `sameHudEventAsBefore` — [Flight HUD and ship control](flight-hud.md)
@@ -1013,16 +1016,20 @@
 | `HackingGame::rotateRightCW(bool)` | Method | [HackingGame minigame](hacking-game.md) |
 | `HackingGame::update(int)` | Method | [HackingGame minigame](hacking-game.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::init` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::initHudMenu` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::drawPauseButton` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::drawChallengeModeScore` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::drawOrbitInformation` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::drawMenu` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::touchedElement` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::hudEvent` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::hudEventMedal` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::setCurrentSecondaryWeapon` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchMove` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::closeHudMenu` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Image2D` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
 | `ImageCreateFontFromFile` | Function | [Native font loading and text rendering](fonts.md) |
 | `ImageFont` | Class | [AEM and AEI resource loaders](asset-loaders.md) |
