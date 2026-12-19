@@ -21,6 +21,8 @@
 | [Столкновения и бой](combat.md) | Проверки столкновений игрока, границы, семейство Gun и пределы доказательств |
 | [Файловый доступ](file-access.md) | Режимы открытия, архивный поиск, чтение строк и освобождение |
 | [Разбор конфигурации](configuration.md) | Секции ConfigReader, диспетчеризация callbacks и проверка карты клавиш |
+| [Начальные значения Engine](engine-state.md) | Поля конструктора, сброс света, legacy-гейт и матричные вызовы |
+| [Межверсионные свидетельства](cross-version.md) | Ограниченное сопоставление J2ME v1.0.4 с Android HD: подтверждения и различия |
 | [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) | Метрики UTF-16-глифов, владение текстурой, отсечение, направление и разбиение строк |
@@ -142,6 +144,9 @@
 - `EaseInOutMatrix::SetToMinValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `EaseInOutMatrix::UpdateCurrentValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `Engine::AfterGLInit` — [Графический конвейер](rendering.md)
+- `Engine::Engine` — [Начальные значения Engine и матричные вызовы](engine-state.md)
+- `Engine::ResetLightParam`, `GlEnable` — [Начальные значения Engine и матричные вызовы](engine-state.md)
+- `Engine::SetOrthoMatrix`, `SetWorldViewMatrix` — [Начальные значения Engine и матричные вызовы](engine-state.md)
 - `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `Engine::GetDisplayHeight` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `Engine::GetDisplayWidth` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
@@ -952,6 +957,9 @@
 | `EaseInOutMatrix::SetToMinValue` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
 | `EaseInOutMatrix::UpdateCurrentValue` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
 | `Engine::AfterGLInit` | Метод | [Графический конвейер](rendering.md) |
+| `Engine::Engine` | Конструктор | [Начальные значения Engine и матричные вызовы](engine-state.md) |
+| `Engine::ResetLightParam`, `GlEnable` | Методы | [Начальные значения Engine и матричные вызовы](engine-state.md) |
+| `Engine::SetOrthoMatrix`, `SetWorldViewMatrix` | Методы | [Начальные значения Engine и матричные вызовы](engine-state.md) |
 | `Engine::GetDeviceInfo` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `Engine::GetDisplayHeight` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `Engine::GetDisplayWidth` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |

@@ -102,3 +102,5 @@
 
 [Android NFC-мост](nfc-bridge.md)
 [Разбор конфигурации](configuration.md)
+
+[Начальные значения Engine](engine-state.md)　·　[Межверсионные свидетельства](cross-version.md)

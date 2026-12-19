@@ -22,6 +22,8 @@
 | [Collision and combat](combat.md) | Player collision dispatch, strict bounds, Gun family and evidence limits |
 | [File access](file-access.md) | Open modes, archive fallback, string reads and cleanup |
 | [Configuration parsing](configuration.md) | ConfigReader sections, callback dispatch and key-map validation |
+| [Engine state defaults](engine-state.md) | Constructor fields, light reset, legacy capability gate and matrix calls |
+| [Cross-version evidence](cross-version.md) | Bounded J2ME v1.0.4 versus Android HD corroboration and divergences |
 | [Flight controls](flight-controls.md) | Pitch/yaw formulas, manoeuvres, waypoint, boost and jump drive |
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |
@@ -143,6 +145,9 @@
 - `EaseInOutMatrix::SetToMinValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `Engine::AfterGLInit` — [Rendering pipeline](rendering.md)
+- `Engine::Engine` — [Engine state defaults and matrix calls](engine-state.md)
+- `Engine::ResetLightParam`, `GlEnable` — [Engine state defaults and matrix calls](engine-state.md)
+- `Engine::SetOrthoMatrix`, `SetWorldViewMatrix` — [Engine state defaults and matrix calls](engine-state.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `Engine::GetDisplayHeight` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `Engine::GetDisplayWidth` — [PaintCanvas transforms and projection](paint-canvas.md)
@@ -953,6 +958,9 @@
 | `EaseInOutMatrix::SetToMinValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
 | `EaseInOutMatrix::UpdateCurrentValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
 | `Engine::AfterGLInit` | Method | [Rendering pipeline](rendering.md) |
+| `Engine::Engine` | Constructor | [Engine state defaults and matrix calls](engine-state.md) |
+| `Engine::ResetLightParam`, `GlEnable` | Methods | [Engine state defaults and matrix calls](engine-state.md) |
+| `Engine::SetOrthoMatrix`, `SetWorldViewMatrix` | Methods | [Engine state defaults and matrix calls](engine-state.md) |
 | `Engine::GetDeviceInfo` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `Engine::GetDisplayHeight` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `Engine::GetDisplayWidth` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |

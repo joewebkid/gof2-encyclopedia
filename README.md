@@ -103,3 +103,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Android NFC bridge](nfc-bridge.md)
 
 [Configuration parsing](configuration.md)
+
+[Engine state defaults](engine-state.md)　·　[Cross-version evidence](cross-version.md)
