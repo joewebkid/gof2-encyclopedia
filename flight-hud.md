@@ -92,6 +92,14 @@ The whole `Hud::draw` function was only 1.8% source-shape in the cited August cl
 | Ship response | Android ARM method plus extracted-body host fixture | No live device flight or complete 3D math validation in that fixture. |
 | HUD appearance | Selected resource-role and layout reports | Full `Hud::draw` remains incomplete. |
 
+## HUD event queue and presentation
+
+The event queue reserves slot zero; `addToEventQueue` scans from slot one and fills the first empty entry, then marks the queue dirty. `updateQueue` accumulates time, enables fading after 2,000 ms, removes and destroys the first item after 4,000 ms, shifts later entries and clears the dirty flag when the next slot is empty. Duplicate suppression searches recent entries; the aggregate lookup returns the matching queue index or `-1`. Important event kinds use mask `0x100019` indexed from event 27; the fixed queue is allocated with 20 entries. These are native queue contracts, not rendered-output proof.
+
+Presentation uses the banner timer for alpha: `rawAlpha = (eventQueueTimer / 2000.0f) * 255.0f`. Above 255 the original keeps a low-byte reflection based on `0xfe - rawAlpha`. Text slides by `-Layout+0x1e0` while a target is visible and `-2 * Layout+0x1e0` otherwise. Event kinds 2, 1 and 3 use RGB `(0,237,0)`, `(255,42,0)` and `(255,128,0)`; other kinds are white. The event label is centered against `Globals::w`. Wrapped and ordinary strings use separate horizontal anchors and both draw at `eventLineY - 1`. During the final 3,000 ms of the challenge multiplier timer, `timer % 100 < 50` hides the entire multiplier row, including its icon.
+
+The post-fire progress overlay reports additional native state. Docking transfer requires an active transfer event, a docked player and a living ship; the bar uses `transferred / total`, inverted for unloading, and a 1,000 ms fade. Jump progress takes precedence over cloak progress; both apply `min(rate * 1.05, 1.0)` and share a 1,000 ms fade. The mining tutorial pulse is gated by campaign state and script time, then follows a 2,000 ms triangular alpha cycle. Asset slot identifiers and localized text payloads are omitted. These are selected Android code paths; the complete HUD renderer and live device frame remain unverified.
+
 ## Quick-menu initialization, challenge and orbit displays
 
 `Hud::initHudMenu(int, Level*)` at `0x1615c8` constructs four menu modes: equipment actions, installed secondary-equipment choices, pause/status commands and orbit/docking targets. The native action masks and ordering are preserved in the inspected source; proprietary image/resource tables are omitted. Each menu stores its resulting image handle in the HUD menu field, and `drawMenu` consumes that field. This source chain does not publish the atlas payload or claim a live rendered menu.
@@ -117,7 +125,7 @@ Event 41 continues to the queue tail while the other listed start events return 
 
 The cited focused reports use different snapshots and comparison scopes; one late 48-function HUD snapshot reports 26 linked-exact and 19 byte-exact functions, while `initHudMenu` remains nonexact. Earlier ARM passes compiled 201/204 units because of three unrelated SolarSystem type errors. None of these source-shape/build checks proves HUD behavior in a running Android game.
 
-`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md`, `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`, `HUD_EVENT_DISPATCH_STRING_LIFETIME_ARM_2026-08-23.md` and `HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md`.
+`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md`, `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`, `HUD_EVENT_DISPATCH_STRING_LIFETIME_ARM_2026-08-23.md`, `HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md`, `HUD_EVENT_ROUTING_2026-08-16.md`, `HUD_EVENT_QUEUE_ARM_2026-08-20.md`, `HUD_EVENT_PRESENTATION_ARM_2026-08-20.md` and `HUD_POST_FIRE_PROGRESS_2026-08-16.md`.
 
 ## Related entries
 

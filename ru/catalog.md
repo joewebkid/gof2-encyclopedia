@@ -639,6 +639,7 @@
 - `Hud::drawMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::hudEvent` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::hudEventMedal` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::addToEventQueue`, `updateQueue`, `drawEventQueue`, `drawEventString`, `sameHudEventAsBefore` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::setCurrentSecondaryWeapon` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Image2D` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `ImageCreateFontFromFile` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
@@ -816,6 +817,11 @@
 | `Globals::getBoundedString` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `Hud::hudEvent` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::hudEventMedal` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::addToEventQueue` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::updateQueue` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::drawEventQueue` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::drawEventString` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::sameHudEventAsBefore` | Перегрузки | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `ListItem::getNumLines` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `AbyssEngine::TextureCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |

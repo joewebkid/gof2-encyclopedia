@@ -640,6 +640,7 @@
 - `Hud::drawMenu` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::hudEvent` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::hudEventMedal` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::addToEventQueue`, `updateQueue`, `drawEventQueue`, `drawEventString`, `sameHudEventAsBefore` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::setCurrentSecondaryWeapon` — [Flight HUD and ship control](flight-hud.md)
 - `Image2D` — [AEM and AEI resource loaders](asset-loaders.md)
 - `ImageCreateFontFromFile` — [Native font loading and text rendering](fonts.md)
@@ -817,6 +818,11 @@
 | `Globals::getBoundedString` | Method | [Native font loading and text rendering](fonts.md) |
 | `Hud::hudEvent` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::hudEventMedal` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::addToEventQueue` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::updateQueue` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::drawEventQueue` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::drawEventString` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::sameHudEventAsBefore` | Overloads | [Flight HUD and ship control](flight-hud.md) |
 | `ListItem::getNumLines` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
