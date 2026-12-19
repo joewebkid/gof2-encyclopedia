@@ -31,6 +31,7 @@
 | [ObjectGun rendering and mesh replacement](object-gun.md) | Canvas routing, render gates, orientation math and mesh replacement |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
 | [Render systems and call contracts](render-systems.md) | Shared canvas, shaders, game-object rendering and source-backed call routes |
+| [VirtualInput: keys, pointer and touch routing](virtual-input.md) | Key-state words, pointer normalization, joystick/touch gates, submenu predicate and mouse-wheel accumulation |
 | [PaintCanvas transforms and projection](paint-canvas.md) | 2D region coordinates, matrix order, projection, resource lifecycle and draw dispatch |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
@@ -1233,6 +1234,14 @@
 | `VertexColorAlphaTextureShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `WantedWindow::OnTouchEnd` | Method | [Campaign progression and mission records](campaign.md) |
+| `VirtualInput` | Class | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
+| `VirtualInput::F` | Function | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
+| `VirtualInput::keyIsPressed` | Function | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
+| `VirtualInput::MouseInput` | Method | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
+| `VirtualInput::MouseWheel` | Method | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
+| `VirtualInput::LowerMouseWheel` | Method | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
+| `VirtualInput::simulateTouch` | Method | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
+| `IsSubMenuActive` | Function | [VirtualInput: keys, pointer and touch routing](virtual-input.md) |
 | `HangarWindow` | Class | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `HangarWindow::OnTouchBegin` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `HangarWindow::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |

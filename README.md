@@ -16,6 +16,8 @@ How does the engine choose a random number? What can a match between two sets of
 
 [Render systems and call contracts](render-systems.md)
 
+[VirtualInput: keys, pointer and touch routing](virtual-input.md)
+
 ### Atlas of planned coverage
 
 | Section | Questions to explore |

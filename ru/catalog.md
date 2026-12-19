@@ -26,6 +26,7 @@
 | [Отрисовка ObjectGun и замена сетки](object-gun.md) | Вызовы Canvas, гейты отрисовки, математика ориентации и замена сетки |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
 | [Системы отрисовки и контракты вызовов](render-systems.md) | Общий Canvas, шейдеры, рендеринг игровых объектов и подтверждённые цели вызовов |
+| [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) | Состояние клавиш, нормализация pointer, joystick/touch-гейты, submenu-predicate и аккумулятор колеса мыши |
 | [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, матрицы, проекция, жизненный цикл ресурсов и отрисовка |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
 | [Android NFC-мост](nfc-bridge.md) | Запросы устройства и ABI результата, предикаты меню/ввода, callback покупок и JNI-запросы восстановления/кредитов |
@@ -1234,6 +1235,14 @@
 | `VertexColorAlphaTextureShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `WantedWindow::OnTouchEnd` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `VirtualInput` | Класс | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
+| `VirtualInput::F` | Функция | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
+| `VirtualInput::keyIsPressed` | Функция | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
+| `VirtualInput::MouseInput` | Метод | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
+| `VirtualInput::MouseWheel` | Метод | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
+| `VirtualInput::LowerMouseWheel` | Метод | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
+| `VirtualInput::simulateTouch` | Метод | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
+| `IsSubMenuActive` | Функция | [VirtualInput: клавиши, pointer и touch-маршрутизация](virtual-input.md) |
 | `HangarWindow` | Класс | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
 | `HangarWindow::OnTouchBegin` | Метод | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
 | `HangarWindow::OnTouchMove` | Метод | [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md) |
