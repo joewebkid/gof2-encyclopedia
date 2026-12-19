@@ -157,6 +157,7 @@
 - `Galaxy::getStation` — [Записи Status и движение wanted](status.md)
 - `Galaxy::getSystem` — [Записи Status и движение wanted](status.md)
 - `Globals::getRandomPlanetName` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
+- `LevelScript::canSkipCutsceneNow` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::getSystem` — [Записи Status и движение wanted](status.md)
 - `FindResource` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `FModSound::fadeOutNow` — [Аудиособытия и интеграция FMOD](audio.md)
@@ -439,6 +440,7 @@
 - `Status::resetGame` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setStation` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `StatusWindow::OnTouchEnd` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `SystemPathFinder::getSystemPath` — [Записи Status и движение wanted](status.md)
 - `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 - `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
@@ -650,7 +652,7 @@
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
 - `MenuTouchWindow::callDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
-- `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md), [Переходы кампании](campaign.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Mission::setTargetName` — [Генерация миссий и награда станции](mission-generation.md)
 - `Mission::setTargetSystemName` — [Генерация миссий и награда станции](mission-generation.md)
@@ -1012,7 +1014,7 @@
 | `MenuTouchWindow::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md); [Развитие кампании и записи миссий](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
-| `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md), [Переходы кампании](campaign.md) |
 | `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `MGame::switchCamera` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `MineGun::MineGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
@@ -1233,6 +1235,8 @@
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `SystemPathFinder::getSystemPath` | Метод | [Записи Status и движение wanted](status.md) |
+| `LevelScript::canSkipCutsceneNow` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `StatusWindow::OnTouchEnd` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `StatusWindow::draw` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `StatusWindow::getMedalHintText` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` | Методы | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |

@@ -193,6 +193,14 @@ flowchart TD
 
 Объединённые источники: `MISSIONSWINDOW_DRAW_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_FONT_HEIGHT_ARM64_2026-10-26.md`, `MISSIONSWINDOW_GAMETEXT_BINDING_ARM_2026-11-01.md`, `MISSIONSWINDOW_INIT_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_MAP_STATE_ARM_2026-11-30.md`, `MISSIONSWINDOW_TOUCH_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_TOUCH_END_RETURN_ABI_ARM_2026-08-23.md` и `MISSIONSWINDOW_UPDATE_ARM_2026-11-01.md`.
 
+## Разрешение пропуска катсцены и успешные переходы миссий
+
+`LevelScript::canSkipCutsceneNow()` по адресу Android `0x145e44` отдельно вызывает `Status::getCurrentCampaignMission()` при каждом достигаемом сравнении. Пропуск разрешён для миссии `0x9a` только в состояниях 1–9, для `0x9d` — в состояниях 2–4, для `0x9e` — если состояние не больше 1, и для остальных ID. `MGame` по результату показывает или скрывает кнопку пропуска в меню паузы. Восстановлены три call sites getter’а и исходная форма управления; поскольку getter лишь читает поле, изменения игрового результата при стабильном ID миссии не утверждается. Меню паузы в игре не проверялось.
+
+В успешном диспетчере `MGame::OnTouchEnd` Android также есть ограниченные эффекты завершения миссий. Завершение instant-action устанавливает `switch_to_target_setting = 2`, деактивирует `MGame` и выбирает модуль 1. Завершение freelance очищает слот, показывает награду с бонусом и начисляет эту сумму; завершение кампании сначала продвигает кампанию, затем обрабатывает checkpoint. Восстановленный набор checkpoint: `15, 22, 42, 43, 65, 74, 81, 95, 96, 100, 110, 120, 126, 127, 134, 144, 155, 161, 162`; ветви сохраняют наблюдаемые вызовы станции/вылета и состояние модуля/stream-out. Кампания 42 удаляет обе активные цели перед общей очисткой. Завершение freelance-типа 183 устанавливает предмет 216 × 10 и создаёт follow-up миссию `Client`. Это сведения о форме исходника большого, всё ещё неточного диспетчера, а не полное прохождение кампании.
+
+Та же touch-функция обрабатывает режим конвертации груза при `MGame+0xca`: подтверждение конвертирует ID предметов 154–165 партиями по 30 или 100 в hardcore mode; ID 154–164 отображаются в source ID + 11, а 165 — в 218. Показывается результат с конвертированными предметами или диалог пустого результата. Отдельный младший байт в `MGame+0x1e4` выбирает действия terminal/challenge для значений 1, 0 и 2; смысл поля не установлен. Полная функция остаётся неточной, поведение UX на устройстве не проверялось.
+
 ## Связанные статьи
 
 - [Генерация миссий, предложения агентов и показ награды](mission-generation.md)
@@ -205,3 +213,5 @@ flowchart TD
 ## Объединённые исследовательские заметки
 
 `STATUS_CAMPAIGN_OPENING_STEPS_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_SENTINEL_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_STEP_87_ARM_2026-11-15.md`, `STATUS_CAMPAIGN_STEPS_91_101_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_102_120_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_121_161_ARM_2026-11-16.md`, `DIALOGUEWINDOW_CAMPAIGN_COUNTS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_COMPLETE_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_BRIEFING_ROWS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSION1_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS2TO7_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS8TO13_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS14TO23_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS24TO33_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS34TO53_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS54TO63_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS64TO83_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS84TO103_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS104TO113_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS114TO123_ARM_2026-11-01.md` и `DIALOGUEWINDOW_GENERIC_SUCCESS_SUFFIX_ARM_2026-11-01.md`.
+
+Дополнительные объединённые источники: `LEVELSCRIPT_SKIP_PERMISSION_ARM_2026-10-24.md`, `MGAME_TOUCH_SUCCESS_CARGO_TRANSITIONS_ARM_2026-08-23.md`.

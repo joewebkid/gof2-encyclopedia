@@ -158,6 +158,7 @@
 - `Galaxy::getStation` — [Status records, station routing and wanted movement](status.md)
 - `Galaxy::getSystem` — [Status records, station routing and wanted movement](status.md)
 - `Globals::getRandomPlanetName` — [AERandom pseudo-random generator](aerandom.md)
+- `LevelScript::canSkipCutsceneNow` — [Campaign progression and mission records](campaign.md)
 - `Status::getSystem` — [Status records, station routing and wanted movement](status.md)
 - `FindResource` — [Materials, ship fitting and ambient lighting](materials.md)
 - `FModSound::fadeOutNow` — [Audio events and FMOD integration](audio.md)
@@ -441,6 +442,7 @@
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setStation` — [Status records, station routing and wanted movement](status.md)
 - `StatusWindow::draw` — [StatusWindow medal grid and requirement hints](status-window.md)
+- `StatusWindow::OnTouchEnd` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `SystemPathFinder::getSystemPath` — [Status records, station routing and wanted movement](status.md)
 - `StatusWindow::getMedalHintText` — [StatusWindow medal grid and requirement hints](status-window.md)
 - `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` — [StatusWindow medal grid and requirement hints](status-window.md)
@@ -651,7 +653,7 @@
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
 - `MenuTouchWindow::callDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
-- `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
+- `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md), [Campaign transitions](campaign.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
 - `Mission::setTargetName` — [Mission generation and station reward UI](mission-generation.md)
 - `Mission::setTargetSystemName` — [Mission generation and station reward UI](mission-generation.md)
@@ -1013,7 +1015,7 @@
 | `MenuTouchWindow::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md); [Campaign progression and mission records](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
-| `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md), [Campaign transitions](campaign.md) |
 | `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `MGame::switchCamera` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MineGun::MineGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
@@ -1231,6 +1233,8 @@
 | `Status::resetGame` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setStation` | Method | [Status records, station routing and wanted movement](status.md) |
+| `LevelScript::canSkipCutsceneNow` | Method | [Campaign progression and mission records](campaign.md) |
+| `StatusWindow::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `StatusWindow::draw` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
 | `SystemPathFinder::getSystemPath` | Method | [Status records, station routing and wanted movement](status.md) |
 | `StatusWindow::getMedalHintText` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |

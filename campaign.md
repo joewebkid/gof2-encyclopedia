@@ -193,6 +193,14 @@ The reviewed checks include static native/ARM64 builds, ARMv7 translation-unit c
 
 Merged sources: `MISSIONSWINDOW_DRAW_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_FONT_HEIGHT_ARM64_2026-10-26.md`, `MISSIONSWINDOW_GAMETEXT_BINDING_ARM_2026-11-01.md`, `MISSIONSWINDOW_INIT_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_MAP_STATE_ARM_2026-11-30.md`, `MISSIONSWINDOW_TOUCH_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDOW_TOUCH_END_RETURN_ABI_ARM_2026-08-23.md` and `MISSIONSWINDOW_UPDATE_ARM_2026-11-01.md`.
 
+## Cutscene-skip permission and successful mission transitions
+
+`LevelScript::canSkipCutsceneNow()` at Android `0x145e44` calls `Status::getCurrentCampaignMission()` independently at each reached comparison. It allows skipping mission `0x9a` only in states 1–9, mission `0x9d` only in states 2–4, mission `0x9e` when state is at most 1, and other mission IDs. `MGame` uses the result to show or hide the pause-menu skip button. Restoring three getter call sites improves the original call/control shape; because the getter only reads a field, no changed gameplay result is claimed for a stable mission value. Live pause-menu interaction remains untested.
+
+The Android `MGame::OnTouchEnd` success dispatcher also has bounded mission-completion effects. Instant-action completion sets `switch_to_target_setting = 2`, deactivates `MGame` and selects module 1. Freelance completion clears the freelance slot, displays reward plus bonus and credits that total; campaign completion advances the campaign before checkpoint dispatch. The recovered checkpoint set is `15, 22, 42, 43, 65, 74, 81, 95, 96, 100, 110, 120, 126, 127, 134, 144, 155, 161, 162`; each branch preserves its observed station/departure calls and module/stream-out state. Campaign 42 destroys both objective slots before common cleanup. Completing freelance type 183 installs item 216 × 10 and creates a `Client` follow-up mission. These are source-shape findings from a large, still nonexact dispatcher, not a complete campaign playthrough.
+
+The same touch function handles cargo conversion mode at `MGame+0xca`: confirmation converts item IDs 154–165 in batches of 30, or 100 in hardcore mode; IDs 154–164 map to source ID + 11 and 165 maps to 218. It displays the converted-item result or the empty-result dialog. A separate low byte at `MGame+0x1e4` selects terminal/challenge actions for values 1, 0 and 2; the field's semantic name remains unknown. The complete function remains nonexact and physical device UX was not tested.
+
 ## Related entries
 
 - [Mission generation, offers and reward presentation](mission-generation.md)
@@ -205,3 +213,5 @@ Merged sources: `MISSIONSWINDOW_DRAW_BINDINGS_ARM_2026-11-01.md`, `MISSIONSWINDO
 ## Merged research notes
 
 `STATUS_CAMPAIGN_OPENING_STEPS_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_SENTINEL_ARM_2026-11-03.md`, `STATUS_CAMPAIGN_STEP_87_ARM_2026-11-15.md`, `STATUS_CAMPAIGN_STEPS_91_101_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_102_120_ARM_2026-11-16.md`, `STATUS_CAMPAIGN_STEPS_121_161_ARM_2026-11-16.md`, `DIALOGUEWINDOW_CAMPAIGN_COUNTS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_COMPLETE_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_BRIEFING_ROWS_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSION1_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS2TO7_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS8TO13_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS14TO23_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS24TO33_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS34TO53_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS54TO63_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS64TO83_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS84TO103_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS104TO113_ARM_2026-11-01.md`, `DIALOGUEWINDOW_CAMPAIGN_SUCCESS_MISSIONS114TO123_ARM_2026-11-01.md` and `DIALOGUEWINDOW_GENERIC_SUCCESS_SUFFIX_ARM_2026-11-01.md`.
+
+Additional merged sources: `LEVELSCRIPT_SKIP_PERMISSION_ARM_2026-10-24.md`, `MGAME_TOUCH_SUCCESS_CARGO_TRANSITIONS_ARM_2026-08-23.md`.
