@@ -150,6 +150,7 @@
 - `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
+- `FileRead::loadStationsBinary` — [Загрузчики станций и порядок файлов](file-access.md)
 - `FileRead::loadStationCollision` — [Открытый космос, камера и данные станций](open-space.md)
 - `FileRead::loadWreckCollision` — [Открытый космос, камера и данные станций](open-space.md)
 - `FindResource` — [Материалы, комплектация корабля и ambient-свет](materials.md)
@@ -893,6 +894,7 @@
 | `FileInterfaceAndroid::Write` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileOpenType` | Перечисление | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
+| `FileRead::loadStationsBinary` | Метод | [Загрузчики станций и порядок файлов](file-access.md) |
 | `FileRead::loadStationCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FileRead::loadWreckCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FindResource` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |

@@ -77,6 +77,18 @@ Save-file `OpenWrite` and Android FILE behavior are described separately in [the
 
 `AEFile::Release()` at `0x70254–0x702d8` releases file objects through `ArrayReleaseClasses<AELowLevelFile*>`, destroys the array, and clears its global pointer. It then walks archive-entry pointers, destroys each embedded name and object, and clears the slot after deletion. The host PAK harness calls `Release` twice and checks that handles close. Reentrant destruction and live Android file ownership are outside that test.
 
+## Star-system station loaders
+
+Android exposes three `FileRead::loadStationsBinary` paths: the no-argument color-table pass at `0x1206b0`, selected-ID loader at `0x11f970`, and per-`SolarSystem` loader at `0x12014c`. The later resource-path audit finds all three probe and open the same package path, `data/bin/stations.bin`; an earlier snapshot used a different filename, and the later ARM call-site evidence is the corrected contract. The binary resource itself is not included.
+
+The per-system loader allocates an output `Array<Station*>`, obtains IDs through `SolarSystem::getStations()`, then scans up to 135 station-record numbers in file order. For each match it appends the new `Station*` at the next sequential output position rather than writing to the matching ID-array slot. Normal routes close the file. The absent-file branch returns null after allocation without freeing the array; this original leak is recorded as a source observation, not recommended ownership behavior.
+
+A synthetic host fixture compiles the production loader body with stub file/data boundaries. It checks unsorted IDs yield file-record order, duplicate IDs create distinct instances, unmatched IDs leave output slots empty and empty input yields an empty array; every tested open is closed once. A later fixture runs the unchanged body over the available system inputs and observes sorted output from a nonascending input list. These checks do not prove real binary decoding, actual package ordering, or full game behavior. The original constructor indexes its loaded station result by input position, so a positional mismatch is structurally possible; its on-screen consequence has not been observed and no stronger claim is made.
+
+Focused source-shape/strict-fuzzy scores for the per-system loader vary by report snapshot; the source-backed implementation remains nonexact. Build and host-loop results are separate from binary parsing and a live station-to-radar path.
+
+`FILE_READ_STATION_ORDER_ARM_2026-10-10.md`, `FILE_READ_STATION_SYNTHETIC_SMOKE_2026-10-10.md`, `FILE_READ_STATIONS_RESOURCE_ARM_2026-10-11.md` and `FILE_READ_SYSTEM_STATION_ORDER_ARM_2026-10-17.md`.
+
 ## Evidence boundaries
 
 | Finding | Evidence | Limitation |
@@ -96,4 +108,4 @@ Save-file `OpenWrite` and Android FILE behavior are described separately in [the
 
 ## Merged research notes
 
-`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, `AEFILE_RELEASE_ARM_2026-10-30.md`, `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md`, `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`, `AENORMAL_RELEASE_ARM_2026-10-31.md`, `AEPAK_RELEASE_ARM_2026-10-31.md`, `FILE_ANDROID_DELETE_ARM_2026-10-31.md`, `FILE_ANDROID_JNI_READ_ARM_2026-10-30.md`, `FILE_ANDROID_JNI_WRITE_STREAM_ARM_2026-10-30.md`, `FILE_ANDROID_OPENWRITE_ARM_2026-10-24.md`, `FILE_ANDROID_OUTPUT_ABI_ARM_2026-10-31.md`, `FILE_ANDROID_READEXIST_ARM_2026-10-24.md` and `FILE_ANDROID_REAL_ARCHIVE_GATE_2026-10-24.md`.
+`AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, `AEFILE_RELEASE_ARM_2026-10-30.md`, `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md`, `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`, `AENORMAL_RELEASE_ARM_2026-10-31.md`, `AEPAK_RELEASE_ARM_2026-10-31.md`, `FILE_ANDROID_DELETE_ARM_2026-10-31.md`, `FILE_ANDROID_JNI_READ_ARM_2026-10-30.md`, `FILE_ANDROID_JNI_WRITE_STREAM_ARM_2026-10-30.md`, `FILE_ANDROID_OPENWRITE_ARM_2026-10-24.md`, `FILE_ANDROID_OUTPUT_ABI_ARM_2026-10-31.md`, `FILE_ANDROID_READEXIST_ARM_2026-10-24.md`, `FILE_ANDROID_REAL_ARCHIVE_GATE_2026-10-24.md`, `FILE_READ_STATION_ORDER_ARM_2026-10-10.md`, `FILE_READ_STATION_SYNTHETIC_SMOKE_2026-10-10.md`, `FILE_READ_STATIONS_RESOURCE_ARM_2026-10-11.md` and `FILE_READ_SYSTEM_STATION_ORDER_ARM_2026-10-17.md`.

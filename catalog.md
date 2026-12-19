@@ -151,6 +151,7 @@
 - `Engine::switchBloom` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadSpacePoints` — [Open-space world, camera and station data](open-space.md)
+- `FileRead::loadStationsBinary` — [Station data loading and file order](file-access.md)
 - `FileRead::loadStationCollision` — [Open-space world, camera and station data](open-space.md)
 - `FileRead::loadWreckCollision` — [Open-space world, camera and station data](open-space.md)
 - `FindResource` — [Materials, ship fitting and ambient lighting](materials.md)
@@ -894,6 +895,7 @@
 | `FileInterfaceAndroid::Write` | Method | [File access and archive lookup](file-access.md) |
 | `FileOpenType` | Enum | [File access and archive lookup](file-access.md) |
 | `FileRead::loadSpacePoints` | Method | [Open-space world, camera and station data](open-space.md) |
+| `FileRead::loadStationsBinary` | Method | [Station data loading and file order](file-access.md) |
 | `FileRead::loadStationCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FileRead::loadWreckCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `FindResource` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
