@@ -1222,3 +1222,6 @@
 | `VertexColorAlphaTextureShader::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `VertexColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `WantedWindow::OnTouchEnd` | Метод | [Развитие кампании и записи миссий](campaign.md) |
+| `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::startGOF2` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
+| `MenuTouchWindow::render3D` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |

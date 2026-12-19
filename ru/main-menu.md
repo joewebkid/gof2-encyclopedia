@@ -80,4 +80,16 @@ y = (screenHeight / 2) + (logoHeight / 2) + 10
 
 ## Объединённые исследовательские заметки
 
+## Контракты диспетчеризации меню ARM64
+
+Карта вызовов Android ARM показывает, что `MenuTouchWindow::render3D` (`0x12cfe4`) вызывает `MissionsWindow::render3D`, если состояние меню равно 9 и окно существует. Реализация AArch64 использует этот типизированный метод, существующую проверку остановки фоновой музыки, `AEMath::Sinf` для вычисления pulse и типизированные пути application-data/leaderboard. Эти изменения с условием архитектуры не меняют побайтно проверенные ARMv7-объекты; они подтверждают маршрутизацию вызовов, но не вывод меню вживую.
+
+`MenuTouchWindow::OnTouchMove` читает sliders 1–3, получает их значения и вызывает `FModSound::setVolume` с ID категорий 1, 2 и 3. До изменения категории 1 проверяется, следует ли остановить фоновую музыку. Ветка карты Missions делегирует действие в `StarMap::OnTouchEnd`. Типизированный путь AArch64 заменяет raw pointer arithmetic и передаёт аргумент категории; живой ввод слайдера и карты не проверялся.
+
+`MenuTouchWindow::startGOF2` (`0x12cf84`) сбрасывает состояние игры, копирует option fade value в глобальное поле fade, останавливает текущее музыкальное событие, запускает событие `0x8f` с null position/velocity и нулевым pitch, затем выбирает application module 2. Источник fade — `OptionsRecord::fadeValue`; восстановление из `Status::fadeValue` использовало неверное поле. Другие звуковые эффекты меню передают null velocity типизированному `FModSound::play`. Silent adapter не выдаёт звук, переход в gameplay не тестировался.
+
+В этих отчётах зафиксированы static builds и неизменившиеся хэши ARMv7-объектов, а также уменьшение числа unresolved names в JNI-initialize диагностике. Они не подтверждают собранную игровую `.so`, APK или действия на устройстве.
+
+`ARM64_MENU_DISPATCH_2026-10-26.md`, `ARM64_MENU_SLIDERS_STARMAP_2026-10-26.md` и `ARM64_MENU_START_DISPATCH_2026-10-26.md`.
+
 `MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` и `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.

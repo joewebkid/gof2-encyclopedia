@@ -1221,3 +1221,6 @@
 | `VertexColorAlphaTextureShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `WantedWindow::OnTouchEnd` | Method | [Campaign progression and mission records](campaign.md) |
+| `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::startGOF2` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
+| `MenuTouchWindow::render3D` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |

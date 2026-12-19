@@ -80,4 +80,16 @@ Focused ARMv7 reports compiled 209/209 translation units. `OnRelease` and `OnSus
 
 ## Merged research notes
 
+## ARM64 menu dispatch contracts
+
+The Android ARM call map shows `MenuTouchWindow::render3D` (`0x12cfe4`) dispatching to `MissionsWindow::render3D` when menu state is 9 and the window exists. The AArch64 implementation uses that typed method, the existing background-music stop check, `AEMath::Sinf` for pulse calculations, and typed application-data/leaderboard routes. These architecture-guarded changes leave the audited ARMv7 objects byte-identical; they establish call routing, not live menu output.
+
+`MenuTouchWindow::OnTouchMove` reads sliders 1–3, obtains their values and calls `FModSound::setVolume` with category IDs 1, 2 and 3. It first checks whether background music should stop before changing category 1. The Missions map branch delegates to `StarMap::OnTouchEnd`. The typed AArch64 path replaces raw pointer arithmetic and supplies the category argument; live slider and map input remain unverified.
+
+`MenuTouchWindow::startGOF2` (`0x12cf84`) resets game state, copies the option fade value to the global fade field, stops the current music event, plays event `0x8f` with null position/velocity and zero pitch, then selects application module 2. The fade source is `OptionsRecord::fadeValue`; using `Status::fadeValue` was a wrong-field reconstruction. Other menu sounds pass a null velocity argument to the typed `FModSound::play`. The silent adapter does not produce audio, and transition into gameplay was not tested.
+
+These records report static builds and unchanged ARMv7 object hashes, alongside reduced JNI-initialize unresolved-name diagnostics. They do not claim a linked game `.so`, APK or device interaction.
+
+`ARM64_MENU_DISPATCH_2026-10-26.md`, `ARM64_MENU_SLIDERS_STARMAP_2026-10-26.md` and `ARM64_MENU_START_DISPATCH_2026-10-26.md`.
+
 `MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` and `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.
