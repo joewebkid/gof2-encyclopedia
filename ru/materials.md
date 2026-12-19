@@ -42,6 +42,8 @@ Production-конструкторы и тело `MaterialDraw` прошли це
 
 Четыре рассмотренных отчёта о корабельных таблицах содержат сопоставления mesh/material/texture для отдельных кораблей и сверку с файлами оригинального OBB. Эти значения и результаты о наличии игровых файлов намеренно исключены из открытого справочника. Соответствующие строки источников сохранены в реестре с явной причиной исключения. Здесь остаётся только общее поведение конструкторов и отрисовки без копирования таблиц.
 
+Отдельное исследование Android ARM подтвердило текстурные связи одной непрерывной группы из 14 записей материалов станции; соответствующие элементы были зарегистрированы как текстурные ресурсы. Идентификаторы и payload опущены. В других записях остаются буквальные нулевые аргументы текстур, но свидетельства не устанавливают, что каждый ноль является ошибкой. Эта ограниченная группа не подтверждает полноту материалов для всех станций.
+
 ## Связанные статьи
 
 - [Файловый доступ](file-access.md)
@@ -52,4 +54,4 @@ Production-конструкторы и тело `MaterialDraw` прошли це
 
 ## Объединённые исследовательские заметки
 
-`MATERIAL_CREATE_ARM_2026-10-13.md`, `MATERIAL_DEFAULT_AMBIENT_ARM_2026-10-13.md`, `MATERIAL_DRAW_MATRIX_LIGHT_ARM_2026-10-13.md`, `PAINTCANVAS_MATERIAL_PROPAGATION_ARM_2026-10-13.md`, `RESOURCE_MATERIAL_AMBIENT_RED_FIX_2026-11-30.md`, `PLAYER_EGO_SET_SHIP_TAIL_ARM_2026-10-14.md`, `PLAYER_EGO_SET_SHIP_PAN_GATE_2026-10-20.md`, `PLAYER_EGO_CONSTRUCTOR_PAN_GATE_2026-10-20.md`, `PLAYER_SET_SHIP_TRACTOR_ARM_2026-11-06.md`, `LEVEL_CREATE_PLAYER_SET_SHIP_PAN_ARM_2026-10-20.md`. Отчёты с per-ship таблицами рассмотрены, но исключены по правилам публикации.
+`MATERIAL_CREATE_ARM_2026-10-13.md`, `MATERIAL_DEFAULT_AMBIENT_ARM_2026-10-13.md`, `MATERIAL_DRAW_MATRIX_LIGHT_ARM_2026-10-13.md`, `PAINTCANVAS_MATERIAL_PROPAGATION_ARM_2026-10-13.md`, `RESOURCE_MATERIAL_AMBIENT_RED_FIX_2026-11-30.md`, `PLAYER_EGO_SET_SHIP_TAIL_ARM_2026-10-14.md`, `PLAYER_EGO_SET_SHIP_PAN_GATE_2026-10-20.md`, `PLAYER_EGO_CONSTRUCTOR_PAN_GATE_2026-10-20.md`, `PLAYER_SET_SHIP_TRACTOR_ARM_2026-11-06.md`, `LEVEL_CREATE_PLAYER_SET_SHIP_PAN_ARM_2026-10-20.md` и `ARM_STATION_MATERIAL_TEXTURE_LINKS_2026-10-28.md`. Отчёты с per-ship таблицами рассмотрены, но исключены по правилам публикации.

@@ -135,9 +135,11 @@
 - `EaseInOutMatrix::SetToMaxValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::SetToMinValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `Engine::AfterGLInit` — [Rendering pipeline](rendering.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [StarSystem lighting and station surface response](station-lighting.md)
 - `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
+- `Engine::SetTextures` — [Rendering pipeline](rendering.md)
 - `Engine::ShaderInit` — [Rendering pipeline](rendering.md)
 - `Engine::ShaderRegister` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderSetActive` — [Mesh submission and material flow](mesh-render.md)
@@ -402,8 +404,12 @@
 - `TexOnlyShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureAlphaTestShader::UseShader` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureConference` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureConference::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureConference::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `TextureLightShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureLightShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureVtxColorShader::ConnectShaderComponents` — [Shader programs and mesh dispatch](shaders.md)
@@ -509,7 +515,9 @@
 - `EaseInOutMatrix::SetToMaxValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::SetToMinValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
+- `Engine::AfterGLInit` — [Rendering pipeline](rendering.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `Engine::SetTextures` — [Rendering pipeline](rendering.md)
 - `Engine::ShaderRegister` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderUpdate` — [Shader programs and mesh dispatch](shaders.md)
 - `FileInterfaceAndroid::Close` — [File access and archive lookup](file-access.md)
@@ -672,6 +680,10 @@
 - `TargetFollowCamera::setFixed` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TargetFollowCamera::setRoll` — [Native ABI, ownership and call conventions](native-abi.md)
 - `TexOnlyShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureConference` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureConference::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureConference::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
+- `TextureLightShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `TextureShader::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `Transform::InCameraVF` — [Transforms, geometry and animation](transforms.md)
@@ -796,9 +808,11 @@
 | `EaseInOutMatrix::SetToMaxValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
 | `EaseInOutMatrix::SetToMinValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
 | `EaseInOutMatrix::UpdateCurrentValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
+| `Engine::AfterGLInit` | Method | [Rendering pipeline](rendering.md) |
 | `Engine::GetDeviceInfo` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Method | [StarSystem lighting and station surface response](station-lighting.md) |
 | `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `Engine::SetTextures` | Method | [Rendering pipeline](rendering.md) |
 | `Engine::ShaderInit` | Method | [Rendering pipeline](rendering.md) |
 | `Engine::ShaderRegister` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::ShaderSetActive` | Method | [Mesh submission and material flow](mesh-render.md) |
@@ -1103,8 +1117,12 @@
 | `TexOnlyShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureAlphaTestShader::UseShader` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureConference` | Class | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureConference::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureConference::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureCreate` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `TextureLightShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `TextureLightShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureShader::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `TextureVtxColorShader::ConnectShaderComponents` | Method | [Shader programs and mesh dispatch](shaders.md) |

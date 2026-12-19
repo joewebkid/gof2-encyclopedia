@@ -4,7 +4,7 @@
 
 **Abyss Engine · Android ARMv7 · Реконструкция на основе свидетельств**
 
-The available evidence describes a pipeline assembled from several independently checked methods. Geometry first checks its visibility byte, then routes a transform to `PaintCanvas`. The canvas prepares and submits meshes. `Engine::ShaderInit` constructs and registers shader implementations, while post-effect flags decide whether effects such as refraction participate.
+Свидетельства описывают графический конвейер, восстановленный по нескольким отдельно проверенным методам. Геометрия сначала проверяет байт видимости, затем передаёт transform в `PaintCanvas`. Canvas подготавливает и отправляет сетки. `Engine::ShaderInit` создаёт и регистрирует реализации шейдеров, а флаги постэффектов определяют участие, например, refraction.
 
 ```mermaid
 flowchart LR
@@ -17,18 +17,32 @@ flowchart LR
 
 ## Установленные контракты
 
-| Entry | Android ARM reference | Finding | Limit |
+| Функция | Адрес Android ARM | Результат | Ограничение |
 | --- | --- | --- | --- |
-| `AEGeometry::render()` | `0xa4a50` | If the low visibility byte at `+0x48` is nonzero, calls `PaintCanvas::DrawTransform(transformIndex, nullptr)`. | Confirms routing, not live ARM32 scene rendering. |
-| `Engine::ShaderInit` | `0x846ac` | Registers 39 concrete shader allocations. | Focused source-shape reached 99.5%; not byte-exact. |
-| `PaintCanvas::CheckNUseRefractFBO` | `0x7d504` | Checks shader/refraction flags and post-effect activation before enabling the refraction FBO. | Method-level evidence does not establish every frame configuration. |
-| `PaintCanvas::ChangeCubeTexture` | `0x7c288` | Selects cube texture, binds texture unit 7 and restores unit 0. | Local and original resource-pointer reload scheduling differ. |
+| `AEGeometry::render()` | `0xa4a50` | При ненулевом младшем байте видимости по `+0x48` вызывает `PaintCanvas::DrawTransform(transformIndex, nullptr)`. | Подтверждает передачу вызова, но не живую ARM32-отрисовку сцены. |
+| `Engine::ShaderInit` | `0x846ac` | Регистрирует 39 экземпляров конкретных шейдеров. | Source-shape целевой функции достиг 99.5%; byte-exact нет. |
+| `PaintCanvas::CheckNUseRefractFBO` | `0x7d504` | Перед включением refraction FBO проверяет флаги шейдера/refraction и активацию постэффекта. | Доказательства одного метода не устанавливают конфигурацию каждого кадра. |
+| `PaintCanvas::ChangeCubeTexture` | `0x7c288` | Выбирает cube texture, привязывает texture unit 7 и возвращает unit 0. | Планирование повторного чтения указателя ресурса в исходнике и реконструкции различается. |
+| `Engine::AfterGLInit` | `0x8428c` | Вызывает типизированный `AbyssEngine::MeshCreate` по `0x842b2`; записывает GL vendor/renderer в статические `String` ARM32 размером 12 байт. `Engine::~Engine` вызывает `MeshRelease` по `0x841c6`. | Host-проверки извлечённых вызовов не являются запуском с живым GL-контекстом. |
+| `Engine::SetTextures` | `0x84c44–0x84d66` | Читает внешние байтовые флаги и состояние environment. Первая текстура привязывается как `GL_TEXTURE_2D`; для второй есть отдельная ветвь с shader/enable-флагами. | Поведение второго слота и соответствие всех материалов не проверены. |
 
 ## Данные об инициализации шейдеров
 
-A constructor pass checked 41 shader classes. Forty constructors reached 100% source-shape, while `BlurShader` reached 99.7%. `DrawFBOShader` at `0x88490` sets its index without assigning a name. `VertexColorAlphaTextureShader` uses its full class name at `0x91ae0`. The unsafe null write in the former `GenericShader` implementation was absent at `0x8e750`.
+Отдельная проверка охватила конструкторы 41 класса шейдеров. У 40 source-shape достиг 100%, у `BlurShader` — 99.7%. `DrawFBOShader` по `0x88490` задаёт индекс, не назначая имени. `VertexColorAlphaTextureShader` использует полное имя класса по `0x91ae0`. Небезопасной записи через null в прежней реализации `GenericShader` по `0x8e750` не было.
 
-These are comparison metrics for the stated methods and verifier corpus. They do not mean the whole engine is recovered. A separate 1,009-row engine comparison recorded 93.2340% unweighted source-shape and 80.4917% strict score after that shader pass, below the stated 99.9% target.
+Это метрики сравнения указанных методов и проверочного корпуса. Они не означают, что весь движок восстановлен. В отдельном сравнении 1 009 функций Engine после этого этапа были получены 93.2340% невзвешенного source-shape и 80.4917% strict score — ниже целевого значения 99.9%.
+
+## Инициализация GL и состояние текстур
+
+Оригинальный `Engine::AfterGLInit` использует контракты `AbyssEngine::MeshCreate`/`MeshRelease` в правильном namespace и сохраняет результаты `GL_VENDOR`/`GL_RENDERER` в объектах `Engine::vendor` и `Engine::renderer`. Эти статические строки ARM32 имеют шаг 12 байт. Замена их нулевыми pointer-заглушками или изменение сигнатур mesh-функций нарушает наблюдаемый ABI.
+
+`Engine::SetTextures` читает texture environment и общие shader/dirty-флаги; флаги являются байтами, а не `int`. Первый слот выбирает `GL_TEXTURE0`, обновляет environment и безусловно привязывает имя к `GL_TEXTURE_2D`. `SetTextureSlot` сохраняет отдельный путь с поддержкой cube map для расширенного варианта. Выбор второй текстуры в оригинале зависит от shader-флага и `glEnableFlags & 0x80008`; правило первого слота к нему не применяется.
+
+В ограниченной выборке первых 90 GL-привязок два имени GL до исправления первого слота использовались и как `GL_TEXTURE_2D`, и как `GL_TEXTURE_CUBE_MAP`; в соответствующей выборке после исправления оба использовались только как 2D. Процесс оставался активным, а журнал не содержал ошибки `glBindTexture`, но после закрытия диалога магазина кадр оставался чёрным. Время и число привязок в выборках различались, поэтому это подтверждает устранение наблюдавшегося конфликта, а не корректность отрисовки в целом.
+
+## Связи материалов станции
+
+В одном ограниченном исследовании Android ARM подтверждены текстурные связи непрерывной группы из 14 записей материалов станции; соответствующие элементы были зарегистрированы как текстурные ресурсы. Идентификаторы и payload здесь не приводятся. В других записях материалов остаются буквальные нулевые аргументы текстур; отчёт не устанавливает, что каждый такой ноль ошибочен. Проверенная группа не доказывает полноту материалов для всех станций и вариантов.
 
 ## Связанные статьи
 
@@ -38,4 +52,4 @@ These are comparison metrics for the stated methods and verifier corpus. They do
 
 ## Основные исследовательские заметки
 
-`AEGEOMETRY_RENDER_ARM_2026-10-16.md`, `ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md`, and `ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md` in the native research corpus.
+`AEGEOMETRY_RENDER_ARM_2026-10-16.md`, `ABYSSENGINE_SHADER_CONSTRUCTORS_SOURCE_SHAPE_2026-09-29.md`, `ABYSSENGINE_CANVAS_PERF_SOURCE_SHAPE_2026-09-29.md`, `ENGINE_AFTERGLINIT_MESH_ABI_ARM64_2026-10-25.md`, `ENGINE_RENDER_GLOBALS_ARM_2026-10-30.md` и `ENGINE_SET_TEXTURES_FIRST_SLOT_ARM_2026-10-30.md`.

@@ -42,6 +42,8 @@ A later startup observation found an existing mesh whose `materialBlock` was nul
 
 Four reviewed ship-table reports contain per-ship mesh/material/texture mappings and checks against original OBB files. Those values and asset-presence results are intentionally excluded from this public reference. Their source rows remain in the inventory with an explicit exclusion reason. This article preserves the general constructor and draw-time behavior without reproducing the tables.
 
+A separate Android ARM pass confirmed texture links for one contiguous group of 14 station material records; the referenced entries were registered as texture resources. Their IDs and payloads are omitted. Other records still carry literal zero texture arguments, but the evidence does not establish that every zero is a defect. This bounded group does not prove complete material coverage for all stations.
+
 ## Related entries
 
 - [File access](file-access.md)
@@ -52,4 +54,4 @@ Four reviewed ship-table reports contain per-ship mesh/material/texture mappings
 
 ## Merged research notes
 
-`MATERIAL_CREATE_ARM_2026-10-13.md`, `MATERIAL_DEFAULT_AMBIENT_ARM_2026-10-13.md`, `MATERIAL_DRAW_MATRIX_LIGHT_ARM_2026-10-13.md`, `PAINTCANVAS_MATERIAL_PROPAGATION_ARM_2026-10-13.md`, `RESOURCE_MATERIAL_AMBIENT_RED_FIX_2026-11-30.md`, `PLAYER_EGO_SET_SHIP_TAIL_ARM_2026-10-14.md`, `PLAYER_EGO_SET_SHIP_PAN_GATE_2026-10-20.md`, `PLAYER_EGO_CONSTRUCTOR_PAN_GATE_2026-10-20.md`, `PLAYER_SET_SHIP_TRACTOR_ARM_2026-11-06.md`, `LEVEL_CREATE_PLAYER_SET_SHIP_PAN_ARM_2026-10-20.md`. Per-ship source-table reports were reviewed but omitted by publication scope.
+`MATERIAL_CREATE_ARM_2026-10-13.md`, `MATERIAL_DEFAULT_AMBIENT_ARM_2026-10-13.md`, `MATERIAL_DRAW_MATRIX_LIGHT_ARM_2026-10-13.md`, `PAINTCANVAS_MATERIAL_PROPAGATION_ARM_2026-10-13.md`, `RESOURCE_MATERIAL_AMBIENT_RED_FIX_2026-11-30.md`, `PLAYER_EGO_SET_SHIP_TAIL_ARM_2026-10-14.md`, `PLAYER_EGO_SET_SHIP_PAN_GATE_2026-10-20.md`, `PLAYER_EGO_CONSTRUCTOR_PAN_GATE_2026-10-20.md`, `PLAYER_SET_SHIP_TRACTOR_ARM_2026-11-06.md`, `LEVEL_CREATE_PLAYER_SET_SHIP_PAN_ARM_2026-10-20.md`, and `ARM_STATION_MATERIAL_TEXTURE_LINKS_2026-10-28.md`. Per-ship source-table reports were reviewed but omitted by publication scope.
