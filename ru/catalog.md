@@ -326,6 +326,19 @@
 - `PaintCanvas::GetTextWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::Initialize` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::DrawMesh` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::DrawTransform` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::DrawSpriteSystem` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::End3d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::FogSetParameter` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::SetBlendMode` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::EnableClip` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::ClearDepth` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::StopDraw2FBO` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::GetGravValue` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::GetAccelValue` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::GetTriCount` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::ReleaseSpriteSystemResource` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::DrawImage2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::GetMeshResourceId` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::GetTextureResourceId` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
@@ -1046,6 +1059,19 @@
 | `PaintCanvas::HasVibration` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::Initialize` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::DrawMesh` | Перегрузки | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::DrawTransform` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::DrawSpriteSystem` | Перегрузки | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::End3d` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::FogSetParameter` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::SetBlendMode` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::EnableClip` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::ClearDepth` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::StopDraw2FBO` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::GetGravValue` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::GetAccelValue` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::GetTriCount` | Перегрузки | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::ReleaseSpriteSystemResource` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::DrawImage2D` | Перегрузки | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::GetMeshResourceId` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::GetTextureResourceId` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |

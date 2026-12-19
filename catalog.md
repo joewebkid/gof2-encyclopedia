@@ -327,6 +327,19 @@
 - `PaintCanvas::GetTextWidth` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::Initialize` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::DrawMesh` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::DrawTransform` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::DrawSpriteSystem` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::End3d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::FogSetParameter` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::SetBlendMode` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::EnableClip` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::ClearDepth` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::StopDraw2FBO` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::GetGravValue` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::GetAccelValue` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::GetTriCount` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::ReleaseSpriteSystemResource` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::DrawImage2D` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::GetMeshResourceId` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::GetTextureResourceId` — [PaintCanvas transforms and projection](paint-canvas.md)
@@ -1046,6 +1059,19 @@
 | `PaintCanvas::HasVibration` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::Initialize` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::DrawMesh` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::DrawTransform` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::DrawSpriteSystem` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::End3d` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::FogSetParameter` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::SetBlendMode` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::EnableClip` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::ClearDepth` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::StopDraw2FBO` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::GetGravValue` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::GetAccelValue` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::GetTriCount` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::ReleaseSpriteSystemResource` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::DrawImage2D` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::GetMeshResourceId` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::GetTextureResourceId` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
