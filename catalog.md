@@ -26,6 +26,7 @@
 | [Cross-version evidence](cross-version.md) | Bounded J2ME v1.0.4 versus Android HD corroboration and divergences |
 | [Localization](localization.md) | Android language-code selection, GameText table loading, UTF-8 conversion and fallback behavior |
 | [Hangar windows and item cards](hangar.md) | HangarWindow/ListItemWindow contracts, card rules, action routing and Godot runtime boundaries |
+| [World-data and assembly formats](data-formats.md) | iOS HD parser layouts and separate J2ME composite assembly structures |
 | [Flight controls](flight-controls.md) | Pitch/yaw formulas, manoeuvres, waypoint, boost and jump drive |
 | [Flight HUD](flight-hud.md) | Touch queue, analog control boundary and ship response |
 | [Mesh rendering](mesh-render.md) | Material propagation, shader and fixed-function draw dispatch |

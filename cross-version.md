@@ -27,6 +27,29 @@ The crosswalk used the DeepOpen repository at commit `d300f93fdb43fc0dd017d53a0d
 
 Merged source: `DEEPOPEN_J2ME_CROSSWALK_2026-07-20.md`. Cross-version corroboration is not relabeled as Android source recovery.
 
+## J2ME engine stack and mapping confidence
+
+The original audited J2ME build references `MascotCapsule Micro3D v3`; the audit found no `javax.microedition.m3g` references. A separate readable reimplementation, GOF2 Reforged, uses M3G. Its role names can help interpret broad gameplay intent, but its graphics backend is not the original J2ME runtime and neither implementation establishes Android C++ behavior.
+
+The deobfuscation checkpoint classifies most automatic class-name correspondences as uncertain: one high-confidence, two medium-confidence and 45 low-confidence candidates, with 106 unmatched in that dated report. Those totals describe mapping confidence, not missing classes or Android coverage. The main architectural clues place the application lifecycle and canvas/input loop in Java, sound orchestration in a Java manager, a Micro3D wrapper layer around rendering, and substantial gameplay systems in the Java domain layer. Obfuscated-name maps and resource inventories are omitted.
+
+## iOS HD and PC comparison boundaries
+
+iOS HD loader analysis independently exposes structured collision, dock and weapon-mount readers. It also shows an iOS touch bridge that scales screen coordinates before fixed-point dispatch, and a separately filtered accelerometer path. These findings are useful cross-checks for the abstract parsers in [world-data and assembly formats](data-formats.md); their field names, units and coordinate signs remain iOS-specific until matched against Android evidence.
+
+A decoded PC-versus-Android catalog comparison found that shared station records were stable in the examined baseline, while Android adds world/catalog entries and ship/item tables contain version-specific differences. Some item fields moved between schemas, and ship economy values differ. The comparison therefore supports explicit version profiles and schema-aware field mapping; it does not justify copying PC records, prices or recipes into Android. Per-record tables, game names, resource maps and binary inputs are excluded.
+
+## Cross-version evidence rules
+
+| Source family | Useful for | Do not use it to claim |
+| --- | --- | --- |
+| Original J2ME build | Java lifecycle, Micro3D dependency and broad Java-side subsystem ownership | Android addresses, C++ object layout or Android renderer equivalence |
+| Reforged reconstruction | Candidate names and readable algorithm intent, after corroboration | Original J2ME byte identity or Android-native behavior |
+| iOS HD decompilation | Platform-specific table parsing and input bridges | Android ABI, units, offsets or exact data values without a separate match |
+| PC data comparison | Identifying version/profile differences | Android item values, recipes or price policy |
+
+The structured layouts are summarized in [world-data and assembly formats](data-formats.md). The source reports `gof2_j2me_engine_audit_ru.md`, `gof2_j2me_deobf_checkpoint_ru.md`, `gof2_ios_decompile_space_findings_ru.md` and `gof2_pc_android_bin_table_comparison_20260722_ru.md` were reviewed; their class/resource inventories and record payloads are not reproduced.
+
 ## Related entries
 
 - [Flight HUD](flight-hud.md)
