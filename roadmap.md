@@ -133,9 +133,11 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | Per-ship material audit disposition | Reviewed the per-ship mesh/material/texture mapping series; retained only the general `MaterialCreate` behavior when a texture is missing | EN/RU behavior note published; all per-ship mappings and OBB findings excluded |
 | Random names, agent fixture scope and generic market | Name-list selection/copy lifetime, distinct agent-test boundary and catalog-driven market gates/host properties | Expanded EN/RU; name data, catalog payload and per-station inventory excluded |
 
+| Level::createPlayer allocation and entry gates | ARM Player/PlayerEgo sizes and offsets, equipment-slot boundary, Y-axis rotation and float-bit factors | Published EN/RU; fixtures stop before full PlayerEgo creation and Level stage-0 return |
+
 ## Remaining work
 
-1. Continue content-reviewing the 2,536 inventoried Markdown records; 664 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus, with 83 still awaiting content review.
+1. Continue content-reviewing the 2,536 inventoried Markdown records; 626 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus, with 83 still awaiting content review.
 2. Replace filename-only topic labels with reviewed topic and relevance decisions. Identify internal, remake-specific, obsolete, duplicated, sensitive or unsuitable source documents without publishing their contents.
 3. Consolidate the remaining native reports by subsystem, prioritizing campaign/status, weapons/combat, UI/audio, resources/files, shaders/rendering and engine core.
 4. Add English and Russian articles in the same change. Preserve source-specific build/version scope, addresses, formulas and contradictions. Cross-link class/method catalog entries as articles become available.
@@ -143,7 +145,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and topic/category labels. As of the current progress snapshot, 1,872 of 2,536 rows have a reviewed disposition or published-summary link; 664 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and topic/category labels. As of the current progress snapshot, 1,910 of 2,536 rows have a reviewed disposition or published-summary link; 626 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

@@ -267,7 +267,7 @@
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createGun` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createMission` — [Mission generation and station reward UI](mission-generation.md)
-- `Level::createPlayer` — [Materials, ship fitting and ambient lighting](materials.md)
+- `Level::createPlayer` — [Materials, ship fitting and ambient lighting](materials.md); [player lifecycle](player-ego.md)
 - `Level::createRadioMessages` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
 - `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
@@ -1116,7 +1116,7 @@
 | `Level::createFighterTurrets` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createGun` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createMission` | Method | [Mission generation and station reward UI](mission-generation.md) |
-| `Level::createPlayer` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
+| `Level::createPlayer` | Method | [Materials, ship fitting and ambient lighting](materials.md); [PlayerEgo lifecycle](player-ego.md) |
 | `Level::createRadioMessages` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |

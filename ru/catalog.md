@@ -266,7 +266,7 @@
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createGun` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createMission` — [Генерация миссий и награда станции](mission-generation.md)
-- `Level::createPlayer` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `Level::createPlayer` — [Материалы, комплектация корабля и ambient-свет](materials.md); [жизненный цикл игрока](player-ego.md)
 - `Level::createRadioMessages` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
 - `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -1115,7 +1115,7 @@
 | `Level::createFighterTurrets` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createMission` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
-| `Level::createPlayer` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
+| `Level::createPlayer` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md); [жизненный цикл PlayerEgo](player-ego.md) |
 | `Level::createRadioMessages` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
