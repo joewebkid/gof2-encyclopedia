@@ -24,6 +24,18 @@ Asset-backed host fixtures ran extracted production startup and catalog methods 
 
 `Galaxy::getStation(int)` has a distinct negative-ID path: it returns `playerStation` through `Globals::status` at offset `0x78`. For nonnegative IDs, Android 2.0.16 at `0x175eb0–0x175ede` constructs a heap `FileRead`, calls `loadStation(id)`, destroys the reader and frees its allocation before returning the station pointer. A source-extracted host fixture checked negative ID `-1` with `Status::gStatus` null and positive ID `0`; its mounted-file run balanced 48 opens with 48 closes. This does not establish behavior for all invalid IDs, I/O failures, complete resetGame, or Android gameplay. `FileRead::loadStation` allocation cleanup remains a separate unresolved boundary.
 
+## Galaxy distance and item-catalog consumers
+
+`Galaxy::distance(SolarSystem*, SolarSystem*)` at `0x175f80` uses the initialized `Globals::globals` instance for `sqrt`, computes the 3D Euclidean separation with the source's integer `z / 10` component, then multiplies by `18.85`. A production-body host fixture checked identical systems return zero and different systems match that formula at `-O0` and `-O2`. This calculation check does not validate every mission-generation use of the distance.
+
+`Galaxy::getAsteroidProbabilities` reads the item catalog through `Globals::items`; the recovered path no longer uses the separate `Item::g_items` pointer, which is not initialized by `Globals::init`. The same catalog correction was applied to the plasma-probability path and five inventory/menu readers. A later ARM64 test passed the former null-item-catalog crash site, then exposed a separate null sound-resource call during scene creation. Subsequent startup fixes advanced through the title-to-menu transition, but the screen remained black, so this is not evidence of a playable or visually correct frame.
+
+## Galaxy distance and item-catalog consumers
+
+`Galaxy::distance(SolarSystem*, SolarSystem*)` at `0x175f80` uses the initialized `Globals::globals` instance for `sqrt`, computes the 3D Euclidean separation with the source's integer `z / 10` component, then multiplies by `18.85`. A production-body host fixture checked identical systems return zero and different systems match that formula at `-O0` and `-O2`. This calculation check does not validate every mission-generation use of the distance.
+
+`Galaxy::getAsteroidProbabilities` reads the item catalog through `Globals::items`; the recovered path no longer uses the separate `Item::g_items` pointer, which is not initialized by `Globals::init`. The same catalog correction was applied to the plasma-probability path and five inventory/menu readers. A later ARM64 test passed the former null-item-catalog crash site, then exposed a separate null sound-resource call during scene creation. Subsequent startup fixes advanced through the title-to-menu transition, but the screen remained black, so this is not evidence of a playable or visually correct frame.
+
 ## Mission slots and sentinel
 
 `Status::removeMission(Mission*)` at `0xac518` replaces a removed mission-array entry with the global `Mission::empty` value. The original loads that sentinel through the GOT; it is not equivalent to an arbitrary local pointer. `Status::getCampaignMission()` at `0x0a9672` returns the first `Mission*` in the array at `Status +0x198`. The Android ARM ABI returns the pointer in the normal result register; the reconstructed host declaration uses `intptr_t` to avoid truncating it on 64-bit hosts.
@@ -90,4 +102,4 @@ The selected indexes are 102, 103, 104, 109, 110, 132 and 133. Index 111 follows
 
 `STATUS_STANDING_POINTER_ABI_2026-10-09.md`, `SYSTEM_PATH_FINDER_ROUTE_ARM_2026-10-14.md`, `SYSTEM_PATHFINDER_WANTED_ASSET_RUNTIME_2026-10-17.md`, `STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md`, `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`, `STATUS_PLANET_ARRAY_STATION_LOADER_ARM_2026-10-09.md`, `STATUS_STARTUP_CATALOG_ASSETS_2026-10-17.md`, `STATUS_RESET_GAME_ASSET_RUNTIME_ARM_2026-10-17.md` and `STATUS_SET_STATION_ASSET_RUNTIME_2026-10-17.md`.
 
-`GALAXY_GET_STATION_LIFETIME_ARM_2026-10-17.md`, `GALAXY_STATION_POINTER_ABI_2026-10-09.md` and `GALAXY_SYSTEM_POINTER_ABI_2026-10-09.md` were merged into this entry.
+`GALAXY_GET_STATION_LIFETIME_ARM_2026-10-17.md`, `GALAXY_STATION_POINTER_ABI_2026-10-09.md`, `GALAXY_SYSTEM_POINTER_ABI_2026-10-09.md`, `GALAXY_DISTANCE_ARM_RUNTIME_2026-10-17.md` and `GALAXY_ITEM_CATALOG_ARM64_RUNTIME_2026-11-02.md` were merged into this entry. Runtime startup evidence establishes progression past selected null-pointer failures only; it does not establish a correct image or playable session.

@@ -182,6 +182,10 @@
 - `FileRead::loadWreckCollision` — [Open-space world, camera and station data](open-space.md)
 - `Galaxy::getStation` — [Status records, station routing and wanted movement](status.md)
 - `Galaxy::getSystem` — [Status records, station routing and wanted movement](status.md)
+- `Galaxy::distance` — [Status records, station routing and wanted movement](status.md)
+- `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` — [Status records, station routing and wanted movement](status.md)
+- `Galaxy::distance` — [Status records, station routing and wanted movement](status.md)
+- `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` — [Status records, station routing and wanted movement](status.md)
 - `Globals::getRandomPlanetName` — [AERandom pseudo-random generator](aerandom.md)
 - `LevelScript::canSkipCutsceneNow` — [Campaign progression and mission records](campaign.md)
 - `Status::getSystem` — [Status records, station routing and wanted movement](status.md)
@@ -1011,6 +1015,10 @@
 | `FileRead::loadWreckCollision` | Method | [Open-space world, camera and station data](open-space.md) |
 | `Galaxy::getStation` | Method | [Status records, station routing and wanted movement](status.md) |
 | `Galaxy::getSystem` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Galaxy::distance` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` | Methods | [Status records, station routing and wanted movement](status.md) |
+| `Galaxy::distance` | Method | [Status records, station routing and wanted movement](status.md) |
+| `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` | Methods | [Status records, station routing and wanted movement](status.md) |
 | `Globals::getRandomPlanetName` | Method | [AERandom pseudo-random generator](aerandom.md) |
 | `Status::getSystem` | Method | [Status records, station routing and wanted movement](status.md) |
 | `FindResource` | Function | [Materials, ship fitting and ambient lighting](materials.md) |

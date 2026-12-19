@@ -34,7 +34,7 @@ The call/argument mapping and global owners are source-backed, while full Androi
 
 ## Runtime observations and limits
 
-Sequential test builds passed the earlier null-global sound-call failures and reached GOF2 foreground on the test device. A confirmed foreground screen was almost black with a small `BUY` fragment. One later build crashed several minutes after launch in `PlayerEgo::setShip(int,int)` when an existing mesh had a null `materialBlock` and the code read offset `+0x20`. The original ARM path also reads through that field without a null guard; the material creation path that should populate it remains unverified.
+Sequential ARM64 test builds passed earlier null-global sound-call and item-catalog crash sites, advanced through title initialization into the menu transition, and kept the process alive for the recorded test interval. The screen remained black, so this is startup progression rather than a playable or visually correct result. A separate later build crashed in `PlayerEgo::setShip(int,int)` when an existing mesh had a null `materialBlock` and the code read offset `+0x20`; the original ARM path also reads through that field without a null guard, and the material creation path remains unverified.
 
 A separate startup trace reached `AbyssEngine::String::Set` through `AEFile::OpenRead`, image loading and material creation after a malformed material field was interpreted as a path pointer. The exact material record was not identified. This is evidence of unresolved resource/material initialization, not proof that Bloom or another post-effect caused the dark output.
 

@@ -181,6 +181,10 @@
 - `FileRead::loadWreckCollision` — [Открытый космос, камера и данные станций](open-space.md)
 - `Galaxy::getStation` — [Записи Status и движение wanted](status.md)
 - `Galaxy::getSystem` — [Записи Status и движение wanted](status.md)
+- `Galaxy::distance` — [Записи Status и движение wanted](status.md)
+- `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` — [Записи Status и движение wanted](status.md)
+- `Galaxy::distance` — [Записи Status и движение wanted](status.md)
+- `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` — [Записи Status и движение wanted](status.md)
 - `Globals::getRandomPlanetName` — [Генератор псевдослучайных чисел AERandom](aerandom.md)
 - `LevelScript::canSkipCutsceneNow` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::getSystem` — [Записи Status и движение wanted](status.md)
@@ -1010,6 +1014,10 @@
 | `FileRead::loadWreckCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `Galaxy::getStation` | Метод | [Записи Status и движение wanted](status.md) |
 | `Galaxy::getSystem` | Метод | [Записи Status и движение wanted](status.md) |
+| `Galaxy::distance` | Метод | [Записи Status и движение wanted](status.md) |
+| `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` | Методы | [Записи Status и движение wanted](status.md) |
+| `Galaxy::distance` | Метод | [Записи Status и движение wanted](status.md) |
+| `Galaxy::getAsteroidProbabilities`, `getPlasmaProbabilities` | Методы | [Записи Status и движение wanted](status.md) |
 | `Globals::getRandomPlanetName` | Метод | [Генератор псевдослучайных чисел AERandom](aerandom.md) |
 | `Status::getSystem` | Метод | [Записи Status и движение wanted](status.md) |
 | `FindResource` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
