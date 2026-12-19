@@ -55,6 +55,8 @@ A mixed-version freelance-mission survey contains both GOF2 generator notes and 
 
 A separate bounded host fixture links production `Generator::createAgents`, `createAgent` and `createMission` bodies. A station transition with real stock produced three agents and three mission offers under its seeded boundary; a station with six existing catalog agents retained their pointers and refreshed seller state. Across 31 seeds, ordinary stock produced 3–5 offers and at most one wingman offer. File operations balanced in the tested cases. The fixture does not establish wall-clock RNG continuity, every mission type, exceptional cleanup, Android-device behavior or the full station-to-flight transition. Reported focused function matches are nonexact.
 
+A narrower agent-creation fixture separately executed production `Generator::createAgent`, `Globals::getRandomName`, `FileRead::loadNamesBinary` and the portrait-description method. In that package, `Generator::createAgents` was substituted in the station transition; agent totals, retained story agents and mission offers were therefore outside its evidence. One nonempty-name mode supplied supplementary name-list binaries from a Java reference set whose byte identity with Android 2.0.16 was not established. This fixture supports selected source-call integration only, not name-resource parity or a complete station transition.
+
 ## Mission targets and agent text
 
 On Android ARM, `Mission::setTargetName(String)` at `0x15bcc2` assigns the string member at object offset `+0x1c`; `Mission::setTargetSystemName(const String&)` at `0x15bbac` assigns the member at `+0x4c`. Both original bodies tail-branch to `String::operator=(const String&)` and return its result register. The recovered declarations therefore return `String&`, though the reported Clang 7 `-Oz` build emits a call and epilogue instead of reproducing the two-instruction tail branch. No compiler-specific assembly workaround was reported, and live mission text was not validated.
@@ -86,4 +88,4 @@ The tested slices are intentionally bounded because the remaining production bra
 
 `GLOBALS_AGENT_MISSION_TEXT_ARM_2026-11-02.md`, `LAYOUT_MISSION_REWARD_ARM_2026-10-14.md`, `LEVEL_MISSION_GENERATION_ARM_2026-10-01.md`, `LEVEL_STAGE1_EMPTY_MISSION_PREFIX_ARM_2026-10-20.md`, `LEVEL_STAGE1_MISSION_DISPATCH_ARM_2026-10-20.md`, `LEVEL_STAGE1_MISSION_OVERRIDES_ARM_2026-10-24.md` and `MISSION_TARGET_SETTERS_ARM_2026-11-06.md`.
 
-Additional merged sources: `FREELANCE_MISSIONS_RU_2026-12-17.md`, `GENERATOR_AGENT_STOCK_MISSIONS_ASSET_HOST_2026-10-17.md`.
+Additional merged sources: `FREELANCE_MISSIONS_RU_2026-12-17.md`, `GENERATOR_AGENT_STOCK_MISSIONS_ASSET_HOST_2026-10-17.md`, `GENERATOR_AGENT_CREATION_ASSET_HOST_2026-10-17.md`.

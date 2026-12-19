@@ -55,6 +55,8 @@ flowchart TD
 
 Отдельный ограниченный host-fixture связывает production-тела `Generator::createAgents`, `createAgent` и `createMission`. Переход на станции с реальными запасами создал три агента и три миссионных предложения с заданной RNG-границей; станция с шестью существующими каталожными агентами сохранила их указатели и обновила состояние продавцов. При 31 seed обычные запасы давали 3–5 предложений и не более одного предложения wingman. В проверенных случаях файловые операции закрывались. Fixture не подтверждает непрерывность RNG от wall-clock, все типы миссий, исключительную очистку, работу на Android-устройстве или полный переход от станции к полёту. Сфокусированные совпадения функций остаются неточными.
 
+Отдельная более узкая fixture создания агентов выполняла production-тела `Generator::createAgent`, `Globals::getRandomName`, `FileRead::loadNamesBinary` и метода описания портрета. В той проверке `Generator::createAgents` подменялся в переходе станции; поэтому число агентов, сохранение сюжетных агентов и миссионные предложения не входили в её доказательства. Один режим непустых имён использовал дополнительные бинарные списки из Java reference-набора, побайтовое совпадение которого с Android 2.0.16 не установлено. Эта fixture подтверждает лишь отдельную интеграцию вызовов исходника, но не паритет ресурсов имён и не полный переход станции.
+
 ## Цели миссии и текст агента
 
 В Android ARM `Mission::setTargetName(String)` по `0x15bcc2` присваивает строку в поле объекта `+0x1c`; `Mission::setTargetSystemName(const String&)` по `0x15bbac` присваивает поле `+0x4c`. Обе оригинальные функции состоят из tail-branch в `String::operator=(const String&)` и возвращают его регистр результата. Поэтому восстановленные объявления возвращают `String&`, хотя указанный отчётный Clang 7 `-Oz` формирует вызов и эпилог вместо исходного двухинструкционного tail-branch. Специальной ассемблерной подмены под компилятор не делали, а живой текст миссии не проверяли.
@@ -86,4 +88,4 @@ flowchart TD
 
 `GLOBALS_AGENT_MISSION_TEXT_ARM_2026-11-02.md`, `LAYOUT_MISSION_REWARD_ARM_2026-10-14.md`, `LEVEL_MISSION_GENERATION_ARM_2026-10-01.md`, `LEVEL_STAGE1_EMPTY_MISSION_PREFIX_ARM_2026-10-20.md`, `LEVEL_STAGE1_MISSION_DISPATCH_ARM_2026-10-20.md`, `LEVEL_STAGE1_MISSION_OVERRIDES_ARM_2026-10-24.md` и `MISSION_TARGET_SETTERS_ARM_2026-11-06.md`.
 
-Дополнительные объединённые источники: `FREELANCE_MISSIONS_RU_2026-12-17.md`, `GENERATOR_AGENT_STOCK_MISSIONS_ASSET_HOST_2026-10-17.md`.
+Дополнительные объединённые источники: `FREELANCE_MISSIONS_RU_2026-12-17.md`, `GENERATOR_AGENT_STOCK_MISSIONS_ASSET_HOST_2026-10-17.md` и `GENERATOR_AGENT_CREATION_ASSET_HOST_2026-10-17.md`.

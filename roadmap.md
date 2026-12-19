@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings, including station MissionsWindow, mission-generation, native AEM/PaintCanvas resource builders, native font metrics, Hangar text placement, StarMap resource selection, Android `String` storage/operations and tagged text, HUD event queue presentation, the `Hud` ARM32 object/layout and selected draw/init recovery boundaries, hit-direction timers, steering/action masks, mining-progress gates, touch/menu/cargo lifecycles, mission/camera panel rules, Android event routing/time arguments, the explicit HUD source-shape versus byte-match boundary, ARM64 refraction UV uniform selection, Retina-phone layout metrics, Radar cross-architecture offsets, particle mesh-trail allocation, weapon-position consumers, FileRead ownership, GL material-call initialization and material registration behavior with missing texture inputs. The source corpus remains only partly reviewed; 1,542 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings, including station MissionsWindow, mission-generation, native AEM/PaintCanvas resource builders, native font metrics, Hangar text placement, StarMap resource selection, Android `String` storage/operations and tagged text, random-name composition, HUD event queue presentation, the `Hud` ARM32 object/layout and selected draw/init recovery boundaries, hit-direction timers, steering/action masks, mining-progress gates, touch/menu/cargo lifecycles, mission/camera panel rules, Android event routing/time arguments, the explicit HUD source-shape versus byte-match boundary, ARM64 refraction UV uniform selection, Retina-phone layout metrics, Radar cross-architecture offsets, particle mesh-trail allocation, weapon-position consumers, FileRead ownership, GL material-call initialization, material registration with missing texture inputs and generic station-market selection. The source corpus remains only partly reviewed; 1,548 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
 
 ## Completed publication batches
 
@@ -125,10 +125,11 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 | Weapon mount loading, FileRead ownership and lit material call target | Raw weapon-position consumer contracts, station temporary-ID ownership, weapon-path string lifetime and `glMaterialfv` pointer initialization | Expanded EN/RU; resource payloads excluded, full runtime and live GL frame remain unverified |
 | Player weapon path continuity and ship-parts loader | Bounded continuous fixture returned from `Level::createPlayer`; signed loader fields and unusual close/return paths recorded | Expanded EN/RU; fixture stops before `Level::init` completes, source resource unavailable |
 | Per-ship material audit disposition | Reviewed the per-ship mesh/material/texture mapping series; retained only the general `MaterialCreate` behavior when a texture is missing | EN/RU behavior note published; all per-ship mappings and OBB findings excluded |
+| Random names, agent fixture scope and generic market | Name-list selection/copy lifetime, distinct agent-test boundary and catalog-driven market gates/host properties | Expanded EN/RU; name data, catalog payload and per-station inventory excluded |
 
 ## Remaining work
 
-1. Continue content-reviewing the 2,536 inventoried Markdown records; 994 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
+1. Continue content-reviewing the 2,536 inventoried Markdown records; 988 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
 2. Replace filename-only topic labels with reviewed topic and relevance decisions. Identify internal, remake-specific, obsolete, duplicated, sensitive or unsuitable source documents without publishing their contents.
 3. Consolidate the remaining native reports by subsystem, prioritizing campaign/status, weapons/combat, UI/audio, resources/files, shaders/rendering and engine core.
 4. Add English and Russian articles in the same change. Preserve source-specific build/version scope, addresses, formulas and contradictions. Cross-link class/method catalog entries as articles become available.
@@ -136,7 +137,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and topic/category labels. As of the current progress snapshot, 1,542 of 2,536 rows have a reviewed disposition or published-summary link; 994 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and topic/category labels. As of the current progress snapshot, 1,548 of 2,536 rows have a reviewed disposition or published-summary link; 988 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

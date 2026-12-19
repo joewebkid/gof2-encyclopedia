@@ -156,6 +156,7 @@
 - `Engine::switchGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadAgents` — [File access](file-access.md)
 - `FileRead::loadItemsBinary` — [File access](file-access.md)
+- `FileRead::loadNamesBinary` — [String storage and operations](strings.md)
 - `FileRead::loadShipParts` — [File access](file-access.md)
 - `FileRead::loadShipsBinary` — [File access](file-access.md)
 - `FileRead::loadStationParts` — [File access](file-access.md)
@@ -185,12 +186,14 @@
 - `GenericShader1::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `GenericShader2::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `GenericShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `Generator::getItemBuyList` — [Cargo, trade and station offers](trade-cargo.md)
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
 - `Globals::getAgentMissionText` — [Mission generation and station reward UI](mission-generation.md)
 - `Globals::getBoundedString` — [Native font loading and text rendering](fonts.md)
 - `Globals::getDialogueSoundId` — [Audio events and FMOD integration](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Cargo, trade and station offers](trade-cargo.md)
+- `Globals::getRandomName` — [String storage and operations](strings.md)
 - `Globals::globals` — [Main-menu startup and global service calls](startup.md)
 - `GameText::setLanguage` — [Main-menu startup and global service calls](startup.md)
 - `Globals::loadFont` — [Main-menu startup and global service calls](startup.md)
@@ -963,6 +966,7 @@
 | `FileOpenType` | Enum | [File access and archive lookup](file-access.md) |
 | `FileRead::loadAgents` | Method | [File access](file-access.md) |
 | `FileRead::loadItemsBinary` | Method | [File access](file-access.md) |
+| `FileRead::loadNamesBinary` | Method | [String storage and operations](strings.md) |
 | `FileRead::loadShipParts` | Method | [File access](file-access.md) |
 | `FileRead::loadShipsBinary` | Method | [File access](file-access.md) |
 | `FileRead::loadStationParts` | Method | [File access](file-access.md) |
@@ -992,11 +996,13 @@
 | `GenericShader1::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `GenericShader2::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `GenericShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `Generator::getItemBuyList` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `gEngine` | Global | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `Globals::addSoundResourceToList` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::getAgentMissionText` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Globals::getDialogueSoundId` | Method | [Audio events and FMOD integration](audio.md) |
 | `Globals::getInAppPurchaseArrayIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
+| `Globals::getRandomName` | Method | [String storage and operations](strings.md) |
 | `Globals::globals` | Global | [Main-menu startup and global service calls](startup.md) |
 | `GameText::setLanguage` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::loadFont` | Method | [Main-menu startup and global service calls](startup.md) |

@@ -27,6 +27,12 @@ The earlier reconstruction called `setCargo` directly from the single-item overl
 
 The earlier reconstruction used item and station IDs where system IDs were required, and dereferenced a null pointer for the global modifier. The recovered calls and symbol address `0x2182e8` are documented. The producer of nonzero `globalPriceRaise` remains unresolved. The report says actual prices have not been compared against a live original game or representative captured price fixture.
 
+## Generic station item market
+
+Android ARM `Generator::getItemBuyList` at `0x95428` returns a generated item array for ordinary stations after an early-campaign special case. It walks the item catalog and applies station, campaign, technology and item-attribute gates, followed by random gates and distance-dependent quantities. This describes the observed selection stages, not an exact item set or a recovered stochastic distribution.
+
+A bounded host fixture called the production method using catalog-backed station data and a real `AERandom`. It checked stable properties: a nonempty result, catalog-order IDs, distinct clones, positive amounts, preserved catalog prices, and no mutation of the station's startup stock. A separate departure call produced a nonempty market at another catalog-backed station. The fixture used a clock-seeded RNG, so exact output is not stable; it does not establish the original distribution, every station type, full ownership behavior, `Level::init` or native-device runtime. Catalog payload and per-station inventory are excluded.
+
 ## Agent mod-offer price percentage
 
 `Agent::getModPricePercentage` at Android ARM `0x177738` uses a four-word table when `sellModIndex` is 0–3 and returns `40` for other indexes. The original table values are `20, 30, 40, 20`; the recovered source restores these words. An earlier all-zero table would make the corresponding offer percentages zero. This is a data-table recovery: instruction-level linked-exact comparison alone could not establish the table contents. The ELF words and generated ARM object's 16-byte constant were checked against one another. Live offers for all four indexes, and whether every agent record supplies only those indexes, remain unverified.
@@ -71,4 +77,4 @@ Purchase-result handling in `ModStation::OnUpdate` at `0x000d9c78` reads distinc
 
 ## Merged research notes
 
-`SHIP_ADD_CARGO_HANDOFF_ARM_2026-10-14.md`, `STATUS_CARGO_PRICE_SOURCES_ARM_2026-11-03.md`, `SPACELOUNGE_TRADE_SHORTFALL_ARM_2026-11-02.md`, `SPACELOUNGE_TRADE_ITEM_CONFIRM_ARM_2026-11-02.md`, `SPACELOUNGE_BLUEPRINT_SYSTEM_CONFIRM_ARM_2026-11-02.md`, `MODSTATION_TYPE0_14_CARGO_ARM_2026-11-03.md`, `MODSTATION_TYPE11_PASSENGER_CARGO_ARM_2026-11-03.md`, `MODSTATION_NONCAMPAIGN_REWARD_ARM_2026-11-03.md`, `MODSTATION_PENDING_PRODUCTS_ARM_2026-10-05.md` and `MODSTATION_PURCHASE_RESULT_ARM_NATIVE_2026-10-11.md`. `STATION_BLUEPRINT_PIRATE_TABLES_ARM_2026-10-11.md` was reviewed; station ID tables are excluded as game data.
+`SHIP_ADD_CARGO_HANDOFF_ARM_2026-10-14.md`, `STATUS_CARGO_PRICE_SOURCES_ARM_2026-11-03.md`, `SPACELOUNGE_TRADE_SHORTFALL_ARM_2026-11-02.md`, `SPACELOUNGE_TRADE_ITEM_CONFIRM_ARM_2026-11-02.md`, `SPACELOUNGE_BLUEPRINT_SYSTEM_CONFIRM_ARM_2026-11-02.md`, `MODSTATION_TYPE0_14_CARGO_ARM_2026-11-03.md`, `MODSTATION_TYPE11_PASSENGER_CARGO_ARM_2026-11-03.md`, `MODSTATION_NONCAMPAIGN_REWARD_ARM_2026-11-03.md`, `MODSTATION_PENDING_PRODUCTS_ARM_2026-10-05.md`, `MODSTATION_PURCHASE_RESULT_ARM_NATIVE_2026-10-11.md` and `GENERATOR_GENERIC_MARKET_ASSET_HOST_2026-10-17.md`. `STATION_BLUEPRINT_PIRATE_TABLES_ARM_2026-10-11.md` was reviewed; station ID tables are excluded as game data.

@@ -155,6 +155,7 @@
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `FileRead::loadAgents` — [Доступ к файлам](file-access.md)
 - `FileRead::loadItemsBinary` — [Доступ к файлам](file-access.md)
+- `FileRead::loadNamesBinary` — [Хранение и операции String](strings.md)
 - `FileRead::loadShipParts` — [Доступ к файлам](file-access.md)
 - `FileRead::loadShipsBinary` — [Доступ к файлам](file-access.md)
 - `FileRead::loadStationParts` — [Доступ к файлам](file-access.md)
@@ -184,12 +185,14 @@
 - `GenericShader1::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `GenericShader2::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `GenericShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `Generator::getItemBuyList` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::getAgentMissionText` — [Генерация миссий и награда станции](mission-generation.md)
 - `Globals::getBoundedString` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `Globals::getDialogueSoundId` — [Аудиособытия и интеграция FMOD](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
+- `Globals::getRandomName` — [Хранение и операции String](strings.md)
 - `Globals::globals` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `GameText::setLanguage` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::loadFont` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -962,6 +965,7 @@
 | `FileOpenType` | Перечисление | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileRead::loadAgents` | Метод | [Доступ к файлам](file-access.md) |
 | `FileRead::loadItemsBinary` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadNamesBinary` | Метод | [Хранение и операции String](strings.md) |
 | `FileRead::loadShipParts` | Метод | [Доступ к файлам](file-access.md) |
 | `FileRead::loadShipsBinary` | Метод | [Доступ к файлам](file-access.md) |
 | `FileRead::loadStationParts` | Метод | [Доступ к файлам](file-access.md) |
@@ -988,6 +992,7 @@
 | `GameRecord::load` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameRecord::~GameRecord` | Деструктор | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `GameSettings` | Класс | [Аудиособытия и FMOD](audio.md) |
+| `Generator::getItemBuyList` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `GenericShader1::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `GenericShader2::Init` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `GenericShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
@@ -996,6 +1001,7 @@
 | `Globals::getAgentMissionText` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Globals::getDialogueSoundId` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `Globals::getInAppPurchaseArrayIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
+| `Globals::getRandomName` | Метод | [Хранение и операции String](strings.md) |
 | `Globals::globals` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `GameText::setLanguage` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Globals::loadFont` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |

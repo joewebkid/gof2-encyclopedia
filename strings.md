@@ -1,8 +1,8 @@
-**English** · [Русский](ru/strings.md)
+**English** В· [Р СѓСЃСЃРєРёР№](ru/strings.md)
 
 # `AbyssEngine::String`
 
-**GOF2 HD · Android ARM32 · UTF-16 storage, conversion and operations**
+**GOF2 HD В· Android ARM32 В· UTF-16 storage, conversion and operations**
 
 This entry consolidates the documented Android String object layout and selected operations. Addresses refer to the Android ARM32 build; host tests exercise reconstructed code and do not replay the original library.
 
@@ -40,7 +40,7 @@ The original `Set(long long)` requests 40 bytes, which static instruction analys
 
 ## Float formatting
 
-`computeFloatString(float,int,int*,int*,int)` (`0x72af8`) clamps precision to 0–30, generates integer digits backward and fractional digits forward, then rounds using an additional digit. The integer-digit path includes a double-precision `+0.03` correction. `String::Set(float)` (`0x72cb0`) calls it with precision 10 and mode 1; the helper's mode 1 applies the exponent to the significant-digit limit. Mode 0 instead represents a fixed fractional-digit count. The formatter builds temporary strings for leading `0.` and exponent zeros, inserts the decimal point for positive exponents and prefixes `-` for a nonzero sign flag. `String(float)` (`0x729bc`) initializes its data pointer and delegates to `Set(float)`.
+`computeFloatString(float,int,int*,int*,int)` (`0x72af8`) clamps precision to 0вЂ“30, generates integer digits backward and fractional digits forward, then rounds using an additional digit. The integer-digit path includes a double-precision `+0.03` correction. `String::Set(float)` (`0x72cb0`) calls it with precision 10 and mode 1; the helper's mode 1 applies the exponent to the significant-digit limit. Mode 0 instead represents a fixed fractional-digit count. The formatter builds temporary strings for leading `0.` and exponent zeros, inserts the decimal point for positive exponents and prefixes `-` for a nonzero sign flag. `String(float)` (`0x729bc`) initializes its data pointer and delegates to `Set(float)`.
 
 Production helper tests cover selected finite inputs and controlled helper outputs. NaN, infinities, out-of-range conversions, all rounding boundaries, the original ARM runtime and complete shared-library linkability remain unverified. Source-shape percentages are not behavioral proof.
 
@@ -49,6 +49,12 @@ Production helper tests cover selected finite inputs and controlled helper outpu
 `SplitTags(String)` (`0x73368`) splits the literal prefix `<c:` rather than `|`. It returns alternating text and raw color-value strings; the value ends at the next `>`. A malformed opener without `>` can return the partial array already built. The caller owns the returned array, its data and each `String*` element. A null result is possible when the source, tag or matching result is empty.
 
 `PaintCanvas::DrawStringColor` (`0x78274`) binds the font texture, saves the current packed color, draws each even-index text segment and applies each odd-index color command. Values are parsed as hexadecimal `%x` in packed `RRGGBBAA` order. An empty value restores the entry color; an invalid nonempty value becomes zero because the native body ignores the parse result. X advances by the measured width of each text segment, and the original color is restored after processing. If splitting returns null, this method has no plain-text fallback. `Layout::tagString` (`0xd31b0`) wraps input as `<c:-8388353>input<c:>`; the observed instance method uses a hidden ARM32 return pointer. These syntax and call contracts do not establish rendered color on a live device.
+
+## Random-name composition
+
+Android ARM `Globals::getRandomName` at `0xe40b4` asks `FileRead::loadNamesBinary` for separate first- and last-name lists, draws an index for each name half through the global `AERandom`, copies the chosen strings, then releases the loaded lists. It returns `first + " " + last` only when the selected last name is nonempty. This keeps the returned value independent of the loader arrays' lifetime.
+
+`FileRead::loadNamesBinary` at `0x120dd0` selects name-list resources from race and first/last-name inputs. Some race branches select between two source families independently for each half; two other race branches have no second-name resource. Resource filenames and name contents are omitted. Host checks cover recovered source paths, but do not establish Android resource availability or byte identity of a supplementary cross-source name-list set.
 
 ## Function index
 
@@ -74,7 +80,9 @@ Production helper tests cover selected finite inputs and controlled helper outpu
 | `PaintCanvas::DrawStringColor` | `0x78274` | Applies inline hex color tags to measured text segments. |
 | `Layout::tagString` | `0xd31b0` | Adds the native color-tag wrapper; instance method with hidden result. |
 | `String::~String` | `0x72594` | Complete destructor; deleting form at `0x725b8`. |
+| `Globals::getRandomName` | `0xe40b4` | Selects, copies and joins loaded first/last names. |
+| `FileRead::loadNamesBinary` | `0x120dd0` | Selects and loads a name list by race and name-half. |
 
 These are selected function entries, not a complete class catalog. See [Native ABI](native-abi.md), [Native font loading and text rendering](fonts.md), [File access](file-access.md) and the [class/function catalog](catalog.md).
 
-Sources: `STRING_APPEND_COPY_ARM_2026-10-15.md`, `STRING_APPEND_INT_ARM_2026-10-15.md`, `STRING_FLOAT_FAMILY_ARM_2026-10-19.md`, `STRING_FLOAT_HELPER_ARM_2026-10-15.md`, `STRING_FLOAT_SET_OBJECT_ARM_2026-10-15.md`, `STRING_FLOAT_SIGN_ARM_2026-10-15.md`, `STRING_NUMERIC_CTORS_ARM_2026-10-15.md`, `STRING_REVERSE_ARM_2026-10-15.md`, `STRING_SET_EMPTY_ARM_2026-10-15.md`, `STRING_SET_I64_ARM_2026-10-15.md`, `STRING_SUBSTRING_ARM_2026-10-15.md`, `DRAW_STRING_COLOR_TAGS_ARM_2026-08-27.md` and `LAYOUT_TAG_STRING_ARM_2026-10-14.md`.
+Sources: `STRING_APPEND_COPY_ARM_2026-10-15.md`, `STRING_APPEND_INT_ARM_2026-10-15.md`, `STRING_FLOAT_FAMILY_ARM_2026-10-19.md`, `STRING_FLOAT_HELPER_ARM_2026-10-15.md`, `STRING_FLOAT_SET_OBJECT_ARM_2026-10-15.md`, `STRING_FLOAT_SIGN_ARM_2026-10-15.md`, `STRING_NUMERIC_CTORS_ARM_2026-10-15.md`, `STRING_REVERSE_ARM_2026-10-15.md`, `STRING_SET_EMPTY_ARM_2026-10-15.md`, `STRING_SET_I64_ARM_2026-10-15.md`, `STRING_SUBSTRING_ARM_2026-10-15.md`, `DRAW_STRING_COLOR_TAGS_ARM_2026-08-27.md`, `LAYOUT_TAG_STRING_ARM_2026-10-14.md` and `RANDOM_NAME_LOADER_ARM_2026-10-11.md`.
