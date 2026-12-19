@@ -1221,6 +1221,10 @@
 | `VertexColorAlphaTextureShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `VertexColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `WantedWindow::OnTouchEnd` | Method | [Campaign progression and mission records](campaign.md) |
+| `HangarWindow` | Class | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `HangarWindow::OnTouchBegin` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `HangarWindow::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `HangarWindow::OnTouchEnd` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MenuTouchWindow::startGOF2` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MenuTouchWindow::render3D` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |

@@ -89,6 +89,24 @@ During `ModStation::OnInitialize` at `0xd5708`, the state-60 branch creates a `N
 
 `ModStation::showCBSMessage()` at `0xdc0fe`–`0xdc17a` constructs a modal `ChoiceWindow` for a regional code-unlock/in-app-purchase prompt using title text ID 390, then updates observed station bytes `+0xdd` and `+0x63`. No caller was found in the cited source review and the flow was not run. The prompt's text and images are omitted.
 
+## Hangar ARM32 layout and touch contracts
+
+Android allocates `HangarWindow` as `0x134` bytes. Its verified ARM32 member map includes: `viewMode +0x58`, selected item `+0x68`, hold/repeat timers `+0x6c/+0x70`, scroll offset/last Y `+0xb4/+0xb8`, scroll delta/damping `+0xc0/+0xc4`, velocity `+0xc8`, touch-start Y `+0xcc`, dragging `+0xd0`, sell-confirm flag `+0xd2`, content/visible heights `+0xd4/+0xd8`, auto-equip flag/index `+0xf8/+0xfc`, and copied row-layout metrics at `+0x100`. These asserts describe the 32-bit target; host pointer layout differs.
+
+`OnTouchMove` at `0x14be98` forwards motion to `Layout`, routes active offers/dialogs or detail view, and in ordinary list mode updates scroll delta/damping and offset. A six-pixel gesture threshold resets repeat/selection/sale state and forwards the move to action buttons; tab movement is forwarded only on the ordinary list path. The recovered signature returns `int`, and the ordinary path returns zero.
+
+`OnTouchBegin` at `0x14b740` first resets hold/repeat state and retains the integer result from `Layout::OnTouchBegin`. It routes the dialog before ordinary actions, otherwise initializes the scroll gesture and delegates detail mode to `ListItemWindow`. The ship-upgrade store route commits the mixed item list after selecting a ship row. An unfinished remote blueprint opens a prompt and sets dialog/purchase/touch-end-suppression flags. The method returns zero on every confirmed path.
+
+`OnTouchEnd` at `0x14c740` returns zero for internal hangar handling, including list/detail, dialog, transaction and tab actions. It returns one to the station owner only for an accepted top-level Layout close when no detail view owns it and the active tab is neither blueprint (`4`) nor store-specific (`3`); before that return it exits sell mode and resets the selection/list index. A station-launched paid-credit dialog is a separate owner-close case; internal credit screens return zero. `ModStation` consumes the nonzero result to close the child window. The full touch-end body remains a mixed recovery and is not certified instruction-exact.
+
+The verified 32-symbol `HangarWindow` family report records an unweighted mean of 99.00625% source-shape and 87.775% strict/fuzzy similarity, with 13 linked-exact and 6 byte-exact functions. A separate frozen unique-body measurement reports 99.34% unweighted and 98.007046% weighted source-shape for its 30 unique bodies. These are distinct metrics/scopes, not binary identity or proof of a functioning hangar session. Large `render` and `OnTouchEnd` bodies remain nonexact.
+
+For `OnTouchEnd`, ordinary list action slots open detail, select items, transact, trigger sale or open a credit dialog; the action walk continues through native common cleanup instead of returning immediately. Help text uses explicit per-tab branches and short-lived `String` temporaries. Blueprint cancellation restores pending state, while only the confirmed success route spends the purchase amount and resets selection. Ship-swap logic distinguishes the active/current ship from the station-returned hull and transfers cargo/equipment/mods according to the observed route. Specific item/credit tables and UI text payloads are omitted.
+
+These are source-backed field/branch and ABI conclusions. Reported host builds and ARM comparisons do not prove touch behavior on device or full shop transactions in a running game.
+
+`HANGAR_ARM32_LAYOUT_TOUCH_MOVE_2026-08-24.md`, `HANGAR_TOUCH_BEGIN_SOURCE_SHAPE_ARM_2026-08-24.md`, `HANGAR_TOUCH_END_ECONOMY_SHIP_SWAP_2026-08-24.md`, `HANGAR_TOUCH_END_LIST_DIALOG_SOURCE_SHAPE_2026-08-24.md`, `HANGAR_TOUCH_RETURN_ABI_ARM_2026-08-23.md`, `HANGARWINDOW_ARM_SOURCE_SHAPE_2026-09-25.md` and `HANGARWINDOW_UNIQUE_ARM_98_2026-10-08.md`.
+
 ## Evidence boundaries and related entries
 
 These findings come from Android 2.0.16 ARM disassembly, with separate static builds, code-shape reports and bounded host fixtures. They establish selected branches and field/call behavior, not all station modes, all helper behavior, physical-device UX, sound quality or the completeness of the reconstructed module. The main-screen render remains incomplete at the examined checkpoint. The later ARM64 glass/overlay redesign and authored bitmap/blur assets are design/port work, not evidence for original GOF2 behavior; they are screened out in the source register.
