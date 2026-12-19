@@ -95,3 +95,20 @@ Merged evidence: `gof2_fionera_selective_transfer_20260920_ru.md` and `gof2_fion
 The Android String layout and entry points were cross-checked from the local class declaration against `gof2_kaamo_fionera_decomp_evidence_20260721_ru.md`; third-party discussion and unverified claims in that intake are excluded.
 
 `ABI_RUNTIME_GATE_2026-09-27.md`, including the 2026-10-15 ARM32 device follow-up, in the native research corpus.
+
+## Android ARM64 port evidence and runtime boundary
+
+The ARM64 work is a sequence of distinct gates. An NDK 28.2/API 28 build first produced a static AArch64 archive; that result alone was not a game library. Subsequent dependency work built Android ARM64 libzip 0.9.3 and the SHA-256/`CRYPTO_memcmp` subset needed by record integrity. A device-side libzip test read three entries from the original installed package and OBB, and a separate crypto test verified the SHA-256 digest of `abc`, `SHA256_CTX` size 112 bytes (`0x70`), and equal/unequal comparisons. These are dependency tests: they did not execute recovered `AEFile` or `RecordHandler` end to end.
+
+| Gate | Observed result | Boundary |
+| --- | --- | --- |
+| ARM64 static build | Android NDK built the game/engine translation units into an ELF64/AArch64 static archive. | Not a shared game library, APK or runtime result. |
+| Dependency probes | ARM64 libzip read real package archives; the ARM64 crypto probe passed the stated digest/context/comparison checks. | Does not establish archive loading through game code or save/record round trips. |
+| Strict shared-library link | A later `--whole-archive --no-undefined` link reported zero unresolved symbols and retained 53 JNI exports. | Link closure is not execution; section garbage collection can omit paths, and focused review still found a null-root defect. |
+| Test package/device | A signed ARM64 package reached the game foreground in later iterations, but startup and rendering evidence remained mixed; a recorded run reached `MTitle`, while other iterations crashed or showed an almost-black screen. | No stable, visually verified playable session is established by these reports. Sound was disabled in the silent compatibility build. |
+
+One rendering-side ARM64 correction obtains `PlayerEgo`'s transform through the typed canvas matrix provider and replaces an undersized turret matrix temporary with the existing 60-byte matrix product. Native/AArch64 static builds and the 209/209 ARMv7 translation-unit check passed; focused live aiming/rendering behavior remained unverified. These port findings must not be used as evidence that ARMv7 calling conventions or object layouts can be copied unchanged to AArch64.
+
+See [file and archive access](file-access.md), [save files and integrity envelope](save-files.md), [rendering pipeline](rendering.md), and [Android lifecycle](android-lifecycle.md).
+
+Merged sources: `ARM64_BUILD_PROBE_2026-10-25.md`, `ARM64_LIBZIP_REAL_ARCHIVES_2026-10-26.md`, `ARM64_LINK_GAPS_2026-11-04.md`, `ARM64_MATRIX_DISPATCH_2026-10-26.md`, `ARM64_SHA256_RECORD_DEPENDENCY_2026-10-26.md`, and `ARM64_SILENT_APK_STARTUP_2026-10-26.md`. Build paths, package names, hashes, proprietary assets and full source listings are excluded.
