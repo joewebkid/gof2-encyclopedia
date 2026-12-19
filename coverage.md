@@ -39,7 +39,7 @@ This index is a planning view generated from filename-based preliminary topics i
 - [Save record pointer layout](save-files.md) — `GameRecord` offsets, preview strings and native width-smoke limits
 - [AEM and AEI resource loaders](asset-loaders.md) — mesh, image, font and texture parsing and ownership
 
-- [Station module lifecycle and input routing](station-lifecycle.md) — module entry/exit, station window states, touch routing and cleanup
+- [Station module lifecycle and input routing](station-lifecycle.md) — module entry/exit, keyboard action gates, child window state, close routes, rendering and cleanup
 
 - [Station radio scene and timing](station-radio.md) — radio initialization, scroll direction and fade formula; live playback remains unverified
 
@@ -69,4 +69,4 @@ This index is a planning view generated from filename-based preliminary topics i
 
 ## Review status snapshot
 
-At the latest register update, 930 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,606 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.
+At the latest register update, 958 of 2,536 rows have an explicit review disposition or are linked to a published summary. The remaining 1,578 rows are inventory-only and still await content review. Within the 197 workspace Markdown records, 65 native GOF2 candidates and 10 candidate findings still await review; 71 remake/task/design records, nine internal prompts, eight GOF1-specific notes, eight context packs and seven metadata files are separately classified. Nineteen additional records have an explicit cross-check, summary or exclusion decision. These counts describe the register, not completed encyclopedia coverage.

@@ -56,20 +56,62 @@ The station-activation route enables reverb, resets the down-pitch state, handle
 
 For mission dialogue, `ModStation +0x9c` owns the dialogue `Mission*`; `+0x54` is the separate radio object. `OnUpdate` writes the mission slot and completion clears it. On a non-campaign type-8 mission, `OnTouchEnd` passes both production-good index and amount to `Ship::removeCargo(int,int)` before refreshing the hangar. The rest of the mission reward continuation remains outside this recovered branch.
 
+
+## Station keyboard actions and window dispatch
+
+The Android ARMv7 station keyboard handler `ModStation::OnKeyPress(long long,long long)` begins at `0xd92a4`. It checks level-up state before dispatching selected buttons. The five main actions map to Hangar, SpaceLounge, StarMap, MissionsWindow and StatusWindow. Campaign gates are branch-specific: Hangar is unavailable before step 5 and at steps 48, 49 and 56; Lounge is unavailable before step 13 and at step 49; the map is unavailable before step 9 and at steps 48/49; the Missions window is locked through step 8. Additional map gates cover excess ship load and a step-77 ship restriction. Text identifiers and dialogue payloads are omitted.
+
+| Action | Source-backed route | State / side effect |
+| --- | --- | --- |
+| Hangar | Creates or reinitializes `HangarWindow`; pending lounge refresh takes priority over pending mission-window refresh. Station 4 with a pirate base takes a dialogue route. | Window flag `+0x66`; one-time help; records cargo baseline from item indices 132–153. |
+| SpaceLounge | Creates or reinitializes the lounge; station 88 with a pirate base uses an agent dialogue branch. | Flag `+0x65`; sound/music update and one-time help. |
+| StarMap | Creates/reinitializes `StarMap(false, nullptr, false, -1)`; jump-map mode depends on equipment 85 or integrated drive. | Flag `+0x67`; load and campaign-step checks occur first. |
+| MissionsWindow | Creates/reinitializes the mission window after its campaign gate. | Flag `+0x64`; music parameter and one-time help are updated. |
+| StatusWindow | Creates/reinitializes status details. | Flag `+0x68`; music parameter changes and non-iPad help can show once. |
+
+When medal choice state `+0x6a` is active, confirm calls `ModStation::checkMedals()`. The station Back key calls `leaveStation()`. With DLC menu state `+0x62` set, the secondary-menu Back key does not toggle the main station state `+0x61`. Out-of-range selected-button indices return through the original switch default. A one-time help marker represented in the reconstruction by a file-static boolean has uncertain original symbol ownership; treat that storage mapping as a model, not recovered object layout.
+
+## DLC and station-window lifecycle
+
+`ModStation::showDlcMenu()` at `0xdc1bc` creates or reuses `MenuTouchWindow(2)` at `ModStation +0x50`, sets flag `+0x62`, copies up to ten button positions to `Globals::sub_menu_buttons_x/y`, stores the full button count, clears Hangar flag `+0x66`, then calls `MenuTouchWindow::callDlcMenu()` at `0xdc264`. On opening DLC from the station layout, `OnTouchEnd` creates/reuses that same window after the layout accepts the touch and checks for a level-up. It reads positions from the window's button array. When the menu accepts close, the state flag clears and the station refreshes positions from its station `buttonRow`. Both paths cap coordinate writes at ten entries, even if the row has more buttons; the total count remains the full row length.
+
+The keyboard window routes preserve dirty-state order and typed child ownership. The DLC and Hangar/Lounge close routes were checked separately from the whole `OnTouchEnd` method, which remains a large nonexact function. These branches' host smokes exercise argument forwarding, accepted/rejected closes, limits and selected side effects; they do not prove a running station UI.
+
+When Hangar accepts close, the original sums cargo quantities for catalog indices 132 through 153 and credits only the positive difference above the baseline at `ModStation +0xd0` to `Status +0xa8` (the broader meaning of the field remains unnamed). It clears sell mode, resets idle camera and Hangar state, and if the ship changed calls `CutScene::replacePlayerShip(index, race)` then checks turrets when a cutscene exists. Its sound sequence is `stop(0x5f)`, `play(0x7a, nullptr, nullptr, 0.0f)`, then music parameter 0 to zero. Accepted Lounge close clears `+0x65`, resets camera and light, fades the current music event, stops `0x6c`, plays `0x7a`, and checks turrets. If the lounge requests a Hangar refresh, the existing Hangar is destroyed and `+0x78` cleared.
+
+## Station rendering and ticker setup
+
+`ModStation::OnRender2D` at `0xdb810` first dispatches open child windows according to their state bytes. It draws Hangar (`+0x78`), SpaceLounge (`+0x74`), MissionsWindow (`+0x80`), StarMap (`+0x10`), StatusWindow (`+0x7c`) or DLC MenuTouchWindow (`+0x50`); medal ChoiceWindow `+0x88` takes precedence over primary ChoiceWindow `+0x70`, followed by DialogueWindow `+0x84`. The 3D continuation calls Hangar `render3D` and Lounge `draw3DShip` when allowed by the layout help state.
+
+The base screen calls `Layout::drawFooterStation`, draws the station name, then conditionally draws a style-2 system-information box when main-control flag `+0x61` is set. Owner/faction image rendering is conditional on system ownership. If the combined system label exceeds the available width, the original falls back to the system name alone; technology level and a race-dependent row follow. The five main buttons, launch button and credits button draw in that order. The ticker skips station indices 101/108 and system index 25, and is omitted when its pointer is null. A timer at `+0x30` clears badge byte `+0xb0` after 2999; the visible text then depends on that byte. Exact localized strings and graphics are not reproduced, and this station main-screen route has not been validated visually in game.
+
+During `ModStation::OnInitialize` at `0xd5708`, the state-60 branch creates a `NewsTicker` at `+0x1c`. Its X coordinate is station `+0xa8`; Y is screen height minus `Layout +0x10` minus font text height; width is screen width minus X. It receives the current system race and campaign mission. This confirms `+0xa8` as a signed horizontal coordinate in that branch, not a geometry pointer. Other initialization states still have unresolved helper paths in the cited report.
+
+`ModStation::showCBSMessage()` at `0xdc0fe`–`0xdc17a` constructs a modal `ChoiceWindow` for a regional code-unlock/in-app-purchase prompt using title text ID 390, then updates observed station bytes `+0xdd` and `+0x63`. No caller was found in the cited source review and the flow was not run. The prompt's text and images are omitted.
+
+## Evidence boundaries and related entries
+
+These findings come from Android 2.0.16 ARM disassembly, with separate static builds, code-shape reports and bounded host fixtures. They establish selected branches and field/call behavior, not all station modes, all helper behavior, physical-device UX, sound quality or the completeness of the reconstructed module. The main-screen render remains incomplete at the examined checkpoint. The later ARM64 glass/overlay redesign and authored bitmap/blur assets are design/port work, not evidence for original GOF2 behavior; they are screened out in the source register.
+
+- [Station radio scene and timing](station-radio.md)
+- [MissionsWindow and campaign mission flow](campaign.md)
+- [Mission generation and station reward presentation](mission-generation.md)
+- [Class and function catalog](catalog.md)
+- [Status records, station routing and wanted movement](status.md)
+- [Trade and cargo](trade-cargo.md)
+- [Station lighting](station-lighting.md)
+- [Audio events and FMOD integration](audio.md)
+
+### Additional reviewed sources
+
+`MODSTATION_CBS_MESSAGE_ARM_2026-11-04.md`, `MODSTATION_DLC_CLOSE_ARM_2026-11-03.md`, `MODSTATION_DLC_OPEN_ARM_2026-11-03.md`, `MODSTATION_HANGAR_CLOSE_ARM_2026-11-03.md`, `MODSTATION_KEY_HANGAR_ARM_2026-11-02.md`, `MODSTATION_KEY_LOUNGE_MAP_ARM_2026-11-02.md`, `MODSTATION_KEY_WINDOWS_ARM_2026-11-02.md`, `MODSTATION_LOUNGE_CLOSE_ARM_2026-11-03.md`, `MODSTATION_MAIN_RENDER_ARM_2026-11-03.md`, `MODSTATION_SHOW_DLC_MENU_ARM_2026-10-11.md`, `MODSTATION_TICKER_CONSTRUCTION_ARM_2026-10-11.md` and `MODSTATION_WINDOW_RENDER_ARM_2026-11-03.md`.
+
 ## Suspend, resume and release
 
 `OnResume()` at `0xdc29c` checks `Globals::sound`, asks `FModSound` to stop music for background playback, then calls `setVolume(1, value)` using the raw 32-bit float at `Globals::options` offset 0. Treating the word as an integer would change the value. `OnSuspend()` at `0xdc2d0` clears active touch at `ModStation +0x128` and, when available, calls `Globals::recordHandler->saveOptions()`.
 
 `OnRelease()` at `0xd9050` tears down owned windows and helper objects, including the radio-message array, ticker and scroll box, then clears their fields. It conditionally disables reverb, stops sound effects, disables fog, releases UI resources, reloads the global layout and image factory, reinitializes layout tips, and frees FMOD events. These calls use the corresponding `Globals` owners and preserve the original order. The reports include native/ARM builds and static-link checks, but no running APK station teardown, audio, suspend/resume or re-entry test.
 
-## Related entries
-
-- [Status records, station routing and wanted movement](status.md)
-- [Campaign progression and mission records](campaign.md)
-- [Trade and cargo](trade-cargo.md)
-- [Station lighting](station-lighting.md)
-- [Audio events and FMOD integration](audio.md)
-- [Class and function catalog](catalog.md)
 
 ## Merged research notes
 

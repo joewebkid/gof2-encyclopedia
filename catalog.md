@@ -31,7 +31,7 @@
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
 | [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
-| [Station module lifecycle and input routing](station-lifecycle.md) | Entry/exit gates, module ownership, state-byte routing, suspend/resume and cleanup |
+| [Station module lifecycle and input routing](station-lifecycle.md) | Entry/exit, keyboard action gates, child-window state, DLC/hangar/lounge close, rendering and cleanup |
 | [Station radio scene and timing](station-radio.md) | Campaign radio setup, scroll direction/timers and fade equation |
 | [Status records and wanted movement](status.md) | Mission sentinel, station stack, rerouting, orbit masks and difficulty option |
 | [StatusWindow](status-window.md) | Medal-grid placement, selected-medal detail and requirement hints |
@@ -186,6 +186,7 @@
 - `Level::initStreamOutPosition` — [Open-space world, camera and station data](open-space.md)
 - `Material::Material` — [Materials, ship fitting and ambient lighting](materials.md)
 - `MaterialDraw` — [Materials, ship fitting and ambient lighting](materials.md)
+- `MenuTouchWindow::callDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchEnd` — [Main-menu lifecycle and touch routing](main-menu.md); [Campaign progression and mission records](campaign.md)
 - `MenuTouchWindow::OnTouchMove` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `MeshCloneMaterial` — [Materials, ship fitting and ambient lighting](materials.md)
@@ -217,6 +218,7 @@
 - `ModStation::enterStation` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::leaveStation` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnInitialize` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::OnKeyPress` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnRelease` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnRender2D` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
 - `ModStation::OnRender3D` — [Station module lifecycle and input routing](station-lifecycle.md)
@@ -227,11 +229,15 @@
 - `ModStation::OnTouchMove` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Station module lifecycle and input routing](station-lifecycle.md), [Station radio scene and timing](station-radio.md)
 - `ModStation::resetLight` — [Station lighting](station-lighting.md)
+- `ModStation::showCBSMessage` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::showDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ndk23_newrender` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `NewsTicker` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `NewsTicker::NewsTicker` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
@@ -452,6 +458,7 @@
 - `Level::createStaticObject` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
 - `MenuTouchWindow` — [Audio events and FMOD integration](audio.md)
+- `MenuTouchWindow::callDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Audio events and FMOD integration](audio.md), [Main-menu lifecycle and touch routing](main-menu.md)
 - `MGame::OnTouchEnd` — [Flight HUD and ship control](flight-hud.md)
 - `MGame::switchCamera` — [Flight HUD and ship control](flight-hud.md)
@@ -474,10 +481,15 @@
 - `ModMainMenu::OnUpdate` — [Main-menu lifecycle and touch routing](main-menu.md)
 - `ModStation::addAchievement` — [Medal awards and achievement state](medals.md)
 - `ModStation::checkMedals` — [Medal awards and achievement state](medals.md)
+- `ModStation::OnKeyPress` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::showCBSMessage` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `ModStation::showDlcMenu` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `ndk_iapBoughtConsumable` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_iapBoughtPremium` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
 - `ndk_setNativeItemInformationList` — [Android store integration and JNI callbacks](android-store.md)
+- `NewsTicker` — [Station module lifecycle and input routing](station-lifecycle.md)
+- `NewsTicker::NewsTicker` — [Station module lifecycle and input routing](station-lifecycle.md)
 - `NFC` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::getWidth` — [Android NFC bridge and Java static calls](nfc-bridge.md)
@@ -708,6 +720,7 @@
 | `Material::Material` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MaterialDraw` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
 | `MenuTouchWindow` | Class | [Audio events and FMOD integration](audio.md) |
+| `MenuTouchWindow::callDlcMenu` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `MenuTouchWindow::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md); [Campaign progression and mission records](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
@@ -744,6 +757,7 @@
 | `ModStation::enterStation` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::leaveStation` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnInitialize` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::OnKeyPress` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnRelease` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnRender2D` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
 | `ModStation::OnRender3D` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
@@ -754,11 +768,15 @@
 | `ModStation::OnTouchMove` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Method | [Station module lifecycle and input routing](station-lifecycle.md); [Station radio scene and timing](station-radio.md) |
 | `ModStation::resetLight` | Method | [Station lighting](station-lighting.md) |
+| `ModStation::showCBSMessage` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `ModStation::showDlcMenu` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `ndk23_newrender` | Build configuration | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `ndk_iapBoughtConsumable` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
 | `ndk_iapBoughtPremium` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
 | `ndk_resetNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
 | `ndk_setNativeItemInformationList` | JNI callback | [Android store integration and JNI callbacks](android-store.md) |
+| `NewsTicker` | Class | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `NewsTicker::NewsTicker` | Constructor | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `NFC` | Class | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NFC::getHeight` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NFC::getWidth` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |

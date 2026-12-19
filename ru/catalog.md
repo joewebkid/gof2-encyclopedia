@@ -27,7 +27,7 @@
 | [Android NFC-мост](nfc-bridge.md) | Запросы устройства и ABI результата, предикаты меню/ввода, callback покупок и JNI-запросы восстановления/кредитов |
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
 | [Освещение станции](station-lighting.md) | Направление света, ambient, блик и свидетельства о тенях |
-| [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/вылет, владение модулем, состояние окон, pause/resume и освобождение |
+| [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) | Вход/выход, ограничения действий, состояние дочерних окон, закрытие DLC/hangar/lounge, отрисовка и очистка |
 | [Радиосцена станции и тайминги](station-radio.md) | Запуск кампанийного радио, направление и таймеры прокрутки, формула затухания |
 | [Записи Status и движение wanted](status.md) | Sentinel миссий, стек станций, перенаправление, маски орбит и настройка сложности |
 | [StatusWindow](status-window.md) | Сетка медалей, панель выбранной медали и подсказки требований |
@@ -185,6 +185,7 @@
 - `Level::initStreamOutPosition` — [Открытый космос, камера и данные станций](open-space.md)
 - `Material::Material` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `MaterialDraw` — [Материалы, комплектация корабля и ambient-свет](materials.md)
+- `MenuTouchWindow::callDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchEnd` — [Жизненный цикл главного меню и касания](main-menu.md); [Развитие кампании и записи миссий](campaign.md)
 - `MenuTouchWindow::OnTouchMove` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `MeshCloneMaterial` — [Материалы, комплектация корабля и ambient-свет](materials.md)
@@ -216,6 +217,7 @@
 - `ModStation::enterStation` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::leaveStation` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnInitialize` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::OnKeyPress` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnRelease` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnRender2D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
 - `ModStation::OnRender3D` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
@@ -226,11 +228,15 @@
 - `ModStation::OnTouchMove` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ModStation::OnUpdate` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md), [Радиосцена станции и тайминги](station-radio.md)
 - `ModStation::resetLight` — [Освещение станции](station-lighting.md)
+- `ModStation::showCBSMessage` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::showDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ndk23_newrender` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `NewsTicker` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `NewsTicker::NewsTicker` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
@@ -451,6 +457,7 @@
 - `Level::createStaticObject` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
 - `MenuTouchWindow` — [Аудиособытия и FMOD](audio.md)
+- `MenuTouchWindow::callDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `MenuTouchWindow::OnTouchMove` — [Аудиособытия и FMOD](audio.md), [Жизненный цикл главного меню и касания](main-menu.md)
 - `MGame::OnTouchEnd` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `MGame::switchCamera` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -473,10 +480,15 @@
 - `ModMainMenu::OnUpdate` — [Жизненный цикл главного меню и касания](main-menu.md)
 - `ModStation::addAchievement` — [Награды за медали и состояние достижений](medals.md)
 - `ModStation::checkMedals` — [Награды за медали и состояние достижений](medals.md)
+- `ModStation::OnKeyPress` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::showCBSMessage` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `ModStation::showDlcMenu` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `ndk_iapBoughtConsumable` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_iapBoughtPremium` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_resetNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
 - `ndk_setNativeItemInformationList` — [Интеграция Android-магазина и JNI-callback’и](android-store.md)
+- `NewsTicker` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
+- `NewsTicker::NewsTicker` — [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md)
 - `NFC` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getHeight` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::getWidth` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
@@ -707,6 +719,7 @@
 | `Material::Material` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MaterialDraw` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `MenuTouchWindow` | Класс | [Аудиособытия и FMOD](audio.md) |
+| `MenuTouchWindow::callDlcMenu` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `MenuTouchWindow::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md); [Развитие кампании и записи миссий](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
@@ -743,6 +756,7 @@
 | `ModStation::enterStation` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::leaveStation` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnInitialize` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::OnKeyPress` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnRelease` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnRender2D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
 | `ModStation::OnRender3D` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
@@ -753,11 +767,15 @@
 | `ModStation::OnTouchMove` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ModStation::OnUpdate` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md); [Радиосцена станции и тайминги](station-radio.md) |
 | `ModStation::resetLight` | Метод | [Освещение станции](station-lighting.md) |
+| `ModStation::showCBSMessage` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `ModStation::showDlcMenu` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `ndk23_newrender` | Конфигурация сборки | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `ndk_iapBoughtConsumable` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ndk_iapBoughtPremium` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ndk_resetNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
 | `ndk_setNativeItemInformationList` | JNI-callback | [Интеграция Android-магазина и JNI-callback’и](android-store.md) |
+| `NewsTicker` | Класс | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `NewsTicker::NewsTicker` | Конструктор | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `NFC` | Класс | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NFC::getHeight` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NFC::getWidth` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
