@@ -438,6 +438,7 @@
 - `Status::setCampaignMission` — [Campaign progression and mission records](campaign.md)
 - `Status::setStation` — [Status records, station routing and wanted movement](status.md)
 - `StatusWindow::draw` — [StatusWindow medal grid and requirement hints](status-window.md)
+- `SystemPathFinder::getSystemPath` — [Status records, station routing and wanted movement](status.md)
 - `StatusWindow::getMedalHintText` — [StatusWindow medal grid and requirement hints](status-window.md)
 - `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` — [StatusWindow medal grid and requirement hints](status-window.md)
 - `TargetFollowCamera` — [Native ABI, ownership and call conventions](native-abi.md)
@@ -1225,6 +1226,7 @@
 | `Status::setCampaignMission` | Method | [Campaign progression and mission records](campaign.md) |
 | `Status::setStation` | Method | [Status records, station routing and wanted movement](status.md) |
 | `StatusWindow::draw` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
+| `SystemPathFinder::getSystemPath` | Method | [Status records, station routing and wanted movement](status.md) |
 | `StatusWindow::getMedalHintText` | Method | [StatusWindow medal grid and requirement hints](status-window.md) |
 | `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` | Methods | [StatusWindow medal grid and requirement hints](status-window.md) |
 | `TargetFollowCamera` | Class | [Native ABI, ownership and call conventions](native-abi.md) |

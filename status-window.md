@@ -50,6 +50,10 @@ Fixtures cover phone/iPad tab actions, scrolling, locked/elite medal selection, 
 
 Full-corpus counts vary between 4,719 and 4,720 comparison rows across these dated reports, with 4,323/4,524 originals covered and around 201 missing. They are snapshots, not a single combined score. The main draw still lacks some detail/position/lifecycle branches; interactive screen behavior and ARM32 runtime remain unverified.
 
+## Standing bars
+
+The ARM `StatusWindow::draw` block at `0x15831c` places the standing row after a second statistics header and paired boxes. Both bars use the computed standing-row baseline adjusted by character-image height and half the bar height. Each region draw passes the standing value as data only; rotation and pivots are zero, with the original X/Y destination and image/frame flags preserved. A host smoke checked positive and negative standing values, odd image height, positions, flags, crop geometry and zero-angle calls. The complete `StatusWindow::draw` remains heavily incomplete; this block does not validate all window layout, text or runtime behavior.
+
 ## Related entries
 
 - [Medal awards and achievement state](medals.md)

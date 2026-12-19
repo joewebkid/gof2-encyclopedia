@@ -73,6 +73,10 @@ Android data tables referenced by `hasPirateBase()` (`0x155720`), `hasHiddenBlue
 
 The discovery functions inspect status flag arrays at offsets `0x4c` and `0x58` (lengths 4 and 5 in the recovered layout). The method comparisons reached linked-exact after correction, but instruction matching alone would not have detected incorrect table contents. The evidence is specific to the stated Android build; other platform tables are not established. No gameplay discovery sequence was run.
 
+## System-catalog cross-check
+
+A separate host fixture compiled the unmodified `FileRead::loadSystemsBinary`, `SolarSystem` constructor/destructor and `SolarSystem::stationIsInSystem` bodies with a read-only file boundary. At `-O0` and `-O2`, it loaded 34 system records in index order; selected names, map coordinates, jumpgate IDs, station membership and visibility matched an independent decoded comparison for selected systems. All 135 station IDs were contained in the system named by their station record. Without the mounted data, the loader returned null. Combined station/system reads balanced 42 opens and 42 closes. This is a bounded host catalog check, not a game scene or complete executable; the loader's ARM comparison is nonexact.
+
 ## Related entries
 
 - [Open-space camera and station data](open-space.md)

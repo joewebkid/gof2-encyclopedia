@@ -50,6 +50,14 @@ A source-extracted host fixture checked selected departure and station-stack beh
 
 For route eligibility, the ARM body compares the returned path array's **length** against the allowed range 2вЂ“4. The first path element is the starting system ID; it is not the path length. Source-extracted host checks validated selected same-system moves and balanced file lifetimes, but used a controlled pathfinder result and a controlled random boundary. Cross-system pathfinding, repeated transitions and the random distribution remain unverified.
 
+## Standing pointer and route-result contract
+
+`Status::getStanding()` at Android address `0x000ac720` returns the `Standing*` stored at `Status +0x14` directly. Its source return type is a pointer; narrowing it to a 32-bit integer can truncate a native 64-bit pointer. This repairs only the pointer-width contract and does not establish all standing-related gameplay paths.
+
+`SystemPathFinder::getSystemPath(Array<SolarSystem*>*, int, int)` at `0x11b7a8` reads visibility through `Status::getSystemVisibilities(Globals::status)`. Its result is an `Array<int>` where element 0 is the starting system and later elements are successive hops; `Status::moveWanted` uses element 1 as the next system's warp-gate source. A source-extracted host fixture checked a three-system route, distance 2 and invisible-destination exclusion. A later asset-backed host fixture linked production `SystemPathFinder.cpp` and `Node.cpp`, executed a reachable cross-system wanted move, and observed movement to the next system's warp gate. Its deterministic random-station boundary and catalog inputs mean it does not establish random distribution, repeated-query lifetime, live StarMap navigation or flight.
+
+The success tail releases all `Node*` objects and their array after copying route indexes. The original no-route return does not show that cleanup; its scratch-array ownership remains unaudited. Focused comparison remains nonexact, so the tested host route is not proof of the complete ARM search or in-game behavior.
+
 ## Orbit classification
 
 `Status::inAlienOrbit()` at `0xa963c` compares station objects through `Station::equals()` at `0xa70ec`. That method returns false for a null argument; otherwise it compares station indices at `Station +0x0c`. Pointer identity is not the comparison rule. The receiver is assumed valid on the observed path; no broader null policy is established.
@@ -80,6 +88,6 @@ The selected indexes are 102, 103, 104, 109, 110, 132 and 133. Index 111 follows
 
 ## Merged research notes
 
-`STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md`, `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`, `STATUS_PLANET_ARRAY_STATION_LOADER_ARM_2026-10-09.md`, `STATUS_STARTUP_CATALOG_ASSETS_2026-10-17.md`, `STATUS_RESET_GAME_ASSET_RUNTIME_ARM_2026-10-17.md` and `STATUS_SET_STATION_ASSET_RUNTIME_2026-10-17.md`.
+`STATUS_STANDING_POINTER_ABI_2026-10-09.md`, `SYSTEM_PATH_FINDER_ROUTE_ARM_2026-10-14.md`, `SYSTEM_PATHFINDER_WANTED_ASSET_RUNTIME_2026-10-17.md`, `STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md`, `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`, `STATUS_PLANET_ARRAY_STATION_LOADER_ARM_2026-10-09.md`, `STATUS_STARTUP_CATALOG_ASSETS_2026-10-17.md`, `STATUS_RESET_GAME_ASSET_RUNTIME_ARM_2026-10-17.md` and `STATUS_SET_STATION_ASSET_RUNTIME_2026-10-17.md`.
 
 `GALAXY_GET_STATION_LIFETIME_ARM_2026-10-17.md`, `GALAXY_STATION_POINTER_ABI_2026-10-09.md` and `GALAXY_SYSTEM_POINTER_ABI_2026-10-09.md` were merged into this entry.

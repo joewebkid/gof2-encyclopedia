@@ -50,6 +50,14 @@ Host-fixture с извлечёнными методами проверил от�
 
 При проверке допустимости маршрута ARM сравнивает **длину** возвращённого массива пути с диапазоном 2–4. Первый элемент массива — ID начальной системы, а не длина пути. Host-проверки извлечённого кода покрыли отдельные перемещения внутри одной системы и сбалансированные файловые операции, но использовали контролируемый результат pathfinder и контролируемую границу случайного выбора. Межсистемный поиск пути, повторные переходы и распределение случайного выбора остаются непроверенными.
 
+## Указатель standing и результат маршрута
+
+`Status::getStanding()` по адресу Android `0x000ac720` напрямую возвращает `Standing*` из поля `Status +0x14`. Тип результата — указатель; сужение до 32-битного integer может обрезать указатель на native 64-bit host. Это исправление контракта ширины указателя не подтверждает все игровые ветви standing.
+
+`SystemPathFinder::getSystemPath(Array<SolarSystem*>*, int, int)` по адресу `0x11b7a8` читает видимость через `Status::getSystemVisibilities(Globals::status)`. Результат — `Array<int>`: элемент 0 задаёт начальную систему, следующие элементы — последовательные переходы; `Status::moveWanted` использует элемент 1 как источник warp gate следующей системы. Host-fixture извлечённого исходника проверил маршрут из трёх систем, расстояние 2 и исключение невидимой цели. Поздний asset-backed host-fixture со production `SystemPathFinder.cpp` и `Node.cpp` выполнил межсистемную ветвь перемещения wanted и наблюдал переход к warp gate следующей системы. Детерминированная граница случайного выбора станции и каталожные входы не подтверждают распределение RNG, владение при повторных запросах, работу живого StarMap или полёт.
+
+В успешном хвосте все `Node*` и их массив освобождаются после копирования индексов маршрута. В исходной ветви «маршрут не найден» такого освобождения не видно; владение временными массивами остаётся неаудированным. Сфокусированное сравнение остаётся неточным, поэтому host-маршрут не доказывает полную работу ARM-поиска или игры.
+
 ## Классификация орбит
 
 `Status::inAlienOrbit()` по адресу `0xa963c` сравнивает объекты станции через `Station::equals()` по `0xa70ec`. Этот метод возвращает false для null; в остальных случаях сравнивает индексы станции по `Station +0x0c`. Сравнение адресов указателей не используется. В наблюдавшейся ветви предполагается действительный receiver; более широкая политика обработки null не установлена.
@@ -80,6 +88,6 @@ isEmptyOrbit = (1u << offset) & 0xC0000187u
 
 ## Объединённые исследовательские заметки
 
-`STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md`, `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`, `STATUS_PLANET_ARRAY_STATION_LOADER_ARM_2026-10-09.md`, `STATUS_STARTUP_CATALOG_ASSETS_2026-10-17.md`, `STATUS_RESET_GAME_ASSET_RUNTIME_ARM_2026-10-17.md` и `STATUS_SET_STATION_ASSET_RUNTIME_2026-10-17.md`.
+`STATUS_STANDING_POINTER_ABI_2026-10-09.md`, `SYSTEM_PATH_FINDER_ROUTE_ARM_2026-10-14.md`, `SYSTEM_PATHFINDER_WANTED_ASSET_RUNTIME_2026-10-17.md`, `STATUS_ACTIVATE_WANTED_SYSTEM_LOOKUP_ARM_2026-10-09.md`, `STATUS_ALIEN_ORBIT_EQUALS_ARM_2026-10-31.md`, `STATUS_DEPART_STATION_ARM_HOST_2026-10-17.md`, `STATUS_EMPTY_ORBIT_MASK_ARM_2026-10-24.md`, `STATUS_HARDCORE_OPTIONS_ARM_2026-10-14.md`, `STATUS_KILL_ACHIEVEMENTS_ARM_2026-10-20.md`, `STATUS_MOVE_WANTED_SAVED_ROUTE_ARM_2026-10-17.md`, `STATUS_REMOVE_MISSION_SENTINEL_ARM_2026-11-03.md`, `STATUS_PLANET_ARRAY_STATION_LOADER_ARM_2026-10-09.md`, `STATUS_STARTUP_CATALOG_ASSETS_2026-10-17.md`, `STATUS_RESET_GAME_ASSET_RUNTIME_ARM_2026-10-17.md` и `STATUS_SET_STATION_ASSET_RUNTIME_2026-10-17.md`.
 
 В эту статью сведены `GALAXY_GET_STATION_LIFETIME_ARM_2026-10-17.md`, `GALAXY_STATION_POINTER_ABI_2026-10-09.md` и `GALAXY_SYSTEM_POINTER_ABI_2026-10-09.md`.

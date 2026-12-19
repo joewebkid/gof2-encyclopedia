@@ -436,6 +436,7 @@
 - `Status::resetGame` — [Записи Status, маршруты станций и движение wanted](status.md)
 - `Status::setCampaignMission` — [Развитие кампании и записи миссий](campaign.md)
 - `Status::setStation` — [Записи Status, маршруты станций и движение wanted](status.md)
+- `SystemPathFinder::getSystemPath` — [Записи Status и движение wanted](status.md)
 - `StatusWindow::draw` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 - `StatusWindow::getMedalHintText` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
 - `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` — [Сетка медалей и подсказки требований StatusWindow](status-window.md)
@@ -1225,6 +1226,7 @@
 | `Status::resetGame` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
 | `Status::setCampaignMission` | Метод | [Развитие кампании и записи миссий](campaign.md) |
 | `Status::setStation` | Метод | [Записи Status, маршруты станций и движение wanted](status.md) |
+| `SystemPathFinder::getSystemPath` | Метод | [Записи Status и движение wanted](status.md) |
 | `StatusWindow::draw` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `StatusWindow::getMedalHintText` | Метод | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
 | `StatusWindow::StatusWindow`, `reInit`, `~StatusWindow`, `OnTouchBegin/Move/End` | Методы | [Сетка медалей и подсказки требований StatusWindow](status-window.md) |
