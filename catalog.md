@@ -163,6 +163,7 @@
 - `Engine::DoPostEffect`, `SetPostEffect` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Engine::ActivateTextureFBO`, `ActivateRefractFBO` — [Bloom, glow and blur post-effects](post-effects.md)
 - `Engine::ActivateRender2TextureFBO`, `ActivateRender2FracFBO`, `DeactivateRender2TextureFBO`, `DeactivateRender2FracFBO` — [Bloom, glow and blur post-effects](post-effects.md)
+- `FBOContainer::Create` — [Bloom, glow and blur post-effects](post-effects.md)
 - `FileRead::loadAgents` — [File access](file-access.md)
 - `FileRead::loadItemsBinary` — [File access](file-access.md)
 - `ConfigReader::ConfigReader`, `ParseFile`, `GetNewLine` — [Configuration parsing](configuration.md)
@@ -979,6 +980,7 @@
 | `Engine::DoPostEffect`, `SetPostEffect` | Methods | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::ActivateTextureFBO`, `ActivateRefractFBO` | Methods | [Bloom, glow and blur post-effects](post-effects.md) |
 | `Engine::ActivateRender2TextureFBO`, `ActivateRender2FracFBO`, `DeactivateRender2TextureFBO`, `DeactivateRender2FracFBO` | Methods | [Bloom, glow and blur post-effects](post-effects.md) |
+| `FBOContainer::Create` | Method | [Bloom, glow and blur post-effects](post-effects.md) |
 | `FileInterfaceAndroid::Close` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::FileDelete` | Method | [File access and archive lookup](file-access.md) |
 | `FileInterfaceAndroid::FileExist` | Method | [File access and archive lookup](file-access.md) |

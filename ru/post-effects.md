@@ -43,7 +43,9 @@
 
 Начальным источником при пропуске первого эффекта служит `postEffectFBO`, а не refractive target. Шесть коротких wrapper-методов Engine направляют активацию в `FBOContainer::Activate`, начало render-to-target — в `BeginCapture`, а завершение — в `EndCapture`; сначала каждый проверяет, не равен ли указатель выбранного FBO null. `Engine::InitGL` по адресу `0x6db20` создаёт refractive target при разрешённом `enableShader` и байте `EnablePostEffect` (начальное значение 1), затем вызывает `FBOContainer::Create(width, height, true, false)` для `refractFBO`. По ARM-свидетельству выбор texture filter зависит от первого boolean. Эти исправления исходного кода и host-smoke диспетчеризации не доказывают создание FBO или видимую постобработку в игре.
 
-Объединённые источники: `ENGINE_POSTEFFECT_DISPATCH_ARM_2026-11-03.md`, `ENGINE_FBO_DISPATCH_ARM64_LINK_2026-10-25.md` и `ENGINE_INITGL_REFRACT_FBO_ARM_2026-11-03.md`.
+`FBOContainer::Create` по адресу `0x7f8d4` выбирает фильтры texture magnification и minification по первому boolean: true означает `GL_LINEAR`, false — `GL_NEAREST`. Второй boolean передаётся через стек и в этом методе не используется. `Engine::SetPostEffect` тоже создаёт цель постэффекта с аргументами `(true, false)`. Исправленный host/native-исходник соответствует этому контракту, но оригинальный метод не проверяет результат статуса framebuffer; полнота GLES и живой вывод остаются непроверенными.
+
+Объединённые источники: `ENGINE_POSTEFFECT_DISPATCH_ARM_2026-11-03.md`, `ENGINE_FBO_DISPATCH_ARM64_LINK_2026-10-25.md`, `ENGINE_INITGL_REFRACT_FBO_ARM_2026-11-03.md`, `ENGINE_SET_POSTEFFECT_FBO_FLAGS_ARM_2026-11-03.md` и `FBO_CONTAINER_CREATE_FILTER_ARM_2026-11-03.md`.
 
 ## Свидетельства и ограничения
 

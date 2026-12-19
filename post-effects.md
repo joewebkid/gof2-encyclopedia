@@ -43,7 +43,9 @@ This is the recovered `Matrix` layout, not a 16-float matrix with an extra homog
 
 The initial source for a skipped first effect is `postEffectFBO`, not the refractive target. Six short Engine wrappers route activation to `FBOContainer::Activate`, render-to-target begin to `BeginCapture`, and end to `EndCapture`; each first checks whether the selected FBO pointer is null. `Engine::InitGL` at `0x6db20` gates refractive-target creation on `enableShader` and byte `EnablePostEffect` (initialized to 1), then calls `FBOContainer::Create(width, height, true, false)` for `refractFBO`. ARM evidence assigns texture-filter selection to the first boolean. These source-level corrections and host dispatch smokes do not prove live FBO creation or visible post-processing.
 
-Merged sources: `ENGINE_POSTEFFECT_DISPATCH_ARM_2026-11-03.md`, `ENGINE_FBO_DISPATCH_ARM64_LINK_2026-10-25.md` and `ENGINE_INITGL_REFRACT_FBO_ARM_2026-11-03.md`.
+`FBOContainer::Create` at `0x7f8d4` selects both texture magnification and minification filters from its first boolean: true selects `GL_LINEAR`, false selects `GL_NEAREST`. The second boolean is passed on the stack and is unused by this method. `Engine::SetPostEffect` also creates its post-effect target with `(true, false)`. The corrected host/native source matches this argument contract, but the original method does not inspect the framebuffer-status result; GLES completeness and live output remain unverified.
+
+Merged sources: `ENGINE_POSTEFFECT_DISPATCH_ARM_2026-11-03.md`, `ENGINE_FBO_DISPATCH_ARM64_LINK_2026-10-25.md`, `ENGINE_INITGL_REFRACT_FBO_ARM_2026-11-03.md`, `ENGINE_SET_POSTEFFECT_FBO_FLAGS_ARM_2026-11-03.md` and `FBO_CONTAINER_CREATE_FILTER_ARM_2026-11-03.md`.
 
 ## Evidence and limits
 
