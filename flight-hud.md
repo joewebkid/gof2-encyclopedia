@@ -53,6 +53,8 @@ stateDiagram-v2
 | Auto-turret toggle | The control is available only when `PlayerEgo::hasAutoTurret` is true. It toggles through `PlayerEgo::setAutoTurret`; HUD event 32 follows disabling and event 33 follows enabling. |
 | Quick Menu | Ignored while mining and available only when the menu is nonempty. Opens `Hud::initHudMenu(0)` when closed and closes the active HUD menu when open. Menu entries depend on equipment/state availability. |
 
+The Android upstream delta check confirms that `Hud::resetAnalogStick` restores both steering-knob coordinates from their matching reticle centers: `steeringKnobX = steeringCenterX` and `steeringKnobY = steeringCenterY`. The recovered decomp body was missing the Y assignment; an independent upstream body comparison supplied the cross-check. This is native state-reset behavior, not a visual HUD claim. The same report identifies touch-mask bit `4` as Quick Menu (hidden when the menu is empty); image IDs and the profile-specific hit rectangle are deliberately omitted. `Image2D 0x0536` is described as a noninteractive target-lock context overlay, but its atlas data and screen geometry are excluded here.
+
 The target-context overlay is noninteractive. The trace reports it outside docking, mining and turret modes when Radar has a relevant locked target; exact image identity, atlas bounds and destination coordinates are excluded. This entry does not reproduce screen geometry or resource tables.
 
 Source: `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, including the `MGame::OnTouchEnd`, `MGame::switchCamera` and `Hud` call-path review. Godot bindings, resource identifiers and layout conversion are excluded.
@@ -82,6 +84,8 @@ For station indexes `0x6d–0x71`, the recovered Android table is:
 `Status::getGammaRayDamagePerSecond(int,int)` at `0x0acdc0` is declared as `int` because this Android soft-float ABI returns the IEEE-754 payload in `r0`. Callers reinterpret those bits as `float`; a numeric integer-to-float conversion is not equivalent. `Level::update` applies the rate as `rate * elapsedMs / 1000.0f` and multiplies the protection attribute into it. These contracts are source-backed; actual in-game indicator output and damage behavior remain unverified.
 
 ## HUD layout and recovery limits
+
+For one Android phone profile with the explicit 1280×720 and non-tablet assumptions, `OnCreateApplication` at `0xd0738` selects `retinaDisplay = true`, `n9 = false` (the latter is set only at exactly 864×480), and Android initialization sets `iPadHD = false`. Under the ordinary-phone branch, the recovered `Layout::Layout` constructor at `0xd1028` gives `footerTextInset +0x14 = 50`, `headerTitleY +0x18 = 14`, `buttonInsetX +0x28 = 10`, extra title inset `+0x44 = 10`, row content height `+0x5c = 60`, and row pitch `+0x70 = 60`. Therefore the source formulas yield header `(x,y) = (buttonInsetX + +0x44, +0x18) = (20,14)` and footer cargo baseline `720 - +0x14 = 670`. These are static constructor/formula results; the `iPadLarge` flag remains an assumption and no original-device capture or pixel parity is established. The profile metrics are not universal coordinates.
 
 The Android object layout report fixes `sizeof(Hud) == 0x53c` for ARM and maps packed coordinate storage through `+0x463`, timers, action latches and touch state. That byte layout is useful for ABI recovery. It does not mean every screen coordinate or icon role has been semantically identified.
 
