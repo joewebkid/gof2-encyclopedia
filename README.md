@@ -117,3 +117,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 - [Wanted board](wanted.md) — native list, selection and touch lifecycle.
 
 - [PlayerEgo flight, docking and survival](player-ego.md) — movement, asteroid approach, cloak, emergency and revival contracts.
+
+- [PlayerAsteroid state and force](player-asteroid.md) — ARM32 layout, quality, projection and push.

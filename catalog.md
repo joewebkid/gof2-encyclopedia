@@ -424,6 +424,8 @@
 - `PlayerEgo::checkForTurret` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::handleAutoTurret` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` — [PlayerEgo flight, docking and survival systems](player-ego.md)
+- `PlayerAsteroid::push`, `initPush`, `getProjectionVector`, `setAsteroidCenter`, `getQualityString`, `update` — [PlayerAsteroid state, projection and force](player-asteroid.md)
+- `PlayerEgo::draw` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::handleShip` — [Flight HUD and ship control](flight-hud.md)
 - `PlayerEgo::handleTurretView` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::initManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)

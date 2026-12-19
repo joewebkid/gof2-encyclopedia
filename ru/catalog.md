@@ -423,6 +423,8 @@
 - `PlayerEgo::checkForTurret` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::handleAutoTurret` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` — [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md)
+- `PlayerAsteroid::push`, `initPush`, `getProjectionVector`, `setAsteroidCenter`, `getQualityString`, `update` — [Состояние, проекция и сила PlayerAsteroid](player-asteroid.md)
+- `PlayerEgo::draw` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::handleShip` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `PlayerEgo::handleTurretView` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::initManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
