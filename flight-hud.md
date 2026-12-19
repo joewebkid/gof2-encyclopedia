@@ -69,7 +69,7 @@ Ordinary cargo displays current load over maximum load followed by `t`; at load 
 
 ### Health and gamma indicators
 
-Shield, hull and armor-regeneration fill widths use `damageRate * 0.01f * nativeFillWidth`. Gamma fill width uses `Player::getGammaHP() / 100.0f * nativeFillWidth`; the gamma row is shown only when the station/campaign lookup returns a positive rate. `Hud::draw` places divider destinations using `Layout+0x1e8`. Gamma frame/fill Y coordinates use `2 * Hud+0x444 - Hud+0x442` and `2 * Hud+0x448 - Hud+0x44a`.
+Shield, hull and armor-regeneration fill width uses the Android operation order `int((float(rate) * 0.01f) * float(Hud+0x446))`; precomputing `0.01f * width` changes single-precision rounding. Gamma fill width uses `Player::getGammaHP() / 100.0f * nativeFillWidth`; the gamma row is shown only when the station/campaign lookup returns a positive rate. `Hud::draw` places divider destinations using `Layout+0x1e8`. Gamma frame/fill Y coordinates use `2 * Hud+0x444 - Hud+0x442` and `2 * Hud+0x448 - Hud+0x44a`.
 
 For station indexes `0x6d–0x71`, the recovered Android table is:
 
@@ -135,6 +135,8 @@ The Android 2.0.16 constructor and `MGame` allocation establish a `Hud` size of 
 
 `Hud::init` at `0x1604e4` is source-backed but not byte-exact. The focused August 23 comparison reports 81.1% instruction similarity and an exact 188-byte ARM stack reservation; remaining differences include register allocation, copy instruction spelling, literal-pool placement and tail scheduling. A separate `Hud::draw` pass at `0x163b90` reports 33.4% fuzzy similarity after restoring selected coordinate, String and dock-progress lifetimes; its 3,002 generated instructions remain below the 3,223-instruction target. These are compiler comparison results, not proof of complete behavior or visual equivalence. The reports also caution that a large-function fuzzy score is not a reliable local truth oracle.
 
+A later 48-symbol Hud-family audit introduces an explicitly non-byte-exact source-shape metric. For that snapshot, the family mean is 99.24% source shape, 98.75% instruction-shape inventory, 99.35% opcode inventory, 99.21% ordered control flow, 99.65% instruction-count agreement and 95.61% strict ordered fuzzy similarity. Counts are 32 linked-exact and 20 raw-byte-exact; the individual large methods remain nonexact. The source-shape metric ignores exact registers and local stack-slot numbers but retains calls, control-flow order/kind, constants and member offsets. It is a useful structural comparison, not ABI execution or byte equivalence. This August 31 snapshot differs from earlier 81.1%/33.4% reports and must not be combined with them.
+
 | Evidence item | Confirmed result | Boundary |
 | --- | --- | --- |
 | Android allocation and constructor/destructor | `sizeof(Hud) = 0x53c`; 20 leading String members and later String regions are constructed/destroyed | Does not assign semantics to every gap or byte |
@@ -156,7 +158,7 @@ The recovery reports disagree in scope and snapshot, so their similarity figures
 
 The steering cluster uses touch state and gameplay gates rather than the event letterbox byte. Touch bit `0x20` selects the pressed knob coordinates at `Hud+0x41e/+0x420`; the idle path restores `Hud+0x424/+0x426`. Steering controls fade when touch steering is unavailable, autopilot is active, the player is docked to an asteroid/docking point, or hacking is active while the player is not in a turret. Hit and action reports also correct field interpretation: `Hud+0x1ec` is event wrapping state; the tutorial-fire latch is `Hud+0x4a5`, distinct from autofire at `+0x4a0`; and auto-turret uses bit `0x20000000` in the full 32-bit touch field, not a separate adjacent byte.
 
-The action behavior additionally records a 500 ms shield-hit window, edge-triggered boost readiness, and secondary-action visibility while the delayed-secondary byte at `Level+0x69` is set. Producers/consumer notes connect that byte to EMP, nuke and ionizing-missile paths, with `Gun::ignite` clearing it at delayed detonation; this lifecycle does not establish every weapon-specific use. The prior action pass reports `Hud::firePressed` linked- and byte-exact, while `Hud::draw` itself remained far from exact. ARM64 classic-graphics notes describe a separate port path; their live combat fragment harness is not evidence of Redmi runtime behavior.
+The action behavior additionally records a 500 ms shield-hit window, edge-triggered boost readiness, and secondary-action visibility while the delayed-secondary byte at `Level+0x69` is set. The boost draw path derives alpha from the current rate (full/zero special states or `int(rate * 75) + 55`), reads the rate again on the fractional path, and keeps touch, idle and flash-pulse branches separate. Producers/consumer notes connect that byte to EMP, nuke and ionizing-missile paths, with `Gun::ignite` clearing it at delayed detonation; this lifecycle does not establish every weapon-specific use. The prior action pass reports `Hud::firePressed` linked- and byte-exact, while `Hud::draw` itself remained far from exact. ARM64 classic-graphics notes describe a separate port path; their live combat fragment harness is not evidence of Redmi runtime behavior.
 
 ### Touch lifecycle, hit testing and outer draw layers
 

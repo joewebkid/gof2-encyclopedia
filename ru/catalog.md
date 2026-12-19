@@ -641,6 +641,7 @@
 - `Hud::drawMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::touchedElement`, `touchBegin`, `touchMove`, `touchEnd`, `closeHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::hudEvent` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::hudAction` — [Управление полётом, манёвры и jump drive](flight-controls.md)
 - `Hud::hudEventMedal` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::addToEventQueue`, `updateQueue`, `drawEventQueue`, `drawEventString`, `sameHudEventAsBefore` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Hud::setCurrentSecondaryWeapon` — [Полётный HUD и управление кораблём](flight-hud.md)
@@ -819,6 +820,7 @@
 | `Layout::tagString` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `Globals::getBoundedString` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `Hud::hudEvent` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::hudAction` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `Hud::hudEventMedal` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::addToEventQueue` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::updateQueue` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
@@ -1069,7 +1071,7 @@
 | `MenuTouchWindow::OnTouchEnd` | Метод | [Жизненный цикл главного меню и касания](main-menu.md); [Развитие кампании и записи миссий](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Метод | [Жизненный цикл главного меню и касания](main-menu.md) |
 | `MeshCloneMaterial` | Функция | [Материалы, комплектация корабля и ambient-свет](materials.md) |
-| `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md), [Переходы кампании](campaign.md) |
+| `MGame::OnTouchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md); [Управление полётом, манёвры и jump drive](flight-controls.md); [Переходы кампании](campaign.md) |
 | `MGame::OnUpdate` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `MGame::switchCamera` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `MineGun::MineGun` | Метод | [Столкновения, оружие и обработка урона](combat.md) |

@@ -642,6 +642,7 @@
 - `Hud::drawMenu` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::touchedElement`, `touchBegin`, `touchMove`, `touchEnd`, `closeHudMenu` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::hudEvent` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::hudAction` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `Hud::hudEventMedal` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::addToEventQueue`, `updateQueue`, `drawEventQueue`, `drawEventString`, `sameHudEventAsBefore` — [Flight HUD and ship control](flight-hud.md)
 - `Hud::setCurrentSecondaryWeapon` — [Flight HUD and ship control](flight-hud.md)
@@ -820,6 +821,7 @@
 | `Layout::tagString` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `Globals::getBoundedString` | Method | [Native font loading and text rendering](fonts.md) |
 | `Hud::hudEvent` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::hudAction` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `Hud::hudEventMedal` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::addToEventQueue` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::updateQueue` | Method | [Flight HUD and ship control](flight-hud.md) |
@@ -1070,7 +1072,7 @@
 | `MenuTouchWindow::OnTouchEnd` | Method | [Main-menu lifecycle and touch routing](main-menu.md); [Campaign progression and mission records](campaign.md) |
 | `MenuTouchWindow::OnTouchMove` | Method | [Main-menu lifecycle and touch routing](main-menu.md) |
 | `MeshCloneMaterial` | Function | [Materials, ship fitting and ambient lighting](materials.md) |
-| `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md), [Campaign transitions](campaign.md) |
+| `MGame::OnTouchEnd` | Method | [Flight HUD and ship control](flight-hud.md); [Flight controls, manoeuvres and jump drive](flight-controls.md); [Campaign transitions](campaign.md) |
 | `MGame::OnUpdate` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `MGame::switchCamera` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `MineGun::MineGun` | Method | [Collision, weapons and damage dispatch](combat.md) |

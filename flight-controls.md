@@ -26,6 +26,27 @@ The mobile HUD reports a radial-clamped analog vector: each axis is within `[-1,
 
 `PlayerEgo` initializes speed to 2 native units/ms and thrust to 1. `handleShip` at `0x9bdf0` translates along forward by `speed × delta_ms × thrust`. Ship handling is stored as an integer, divided by 100 in `Ship::Ship`, then transformed by `PlayerEgo` using `shipHandling × (1 + agility/100) × 20`. For the documented `ship_005` zero-agility fixture, that chain is `125 → 1.25 → 25`. In the ordinary direction branches, the response target is `int(input × 750 × effective_handling) / 63`; cargo reduces handling only in hardcore mode by `0.6 + 0.4 × (1 − load/maxLoad)`. These are native contracts, not Godot unit conversions or universal turn-rate values.
 
+## HUD action routing
+
+Android `MGame::OnTouchEnd(int,int,void*)` at `0x17a144` owns the unpaused action masks built by `Hud::initHudMenu`. `Hud::hudAction` at `0x16650c` is an intentional no-op (`movs r0,#0; bx lr`), not a dispatcher. The recovered routes include:
+
+| Mask | Action |
+| ---: | --- |
+| `0x1` | Open the pause/MenuTouchWindow flow, pause sound/events and release HUD keys |
+| `0x8` | Fire primary weapon slot 1 when the player and current gameplay state allow it |
+| `0x80` | Cycle camera outside mining, then release the selected maneuver/free-camera path |
+| `0x200/0x400` | Rebuild weapon/wingman quick menus, or rotate hacking left/right while hacking |
+| `0x800/0x1000` | Close the menu and activate cloak / Khador drive |
+| `0x2000..0x10000` | Select one of four secondary-equipment entries |
+| `0x20000..0x100000` | Send wingman commands; one route supplies the locked enemy |
+| `0x200000` | Route autopilot to the programmed station |
+| `0x400000/0x800000` | Route autopilot to jump gate / station |
+| `0x1000000/0x2000000` | Route autopilot to asteroid / player waypoint |
+| `0x04000000 << i`, `i=0..5` | Begin docking with one of six target slots and release HUD keys |
+| `0x20000000` | Toggle auto-turret unless rocket control owns input |
+
+These are source-backed touch dispatch branches; the handler's paused prefixes and device interaction remain only partly recovered. DeepOpen J2ME independently preserves five conceptual orbit-menu entry kinds, corroborating semantic order only—not Android masks or input flow. The native action map is also connected to [Flight HUD and touch input](flight-hud.md).
+
 ## Target-follow camera damping
 
 `TargetFollowCamera::setShipHandling` at `0x15b574` receives `PlayerEgo` handling `h` and sets the two damping coefficients:
