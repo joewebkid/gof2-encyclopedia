@@ -125,7 +125,20 @@ Event 41 continues to the queue tail while the other listed start events return 
 
 The cited focused reports use different snapshots and comparison scopes; one late 48-function HUD snapshot reports 26 linked-exact and 19 byte-exact functions, while `initHudMenu` remains nonexact. Earlier ARM passes compiled 201/204 units because of three unrelated SolarSystem type errors. None of these source-shape/build checks proves HUD behavior in a running Android game.
 
-`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md`, `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`, `HUD_EVENT_DISPATCH_STRING_LIFETIME_ARM_2026-08-23.md`, `HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md`, `HUD_EVENT_ROUTING_2026-08-16.md`, `HUD_EVENT_QUEUE_ARM_2026-08-20.md`, `HUD_EVENT_PRESENTATION_ARM_2026-08-20.md` and `HUD_POST_FIRE_PROGRESS_2026-08-16.md`.
+### ARM32 object and recovery boundaries
+
+The Android 2.0.16 constructor and `MGame` allocation establish a `Hud` size of `0x53c` bytes. The fixed-width ABI audit maps 20 consecutive 12-byte `AbyssEngine::String` objects at `+0x01c..+0x10b`, a 71-handle `Image2D` span at `+0x298..+0x3b3`, 66 packed 16-bit coordinates at `+0x3e0..+0x463`, and timer/camera state through the final handle at `+0x538`. Confirmed event and progress fields include the queue at `+0x264`, docking/jump/cloak transfer state at `+0x274..+0x27f`, and charge/transfer/hit timers at `+0x464/+0x468/+0x46c`. Unknown bytes remain unknown; adjacency alone does not establish a field's meaning.
+
+`Hud::init` at `0x1604e4` is source-backed but not byte-exact. The focused August 23 comparison reports 81.1% instruction similarity and an exact 188-byte ARM stack reservation; remaining differences include register allocation, copy instruction spelling, literal-pool placement and tail scheduling. A separate `Hud::draw` pass at `0x163b90` reports 33.4% fuzzy similarity after restoring selected coordinate, String and dock-progress lifetimes; its 3,002 generated instructions remain below the 3,223-instruction target. These are compiler comparison results, not proof of complete behavior or visual equivalence. The reports also caution that a large-function fuzzy score is not a reliable local truth oracle.
+
+| Evidence item | Confirmed result | Boundary |
+| --- | --- | --- |
+| Android allocation and constructor/destructor | `sizeof(Hud) = 0x53c`; 20 leading String members and later String regions are constructed/destroyed | Does not assign semantics to every gap or byte |
+| `Hud::init` coordinate pass | Ordered layout copy and iPad steer/fire call-frame lifetimes; 81.1% focused similarity | Not byte-exact; no visual runtime validation |
+| `Hud::draw` stack/lifetime pass | Selected coordinate, steering, secondary-label and dock-progress temporary lifetimes | 33.4% fuzzy score; whole renderer remains incomplete |
+| Runtime event/progress migration report | State and offsets documented through image-span boundary; constructor later reached linked-exact in a follow-up | Report snapshots differ; do not combine percentages as one run |
+
+`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md`, `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`, `HUD_EVENT_DISPATCH_STRING_LIFETIME_ARM_2026-08-23.md`, `HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md`, `HUD_EVENT_ROUTING_2026-08-16.md`, `HUD_EVENT_QUEUE_ARM_2026-08-20.md`, `HUD_EVENT_PRESENTATION_ARM_2026-08-20.md`, `HUD_POST_FIRE_PROGRESS_2026-08-16.md`, `HUD_ARM32_ABI_LAYOUT_2026-08-16.md`, `HUD_RUNTIME_EVENT_PROGRESS_2026-08-17.md`, `HUD_DRAW_STACK_LIFETIME_ARM_2026-08-18.md` and `HUD_INIT_COORDINATE_CALL_FRAME_ARM_2026-08-23.md`.
 
 ## Related entries
 
