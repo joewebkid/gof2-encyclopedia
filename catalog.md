@@ -1287,6 +1287,7 @@
 | `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Methods | [PlayerEgo flight, docking and survival systems](player-ego.md) |
 | `PlayerEgo::setLevel` | Method | [PlayerEgo flight, docking and survival systems](player-ego.md) |
 | `PlayerFighter::initPush`, `PlayerFighter::update` | Methods | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerFighter::reset`, `cloak`, `setCloakingPossible`, `handleCloaking`, `revive`, `setShootError` | Methods | [Collision, weapons and damage dispatch](combat.md) |
 | `Globals::getShipGroup` | Method | [PlayerEgo flight, docking and survival systems](player-ego.md) |
 | `Globals::getWreckCollision`, `Globals::getRandomEnemyFighter` | Methods | [Collision, weapons and damage dispatch](combat.md) |
 | `Globals::init` | Method | [Main-menu startup and global service calls](startup.md) |
