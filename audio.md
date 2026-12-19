@@ -2,6 +2,7 @@
 
 # Audio events and FMOD integration
 
+
 **Galaxy on Fire 2 HD · Android 2.0.16 ARMv7 · Event lifecycle**
 
 The native Android audio layer loads an FMOD project, resolves event categories, applies category and pitch settings, optionally attaches 3D attributes, starts events and handles fade/stop behavior. The source notes below are ARM-backed method recovery reports. They do not distribute audio files and do not establish that an ARM64 silent build produces sound.
@@ -17,6 +18,10 @@ flowchart TD
  A --> S[Start event]
  S --> F[Fade, pause or stop]
 ```
+
+## Music selection
+
+`Globals::playMusicAndFadeOutCurrent(int)` at `0xe55cc` routes its three observed modes through `Globals::sound`. It stops the current music event before selecting a replacement based on station, campaign stage, orbit or race. Track selection was recovered from the original ARM tables; the resource IDs themselves are intentionally omitted. Native compilation and ARM comparison were performed, but live audio playback and the complete FMOD call chain were not verified.
 
 ## Initialization and language
 

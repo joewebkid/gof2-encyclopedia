@@ -2,6 +2,7 @@
 
 # Asteroid mining and result handoff
 
+
 **Galaxy on Fire 2 HD · Android 2.0.16 ARMv7 · MiningGame and PlayerEgo**
 
 Mining consists of a layer mini-game and a result handoff back to the ship. `MiningGame` tracks drill motion, ore, layer membership and win/loss state. `PlayerEgo::stopMining()` then converts the result into cargo and status updates, restores the ship and ends the session. These method contracts are recovered from Android ARM and checked with isolated host fixtures. No complete interactive ARM32 mining session is established by the cited reports.
@@ -38,8 +39,6 @@ The `MiningGame` destructor destroys and deallocates its drill `Sprite` and null
 The method emits different full-hold HUD events depending on whether the ship was already full before collection or became full during collection. Its terminal path restores exhaust, clears the low byte at asteroid offset `+0x4c`, resets player hitpoints, decrements `Status+0xd8`, deletes the mining session, undocks and restores audio.
 
 A production-method host fixture checked ordinary ore, core plus ore under a capacity cap, core filling the last slot, hardcore failed-run halving, a hold already full, and the 217/218 special case. Dependencies were doubled, so this is not a full gameplay runtime test.
-
-## Asteroid loot boundary
 
 A separate Android-shaped `PlayerAsteroid::update` trace reports a two-word loot record before crate creation. The item ID uses a quality-7 remap (`0xd9` to `0xda`, otherwise `item + 0xb`). Quantity is one for quality 7, otherwise `AERandom::nextInt(..., 3) + 1`. The crate type depends on whether the asteroid index is `0xa4`. The exact native crate pickup endpoint and its distance/touch/tractor condition remain unresolved in that workspace note. Its Godot cargo bridge and one-good/one-unit policy are remake implementation details, not original-game rules.
 

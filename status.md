@@ -36,6 +36,12 @@ Asset-backed host fixtures ran extracted production startup and catalog methods 
 
 `Galaxy::getAsteroidProbabilities` reads the item catalog through `Globals::items`; the recovered path no longer uses the separate `Item::g_items` pointer, which is not initialized by `Globals::init`. The same catalog correction was applied to the plasma-probability path and five inventory/menu readers. A later ARM64 test passed the former null-item-catalog crash site, then exposed a separate null sound-resource call during scene creation. Subsequent startup fixes advanced through the title-to-menu transition, but the screen remained black, so this is not evidence of a playable or visually correct frame.
 
+`Globals::getItemName` at `0xe4b68` looks up text key `item + 0x4fa` through `Globals::gameText` and returns it through the native `String(const String&, false)` copy constructor. No in-tree direct caller was found in the cited report; live lookup was not run.
+
+`Globals::getRandomStation` at `0xe4af0` draws from `Globals::rnd` with bound 135, loads a station and releases its temporary `FileRead`. `Globals::getRandomSystemForDrinks` at `0xe4b38` uses bound 22 and returns the selected `Galaxy` system. The return paths and RNG owner are ARM-backed; station/system data and live gameplay sampling are excluded.
+
+`Globals::reportLeaderboards` at `0xe4b90` reads kills from `Globals::status` and stores the value in the Android leaderboard score handoff array consumed by the JNI reader/resetter. `ModStation::checkMedals` is the recorded caller. This establishes the native score handoff only; external leaderboard submission was not verified.
+
 ## Mission slots and sentinel
 
 `Status::removeMission(Mission*)` at `0xac518` replaces a removed mission-array entry with the global `Mission::empty` value. The original loads that sentinel through the GOT; it is not equivalent to an arbitrary local pointer. `Status::getCampaignMission()` at `0x0a9672` returns the first `Mission*` in the array at `Status +0x198`. The Android ARM ABI returns the pointer in the normal result register; the reconstructed host declaration uses `intptr_t` to avoid truncating it on 64-bit hosts.

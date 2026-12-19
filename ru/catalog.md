@@ -533,6 +533,7 @@
 | `BeamGun::update` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `Globals::Canvas` | Глобальный указатель | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `Globals::getLine` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Globals::createBillBoard`, `drawLines`, `getLineArray`, `releaseResources` | Методы | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `Hud::draw` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `LensFlare::render2D` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `Level::Level` | Конструктор | [Системы отрисовки и контракты вызовов](render-systems.md) |
@@ -1285,6 +1286,15 @@
 | `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Методы | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
+| `PlayerEgo::setLevel` | Метод | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
+| `PlayerFighter::initPush`, `PlayerFighter::update` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
+| `Globals::getShipGroup` | Метод | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
+| `Globals::getWreckCollision`, `Globals::getRandomEnemyFighter` | Методы | [Столкновения, оружие и диспетчеризация урона](combat.md) |
+| `Globals::init` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `Globals::playMusicAndFadeOutCurrent` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
+| `Globals::getItemName`, `getRandomStation`, `getRandomSystemForDrinks`, `reportLeaderboards` | Методы | [Runtime-контракты мира и Status](status.md) |
+| `Globals::releaseResources` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `Globals::init`, `Globals::~Globals` | Методы | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `PlayerEgo::handleShip` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `PlayerEgo::handleTurretView` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::hasAutoTurret` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |

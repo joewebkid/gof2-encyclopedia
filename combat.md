@@ -4,6 +4,10 @@
 
 **Galaxy on Fire 2 HD · Android 2.0.16 ARMv7 · `PlayerEgo`, `Gun` and collision bounds**
 
+## Native wreck-collision geometry
+
+`Globals::getWreckCollision` at `0xe4bb8` parses variable-length geometry records. Type 0 consumes five integers and creates a sphere; type 1 consumes seven and creates an axis-aligned box. Unknown types consume one integer and retain a null output slot. Coordinates map as `(-record[1], record[3], record[2])`, and box sizes as `(record[4], record[6], record[5])`. The base position passed to shape constructors is zero. Kind 0 applies a `2.0` scale; sphere radius and box components use `0.6` and `1.1`, respectively, with box sizes doubled. This is ARM disassembly evidence, not live collision validation.
+
 Combat behavior spans frame dispatch, object bounds, weapon projectiles and damage responses. The cited reports establish selected control-flow and numeric contracts from the Android ARM binary, plus isolated host fixtures. They do not prove a complete live combat scene on an Android device.
 
 ```mermaid
@@ -28,6 +32,8 @@ flowchart TD
 
 `PlayerAsteroid::collide(float,float,float)` at `0xe3104` first checks hit points, obtains geometry position three times, reads the player radius and requires each axis delta to satisfy the strict open interval `-radius < delta < radius`.
 
+Wreck collision geometry is loaded by `Globals::getWreckCollision` at `0xe4bb8`. Record kind 0 consumes five integers and produces a sphere; kind 1 consumes seven and produces an axis-aligned box. Unknown kinds consume one integer and leave the corresponding output slot null. Coordinates map as `(-record[1], record[3], record[2])`; box extents map as `(record[4], record[6], record[5])`. The constructor base position is zero. Kind 0 applies a `2.0` scale, sphere radius uses `0.6`, and box size uses `1.1` then doubles each component. These are loader/constructor contracts from ARM disassembly, not a live wreck-collision test.
+
 `PlayerStaticFar::collide` at `0x11c460` uses the same open interval but reads signed integer coordinates at `PlayerStatic` offsets `0x124`, `0x128`, `0x12c`, rather than the float positions on `KIPlayer`. Finite points exactly on the radius boundary are outside. Requiring both strict inequalities also makes NaN deltas outside, matching the ARM branches.
 
 A separate `PlayerEgo::calcCollision` report describes three branches:
@@ -41,6 +47,8 @@ A separate `PlayerEgo::calcCollision` report describes three branches:
 ## Weapon behavior and evidence limits
 
 The fixed Gun-family audit covers constructors, projectile lifetime, firing gates, ammunition, mount offsets, homing, mines, sentry capacity, radial damage, EMP, collision and level-collision stubs. The 26 unique Android bodies averaged 99.8231% unweighted and 99.0491% instruction-weighted source-shape in that fixed metric set. Those scores certify that metric target only. The native game runtime was explicitly unverified.
+
+`Globals::getRandomEnemyFighter` at `0xe49dc` uses `Globals::status` for its DLC branch and `Globals::rnd` for bounded draws with limits 100 and 37. The default branch filters a 37-entry race table against the requested race while retaining special handling for races 1, 9 and 10. The table contents and fighter resource mapping are excluded; the branch contract is source-backed, while live enemy spawning was not run.
 
 ## Explosion globals, math calls and first-asteroid gate
 
@@ -99,6 +107,14 @@ The nearby `ObjectGun` reports constrain projectile visuals and scatter explosio
 | Visible-gun path at `0x15ff7e–0x15ffb6` | Copies camera matrix entries 0, 1, 4, 5, 8 and 9 into the corresponding orientation entries; remaining direction entries are negated muzzle components. | Isolated assignment fixture passes; full-frame camera-facing output is unverified. |
 
 `Level::createGun` at `0xbdea4` chooses beam/object/rocket/bomb/mine/sentry construction routes from weapon data and associated resource/sound tables. The article intentionally omits the table contents. A source-extracted host fixture checked the table mapping and selected constructor routes; it did not run real asset-backed constructors, FMOD or an Android shot.
+
+## PlayerFighter route, movement and death blocks
+
+`PlayerFighter::initPush(const Vector&,int)` at `0xdfc88` computes `int((1 - min(distance / radius, 1)) * 5000)` for timer/duration, normalizes `position - target`, then builds spin from three `Globals::rnd->nextInt(200) - 100` draws, normalizes it and scales it by `0.2`. This is the recovered push initializer contract; it does not establish a live collision/push event.
+
+Selected `PlayerFighter::update` branches cover route management, target validation, trail movement, dispatch and death. For a non-wingman without a base `routeClone`, the route branch clones the fighter route; trail updates use the current render position and previous working position once the timer reaches 201 ms, then copy current to previous and reset. In the null-enemy branch, a route updates toward its waypoint and stores its coordinates in `resetVecB`; without a route, state 5 is selected. The later AI/combat body remains incomplete.
+
+At the state-dispatch tail, state 0 writes state 1 and returns, state 2 returns directly, and states above 9 also return; states 1 and 7 enter their recovered movement branches. This verifies the dispatch tail only, not the transitions that lead into it. On death, wanted/reward and enemy/friend notifications occur before a one-time state-3 transition. That transition creates a 1.5–2.999 s timer, copies direction, creates drift with magnitude factor `0.05`, emits particles, enables the engine trail, disables three render emitters and hides exhaust. The non-group-8/9 loot branch contains an ARM-observed `nextInt(100) < 0` predicate; since the normal bounded result is 0–99, its intended behavior is unresolved. Fighter fixtures and ARM object builds passed, but no complete game frame or live death sequence was verified.
 
 ## Auto-turret targeting and fighter firing gate
 

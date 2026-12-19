@@ -534,6 +534,7 @@
 | `BeamGun::update` | Method | [Render systems and call contracts](render-systems.md) |
 | `Globals::Canvas` | Global pointer | [Render systems and call contracts](render-systems.md) |
 | `Globals::getLine` | Method | [Render systems and call contracts](render-systems.md) |
+| `Globals::createBillBoard`, `drawLines`, `getLineArray`, `releaseResources` | Methods | [Render systems and call contracts](render-systems.md) |
 | `Hud::draw` | Method | [Render systems and call contracts](render-systems.md) |
 | `LensFlare::render2D` | Method | [Render systems and call contracts](render-systems.md) |
 | `Level::Level` | Constructor | [Render systems and call contracts](render-systems.md) |
@@ -1284,6 +1285,15 @@
 | `PlayerEgo::checkForTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Methods | [PlayerEgo flight, docking and survival systems](player-ego.md) |
+| `PlayerEgo::setLevel` | Method | [PlayerEgo flight, docking and survival systems](player-ego.md) |
+| `PlayerFighter::initPush`, `PlayerFighter::update` | Methods | [Collision, weapons and damage dispatch](combat.md) |
+| `Globals::getShipGroup` | Method | [PlayerEgo flight, docking and survival systems](player-ego.md) |
+| `Globals::getWreckCollision`, `Globals::getRandomEnemyFighter` | Methods | [Collision, weapons and damage dispatch](combat.md) |
+| `Globals::init` | Method | [Main-menu startup and global service calls](startup.md) |
+| `Globals::playMusicAndFadeOutCurrent` | Method | [Audio events and FMOD integration](audio.md) |
+| `Globals::getItemName`, `getRandomStation`, `getRandomSystemForDrinks`, `reportLeaderboards` | Methods | [Runtime world and status contracts](status.md) |
+| `Globals::releaseResources` | Method | [Render systems and call contracts](render-systems.md) |
+| `Globals::~Globals` | Method | [Main-menu startup and global service calls](startup.md) |
 | `PlayerEgo::handleShip` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `PlayerEgo::handleTurretView` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::hasAutoTurret` | Method | [Flight HUD and ship control](flight-hud.md) |

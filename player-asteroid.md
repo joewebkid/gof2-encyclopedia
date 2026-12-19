@@ -22,6 +22,10 @@ The constructor calls the base actor with group `-1` and inactive state, sets ra
 
 `initPush` computes force as `(1 - min(distance / duration, 1)) * 5000`. `push(int)` uses `duration / 5000` for progress and multiplies the current geometry matrix on the left by a temporary rotation matrix. The 15-float rotation matrix is initialized to the recovered identity values. For an exploding asteroid with positive bomb force, scale is clamped to `[0.6,1.0]`; displacement strength is `float(int(bombForce * 1024 * (1 + clampedScale / -100)))`. The scaled vector is stored in inherited `targetPos`, then the asteroid's virtual `translate` is called; directly translating `KIPlayer` could also alter a route.
 
+## Update and global dependencies
+
+The constructor/update path uses `Globals::Canvas` for transforms, `Globals::rnd` for random draws, the instance `level` for `asteroidDied`, and `Globals::status` for the destroyed-asteroid counter. `setAsteroidCenter` writes the class statics `asteroidCenter` and integer `asteroidDistance`; an earlier report's float declaration was corrected by the later ARM `vcvt.s32.f32` evidence above. Update also contains the inactive-state transition, hit-flash increase/decay (`0.1` and `0.001`), bomb-force decay `0.98` with a `0.05` cutoff, and constructor hit-flash timer `0.0001`. These values are source-backed; live asteroid lifecycle and visual output remain untested.
+
 ## Evidence boundaries
 
 These contracts come from Android ARM bodies, field-offset assertions and extracted-method host checks. The checks do not prove live asteroid spawn, collision, loot, explosion, mining physics or Android rendering. `PlayerAsteroid::update` loot choices are covered separately in [asteroid mining and result handoff](mining.md); collision bounds and radar quality indicator are covered in [combat](combat.md) and [Radar](radar.md).

@@ -12,6 +12,8 @@ The Android ARM GOT entry for `Globals::globals` is at `0x210218`. `ModMainMenu:
 
 `ModMainMenu::OnInitialize` also starts a sound-resource list and registers menu sounds through the canonical `Globals::globals` receiver. Its return value reports staged progress (`100`, `80`, `60`, `30` or `0`), which `ApplicationManager::OnUpdate` consumes. In the first stage, a writable texture slot is passed to `TextureCreate`, then the resulting slot is passed to `ChangeCubeTexture`. On ARM64 the full canvas pointer comes from `PaintCanvas::gCanvas`; ARMv7 retains the original 32-bit member path.
 
+`Globals::init` (`0xe3618`) constructs the core services in this order: `Mission`, `Galaxy`, `Achievements`, `FileRead`, `AERandom`, `Generator`, then `FModSound`. ARM32 allocation sizes are `0x78`, `8`, `0x28`, `1`, `8`, `1` and `0x243c` bytes respectively. The constructor/destructor evidence was also used to replace fixed 32-bit allocation sizes with typed `new`/`delete` on AArch64; ARM32 retains its guarded original call form. This establishes allocation and dispatch, not successful initialization of all game data.
+
 ```mermaid
 flowchart TD
  A[ApplicationManager::OnUpdate] --> B[ModMainMenu::OnInitialize]
@@ -31,6 +33,10 @@ The `CutScene::initialize` path also registers a sound while calling `Level::cre
 `RecordHandler::loadOptions` at `0x0cd450` uses initialized `Globals` services for options, status, player-name state, last-record state, game text, main globals and sound; earlier null local aliases were not valid service sources. Both options readers use the typed `AEFile::Read(short&, handle)` overload. Android `GameText::setLanguage(short language, int count)` at `0x7f2c0` treats the first argument as the language and the second as string count; the startup, menu and options paths pass the language with count `3401`. The first English-language request is not skipped because Android initializes `GameText::currentLang` to `0xffff`. The options path also calls `Globals::loadFont` with the loaded language.
 
 The call/argument mapping and global owners are source-backed, while full Android settings interaction and language-table loading remain unverified in a live game. Language-file names, contents and binaries are omitted.
+
+## Global service teardown
+
+`Globals::~Globals()` at `0xe3444` calls `RecordHandler::saveOptions()` only when the handler exists, destroys its typed service objects and class arrays, then clears the singleton pointer. Typed `delete` and array-release calls are required to preserve object layout and ownership; the AArch64 implementation avoids reusing fixed 32-bit ARM allocation sizes. These destructor paths were checked against ARM and builds, but live shutdown and save completion were not exercised.
 
 ## Runtime observations and limits
 
