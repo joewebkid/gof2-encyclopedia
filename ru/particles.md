@@ -126,6 +126,14 @@ Dormant sentinel-ветвь в `updateSingle(int,float)` вызывает `updat
 
 Аудит consumers также подтверждает чтение определения размера `0xa0` из `ParticleSettingsRef::cur.sets[setIndex]`: Sprite использует lifetime `+0x28`, size/base `+0x44`, число кадров `+0x9c`, UV `+0x88..+0x94`; Mesh читает color flag `+0x40`, `color1` по `+0x38` и поля base/lifetime. Canvas ID Sprite равен `idOffset + particleIndex`; каналы packed ARGB масштабируются на `1/255`, смещение от скорости — `particleVelocities[index] * dt`. Host/source-аудиты не доказывают живой GPU-рендеринг или полный кадр Android.
 
+## Particle-handles Level, настройка цвета и скорость сверхновой
+
+`Level::initParticleSystems` создаёт шесть обычных sprite-system handles через manager в `Level+0x74`, каждый с identity matrix и флагом `false`. Значения particle-set: `0x0a`, `0x0b`, `0x14`, `0x15`, `0x16` и `0x17`. После инициализации manager emission выключается для handles наборов `0x16` и `0x17`. Для миссии 80 создаются ещё два handle с отдельными identity matrices и set `0x18` у обоих; затем после инициализации emission обоих отключается. Второй set миссии 80 подтверждён как `0x18`, а не `0x19`. Этот путь отдельный от описанного выше цикла сопел двигателя.
+
+Manager использует `ParticleSettingsRef::cur` со stride `SetDefinition` `0xa0`. В обычной системе цвет настраивается для sets 7 и 8; set 8 использует постоянные packed-значения, set 7 получает RGB из 19-элементной Android-таблицы по texture index и масштабирует их на `0.6` (alpha `0xbb`) или `0.5` (alpha `0xff` в ветви сверхновой). Упаковка обычного цвета: `alpha | (green << 16) | (red << 24) | (blue << 8)` с signed float-to-int преобразованием RGB. В alien orbit верхние 24 бита `color0` заменяются на `0x9274d4`, младший байт сохраняется.
+
+Базовая скорость set 7 равна нулю, когда активной ветви сверхновой нет, в том числе для миссии 89 и значений миссии выше 157. В активной ветви она равна `-normalize(StarSystem::getLightDirection()) * 2000.0f`. Эти значения инициализации подтверждены исходником; визуальный вид эффекта и вывод renderer этот аудит конфигурации не проверял.
+
 ## Вызовы manager и границы доказательств
 
 ARM `ParticleSystemManager::init` по `0x1836c6` вызывает `initSprites`, `initMesh`, устанавливает enabled и затем хвостовым переходом вызывает `update(0)`; реконструированный метод использует `void` и удаляет placeholder-вызов. `cameraToggle` при смене набора камеры освобождает Sprite и переходит к `initSprites`. `String::PrintOut` вызывает `GetAEChar`, затем `operator delete[]`; в этой сборке функция не выводит текст, несмотря на своё имя.
@@ -171,3 +179,5 @@ ARM `ParticleSystemManager::init` по `0x1836c6` вызывает `initSprites`
 Дополнительные объединённые источники: `LEVEL_PARTICLE_SYSTEMS_2026-07-21.md`, `SPRITE_SYSTEM_DRAW_MATRIX_QUEUE_ARM_2026-10-13.md`.
 
 Дополнительные объединённые источники workspace: `gof2_particle_system_abi_constructor_audit_20260824_ru.md`, `gof2_particle_system_consumers_source_audit_20260824_ru.md`, `gof2_particle_system_manager_init_audit_20260824_ru.md`, `gof2_particle_system_render_state_audit_20260824_ru.md`.
+
+Дополнительный объединённый источник workspace: `gof2_level_initparticlesystems_source_audit_20260824_ru.md`.

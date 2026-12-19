@@ -126,6 +126,14 @@ The Android ARM `IParticleSystem` base is `0x70` bytes. Its verified fields incl
 
 Consumer audits also confirm that the `0xa0` settings definition is read through `ParticleSettingsRef::cur.sets[setIndex]`: Sprite uses lifetime `+0x28`, size/base scalar `+0x44`, frame count `+0x9c`, and UV bounds `+0x88..+0x94`; Mesh reads color flag `+0x40`, `color1` at `+0x38`, plus base/lifetime fields. Sprite canvas IDs are `idOffset + particleIndex`; packed ARGB channels are scaled by `1/255`, and velocity displacement uses `particleVelocities[index] * dt`. Host/source audits do not prove live GPU rendering or full Android frame behavior.
 
+## Level particle handles, colour configuration and supernova velocity
+
+`Level::initParticleSystems` creates six ordinary sprite-system handles through the manager at `Level+0x74`, each with an identity matrix and `false` flag. Their particle-set values are `0x0a`, `0x0b`, `0x14`, `0x15`, `0x16` and `0x17`. After manager initialization, emission is disabled for the handles using sets `0x16` and `0x17`. Mission 80 creates two additional handles with separate identity matrices and set `0x18` for both, then disables both after initialization. The second mission-80 set is confirmed as `0x18`, not `0x19`. This is separate from the engine-nozzle loop documented above.
+
+The manager uses `ParticleSettingsRef::cur` with a `SetDefinition` stride of `0xa0`. In a normal system, sets 7 and 8 receive colour configuration; set 8 uses fixed packed values, while set 7 derives RGB from a 19-entry Android texture-index lookup and scales it by `0.6` (alpha `0xbb`) or `0.5` (alpha `0xff` in the supernova branch). Normal colour packing is `alpha | (green << 16) | (red << 24) | (blue << 8)` with signed float-to-int RGB conversion. In alien orbit, the upper 24 bits of `color0` are replaced by `0x9274d4` while the low byte is preserved.
+
+Set 7's base velocity is zero when no valid supernova branch is active, including mission 89 and mission values above 157. In the active supernova branch it is `-normalize(StarSystem::getLightDirection()) * 2000.0f`. These initialization values are source-backed; actual particle appearance and renderer output have not been verified by this configuration audit.
+
 ## Manager calls and evidence limits
 
 The ARM `ParticleSystemManager::init` at `0x1836c6` calls `initSprites`, `initMesh`, sets enabled, then tail-branches to `update(0)`; the reconstructed method uses `void` and removes a placeholder call. `cameraToggle` releases sprites and tail-branches to `initSprites` when camera set changes. `String::PrintOut` calls `GetAEChar` and then `operator delete[]`; on this build the method has no output call despite its name.
@@ -171,3 +179,5 @@ The reviewed checkpoints report varying focused source-shape/fuzzy scores and co
 Additional merged sources: `LEVEL_PARTICLE_SYSTEMS_2026-07-21.md`, `SPRITE_SYSTEM_DRAW_MATRIX_QUEUE_ARM_2026-10-13.md`.
 
 Additional merged workspace sources: `gof2_particle_system_abi_constructor_audit_20260824_ru.md`, `gof2_particle_system_consumers_source_audit_20260824_ru.md`, `gof2_particle_system_manager_init_audit_20260824_ru.md`, `gof2_particle_system_render_state_audit_20260824_ru.md`.
+
+Additional merged workspace source: `gof2_level_initparticlesystems_source_audit_20260824_ru.md`.
