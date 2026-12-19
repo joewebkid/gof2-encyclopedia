@@ -104,6 +104,8 @@ At `OnTouchEnd` entry, `pendingActivate` and `dragging` are cleared before the c
 
 The Valkyrie and Supernova preset functions select distinct campaign starts, ships and initial state using typed Status/Ship/Item/Galaxy/sound/achievement/record/application calls. Repeated ship and credit operations and equipment-slot writes are preserved as observed call order. Specific equipment/resource index tables are omitted here; a source regression test and static ARM comparison do not prove a full station-to-flight runtime.
 
+Android ARM `MenuTouchWindow::draw` starts at `0x12629c`. It stores the current state in `Globals::topMenuIndex`, selects the normal button array except states `0xc` and `0xe`, updates up to ten exported submenu coordinates, conditionally draws a background, dispatches the state-specific content, and finishes with the common footer tail. The recovered dispatch includes: `0` main menu; `1/2` load/save; `3` options tabs; `4` scroll view A; `7` audio options; `8` key configuration; `9` Missions; `0xb` cinematic controls; `0xc` and `0xe` alternate button arrays; `0xd` store; `0xf/0x10` scroll view B; and `0x11` the remaining button-array route. This is native call routing, not a claim that every screen has been visually recovered. The earlier helper-search state list is partial and revision-bounded; it omitted states present in the later body review.
+
 ## MenuTouchWindow state map
 
 The reviewed Android menu report places `menuState` at `+0x16c`. The following is the set of states documented in that report; it is not asserted to enumerate every value used by all versions.
