@@ -104,6 +104,32 @@ y = (screenHeight / 2) + (logoHeight / 2) + 10
 
 Функции preset-старта Valkyrie и Supernova выбирают разные состояния начала кампании, корабли и начальное состояние, используя типизированные вызовы Status/Ship/Item/Galaxy/sound/achievement/record/application. Повторные операции с кораблём и кредитами, а также записи equipment slots сохранены в наблюдаемом порядке. Конкретные таблицы индексов equipment/resources здесь опущены; source regression test и статическое ARM-сравнение не доказывают полный runtime-путь от станции до полёта.
 
+## Карта состояний MenuTouchWindow
+
+Изученный Android-отчёт помещает `menuState` по смещению `+0x16c`. Ниже перечислены состояния, описанные в том отчёте; список не объявляется полным для всех значений и версий.
+
+| Состояние | Экран / назначение | Основной маршрут отрисовки и ввода |
+| ---: | --- | --- |
+| 0 | Главное меню | Кампания, загрузка, настройки, магазин и выход |
+| 1 | Загрузка игры | Слоты сохранений и загрузка выбранной записи |
+| 2 | Сохранение игры | Выбор слота и подтверждение перезаписи |
+| 3 | Вкладки настроек | Подвкладки аудио, графики и управления |
+| 4 | Титры / информация | Прокручиваемые страницы титров и юридической информации |
+| 7 | Настройки аудио | Слайдеры громкости и отключение звука |
+| 8 | Настройка управления | Чувствительность и калибровка акселерометра |
+| 9 | Миссии / справка | Передача ввода и отрисовки в `MissionsWindow` |
+| 11 (`0xb`) | Настройка HUD cinematic | Перетаскивание и сохранение steer/fire anchor |
+| 13 | Магазин DLC | Маршрут выбора покупки DLC |
+| 16 | Список DLC | Выбор кампании и прокручиваемый список |
+
+В заметках по load/save указано, что `loadPreviewRecords`, `createRecordButtons(bool)`, `saveGame(int)` и `loadGame(int)` связали с типизированными методами `RecordHandler`, `GameRecord`, `GameText`, `Status`, `ApplicationManager` и `ModStation`. `_mtw_draw_loadSaveList` рисует фон и заголовок (текстовые ID 29 или 30) перед списком слотов. В последующем обновлении placeholder-глобалы заменили, а выбранную строку вычисляют по `rowHeight + listRowGap`. В задаче указана проверка сборкой static library; ARM byte-match и взаимодействие с сохранениями на устройстве не подтверждены.
+
+Слайдеры аудио 1–3 в изученном touch-пути вызывают `FModSound::setVolume` для категорий 1–3; логика настроек также направляет калибровку акселерометра через `Engine::GetAccelValue()[2]` и сохраняет control-presets в `GameSettings`. Это описание целей нативных вызовов, а не архитектура Godot AudioServer, рекомендуемая в заметке о порте. См. также [аудиособытия](audio.md), [разбор конфигурации](configuration.md) и [файлы сохранений](save-files.md).
+
+В workspace также есть задача о stack overflow Godot-аудио. В самом документе сказано, что причина не была подтверждена, и запрошено воспроизведение с полным stack trace. Задача не содержит подтверждённого результата декомпиляции и не используется как свидетельство рекурсии нативного audio engine.
+
+Объединённые workspace-отчёты: `gof2_menutouchwindow_full_recovery_and_godot_port_notes_ru.md`, `gof2_menutouchwindow_draw_load_save_recovery_task_ru.md` и `gof2_audio_stack_overflow_regression_task_ru.md` (неподтверждённая проблема Godot исключена из нативных выводов).
+
 `MENU_TOUCH_DISPATCH_ARM64_2026-10-26.md`, `MENUTOUCH_CALL_DLC_MENU_ARM_2026-10-11.md`, `MENUTOUCH_CINEMATIC_BEGIN_ARM_2026-11-05.md`, `MENUTOUCH_CINEMATIC_END_ARM_2026-11-05.md` и `MENUTOUCH_DLC_PRESETS_ARM_2026-10-17.md`.
 
 `MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` и `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.

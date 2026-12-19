@@ -104,6 +104,32 @@ At `OnTouchEnd` entry, `pendingActivate` and `dragging` are cleared before the c
 
 The Valkyrie and Supernova preset functions select distinct campaign starts, ships and initial state using typed Status/Ship/Item/Galaxy/sound/achievement/record/application calls. Repeated ship and credit operations and equipment-slot writes are preserved as observed call order. Specific equipment/resource index tables are omitted here; a source regression test and static ARM comparison do not prove a full station-to-flight runtime.
 
+## MenuTouchWindow state map
+
+The reviewed Android menu report places `menuState` at `+0x16c`. The following is the set of states documented in that report; it is not asserted to enumerate every value used by all versions.
+
+| State | Screen / role | Main draw and input route |
+| ---: | --- | --- |
+| 0 | Main menu | Campaign, load, options, store and exit controls |
+| 1 | Load game | Save-slot list and selected-record loading |
+| 2 | Save game | Slot selection and overwrite confirmation |
+| 3 | Options tabs | Audio, graphics and controls sub-tabs |
+| 4 | Credits / information | Scroll view for credits and legal/information pages |
+| 7 | Audio options | Volume sliders and mute controls |
+| 8 | Key configuration | Sensitivity and accelerometer calibration |
+| 9 | Missions / help | Delegates input and rendering to `MissionsWindow` |
+| 11 (`0xb`) | Cinematic HUD configuration | Drag and persist steering/fire anchors |
+| 13 | DLC store | DLC purchase-choice route |
+| 16 | DLC list | Campaign selection and scroll view |
+
+Load/save follow-up notes report that `loadPreviewRecords`, `createRecordButtons(bool)`, `saveGame(int)` and `loadGame(int)` were connected to typed `RecordHandler`, `GameRecord`, `GameText`, `Status`, `ApplicationManager` and `ModStation` methods. `_mtw_draw_loadSaveList` draws the background and header (text IDs 29 or 30) before the slot list. A later source update replaces placeholder globals and computes the selected row using `rowHeight + listRowGap`. The cited validation was a native static-library build; ARM byte matching and device save/load interaction were not established by that task.
+
+Audio sliders 1–3 call `FModSound::setVolume` for category IDs 1–3 in the reviewed touch path; the options logic also routes accelerometer calibration through `Engine::GetAccelValue()[2]` and stores control presets in `GameSettings`. This describes native call destinations, not the Godot bus architecture recommended in the port note. See [audio events](audio.md), [configuration parsing](configuration.md) and [save files](save-files.md).
+
+The workspace also contains an audio stack-overflow regression task for Godot. Its own text says the cause had not been confirmed and requests reproduction and a stack trace. It supplies no confirmed decompilation finding and is not used as evidence that the native audio engine recurses.
+
+Merged workspace reports: `gof2_menutouchwindow_full_recovery_and_godot_port_notes_ru.md`, `gof2_menutouchwindow_draw_load_save_recovery_task_ru.md` and `gof2_audio_stack_overflow_regression_task_ru.md` (unconfirmed Godot issue excluded from native claims).
+
 `MENU_TOUCH_DISPATCH_ARM64_2026-10-26.md`, `MENUTOUCH_CALL_DLC_MENU_ARM_2026-10-11.md`, `MENUTOUCH_CINEMATIC_BEGIN_ARM_2026-11-05.md`, `MENUTOUCH_CINEMATIC_END_ARM_2026-11-05.md` and `MENUTOUCH_DLC_PRESETS_ARM_2026-10-17.md`.
 
 `MODMAINMENU_INIT_GLOBALS_ARM_2026-11-04.md`, `MODMAINMENU_INPUT_UPDATE_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RELEASE_SUSPEND_GLOBALS_ARM_2026-11-05.md`, `MODMAINMENU_RENDER2D_ARM_2026-11-05.md`, `MODMAINMENU_RESUME_VOLUME_ARM_2026-11-05.md`, `MODMAINMENU_TOUCH_FORWARD_AND_MISSING_AUDIT_2026-11-05.md` and `MENUTOUCH_CINEMATIC_MOVE_ARM_2026-11-05.md`.
