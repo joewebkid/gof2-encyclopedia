@@ -119,6 +119,14 @@ Android ARM `FileRead::loadShipParts` at `0x11fad0–0x11fc2c` reads its first t
 
 Merged source: `CORE_CATALOG_ASSET_FILE_STACK_2026-10-17.md`.
 
+## FileInterfaceAndroid storage and default handles
+
+The Android ARM32 layout of `FileInterfaceAndroid` is 56 bytes (`0x38`), aligned to 4, with `appRootDir` and `zipDirectory` at offsets 48 and 52. The reviewed 64-bit layout is 88 bytes, aligned to 8, with those pointers at 72 and 80. Two `Engine` factory sites still allocated `0x38` before placement construction; the 64-bit path now allocates `sizeof(FileInterfaceAndroid)`, while ARM32 retains `0x38` and its emitted storage/relocations remain unchanged.
+
+The default root-factory constructor previously left `file`, `zipFile` and `jniStream` uninitialized even though destruction calls `Close()` and checks them. The 64-bit constructor path now clears these three handles; parameterized read/write constructors already initialized their handles, and the original ARM32 stores remain unchanged. An isolated ARM64 canary test checked construction and surrounding memory but did not call `Close()` or a destructor, so it does not prove complete shutdown safety or causation of prior crashes.
+
+Merged source: `FILE_INTERFACE_ALLOCATION_ARM64_2026-12-01.md`.
+
 ## Related entries
 
 - [Save files and integrity envelope](save-files.md)
