@@ -41,6 +41,16 @@ Only ships enter the 3D preview path. Item, equipment, cargo and blueprint cards
 
 Native text lookup uses title `GameText[1274 + itemId]`, description `GameText[1041 + itemId]`, and price label `GameText[132]`. Text payloads and item tables are excluded. [Localization and GameText](localization.md) documents the reader contract.
 
+## Scene, text and asset-chain boundaries
+
+`Level::createScene(23)` assembles the station Hangar architecture and parked actors independently of the Hangar window's selected-item preview. The reviewed native path selects an archetype from system race, with special station overrides, and uses per-ship vertical offsets and parking-seat tables. Godot converts native placement axes/scales and uses deterministic parked-ship identities in cases where the original chooses random fighters or station inventory. That port reconstruction does not provide pixel-accurate camera or material output; resource payloads and mesh IDs are omitted.
+
+The Hangar reports trace UI images through `Image2D` payloads to texture resources and AEI regions. A separate inventory records 129 UI chains. That proves a data relationship for the audited records, not that every region or device branch is visually correct; decoded atlas maps and payloads are excluded. A prior Hangar-shell note was corrected: an ordered item strip belongs to a Java/Reforged ordering and must not be indexed with Android HD item IDs. Android thumbnails use the Android `ImageFactory`/resource-builder/AEI route. Chrome bindings were still open in that report.
+
+Android `ImageFontDrawString` receives integer coordinates, offsets glyph vertices by `y + fontYOffset - 2`, and batches up to 100 glyphs on the shader path. It applies the current engine RGBA; the examined body does not add a shadow, gamma adjustment, alpha change or kerning. The Hangar render call sites set colors for ordinary, muted, affordable, unaffordable and active-blueprint text. Godot's prior generic black text shadow was therefore removed for those source-backed routes. Filtering and final raster snapping remain Godot choices; no same-state Android/Godot pixel match is established.
+
+The Android render audit names ten direct semantic string routes plus four delegated routes. The repeated list title uses `x = listTextX + Layout+0x28 + windowX`, `y = rowY + 2`; the price uses the same X and `rowY + Layout+0x70 / 2 + 1`. In the ordinary 1280×720 branch, those layout fields are 10 and 60. Several members and `listTextX` were not yet typed in the cited report, so the Godot rectangles remained reference-calibrated. A later font pass identified no native font-scale multiplier and a default line height of 32 px for its specific English retina font setup; it fixed port scale/baseline handling but did not prove full pixel parity.
+
 ## Identity and cross-version data
 
 A Godot stage catalog used a different logical item numbering scheme from the Android icon namespace. A name-to-native-ID bridge reconciled 206 of 233 ordinary entries; 27 medal/achievement entries were excluded from ordinary cargo and equipment. This is cross-version/name corroboration for the Godot adapter, not proof of a complete Android item table.
@@ -64,4 +74,4 @@ A Godot headless vertical slice exercised station-to-Hangar purchase, mount, lau
 - [Localization and GameText](localization.md)
 - [Native ABI and runtime limits](native-abi.md)
 
-Merged workspace reports: `gof2_hangar_action_button_routing_20260730.md`, `gof2_hangar_blueprint_station_runtime_20260824_ru.md`, `gof2_hangar_item_card_contract_20260721_ru.md`, `gof2_hangar_item_identity_reconciliation_20260721_ru.md`, `gof2_hangar_native_contract_recovery_20260720_ru.md`, `gof2_hangar_pc_name_matched_semantics_20260722_ru.md` and `gof2_executable_vertical_slice_runtime_20260927_ru.md`.
+Merged workspace reports: `gof2_hangar_action_button_routing_20260730.md`, `gof2_hangar_blueprint_station_runtime_20260824_ru.md`, `gof2_hangar_font_gpu_pass_20260723.md`, `gof2_hangar_font_scale_baseline_fix_20260728_ru.md`, `gof2_hangar_item_card_contract_20260721_ru.md`, `gof2_hangar_item_identity_reconciliation_20260721_ru.md`, `gof2_hangar_native_contract_recovery_20260720_ru.md`, `gof2_hangar_pc_name_matched_semantics_20260722_ru.md`, `gof2_hangar_render_text_routes_20260723.md`, `gof2_hangar_scene_assembly_20260720_ru.md`, `gof2_hangar_ui_image2d_resource_chain_20260722_ru.md`, `gof2_hangar_visual_regression_20260721_ru.md`, `gof2_hangar_visual_shell_20260721_ru.md` and `gof2_executable_vertical_slice_runtime_20260927_ru.md`.
