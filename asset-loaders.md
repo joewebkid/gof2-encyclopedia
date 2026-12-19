@@ -111,6 +111,14 @@ When managed loading is requested without a caller-provided record, the loader c
 
 Sources: `AEM_AEI_NATIVE_LOADER_SPEC.md`, `AEI_IMAGE_PARSER_ARM_2026-08-27.md`, `AEI_FONT_ATLAS_PARSER_ARM_2026-08-27.md`, `AEI_TEXTURE_UPLOAD_ARM_2026-08-27.md` and `AEI_TEXTURE_CREATE_SOURCE_SHAPE_ARM_2026-09-24.md`.
 
+## Platform-dependent resource registration
+
+`BuildResourceList` selects texture-registration branches from byte flags for HD, iPad, Retina and large-iPad modes. Android ARM evidence resolves these as global flag reads and conditional branches; filenames or resource labels alone are not sufficient to infer the gate. A bounded host gate compared the ordered records produced by the recovered table tail with an instruction-level ARM oracle across all 256 combinations of four flags in `{0, 1, 2, 255}`. It checked record order and generic field shape as well as branch selection. This does not execute the full initialization path: initial GL setup, initial image registrations and downstream portrait/low-texture helpers remain outside the gate. The host fixture also does not test Android ABI execution, texture loading, GPU upload or rendering.
+
+The platform resource record tables and filenames are intentionally omitted. Earlier branch-specific reports are consolidated against the later combined-tail gate; where recovery remains incomplete, host-safety initialization of missing table slots is not proof that the original game considered those entries optional.
+
+Merged sources: `BUILD_RESOURCE_HD_TAIL_ARM_2026-10-19.md`, `BUILD_RESOURCE_IPAD_TAIL_ARM_2026-10-19.md` and `BUILD_RESOURCE_LIST_GAPS_ARM_2026-10-19.md`.
+
 ## Related entries
 
 - [File access and archive lookup](file-access.md)
