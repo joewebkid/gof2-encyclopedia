@@ -70,6 +70,16 @@ Host-фикстура из отчёта проверяет оба направл
 
 Это восстановленные ветви конструктора и обновления, проверенные ограниченными host-фикстурами. Полный цикл от зарядки до прыжка, настоящее аудио и поведение Android-версии вживую не проверялись.
 
+## Диспетчеризация ARM64 и ветви со случайностью
+
+Данные Android ARM64 о диспетчеризации показывают, что `PlayerEgo::stopShooting` выбирает соответствующую перегрузку `Player::stopShooting`. `PlayerEgo::setShip` создаёт `TractorBeam` из геометрии корабля и типа, зависящего от оборудования; ветвь emergency system копирует трёхfloatовый transform vector в `emergencyVec`. На AArch64 эти вызовы типизированы, а исходная форма вызова ARMv7 остаётся ограниченной условием архитектуры. Статические сборки и точное сравнение ARMv7-объекта подтверждают сохранение ABI, но живое поведение стрельбы, tractor beam и emergency system не проверено.
+
+`Globals::getShipGroup` вызывает `AERandom::nextInt(Globals::rnd, 4)` для варианта 3. В steering-расчётах `PlayerEgo` знаковые значения делятся на 63 согласно integer-division behavior ARM EABI; переходы docking вызывают `PlayerEgo::PlayEngineSound`. На AArch64 используется типизированный генератор случайных чисел, знаковое деление C++ и существующий метод звука. Проверка целей вызова не доказывает runtime-генерацию корабля, управление или звук при стыковке.
+
+## Границы аудита прямых целей вызовов
+
+Аудит от 2026-10-15 сравнивал direct ARM CALL-relocations в 206 восстановленных объектах с именованными целями в дизассемблировании исходного ELF — только на совпадающих относительных позициях внутри функций, которые уже были классифицированы `linked_equal`. Зафиксированы 2 345 совпавших именованных целей, 80 кандидатов с другим именем по 59 парам функций, 647 неразрешённых parser-сайтов и 3 072 проверенных direct CALL-relocations. Alias/thunk и различия сигнатур могут быть как безопасными, так и существенными; одно несовпадение имени символа не доказывает дефект. Аудит полностью не разрешает veneers, GOT/data relocations, indirect calls или runtime-поведение, а его счётчики не являются метрикой готовности энциклопедии.
+
 ## Свидетельства и связанные статьи
 
 - [Полётный HUD и касания](flight-hud.md)
@@ -82,4 +92,4 @@ Host-фикстура из отчёта проверяет оба направл
 
 ## Объединённые исследовательские заметки
 
-`PLAYER_EGO_AXIS_RAMP_ARM_2026-10-14.md`, `PLAYER_EGO_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_UPDATE_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_AUTOPILOT_DISTANCE_ARM_2026-10-15.md`, `PLAYER_EGO_BOOST_ARM_2026-10-15.md`, `PLAYER_EGO_JUMP_DRIVE_ARM_2026-10-15.md` и `PLAYER_EGO_DRIVE_CHARGE_ARM_2026-10-15.md`.
+`PLAYER_EGO_AXIS_RAMP_ARM_2026-10-14.md`, `PLAYER_EGO_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_UPDATE_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_AUTOPILOT_DISTANCE_ARM_2026-10-15.md`, `PLAYER_EGO_BOOST_ARM_2026-10-15.md`, `PLAYER_EGO_JUMP_DRIVE_ARM_2026-10-15.md`, `PLAYER_EGO_DRIVE_CHARGE_ARM_2026-10-15.md`, `ARM64_PLAYER_EGO_DISPATCH_2026-10-26.md`, `ARM64_PLAYER_EGO_RANDOM_DIVISION_2026-10-26.md` и `ARM_CALL_TARGET_AUDIT_2026-10-15.md`.
