@@ -52,8 +52,11 @@ A selective native source comparison records post-change ARM32 assertions for tw
 
 | Class | `sizeof` | Verified fields |
 | --- | ---: | --- |
+| `PlayerEgo` | `0x3a0` | camera `+0x88`; last HP snapshot `+0x130`; handling `+0x154`; asteroid target `+0x1bc`; docking state `+0x1c0`; HUD `+0x220`; turret offset `+0x224`; roll Matrix `+0x2ac`; explosion timer `+0x2f8`; saved material mode `+0x394`; volatile-cargo flag `+0x398` |
 | `PlayerTurret` | `0x168` | `isSentryGun +0x125`; `turretHost +0x154`; `turretRange +0x164` |
 | `TargetFollowCamera` | `0x178` | `rumbleStrength +0x120`; `rollAngle +0x130`; `fixed +0x138`; `localMatrix +0x13c` |
+
+For `PlayerEgo`, the recovered ARM32 record size matches the original allocation size, but this alone does not establish full ABI equivalence. The cited offset work confirms selected fields and leaves unidentified byte ranges; intermediate C++ layouts differed during recovery. Use the field anchors above only for Android ARMv7, and do not infer missing member names from padding.
 
 The report compares selected upstream differences with a more complete local reconstruction and includes an NDK ARM32 layout probe. Its function source-shape percentages and transfer history are not ABI or runtime correctness scores, so they are not reproduced here. See [combat and turret behavior](combat.md) and [camera damping](flight-controls.md).
 

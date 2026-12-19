@@ -97,6 +97,8 @@ Host-фикстура из отчёта проверяет оба направл
 
 `Globals::getShipGroup` вызывает `AERandom::nextInt(Globals::rnd, 4)` для варианта 3. В steering-расчётах `PlayerEgo` знаковые значения делятся на 63 согласно integer-division behavior ARM EABI; переходы docking вызывают `PlayerEgo::PlayEngineSound`. На AArch64 используется типизированный генератор случайных чисел, знаковое деление C++ и существующий метод звука. Проверка целей вызова не доказывает runtime-генерацию корабля, управление или звук при стыковке.
 
+На ARMv7 методы `PlayerEgo::right`, `left`, `down` и `up` вызывают `__aeabi_idiv@plt` по адресам `0xa0874`, `0xa0ab8`, `0xa0d32` и `0xa0fa0` соответственно. Каждый делит знаковое целое, преобразованное из предшествующего float-вычисления, на `63` (`0x3f`). На ARM32 восстановленный код напрямую вызывает runtime helper; 64-битная ветвь сохраняет обычное знаковое деление. Это сохраняет ABI-цель вызова, но не доказывает полноту окружающих формул движения или живого руления.
+
 ## Границы аудита прямых целей вызовов
 
 Аудит от 2026-10-15 сравнивал direct ARM CALL-relocations в 206 восстановленных объектах с именованными целями в дизассемблировании исходного ELF — только на совпадающих относительных позициях внутри функций, которые уже были классифицированы `linked_equal`. Зафиксированы 2 345 совпавших именованных целей, 80 кандидатов с другим именем по 59 парам функций, 647 неразрешённых parser-сайтов и 3 072 проверенных direct CALL-relocations. Alias/thunk и различия сигнатур могут быть как безопасными, так и существенными; одно несовпадение имени символа не доказывает дефект. Аудит полностью не разрешает veneers, GOT/data relocations, indirect calls или runtime-поведение, а его счётчики не являются метрикой готовности энциклопедии.
@@ -113,4 +115,4 @@ Host-фикстура из отчёта проверяет оба направл
 
 ## Объединённые исследовательские заметки
 
-`PLAYER_EGO_AXIS_RAMP_ARM_2026-10-14.md`, `PLAYER_EGO_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_UPDATE_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_AUTOPILOT_DISTANCE_ARM_2026-10-15.md`, `PLAYER_EGO_BOOST_ARM_2026-10-15.md`, `PLAYER_EGO_JUMP_DRIVE_ARM_2026-10-15.md`, `PLAYER_EGO_DRIVE_CHARGE_ARM_2026-10-15.md`, `ARM64_PLAYER_EGO_DISPATCH_2026-10-26.md`, `ARM64_PLAYER_EGO_RANDOM_DIVISION_2026-10-26.md` и `ARM_CALL_TARGET_AUDIT_2026-10-15.md`.
+`PLAYER_EGO_AXIS_RAMP_ARM_2026-10-14.md`, `PLAYER_EGO_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_UPDATE_MANEUVER_ARM_2026-10-14.md`, `PLAYER_EGO_AUTOPILOT_DISTANCE_ARM_2026-10-15.md`, `PLAYER_EGO_BOOST_ARM_2026-10-15.md`, `PLAYER_EGO_JUMP_DRIVE_ARM_2026-10-15.md`, `PLAYER_EGO_DRIVE_CHARGE_ARM_2026-10-15.md`, `PLAYER_EGO_ARM32_DIVISION_TARGET_2026-11-06.md`, `ARM64_PLAYER_EGO_DISPATCH_2026-10-26.md`, `ARM64_PLAYER_EGO_RANDOM_DIVISION_2026-10-26.md` и `ARM_CALL_TARGET_AUDIT_2026-10-15.md`.

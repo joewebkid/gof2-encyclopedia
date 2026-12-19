@@ -1303,7 +1303,7 @@
 | `PlayerEgo::handleTurretView` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::hasAutoTurret` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `PlayerEgo::initManeuver` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
-| `PlayerEgo::right/left/up/down` | Methods | [Управление полётом, манёвры и jump drive](flight-controls.md) |
+| `PlayerEgo::right/left/up/down` | Методы | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::setAutoTurret` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `PlayerEgo::setShip` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PlayerEgo::setThrust/changeThrust` | Методы | [Управление полётом, манёвры и jump drive](flight-controls.md) |

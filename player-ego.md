@@ -20,6 +20,14 @@ The update block at `0x9db60–0x9dd18` handles volatile cargo after collision d
 
 `PlayerEgo::setLevel` at `0x9b0b8–0x9b148` stores the `Level*` at `PlayerEgo+0x0c`, adds particle set 9 to the first level manager and disables its emission. When the campaign mission is at most 1, it also adds sets 15 and 42 to the second and third managers; returned handles are stored at `+0x2fc`, `+0x300` and `+0x304`. The bounded Pan gate exercised both the normal mission-50 and early-mission paths through the production method, but manager operations were observer services and did not verify particle allocation or rendering.
 
+## Constructor equipment and stored material state
+
+The Android constructor clears the cloak/charge bytes at `+0x1ac`. It selects the integrated cloak path or the first ship equipment of sort 21; when equipment exists it stores the item at `+0x1b0`, initializes charge to `-1` at `+0x208`, reads attributes 35/36 into `+0x210/+0x214`, and registers its associated sound. The integrated path reads the global item table directly; the item-table entry and sound ID are resource data and omitted here. The recharge maximum at `+0x368` is read from `Globals::options +0x2c`; Android ARM selects `5000`, `7000`, `9000` or `12000` at difficulty thresholds `0.0`, `0.6` and `1.1`. These option bytes are read as packed data, so the reconstruction uses `memcpy` rather than aligned or aliased integer access.
+
+The same constructor writes zero to offsets `+0x314/+0x318/+0x31c`, `+0x30c/+0x310` and `+0xac` before `setShip`. The destructor at `0x9a0a4` does not read or release `+0xac`; the active effect is deleted in the expiry branch of `update` at `0x9e716–0x9e748`. Whether an unused effect can be transferred or discarded by another lifecycle is unresolved. The constructor-fragment smoke checks field initialization and absent/equipped/integrated cloak paths, not full construction or live ARM32 behavior.
+
+During `setShip`, the original reads the ship mesh material pointer at `Mesh+0x30`, loads the integer mode at `Material+0x20`, and saves it at `PlayerEgo+0x394` for later cloak restoration. This is a material-mode value, not a material-list pointer. The production-fragment test confirms the stored integer for its supplied material, but does not exercise live rendering.
+
 ## Asteroid approach and mining handoff
 
 `dockToAsteroid(KIPlayer*,Radar*)` at `0x9f4a0` stores the first argument as the asteroid target at `PlayerEgo+0x1bc`; the second argument is the Radar used to unlock the target during teardown. `approachAsteroid` at `0x9f570` checks the stored target's dying/dead state, updates the mining game, then checks that same target again. Stage-zero approach computes asteroid-minus-ship displacement, truncates its length to an integer, and compares it with `+0x1d8`. Outside the threshold, steering speed is `min(shipHandling + 2.7, 4.0)`. Near the threshold, thrust/exhaust/camera state changes and normalized up/direction vectors are saved; readiness follows the source angle/timer conditions, then mining state 1 begins when the readiness byte is set. The exact asteroid flag name remains unresolved.
@@ -51,3 +59,7 @@ The cited source-extracted host checks exercise selected branch behavior with su
 - [Status and mission records](status.md)
 - [ARM layouts and ABI](native-abi.md)
 - [Class and function catalog](catalog.md)
+
+## Merged ARM research notes
+
+`PLAYER_EGO_CLOAK_CONSTRUCTOR_ARM_2026-10-15.md`, `PLAYER_EGO_EMERGENCY_CONSTRUCTOR_ARM_2026-10-14.md`, `PLAYER_EGO_SHIP_DEFAULTS_GATE_2026-10-20.md`, `PLAYER_EGO_ORIGINAL_MATERIAL_MODE_ARM_2026-10-14.md`, and the selected current offsets from `PLAYER_EGO_ABI_LAYOUT_GAP_ARM_2026-10-14.md`. Synthetic Ship fixture values, resource payloads and superseded intermediate class layouts are excluded.
