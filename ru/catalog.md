@@ -259,6 +259,7 @@
 - `IsInGameSubMenuNotActive` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `KIPlayer::setActive` — [Столкновения, оружие и обработка урона](combat.md)
+- `KIPlayer::setDead` — [Генерация миссий и награда станции](mission-generation.md)
 - `KIPlayer::setPosition` — [Столкновения, оружие и обработка урона](combat.md)
 - `Layout::drawMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
 - `Layout::tagString` — [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md); [Хранение и операции String](strings.md)
@@ -270,6 +271,7 @@
 - `Level::createPlayer` — [Материалы, комплектация корабля и ambient-свет](materials.md); [жизненный цикл игрока](player-ego.md)
 - `Level::createRadioMessages` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createSentryGuns` — [Столкновения, оружие и обработка урона](combat.md)
+- `Level::createShip` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createSpace` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Level::createStaticObject` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Объёмы столкновений и геометрия](bounding-volumes.md)
@@ -438,6 +440,8 @@
 - `PlayerEgo::stopShooting` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerEgo::toggleCloaking` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PlayerEgo::updateManeuver` — [Управление полётом, манёвры и jump drive](flight-controls.md)
+- `PlayerFixedObject::setMoving` — [Генерация миссий и награда станции](mission-generation.md)
+- `PlayerFixedObject::setPosition` — [Генерация миссий и награда станции](mission-generation.md)
 - `PlayerFighter::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `PlayerTurret` — [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `PlayerTurret::update` — [Столкновения, оружие и обработка урона](combat.md)
@@ -540,6 +544,8 @@
 | `Level::Level` | Конструктор | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `MiningGame::render2D` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `PlayerEgo::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `PlayerFixedObject::setMoving` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
+| `PlayerFixedObject::setPosition` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `PlayerFighter::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `ResourceTexture` | Класс | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `Sprite::draw` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
@@ -1109,6 +1115,7 @@
 | `IsInGameSubMenuNotActive` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `IsInPrimaryMenu` | Функция | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `KIPlayer::setActive` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `KIPlayer::setDead` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `KIPlayer::setPosition` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Layout::drawMissionRewardMessage` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Layout::showMissionRewardMessage` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
@@ -1119,6 +1126,7 @@
 | `Level::createPlayer` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md); [жизненный цикл PlayerEgo](player-ego.md) |
 | `Level::createRadioMessages` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createSentryGuns` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Level::createShip` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::createSpace` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Level::createStaticObject` | Метод | [Генерация миссий и награда станции](mission-generation.md) |
 | `Level::getBoundingVolume(int, AEGeometry*)` | Метод | [Объёмы столкновений и геометрия](bounding-volumes.md) |

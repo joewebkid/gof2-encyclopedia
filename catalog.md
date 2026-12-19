@@ -260,6 +260,7 @@
 - `IsInGameSubMenuNotActive` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `IsInPrimaryMenu` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `KIPlayer::setActive` — [Collision, weapons and damage dispatch](combat.md)
+- `KIPlayer::setDead` — [Mission generation and station reward UI](mission-generation.md)
 - `KIPlayer::setPosition` — [Collision, weapons and damage dispatch](combat.md)
 - `Layout::drawMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
 - `Layout::tagString` — [Station module lifecycle and input routing](station-lifecycle.md); [String storage and operations](strings.md)
@@ -271,6 +272,7 @@
 - `Level::createPlayer` — [Materials, ship fitting and ambient lighting](materials.md); [player lifecycle](player-ego.md)
 - `Level::createRadioMessages` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createSentryGuns` — [Collision, weapons and damage dispatch](combat.md)
+- `Level::createShip` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createSpace` — [Main-menu startup and global service calls](startup.md)
 - `Level::createStaticObject` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::getBoundingVolume(int, AEGeometry*)` — [Bounding volumes and collision geometry](bounding-volumes.md)
@@ -439,6 +441,8 @@
 - `PlayerEgo::stopShooting` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::toggleCloaking` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PlayerEgo::updateManeuver` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
+- `PlayerFixedObject::setMoving` — [Mission generation and station reward UI](mission-generation.md)
+- `PlayerFixedObject::setPosition` — [Mission generation and station reward UI](mission-generation.md)
 - `PlayerFighter::update` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerTurret` — [Native ABI, ownership and call conventions](native-abi.md)
 - `PlayerTurret::update` — [Collision, weapons and damage dispatch](combat.md)
@@ -541,6 +545,8 @@
 | `Level::Level` | Constructor | [Render systems and call contracts](render-systems.md) |
 | `MiningGame::render2D` | Method | [Render systems and call contracts](render-systems.md) |
 | `PlayerEgo::render` | Method | [Render systems and call contracts](render-systems.md) |
+| `PlayerFixedObject::setMoving` | Method | [Mission generation and station reward UI](mission-generation.md) |
+| `PlayerFixedObject::setPosition` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `PlayerFighter::render` | Method | [Render systems and call contracts](render-systems.md) |
 | `ResourceTexture` | Class | [Render systems and call contracts](render-systems.md) |
 | `Sprite::draw` | Method | [Render systems and call contracts](render-systems.md) |
@@ -1110,6 +1116,7 @@
 | `IsInGameSubMenuNotActive` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `IsInPrimaryMenu` | Function | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `KIPlayer::setActive` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `KIPlayer::setDead` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `KIPlayer::setPosition` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `Layout::drawMissionRewardMessage` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Layout::showMissionRewardMessage` | Method | [Mission generation and station reward UI](mission-generation.md) |
@@ -1120,6 +1127,7 @@
 | `Level::createPlayer` | Method | [Materials, ship fitting and ambient lighting](materials.md); [PlayerEgo lifecycle](player-ego.md) |
 | `Level::createRadioMessages` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createSentryGuns` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `Level::createShip` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::createSpace` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Level::createStaticObject` | Method | [Mission generation and station reward UI](mission-generation.md) |
 | `Level::getBoundingVolume(int, AEGeometry*)` | Method | [Bounding volumes and collision geometry](bounding-volumes.md) |
