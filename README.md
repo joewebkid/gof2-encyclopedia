@@ -107,3 +107,5 @@ Unofficial documentation. No game downloads, proprietary assets or binary distri
 [Engine state defaults](engine-state.md)　·　[Cross-version evidence](cross-version.md)
 
 [Android language tables and GameText](localization.md)
+
+[Hangar windows, item cards and transactions](hangar.md)

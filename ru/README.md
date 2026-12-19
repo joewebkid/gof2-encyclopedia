@@ -106,3 +106,5 @@
 [Начальные значения Engine](engine-state.md)　·　[Межверсионные свидетельства](cross-version.md)
 
 [Языковые таблицы Android и GameText](localization.md)
+
+[Окна Hangar, карточки предметов и транзакции](hangar.md)
