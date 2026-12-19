@@ -122,6 +122,8 @@ Dormant sentinel-ветвь в `updateSingle(int,float)` вызывает `updat
 
 `initSprites` работает только при непустом sprite-массиве и ненулевом `cameraSet`; handle сначала получает `0xffffffff`. При обычном texture selector создаётся sprite-system напрямую, альтернативная UV-ветвь создаёт систему и generated texture. Затем инициализируются размеры/UV и вызывается `init` каждой системы с накопленными 16-битными particle offsets. `initMesh` аналогично сбрасывает mesh/transform handles в `0xffffffff`; обычный selector создаёт capacity `count*4` вершин и `count*2` индексов с primitive `0x1b`, UV-ветвь создаёт generated texture. Количество mesh берётся из младших 16 бит `meshParticleCount`; transform связывается с mesh, а offset систем увеличивается на `particleCount*4`. Здесь описаны selector и control contracts, не содержимое игровых ресурсов.
 
+Для mesh trail функция `ParticleSystemManager::initMesh` в Android ARMv7 по `0x1a4522–0x1a4528` получает число quad каждого emitter через vtable slot `+0x10` (`getQuadCount`). Базовый vertex-offset emitter увеличивается на четыре вершины за каждый quad, то есть span равен `4 * quadCount`; шаг лишь на четыре вершины за particle привёл бы к пересечению диапазонов, если particle занимает несколько quad. Рассмотренное исправление использует одинаковый quad count при выделении и инициализации. Это контракт исходника, а не публикация таблиц диапазонов отдельных ресурсов. Сопутствующий native-fixture сообщает 25 систем, 5 360 используемых вершин при capacity 5 360 и ноль пересечений; это ограниченный результат fixture, а не утверждение обо всех runtime-ресурсах или кадрах GPU.
+
 `ParticleSystemManager::render3d` возвращается при disabled; если установлен байт `+0x01`, сначала вызывает mesh dispatch, затем при `+0x00` — sprite dispatch. Обычные маршруты рисуют по system handles. Специальные textured-маршруты привязывают texture со slot `0xffffffff`, выбирают blend mode и используют нужное camera/world-преобразование. В special mesh-ветви Android проверяет `spriteUvId`, а не `meshUvId`; эта асимметрия сохранена как наблюдаемое поведение. В указанном аудите методы достигли 100% нормализованного source-shape, но это не byte identity и не визуальное совпадение. Particle callers отдельно не меняют depth/cull: за blend/cull/lighting отвечает `PaintCanvas::SetBlendMode`, а `SetTexture` передаёт пару texture/slot в Engine.
 
 Аудит consumers также подтверждает чтение определения размера `0xa0` из `ParticleSettingsRef::cur.sets[setIndex]`: Sprite использует lifetime `+0x28`, size/base `+0x44`, число кадров `+0x9c`, UV `+0x88..+0x94`; Mesh читает color flag `+0x40`, `color1` по `+0x38` и поля base/lifetime. Canvas ID Sprite равен `idOffset + particleIndex`; каналы packed ARGB масштабируются на `1/255`, смещение от скорости — `particleVelocities[index] * dt`. Host/source-аудиты не доказывают живой GPU-рендеринг или полный кадр Android.
@@ -145,9 +147,10 @@ ARM `ParticleSystemManager::init` по `0x1836c6` вызывает `initSprites`
 ## Проверенные исходные заметки
 
 <details>
-<summary>22 изученных отчёта</summary>
+<summary>23 изученных отчёта</summary>
 
 - `PARTICLE_BASE_EMIT_TIMING_ARM_2026-10-16.md`
+- `NATIVE_PROJECTILE_TRAIL_RANGES_2026-12-10.md`
 - `PARTICLE_CAMERA_STRING_PRINT_ARM_2026-11-06.md`
 - `PARTICLE_CONTROL_SOURCE_SHAPE_ARM_2026-10-02.md`
 - `PARTICLE_EMIT_ARGUMENT_ABI_ARM_2026-10-16.md`

@@ -122,6 +122,8 @@ The Android ARM `IParticleSystem` base is `0x70` bytes. Its verified fields incl
 
 `initSprites` runs only for a nonempty sprite array and nonzero `cameraSet`; it initializes the system handle to `0xffffffff`. A concrete texture selector creates a sprite system directly; the alternate UV selector creates a system and a generated texture. It then initializes sprite sizes/UVs and calls each system's `init` with cumulative 16-bit particle offsets. `initMesh` likewise initializes mesh/transform handles to `0xffffffff`; a concrete texture selector creates mesh capacity `count*4` vertices and `count*2` indices with primitive `0x1b`, while the UV route creates a generated texture. The mesh count is the low 16 bits of `meshParticleCount`; transform construction attaches the mesh, and system offsets advance by `particleCount*4`. This describes selector/control contracts, not asset contents.
 
+For mesh trails, `ParticleSystemManager::initMesh` at Android ARMv7 `0x1a4522–0x1a4528` obtains each emitter's quad count through vtable slot `+0x10` (`getQuadCount`). The emitter base advances by four vertices per quad, so its vertex span is `4 * quadCount`; advancing by only four vertices per particle would overlap ranges when a particle occupies multiple quads. The reviewed repair uses the same quad count for allocation and initialization. This source-level contract is distinct from any asset-specific range table. The accompanying native fixture reports 25 systems, 5,360 vertices used/capacity and zero overlaps; this is a bounded fixture result, not a claim about every runtime asset or GPU frame.
+
 `ParticleSystemManager::render3d` returns when disabled, dispatches meshes first when flag byte `+0x01` is set, then sprites when `+0x00` is set. Normal sprite and mesh routes draw through the system handles. Special textured routes bind the texture at slot `0xffffffff`, select blend mode and use the appropriate camera/world transform. In the special mesh route, Android checks `spriteUvId` rather than `meshUvId`; this asymmetry is preserved as observed behavior. These methods reached 100% normalized source-shape in the cited audit, but normalized equality is not byte identity or visual equivalence. Particle call sites do not separately issue depth/cull changes: `PaintCanvas::SetBlendMode` owns the blend/cull/lighting choice and `SetTexture` delegates the texture/slot pair to Engine.
 
 Consumer audits also confirm that the `0xa0` settings definition is read through `ParticleSettingsRef::cur.sets[setIndex]`: Sprite uses lifetime `+0x28`, size/base scalar `+0x44`, frame count `+0x9c`, and UV bounds `+0x88..+0x94`; Mesh reads color flag `+0x40`, `color1` at `+0x38`, plus base/lifetime fields. Sprite canvas IDs are `idOffset + particleIndex`; packed ARGB channels are scaled by `1/255`, and velocity displacement uses `particleVelocities[index] * dt`. Host/source audits do not prove live GPU rendering or full Android frame behavior.
@@ -145,9 +147,10 @@ The reviewed checkpoints report varying focused source-shape/fuzzy scores and co
 ## Reviewed source notes
 
 <details>
-<summary>22 reviewed reports</summary>
+<summary>23 reviewed reports</summary>
 
 - `PARTICLE_BASE_EMIT_TIMING_ARM_2026-10-16.md`
+- `NATIVE_PROJECTILE_TRAIL_RANGES_2026-12-10.md`
 - `PARTICLE_CAMERA_STRING_PRINT_ARM_2026-11-06.md`
 - `PARTICLE_CONTROL_SOURCE_SHAPE_ARM_2026-10-02.md`
 - `PARTICLE_EMIT_ARGUMENT_ABI_ARM_2026-10-16.md`
