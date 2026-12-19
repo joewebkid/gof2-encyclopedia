@@ -57,6 +57,26 @@ stateDiagram-v2
 
 Источник: `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, анализ ветвей `MGame::OnTouchEnd`, `MGame::switchCamera` и вызовов `Hud`. Привязки Godot, идентификаторы ресурсов и преобразование раскладки исключены.
 
+## Панели миссий, груза и gamma
+
+`Hud::draw` показывает сведения в зависимости от типа миссии и груза. Для миссии типа `12` используется счётчик `killCountB + " : " + killCountA`. Тип `184` показывает пассажирскую вместимость, кроме сочетаний `(campaign 102, station 113)` и `(campaign 139, station 131)`, где вне alien orbit используется обычная панель груза. Тип `174` показывает количество производимого товара относительно `amount + free cargo space`, а затем остаток `productionGoodAmount - statusValue`. Обычная панель содержит текущую и максимальную загрузку с суффиксом `t`; таймер формируется отдельно. Сводные отчёты описывают условие выбора таймера и ветви с оставшимся временем/шагом кампании `42` неодинаково, поэтому точный полный Boolean gate здесь не утверждается.
+
+При загрузке `>=101` текст обычного груза сдвигается на удвоенную высоту строки из `Layout+0x2c`. Ветка volatile-goods проверяется отдельно; ширина обрезки равна `min(PlayerEgo::getVolatileForce(), 1.0) * imageWidth`. Если первое значение не больше `1.0f`, метод запрашивает force ещё раз для обрезки. Это упорядоченное сравнение отправляет unordered float в ту же ветвь. Payload изображений и их resource ID опущены.
+
+`Hud::catchCargo` подставляет в текст миссии `#N` и `#Q`, сохраняет сообщения о полной грузовой секции, агрегированную подстановку и флаги `ListItem`. `Hud::drawOrbitInformation` использует шаг security-color 12 байт и переопределения кампании/системы; подтверждены также порядок получения Canvas/font и время жизни имён. Это анализ ARM-исходника, не проверка полного HUD на устройстве.
+
+### Индикаторы здоровья и gamma
+
+Ширина полос щита, корпуса и регенерации брони равна `damageRate * 0.01f * nativeFillWidth`. Gamma-заполнение вычисляется как `Player::getGammaHP() / 100.0f * nativeFillWidth` и отображается при положительном результате поиска station/campaign. Координата разделителя использует `Layout+0x1e8`; координаты Y рамки/заполнения — `2 * Hud+0x444 - Hud+0x442` и `2 * Hud+0x448 - Hud+0x44a`.
+
+| Условие кампании | Урон/сек для станций `0x6d`…`0x71` по порядку |
+| --- | --- |
+| Аргумент `<=0x69` | `0.7, 0.4, 0.4, 0.3, 0.2` |
+| Аргумент `>0x69`, `Status+0x1e8 <=0x9d` | `3.0, 2.0, 1.0, 0.5, 0.3` |
+| Позднее состояние | `1.0` только для `0x6d`, иначе `0.0` |
+
+`Status::getGammaRayDamagePerSecond(int,int)` по адресу `0x0acdc0` имеет тип `int`, так как Android soft-float ABI возвращает IEEE-754 payload в `r0`. Вызывающие методы трактуют биты как `float`; числовое преобразование integer во float изменило бы значение. `Level::update` применяет `rate * elapsedMs / 1000.0f` с множителем защиты. Реальный игровой UI и урон этим не подтверждены.
+
 ## Раскладка HUD и границы восстановления
 
 Отчёт о раскладке Android фиксирует `sizeof(Hud) == 0x53c` для ARM, диапазон упакованных координат до `+0x463`, таймеры, флаги действий и состояние касаний. Эта раскладка помогает восстановить ABI, но не означает, что для всех экранных координат и иконок установлена семантика.
@@ -94,4 +114,4 @@ stateDiagram-v2
 
 ## Объединённые исследовательские заметки
 
-`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md`, `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, `HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` и `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.
+`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md`, `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, `HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` и `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`. `HUD_CARGO_MENU_TOUCH_ORBIT_ARM_2026-08-20.md`, `HUD_CARGO_MISSION_PANELS_ARM_2026-08-17.md`, `HUD_IMAGE_METRIC_MISSION_OVERLAY_ARM_2026-08-22.md`, `HUD_MISSION_CARGO_LIFETIME_ARM_2026-08-19.md`, `HUD_STATUS_GAMMA_BAR_2026-08-16.md`.

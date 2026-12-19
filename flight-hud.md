@@ -57,6 +57,28 @@ The target-context overlay is noninteractive. The trace reports it outside docki
 
 Source: `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, including the `MGame::OnTouchEnd`, `MGame::switchCamera` and `Hud` call-path review. Godot bindings, resource identifiers and layout conversion are excluded.
 
+## Mission, cargo and gamma panels
+
+`Hud::draw` dispatches mission information by mission and cargo state. Android reports agree on the special kill-counter label `killCountB + " : " + killCountA`, passenger cargo capacity, production goods and remaining production amount, ordinary cargo load/capacity with a `t` suffix, and a timed mission string. Mission type `184` uses passenger capacity; campaign/station combinations `(102, 113)` and `(139, 131)` select the ordinary cargo presentation outside alien orbit. Mission type `174` shows production amount against `amount + free cargo space`, then `productionGoodAmount - statusValue`. The kill-counter path is mission type `12`. The exact join condition around remaining-time and campaign step `42` is described differently across summary reports, so this entry does not infer a single exhaustive Boolean condition; the listed specialized branches and Android body evidence are retained.
+
+Ordinary cargo displays current load over maximum load followed by `t`; at load `>=101`, its text shifts left by twice the line-height field at `Layout+0x2c`. The volatile-goods overlay is checked independently in the cargo-like paths. Its crop width is `min(PlayerEgo::getVolatileForce(), 1.0) * imageWidth`; when the first force value is not greater than `1.0f`, the source path queries it again for the crop. This ordered comparison also sends an unordered float through the second-query path. The image payload and resource identifiers are omitted.
+
+`Hud::catchCargo` substitutes mission placeholders `#N` and `#Q`, builds cargo labels with the native temporary-string sequence, and preserves cargo-full messaging, aggregate replacement and `ListItem` flags. The `Hud::drawOrbitInformation` trace confirms source-order canvas/font acquisition, station/system-name lifetimes, a 12-byte security-color stride and campaign/system overrides. These are source-shape observations, not proof of complete live HUD behavior.
+
+### Health and gamma indicators
+
+Shield, hull and armor-regeneration fill widths use `damageRate * 0.01f * nativeFillWidth`. Gamma fill width uses `Player::getGammaHP() / 100.0f * nativeFillWidth`; the gamma row is shown only when the station/campaign lookup returns a positive rate. `Hud::draw` places divider destinations using `Layout+0x1e8`. Gamma frame/fill Y coordinates use `2 * Hud+0x444 - Hud+0x442` and `2 * Hud+0x448 - Hud+0x44a`.
+
+For station indexes `0x6d–0x71`, the recovered Android table is:
+
+| Campaign state | Damage per second by station index order `0x6d`…`0x71` |
+| --- | --- |
+| Argument `<=0x69` | `0.7, 0.4, 0.4, 0.3, 0.2` |
+| Argument `>0x69` and `Status+0x1e8 <=0x9d` | `3.0, 2.0, 1.0, 0.5, 0.3` |
+| Later state | `1.0` at `0x6d`; `0.0` at the other listed stations |
+
+`Status::getGammaRayDamagePerSecond(int,int)` at `0x0acdc0` is declared as `int` because this Android soft-float ABI returns the IEEE-754 payload in `r0`. Callers reinterpret those bits as `float`; a numeric integer-to-float conversion is not equivalent. `Level::update` applies the rate as `rate * elapsedMs / 1000.0f` and multiplies the protection attribute into it. These contracts are source-backed; actual in-game indicator output and damage behavior remain unverified.
+
 ## HUD layout and recovery limits
 
 The Android object layout report fixes `sizeof(Hud) == 0x53c` for ARM and maps packed coordinate storage through `+0x463`, timers, action latches and touch state. That byte layout is useful for ABI recovery. It does not mean every screen coordinate or icon role has been semantically identified.
@@ -95,3 +117,7 @@ The cited focused reports use different snapshots and comparison scopes; one lat
 ## Merged research notes
 
 `HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md`, `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, `HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` and `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.
+
+## Research notes merged into this entry
+
+HUD_CARGO_MENU_TOUCH_ORBIT_ARM_2026-08-20.md`, `HUD_CARGO_MISSION_PANELS_ARM_2026-08-17.md`, `HUD_IMAGE_METRIC_MISSION_OVERLAY_ARM_2026-08-22.md`, `HUD_MISSION_CARGO_LIFETIME_ARM_2026-08-19.md`, `HUD_STATUS_GAMMA_BAR_2026-08-16.md` in the native research corpus.
