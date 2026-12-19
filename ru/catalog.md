@@ -284,9 +284,15 @@
 - `NoTexShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::render` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::replaceGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
-- `ObjectGun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `ObjectGun::setEnemies` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::setEnemy` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::setScaling` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::translate` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::update` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::~ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
@@ -597,8 +603,15 @@
 - `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::render` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::replaceGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::setEnemies` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::setEnemy` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::setScaling` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::translate` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::update` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::~ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
@@ -950,9 +963,15 @@
 | `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ObjectGun` | Класс | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::ObjectGun` | Конструктор | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `ObjectGun::render` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `ObjectGun::replaceGun` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
-| `ObjectGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `ObjectGun::setEnemies` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::setEnemy` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::setScaling` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::translate` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::update` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::~ObjectGun` | Деструктор | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `OnCheatActivated` | Callback | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |

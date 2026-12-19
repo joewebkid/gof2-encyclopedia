@@ -285,9 +285,15 @@
 - `NoTexShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::render` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::replaceGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
-- `ObjectGun::update` — [Collision, weapons and damage dispatch](combat.md)
+- `ObjectGun::setEnemies` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::setEnemy` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::setScaling` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::translate` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::update` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::~ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
@@ -598,8 +604,15 @@
 - `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::render` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::replaceGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::setEnemies` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::setEnemy` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::setScaling` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::translate` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::update` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::~ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
@@ -951,9 +964,15 @@
 | `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ObjectGun` | Class | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::ObjectGun` | Constructor | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `ObjectGun::render` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `ObjectGun::replaceGun` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
-| `ObjectGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `ObjectGun::setEnemies` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::setEnemy` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::setScaling` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::translate` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::update` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::~ObjectGun` | Destructor | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `OnCheatActivated` | Callback | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
