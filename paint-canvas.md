@@ -44,6 +44,22 @@ When `Engine::enableShader` is set, the path calls `Engine::SetPerspMatrix`. Oth
 
 `PaintCanvas::SetProjectionMatrix3d` at `0x7b808` uses the same precision boundary for element 14; element 10 remains float arithmetic. The evidence distinguishes the float subtraction from subsequent double operations, which matters when reproducing the ARM result.
 
+## Canvas matrix layout
+
+The ARM32 Canvas contains three 16-float matrix blocks at `+0x38`, `+0x78` and `+0xb8`, followed by the 15-float `AEMath::Matrix identityMatrix` at `+0xf8`. Resource and image arrays begin later at `+0x134` and `+0x14c/+0x150`. The first three blocks are not 15-float `AEMath::Matrix` objects; their `m[15]` element is inside the declared field. The `PaintCanvas` constructor invokes the `identityMatrix` member constructor once; the extra constructor-body call found in an earlier AArch64 recovery was a duplicate.
+
+`SetProjOrthoMatrix` at `0x7c9f0` calls `SetProjectionMatrix3d(float,float,float)` through PLT `0x5fd90`. Both it and `ResetPersMatrix` obtain display dimensions through the `Engine*` stored at Canvas `+0x34`, using `GetDisplayWidth` then `GetDisplayHeight`. `ResetPersMatrix` converts these signed integer dimensions before its float calculations.
+
+## Camera creation and orientation
+
+`CameraCreate` at `0x7b6a8` allocates `0x5c` bytes, reads width before height, and constructs the camera with `(8000.0f, 256.0f, 16384.0f, float(width), float(height))`. The camera's 60-byte projection matrix begins at camera `+0x0c`. For a valid index, `CameraGetLocal` at `0x7b7a4` returns this matrix; for an invalid index it returns the Canvas identity matrix at `+0xf8`. `CameraSetLocal` at `0x7b780` assigns the matrix at camera `+0x0c`.
+
+`Initialize` at `0x7e6bc`, `SetGameOrientation` at `0x7e3fc` and `SetProjectionMatrix3d` use the existing Engine dimension/orientation calls and `AEMath::Sinf/Cosf`. The source-backed constants include orthographic `m[10] = -0.05`, orthographic `m[12] = -1`, and perspective `m[11] = -1`. Four screen-orientation branches write rotation matrices; the recovery also restores missing `-1` rotation/translation entries and clears stale translation when switching to landscape. The active camera is refreshed after relevant projection updates.
+
+## Scene-state GLES calls
+
+`BeginBG` at `0x7e1e1`, `Begin3d` at `0x7ce45` and `Begin2d` at `0x7e2a1` set GLES state and matrices. The inspected call sequence includes `glDisable`/`glDepthMask`, `Engine::SetColor`, `glLoadIdentity`, `glScalef`, `glLoadMatrixf`, `glTexEnvi`, `glMatrixMode` and `glMultMatrixf`. ARM veneers route perspective setup to `Engine::SetPerspMatrix` and the final identity reset to `glLoadIdentity`. The recovered targets and order support these call contracts; they are not a live-scene rendering proof.
+
 ## Transform lookup and picking
 
 For invalid indices, `PaintCanvas::TransformGetLocal` at `0x7b3f6` and `CameraGetLocal` at `0x7b7d2` call `AEMath::MatrixIdentity` using the shared identity matrix at object offset `+0xf8`.
@@ -54,7 +70,7 @@ The recursive path applies `((x >> shift) >> shift)` and `((z >> shift) >> shift
 
 ## Evidence limits and related entries
 
-Focused source-shape and strict-fuzzy metrics improved for the audited methods, but several remain non-exact. Aggregate corpus metrics do not convey the per-method changes. The reports explicitly leave live region drawing, projection appearance, touch picking and full ARM32 shared linking unverified.
+Focused source-shape and strict-fuzzy metrics improved for the audited methods, but several remain non-exact. Aggregate corpus metrics do not convey the per-method changes. The reports explicitly leave live region drawing, projection appearance, touch picking, camera switching and full ARM32 shared linking unverified. Host orientation fixtures use fixed dimensions and mocked Engine methods; they do not prove Android surface rotation or device-specific projection output.
 
 ## Camera selection handoff
 
@@ -67,4 +83,4 @@ Focused source-shape and strict-fuzzy metrics improved for the audited methods, 
 
 ## Merged research notes
 
-`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md`, and `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md` and `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`..
+`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md`, `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_CAMERA_CREATE_ARM_2026-10-15.md`, `PAINTCANVAS_DISPLAY_SIZE_ARM_2026-11-05.md`, `PAINTCANVAS_MATRIX4_LAYOUT_ARM_2026-10-12.md`, `PAINTCANVAS_MATRIX_CONSTRUCTION_ARM64_2026-10-26.md`, `PAINTCANVAS_ORIENTATION_PROJECTION_ARM64_2026-10-26.md`, `PAINTCANVAS_SET_PROJECTION_CALL_ARM_2026-11-05.md` and `PAINTCANVAS_SCENE_GLES_ARM64_2026-10-26.md`.

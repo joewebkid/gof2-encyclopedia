@@ -44,6 +44,22 @@ element14 = float(((double(far) + double(far)) * double(near)) / double(float(ne
 
 `PaintCanvas::SetProjectionMatrix3d` по `0x7b808` использует ту же границу точности для элемента 14; элемент 10 остаётся на float-арифметике. Свидетельство различает float-разность и последующие операции double, что важно для воспроизведения результата ARM.
 
+## Раскладка матриц Canvas
+
+В ARM32 Canvas содержит три блока матриц по 16 float со смещениями `+0x38`, `+0x78` и `+0xb8`, затем 15-элементную `AEMath::Matrix identityMatrix` по `+0xf8`. Массивы ресурсов и изображений начинаются дальше, по `+0x134` и `+0x14c/+0x150`. Первые три блока не являются 15-элементными объектами `AEMath::Matrix`; элемент `m[15]` входит в соответствующее поле. Конструктор `PaintCanvas` вызывает конструктор члена `identityMatrix` один раз; дополнительный вызов из тела конструктора в прежней AArch64-реконструкции был дубликатом.
+
+`SetProjOrthoMatrix` по `0x7c9f0` вызывает `SetProjectionMatrix3d(float,float,float)` через PLT `0x5fd90`. Сам метод и `ResetPersMatrix` получают размеры дисплея через `Engine*` по `Canvas +0x34`, сначала вызывая `GetDisplayWidth`, затем `GetDisplayHeight`. `ResetPersMatrix` преобразует эти знаковые целые размеры до вычислений с float.
+
+## Создание камеры и ориентация
+
+`CameraCreate` по `0x7b6a8` выделяет `0x5c` байт, сначала получает ширину, затем высоту и создаёт камеру с аргументами `(8000.0f, 256.0f, 16384.0f, float(width), float(height))`. Её 60-байтовая projection matrix начинается по смещению камеры `+0x0c`. Для допустимого индекса `CameraGetLocal` по `0x7b7a4` возвращает эту матрицу; при неверном индексе возвращается identity Canvas по `+0xf8`. `CameraSetLocal` по `0x7b780` присваивает матрицу в поле камеры `+0x0c`.
+
+`Initialize` по `0x7e6bc`, `SetGameOrientation` по `0x7e3fc` и `SetProjectionMatrix3d` вызывают существующие методы Engine для размеров/ориентации и `AEMath::Sinf/Cosf`. Подтверждённые константы включают orthographic `m[10] = -0.05`, orthographic `m[12] = -1` и perspective `m[11] = -1`. Четыре ветви ориентации экрана записывают матрицы поворота; восстановление также возвращает пропущенные записи поворота/переноса `-1` и очищает устаревший перенос при смене на landscape. При соответствующем обновлении проекции применяется активная камера.
+
+## GLES-состояние сцены
+
+`BeginBG` по `0x7e1e1`, `Begin3d` по `0x7ce45` и `Begin2d` по `0x7e2a1` настраивают GLES state и матрицы. Изученная последовательность содержит `glDisable`/`glDepthMask`, `Engine::SetColor`, `glLoadIdentity`, `glScalef`, `glLoadMatrixf`, `glTexEnvi`, `glMatrixMode` и `glMultMatrixf`. ARM-veneers перенаправляют настройку perspective в `Engine::SetPerspMatrix`, а финальный сброс identity — в `glLoadIdentity`. Подтверждённые цели и порядок поддерживают эти контракты вызовов, но не доказывают отрисовку живой сцены.
+
 ## Поиск преобразования и выбор текстурной области
 
 Для неверных индексов `PaintCanvas::TransformGetLocal` по `0x7b3f6` и `CameraGetLocal` по `0x7b7d2` вызывают `AEMath::MatrixIdentity` с общей identity-матрицей по смещению объекта `+0xf8`.
@@ -54,7 +70,7 @@ element14 = float(((double(far) + double(far)) * double(near)) / double(float(ne
 
 ## Границы свидетельств и связанные статьи
 
-Целевые метрики source-shape и strict-fuzzy для изученных методов улучшились, но некоторые функции не exact. Агрегатные показатели корпуса не передают улучшения отдельных методов. Отчёты явно оставляют непроверенными живую отрисовку областей, вид проекции, выбор области касанием и полную ARM32 shared-сборку.
+Целевые метрики source-shape и strict-fuzzy для изученных методов улучшились, но некоторые функции не exact. Агрегатные показатели корпуса не передают улучшения отдельных методов. Отчёты явно оставляют непроверенными живую отрисовку областей, вид проекции, выбор касанием, переключение камеры и полную ARM32 shared-сборку. Host-fixture ориентации использует фиксированные размеры и mock-методы Engine; она не доказывает поворот Android surface или результат проекции на конкретном устройстве.
 
 ## Передача выбранной камеры
 
@@ -67,4 +83,4 @@ element14 = float(((double(far) + double(far)) * double(near)) / double(float(ne
 
 ## Объединённые исследовательские заметки
 
-`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md` и `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md` и `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`..
+`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md`, `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_CAMERA_CREATE_ARM_2026-10-15.md`, `PAINTCANVAS_DISPLAY_SIZE_ARM_2026-11-05.md`, `PAINTCANVAS_MATRIX4_LAYOUT_ARM_2026-10-12.md`, `PAINTCANVAS_MATRIX_CONSTRUCTION_ARM64_2026-10-26.md`, `PAINTCANVAS_ORIENTATION_PROJECTION_ARM64_2026-10-26.md`, `PAINTCANVAS_SET_PROJECTION_CALL_ARM_2026-11-05.md` и `PAINTCANVAS_SCENE_GLES_ARM64_2026-10-26.md`.

@@ -136,6 +136,8 @@
 - `EaseInOutMatrix::UpdateCurrentValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `Engine::AfterGLInit` — [Графический конвейер](rendering.md)
 - `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `Engine::GetDisplayHeight` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `Engine::GetDisplayWidth` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [Освещение StarSystem и реакция поверхности станции](station-lighting.md)
 - `Engine::RenderMesh` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::SetTextures` — [Графический конвейер](rendering.md)
@@ -296,10 +298,15 @@
 - `ObjectGun::update` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::~ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `PaintCanvas::Begin2d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::Begin3d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::BeginBG` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::CameraCreate` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraSetCurrent` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::CameraSetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraSetPerspective` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Графический конвейер](rendering.md)
 - `PaintCanvas::DrawRegion2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
@@ -318,6 +325,7 @@
 - `PaintCanvas::GetTextHeight` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::GetTextWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
+- `PaintCanvas::Initialize` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::MaterialCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -325,7 +333,9 @@
 - `PaintCanvas::MeshConvertToVBO` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PaintCanvas::MeshSet2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::ResetPersMatrix` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::SetGameOrientation` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::SetProjectionMatrix3d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::SetProjOrthoMatrix` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::TransformGet2DPickedTextureRegion` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::TransformGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::Vibrate` — [Преобразования, геометрия и анимация](transforms.md)
@@ -516,6 +526,8 @@
 - `EaseInOutMatrix::UpdateCurrentValue` — [Интерполяция EaseInOutMatrix](easing-matrix.md)
 - `Engine::AfterGLInit` — [Графический конвейер](rendering.md)
 - `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `Engine::GetDisplayHeight` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `Engine::GetDisplayWidth` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `Engine::SetTextures` — [Графический конвейер](rendering.md)
 - `Engine::ShaderRegister` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::ShaderUpdate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -621,10 +633,15 @@
 - `ObjectGun::update` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::~ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
+- `PaintCanvas::Begin2d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::Begin3d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::BeginBG` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::CameraCreate` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::CameraSetCurrent` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
+- `PaintCanvas::CameraSetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraSetPerspective` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::DrawRegion2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::DrawString` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
@@ -641,12 +658,15 @@
 - `PaintCanvas::GetTextWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::Image2DCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
+- `PaintCanvas::Initialize` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshClear2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::MeshCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::MeshSet2DMask` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `PaintCanvas::ResetPersMatrix` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::SetGameOrientation` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::SetProjectionMatrix3d` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::SetProjOrthoMatrix` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::TextureCreate` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `PaintCanvas::TransformGet2DPickedTextureRegion` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
@@ -809,6 +829,8 @@
 | `EaseInOutMatrix::UpdateCurrentValue` | Метод | [Интерполяция EaseInOutMatrix](easing-matrix.md) |
 | `Engine::AfterGLInit` | Метод | [Графический конвейер](rendering.md) |
 | `Engine::GetDeviceInfo` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
+| `Engine::GetDisplayHeight` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `Engine::GetDisplayWidth` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Метод | [Освещение StarSystem и реакция поверхности станции](station-lighting.md) |
 | `Engine::RenderMesh` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::SetTextures` | Метод | [Графический конвейер](rendering.md) |
@@ -987,10 +1009,16 @@
 | `ObjectGun::update` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `ObjectGun::~ObjectGun` | Деструктор | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `OnCheatActivated` | Callback | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
+| `PaintCanvas::Begin2d` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::Begin3d` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::BeginBG` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::CameraCreate` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::CameraGetLocal` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::CameraIsSphereinViewFrustum` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::CameraSetCurrent` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `PaintCanvas::CameraSetLocal` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraSetPerspective` | Набор функций | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Метод | [Графический конвейер](rendering.md) |
 | `PaintCanvas::DrawRegion2D` | Overloads | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
@@ -1010,6 +1038,7 @@
 | `PaintCanvas::GetTextWidth` | Набор функций | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
 | `PaintCanvas::HasVibration` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
+| `PaintCanvas::Initialize` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::MaterialCreate` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshChangeShaderAnimValue` | Overloads | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
@@ -1018,7 +1047,10 @@
 | `PaintCanvas::MeshCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::MeshSet2DMask` | Method | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `PaintCanvas::ResetPersMatrix` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::ResetPersMatrix` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::SetGameOrientation` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::SetProjectionMatrix3d` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::SetProjOrthoMatrix` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::TextureCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::TransformGet2DPickedTextureRegion` | Overloads | [Преобразования и проекция PaintCanvas](paint-canvas.md) |

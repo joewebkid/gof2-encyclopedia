@@ -137,6 +137,8 @@
 - `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `Engine::AfterGLInit` — [Rendering pipeline](rendering.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `Engine::GetDisplayHeight` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `Engine::GetDisplayWidth` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `Engine::LightSetGlobalSceneColorAmbient` — [StarSystem lighting and station surface response](station-lighting.md)
 - `Engine::RenderMesh` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::SetTextures` — [Rendering pipeline](rendering.md)
@@ -297,10 +299,15 @@
 - `ObjectGun::update` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::~ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `PaintCanvas::Begin2d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::Begin3d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::BeginBG` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::CameraCreate` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraSetCurrent` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::CameraSetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraSetPerspective` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::CheckNUseRefractFBO` — [Rendering pipeline](rendering.md)
 - `PaintCanvas::DrawRegion2D` — [PaintCanvas transforms and projection](paint-canvas.md)
@@ -319,6 +326,7 @@
 - `PaintCanvas::GetTextHeight` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::GetTextWidth` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
+- `PaintCanvas::Initialize` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::MaterialCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh submission and material flow](mesh-render.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
@@ -326,7 +334,9 @@
 - `PaintCanvas::MeshConvertToVBO` — [Mesh submission and material flow](mesh-render.md)
 - `PaintCanvas::MeshSet2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::ResetPersMatrix` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::SetGameOrientation` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::SetProjectionMatrix3d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::SetProjOrthoMatrix` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::TransformGet2DPickedTextureRegion` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::TransformGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
@@ -517,6 +527,8 @@
 - `EaseInOutMatrix::UpdateCurrentValue` — [EaseInOutMatrix interpolation](easing-matrix.md)
 - `Engine::AfterGLInit` — [Rendering pipeline](rendering.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `Engine::GetDisplayHeight` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `Engine::GetDisplayWidth` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `Engine::SetTextures` — [Rendering pipeline](rendering.md)
 - `Engine::ShaderRegister` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::ShaderUpdate` — [Shader programs and mesh dispatch](shaders.md)
@@ -622,10 +634,15 @@
 - `ObjectGun::update` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::~ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
+- `PaintCanvas::Begin2d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::Begin3d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::BeginBG` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::CameraCreate` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraIsSphereinViewFrustum` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::CameraSetCurrent` — [Native font loading and text rendering](fonts.md)
+- `PaintCanvas::CameraSetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraSetPerspective` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::DrawRegion2D` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::DrawString` — [Native font loading and text rendering](fonts.md)
@@ -642,12 +659,15 @@
 - `PaintCanvas::GetTextWidth` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::Image2DCreate` — [AEM and AEI resource loaders](asset-loaders.md)
+- `PaintCanvas::Initialize` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshClear2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::MeshCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::MeshSet2DMask` — [Shader programs and mesh dispatch](shaders.md)
 - `PaintCanvas::ResetPersMatrix` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::SetGameOrientation` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::SetProjectionMatrix3d` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::SetProjOrthoMatrix` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::TextureCreate` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TextureCreateGlobal` — [AEM and AEI resource loaders](asset-loaders.md)
 - `PaintCanvas::TransformGet2DPickedTextureRegion` — [PaintCanvas transforms and projection](paint-canvas.md)
@@ -810,6 +830,8 @@
 | `EaseInOutMatrix::UpdateCurrentValue` | Method | [EaseInOutMatrix interpolation](easing-matrix.md) |
 | `Engine::AfterGLInit` | Method | [Rendering pipeline](rendering.md) |
 | `Engine::GetDeviceInfo` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
+| `Engine::GetDisplayHeight` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `Engine::GetDisplayWidth` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `Engine::LightSetGlobalSceneColorAmbient` | Method | [StarSystem lighting and station surface response](station-lighting.md) |
 | `Engine::RenderMesh` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::SetTextures` | Method | [Rendering pipeline](rendering.md) |
@@ -988,10 +1010,15 @@
 | `ObjectGun::update` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `ObjectGun::~ObjectGun` | Destructor | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `OnCheatActivated` | Callback | [Android startup and frame lifecycle](android-lifecycle.md) |
+| `PaintCanvas::Begin2d` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::Begin3d` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::BeginBG` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::CameraCreate` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::CameraIsSphereinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::CameraSetCurrent` | Method | [Native font loading and text rendering](fonts.md) |
+| `PaintCanvas::CameraSetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraSetPerspective` | Overloads | [Native font loading and text rendering](fonts.md) |
 | `PaintCanvas::CheckNUseRefractFBO` | Method | [Rendering pipeline](rendering.md) |
 | `PaintCanvas::DrawRegion2D` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
@@ -1011,6 +1038,7 @@
 | `PaintCanvas::GetTextWidth` | Overloads | [Native font loading and text rendering](fonts.md) |
 | `PaintCanvas::HasVibration` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
+| `PaintCanvas::Initialize` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::MaterialCreate` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshChangeShaderAnimValue` | Overloads | [Shader programs and mesh dispatch](shaders.md) |
@@ -1019,7 +1047,9 @@
 | `PaintCanvas::MeshCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::MeshSet2DMask` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `PaintCanvas::ResetPersMatrix` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::SetGameOrientation` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::SetProjectionMatrix3d` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::SetProjOrthoMatrix` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::TextureCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::TextureCreateGlobal` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::TransformGet2DPickedTextureRegion` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
