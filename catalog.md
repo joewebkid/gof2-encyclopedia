@@ -1283,6 +1283,7 @@
 | `PaintCanvas::Vibrate` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `PlayerEgo::killLiberator` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Methods | [PlayerEgo flight, docking and survival systems](player-ego.md) |
 | `PlayerEgo::setLevel` | Method | [PlayerEgo flight, docking and survival systems](player-ego.md) |

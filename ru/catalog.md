@@ -1284,6 +1284,7 @@
 | `PaintCanvas::Vibrate` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `PlayerEgo::killLiberator` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::handleAutoTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::moveToPosition`, `roll`, `dockToAsteroid`, `approachAsteroid`, `dockToDockingPoint`, `toggleCloaking`, `tryToStartEmergencySystem`, `explode`, `revive` | Методы | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
 | `PlayerEgo::setLevel` | Метод | [Полёт, стыковка и защитные системы PlayerEgo](player-ego.md) |
