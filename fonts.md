@@ -44,7 +44,11 @@ In shader mode, glyph meshes are copied into `PaintCanvas::quad2dMesh`; the curr
 
 The Android shader path copies four translated vertex positions and eight UV words per visible glyph, writes current RGBA to all four vertices, and enables six indices. Its batch cursor is `PaintCanvas+0x0c`; batches flush at 100 glyphs and once more for the final remainder, using an identity world-view matrix and `MeshDraw`. The fixed-function path instead builds a local 15-float affine matrix per glyph, writes X and baseline translation, sets the world/view matrix and submits the glyph mesh. These are call/data-flow findings; they do not prove GPU output.
 
-`DrawString` itself does not add a shadow, alter alpha or apply gamma. `DrawStringColor` separately parses `|` color tags. Callers establish shadows through color/state and separate draw calls; this behavior should not be attributed to the base glyph routine.
+`DrawString` itself does not add a shadow, alter alpha or apply gamma. `DrawStringColor` parses the native `<c:RRGGBBAA>text<c:>` form, saves and restores the current canvas color, and advances by each segment's measured width; see [String storage and operations](strings.md) for parsing details. Callers establish shadows through color/state and separate draw calls; this behavior should not be attributed to the base glyph routine.
+
+## Width-bounded text
+
+`Globals::getBoundedString` at `0xe469c` copies its input, measures it with `Globals::Canvas->GetTextWidth(Globals::font, text)`, and leaves it unchanged when it fits. When too wide, it calls `getLine` with `width - 3`, appends the literal suffix `...`, and destroys the temporary heap String through its virtual destructor. The code and a reconstructed host build support this truncation order; no live UI or device text-width behavior was exercised.
 
 ## Query methods and evidence limits
 
@@ -60,4 +64,4 @@ Static call-target recovery, source-body comparisons and host fixtures support t
 
 ## Merged research notes
 
-`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md`, `gof2_font_native_render_contract_20260723_ru.md`, `gof2_font_atlas_catalog_20260723_ru.md` and `gof2_font_atlas_reconstruction_notes_ru.md`. Atlas records and Godot-specific rendering claims from the latter notes are excluded.
+`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-16.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md`, `GLOBALS_BOUNDED_STRING_ARM_2026-10-12.md`, `DRAW_STRING_COLOR_TAGS_ARM_2026-08-27.md`, `gof2_font_native_render_contract_20260723_ru.md`, `gof2_font_atlas_catalog_20260723_ru.md` and `gof2_font_atlas_reconstruction_notes_ru.md`. Atlas records and Godot-specific rendering claims from the latter notes are excluded.

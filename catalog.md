@@ -59,6 +59,7 @@
 - `Level::initParticleSystems` — [Particle systems](particles.md)
 - `AbyssEngine::String` — [String storage and operations](strings.md); [Native ABI, ownership and call conventions](native-abi.md)
 - `AbyssEngine::String::Set`, `operator+=`, `SubString`, `Reverse`, `operator[]` — [String storage and operations](strings.md)
+- `AbyssEngine::String::SplitTags` — [String storage and operations](strings.md)
 - `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
 - `Achievements::getValue` — [Medal awards and achievement state](medals.md)
 - `AEFile::findPakFile` — [File access and archive lookup](file-access.md)
@@ -187,6 +188,7 @@
 - `gEngine` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Main-menu startup and global service calls](startup.md)
 - `Globals::getAgentMissionText` — [Mission generation and station reward UI](mission-generation.md)
+- `Globals::getBoundedString` — [Native font loading and text rendering](fonts.md)
 - `Globals::getDialogueSoundId` — [Audio events and FMOD integration](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Globals::globals` — [Main-menu startup and global service calls](startup.md)
@@ -230,6 +232,7 @@
 - `KIPlayer::setActive` — [Collision, weapons and damage dispatch](combat.md)
 - `KIPlayer::setPosition` — [Collision, weapons and damage dispatch](combat.md)
 - `Layout::drawMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
+- `Layout::tagString` — [Station module lifecycle and input routing](station-lifecycle.md); [String storage and operations](strings.md)
 - `Layout::showMissionRewardMessage` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createCampaignMission` — [Mission generation and station reward UI](mission-generation.md)
 - `Level::createFighterTurrets` — [Collision, weapons and damage dispatch](combat.md)
@@ -808,6 +811,13 @@
 | `AbyssEngine::String::SubString` | Method | [String storage and operations](strings.md) |
 | `AbyssEngine::String::Reverse` | Method | [String storage and operations](strings.md) |
 | `AbyssEngine::String::~String` | Destructor | [String storage and operations](strings.md) |
+| `AbyssEngine::String::SplitTags` | Method | [String storage and operations](strings.md) |
+| `PaintCanvas::DrawStringColor` | Method | [Native font loading and text rendering](fonts.md); [String storage and operations](strings.md) |
+| `Layout::tagString` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
+| `Globals::getBoundedString` | Method | [Native font loading and text rendering](fonts.md) |
+| `Hud::hudEvent` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::hudEventMedal` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `ListItem::getNumLines` | Method | [Station module lifecycle and input routing](station-lifecycle.md) |
 | `AbyssEngine::TextureCreateFromFile` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `Achievements` | Class | [Campaign progression and mission records](campaign.md) |

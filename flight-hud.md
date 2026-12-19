@@ -102,9 +102,22 @@ Across the four menu modes, `Layout+0x1dc` (button height) is loaded before the 
 
 `Hud::drawChallengeModeScore` restores seven-digit padding, cyan digits, bonus flicker and timer-driven multiplier scaling. Challenge state is read from `Status+0x180/+0x184/+0x18c` as multiplier timer, score and multiplier. `drawOrbitInformation` follows direct station/system text lifetimes and a 12-byte RGB-table stride. `setCurrentSecondaryWeapon` stores the item and tail-calls its string update. `hudEvent` and `hudEventMedal` use the global text/status owners; the medal text form is `GameText[id + 0x5e3] + ":" + percent + "%"`, with a 100-percent clamp and priority 3 queue item. No localized text payload is reproduced.
 
+In `Hud::draw`, the secondary-weapon label is built from the item label and an amount in parentheses as a nested temporary-String expression; intermediate objects are destroyed before width measurement/draw, while the final string stays alive through color restoration. The recovered path reads the initialized `Level*` from `PlayerEgo+0x0c` without a null guard; that is the observed branch contract, not a general safety recommendation.
+
+Cargo-loss events 30 and 47 build the amount as `"-" + value + "t " + localizedSuffix`. Android keeps the full seven-object expression alive through assignment, then destroys temporaries in reverse order before clearing the HUD queue. The dock-transfer state is a 16-bit field at `Hud+0x278`: low byte enables progress, high byte selects reverse direction.
+
+| Event | Mission markers | Packed state |
+| ---: | ---: | ---: |
+| 35 | 1 | `0x0001` |
+| 37 | 1 | `0x0101` |
+| 39 | 0 | `0x0001` |
+| 41 | 0 | `0x0101` |
+
+Event 41 continues to the queue tail while the other listed start events return immediately. These String-lifetime and packed-state findings come from Android body/disassembly comparisons; they do not establish rendered event output or a running-game HUD.
+
 The cited focused reports use different snapshots and comparison scopes; one late 48-function HUD snapshot reports 26 linked-exact and 19 byte-exact functions, while `initHudMenu` remains nonexact. Earlier ARM passes compiled 201/204 units because of three unrelated SolarSystem type errors. None of these source-shape/build checks proves HUD behavior in a running Android game.
 
-`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` and `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.
+`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md`, `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`, `HUD_EVENT_DISPATCH_STRING_LIFETIME_ARM_2026-08-23.md` and `HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md`.
 
 ## Related entries
 

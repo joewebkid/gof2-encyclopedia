@@ -44,6 +44,12 @@ The original `Set(long long)` requests 40 bytes, which static instruction analys
 
 Production helper tests cover selected finite inputs and controlled helper outputs. NaN, infinities, out-of-range conversions, all rounding boundaries, the original ARM runtime and complete shared-library linkability remain unverified. Source-shape percentages are not behavioral proof.
 
+## Inline color tags
+
+`SplitTags(String)` (`0x73368`) splits the literal prefix `<c:` rather than `|`. It returns alternating text and raw color-value strings; the value ends at the next `>`. A malformed opener without `>` can return the partial array already built. The caller owns the returned array, its data and each `String*` element. A null result is possible when the source, tag or matching result is empty.
+
+`PaintCanvas::DrawStringColor` (`0x78274`) binds the font texture, saves the current packed color, draws each even-index text segment and applies each odd-index color command. Values are parsed as hexadecimal `%x` in packed `RRGGBBAA` order. An empty value restores the entry color; an invalid nonempty value becomes zero because the native body ignores the parse result. X advances by the measured width of each text segment, and the original color is restored after processing. If splitting returns null, this method has no plain-text fallback. `Layout::tagString` (`0xd31b0`) wraps input as `<c:-8388353>input<c:>`; the observed instance method uses a hidden ARM32 return pointer. These syntax and call contracts do not establish rendered color on a live device.
+
 ## Function index
 
 | Method | Android ARM32 address | Notes |
@@ -61,11 +67,14 @@ Production helper tests cover selected finite inputs and controlled helper outpu
 | `String::operator+=(String const&)` | `0x727d8` | Appends a temporary zero-terminated copy. |
 | `String::operator+=(long long const&)` | `0x7289c` | Original uses `realloc`; terminator result is unknown. |
 | `String::operator+=(int const&)` | `0x72928` | Sign-extends then delegates to 64-bit append. |
+| `String::SplitTags(String)` | `0x73368` | Splits `<c:` tags into alternating text and command strings. |
 | `String::String(long long)` | `0x72904` | Delegates to signed 64-bit conversion. |
 | `String::String(float)` | `0x729bc` | Delegates to `Set(float)`. |
 | `String::operator=` | `0x727a8` | Observed non-null-source gate. |
+| `PaintCanvas::DrawStringColor` | `0x78274` | Applies inline hex color tags to measured text segments. |
+| `Layout::tagString` | `0xd31b0` | Adds the native color-tag wrapper; instance method with hidden result. |
 | `String::~String` | `0x72594` | Complete destructor; deleting form at `0x725b8`. |
 
 These are selected function entries, not a complete class catalog. See [Native ABI](native-abi.md), [Native font loading and text rendering](fonts.md), [File access](file-access.md) and the [class/function catalog](catalog.md).
 
-Sources: `STRING_APPEND_COPY_ARM_2026-10-15.md`, `STRING_APPEND_INT_ARM_2026-10-15.md`, `STRING_FLOAT_FAMILY_ARM_2026-10-19.md`, `STRING_FLOAT_HELPER_ARM_2026-10-15.md`, `STRING_FLOAT_SET_OBJECT_ARM_2026-10-15.md`, `STRING_FLOAT_SIGN_ARM_2026-10-15.md`, `STRING_NUMERIC_CTORS_ARM_2026-10-15.md`, `STRING_REVERSE_ARM_2026-10-15.md`, `STRING_SET_EMPTY_ARM_2026-10-15.md`, `STRING_SET_I64_ARM_2026-10-15.md` and `STRING_SUBSTRING_ARM_2026-10-15.md`.
+Sources: `STRING_APPEND_COPY_ARM_2026-10-15.md`, `STRING_APPEND_INT_ARM_2026-10-15.md`, `STRING_FLOAT_FAMILY_ARM_2026-10-19.md`, `STRING_FLOAT_HELPER_ARM_2026-10-15.md`, `STRING_FLOAT_SET_OBJECT_ARM_2026-10-15.md`, `STRING_FLOAT_SIGN_ARM_2026-10-15.md`, `STRING_NUMERIC_CTORS_ARM_2026-10-15.md`, `STRING_REVERSE_ARM_2026-10-15.md`, `STRING_SET_EMPTY_ARM_2026-10-15.md`, `STRING_SET_I64_ARM_2026-10-15.md`, `STRING_SUBSTRING_ARM_2026-10-15.md`, `DRAW_STRING_COLOR_TAGS_ARM_2026-08-27.md` and `LAYOUT_TAG_STRING_ARM_2026-10-14.md`.

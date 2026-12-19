@@ -58,6 +58,7 @@
 - `Level::initParticleSystems` — [Системы частиц](particles.md)
 - `AbyssEngine::String` — [Хранение и операции String](strings.md); [Нативный ABI, владение и соглашения вызова](native-abi.md)
 - `AbyssEngine::String::Set`, `operator+=`, `SubString`, `Reverse`, `operator[]` — [Хранение и операции String](strings.md)
+- `AbyssEngine::String::SplitTags` — [Хранение и операции String](strings.md)
 - `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
 - `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
 - `AEFile::findPakFile` — [Доступ к файлам и поиск в архивах](file-access.md)
@@ -186,6 +187,7 @@
 - `gEngine` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `Globals::addSoundResourceToList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::getAgentMissionText` — [Генерация миссий и награда станции](mission-generation.md)
+- `Globals::getBoundedString` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `Globals::getDialogueSoundId` — [Аудиособытия и интеграция FMOD](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Globals::globals` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -229,6 +231,7 @@
 - `KIPlayer::setActive` — [Столкновения, оружие и обработка урона](combat.md)
 - `KIPlayer::setPosition` — [Столкновения, оружие и обработка урона](combat.md)
 - `Layout::drawMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
+- `Layout::tagString` — [Жизненный цикл модулей станции и маршрутизация ввода](station-lifecycle.md); [Хранение и операции String](strings.md)
 - `Layout::showMissionRewardMessage` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createCampaignMission` — [Генерация миссий и награда станции](mission-generation.md)
 - `Level::createFighterTurrets` — [Столкновения, оружие и обработка урона](combat.md)
@@ -807,6 +810,13 @@
 | `AbyssEngine::String::SubString` | Метод | [Хранение и операции String](strings.md) |
 | `AbyssEngine::String::Reverse` | Метод | [Хранение и операции String](strings.md) |
 | `AbyssEngine::String::~String` | Деструктор | [Хранение и операции String](strings.md) |
+| `AbyssEngine::String::SplitTags` | Метод | [Хранение и операции String](strings.md) |
+| `PaintCanvas::DrawStringColor` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md); [Хранение и операции String](strings.md) |
+| `Layout::tagString` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
+| `Globals::getBoundedString` | Метод | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) |
+| `Hud::hudEvent` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::hudEventMedal` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `ListItem::getNumLines` | Метод | [Жизненный цикл модуля станции и маршрутизация ввода](station-lifecycle.md) |
 | `AbyssEngine::TextureCreateFromFile` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `AbyssEngine::TextureCreateFromFileIntern` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `Achievements` | Класс | [Развитие кампании и записи миссий](campaign.md) |

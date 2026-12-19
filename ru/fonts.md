@@ -44,7 +44,11 @@ Focused runtime-аудит указывает ARMv7 entry points Android: пер
 
 Shader-путь Android копирует для каждого видимого глифа четыре преобразованные позиции вершин и восемь UV-слов, записывает текущий RGBA во все четыре вершины и активирует шесть индексов. Batch cursor находится по `PaintCanvas+0x0c`; batches сбрасываются каждые 100 глифов и ещё раз для остатка, используя identity world-view matrix и `MeshDraw`. Fixed-function путь вместо этого строит локальную 15-float affine matrix для каждого глифа, записывает X и baseline translation, задаёт world/view matrix и отправляет glyph mesh. Это данные о вызовах и потоках данных; они не доказывают GPU-вывод.
 
-Сам `DrawString` не добавляет тень, не меняет alpha и не применяет gamma. `DrawStringColor` отдельно разбирает цветовые теги `|`. Тень задают вызывающие функции через цвет/состояние и отдельные вызовы отрисовки; её нельзя приписывать базовому методу глифов.
+Сам `DrawString` не добавляет тень, не меняет alpha и не применяет gamma. `DrawStringColor` разбирает нативный формат `<c:RRGGBBAA>текст<c:>`, сохраняет и восстанавливает текущий цвет Canvas и сдвигает X на измеренную ширину каждого сегмента; детали разбора см. в статье [Хранение и операции String](strings.md). Тень задают вызывающие функции через цвет/состояние и отдельные вызовы отрисовки; её нельзя приписывать базовому методу глифов.
+
+## Текст с ограничением ширины
+
+`Globals::getBoundedString` по адресу `0xe469c` копирует вход и измеряет его через `Globals::Canvas->GetTextWidth(Globals::font, text)`, оставляя без изменений, если строка помещается. При превышении ширины метод вызывает `getLine` с `width - 3`, добавляет литерал `...` и уничтожает временную heap-строку через виртуальный деструктор. Порядок усечения подтверждён кодом и host-сборкой реконструкции; живой UI и измерение текста на устройстве не проверялись.
 
 ## Методы измерения и границы свидетельств
 
@@ -60,4 +64,4 @@ Shader-путь Android копирует для каждого видимого 
 
 ## Объединённые исследовательские заметки
 
-`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md`, `gof2_font_native_render_contract_20260723_ru.md`, `gof2_font_atlas_catalog_20260723_ru.md` и `gof2_font_atlas_reconstruction_notes_ru.md`. Данные атласов и утверждения о рендеринге Godot из последних заметок исключены.
+`PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_FONT_QUERIES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXT_LINES_CALLS_ARM_2026-10-16.md`, `IMAGE_FONT_DRAW_RUNTIME_ARM_2026-08-27.md`, `GLOBALS_BOUNDED_STRING_ARM_2026-10-12.md`, `DRAW_STRING_COLOR_TAGS_ARM_2026-08-27.md`, `gof2_font_native_render_contract_20260723_ru.md`, `gof2_font_atlas_catalog_20260723_ru.md` и `gof2_font_atlas_reconstruction_notes_ru.md`. Данные атласов и утверждения о рендеринге Godot из последних заметок исключены.

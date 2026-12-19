@@ -100,9 +100,22 @@ stateDiagram-v2
 
 `Hud::drawChallengeModeScore` восстанавливает семизначное заполнение, cyan-цифры, bonus flicker и масштабирование multiplier по таймеру. Challenge-состояние читается из `Status+0x180/+0x184/+0x18c` как multiplier timer, score и multiplier. `drawOrbitInformation` использует прямые lifetime station/system-текста и stride RGB-таблицы 12 байт. `setCurrentSecondaryWeapon` сохраняет item и вызывает обновление его строки. `hudEvent` и `hudEventMedal` используют владельцев global text/status; форма строки медали: `GameText[id + 0x5e3] + ":" + percent + "%"`, с ограничением до 100 процентов и priority 3 для queue item. Локализованные текстовые payload не приводятся.
 
+В `Hud::draw` строка дополнительного оружия создаётся вложенным выражением временных String из подписи предмета и количества в скобках; промежуточные объекты уничтожаются до измерения ширины/отрисовки, а итоговая строка живёт до восстановления цвета. Ветка читает инициализированный `Level*` из `PlayerEgo+0x0c` без null-проверки; это наблюдаемый контракт ветви, а не общая рекомендация по безопасности.
+
+События потери груза 30 и 47 формируют количество как `"-" + value + "t " + localizedSuffix`. Android сохраняет всю цепочку из семи объектов до присваивания, затем уничтожает временные строки в обратном порядке перед очисткой HUD-очереди. Состояние transfer при стыковке — 16-битовое поле `Hud+0x278`: младший байт включает прогресс, старший выбирает обратное направление.
+
+| Событие | Маркеры миссии | Упакованное состояние |
+| ---: | ---: | ---: |
+| 35 | 1 | `0x0001` |
+| 37 | 1 | `0x0101` |
+| 39 | 0 | `0x0001` |
+| 41 | 0 | `0x0101` |
+
+Событие 41 продолжает обработку к хвосту очереди, остальные указанные start-события сразу возвращаются. Контракты времени жизни String и упакованного состояния установлены по сравнению тела Android и дизассемблирования; они не подтверждают видимый вывод события или работу HUD в запущенной игре.
+
 Цитируемые focused reports используют разные snapshots и области сравнения; один поздний snapshot из 48 функций HUD содержит 26 linked-exact и 19 byte-exact функций, а `initHudMenu` остаётся nonexact. В ранних ARM-проходах собирались 201 из 204 единиц из-за трёх несвязанных ошибок типов SolarSystem. Ни эти source-shape-оценки, ни сборки не доказывают работу HUD в запущенной Android-игре.
 
-`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` и `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.
+`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md`, `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`, `HUD_EVENT_DISPATCH_STRING_LIFETIME_ARM_2026-08-23.md` и `HUD_STRING_HIDDEN_RETURN_CLEANUP_ARM_2026-08-21.md`.
 
 ## Связанные статьи
 
