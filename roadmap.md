@@ -4,7 +4,7 @@
 
 **Updated 18 December 2026 · Ongoing bilingual encyclopedia build**
 
-The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings, including station MissionsWindow and mission-generation findings. The source corpus remains only partly reviewed; 1,325 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
+The encyclopedia now has paired English/Russian entries for rendering, transforms, persistence, runtime/ABI, world/campaign, input/audio and flight/combat findings, including station MissionsWindow and mission-generation findings. The source corpus remains only partly reviewed; 1,333 of 2,536 inventory rows have a reviewed disposition or published summary; preliminary inventory-only classifications are tracked separately.
 
 ## Completed publication batches
 
@@ -79,9 +79,11 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 | Cutscene permission and mission-success touch routing | Mission/state skip gates, mission completion checkpoints, cargo conversion and child-window close return protocol | Expanded EN/RU; large touch dispatcher and live menu behavior remain unverified |
 
+| Binary loader paths, dock-space floats and ticker records | Core loader calls, raw float read overload and 59-record/seven-word ticker contract | Published EN/RU; no game binaries/payloads, loader runtime and full news UI remain unverified |
+
 ## Remaining work
 
-1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,211 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
+1. Continue content-reviewing the 2,536 inventoried Markdown records; 1,203 are still inventory-only. The native verification and second decomp checkouts overlap at 1,058 relative paths; 1,051 matched byte-for-byte in the initial comparison and seven differed. Workspace docs add a separate 197-file corpus.
 2. Replace filename-only topic labels with reviewed topic and relevance decisions. Identify internal, remake-specific, obsolete, duplicated, sensitive or unsuitable source documents without publishing their contents.
 3. Consolidate the remaining native reports by subsystem, prioritizing campaign/status, weapons/combat, UI/audio, resources/files, shaders/rendering and engine core.
 4. Add English and Russian articles in the same change. Preserve source-specific build/version scope, addresses, formulas and contradictions. Cross-link class/method catalog entries as articles become available.
@@ -89,7 +91,7 @@ The encyclopedia now has paired English/Russian entries for rendering, transform
 
 ## Current inventory status
 
-`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 1,325 of 2,536 rows have a reviewed disposition or published-summary link; 1,211 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
+`sources.csv` contains 2,536 Markdown paths with source-relative names, SHA-256, byte size and preliminary topic/category labels. As of the current progress snapshot, 1,333 of 2,536 rows have a reviewed disposition or published-summary link; 1,203 remain inventory-only. A registry row does not imply that the source contents have been analyzed. Do not copy entire source reports into the public encyclopedia without technical and publication review.
 
 ## Release rule
 

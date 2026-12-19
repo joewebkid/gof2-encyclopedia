@@ -89,6 +89,14 @@ Focused source-shape/strict-fuzzy scores for the per-system loader vary by repor
 
 `FILE_READ_STATION_ORDER_ARM_2026-10-10.md`, `FILE_READ_STATION_SYNTHETIC_SMOKE_2026-10-10.md`, `FILE_READ_STATIONS_RESOURCE_ARM_2026-10-11.md` and `FILE_READ_SYSTEM_STATION_ORDER_ARM_2026-10-17.md`.
 
+## Core loaders, dock-space floats and ticker records
+
+Android has dedicated `FileRead` routes for the systems, wanted records, agents, items, ships, collision records, station parts and ship parts. Their path literals were corrected to match the original ARM `FileExist` and `OpenRead` call sites. The parser bodies, ownership and missing-resource paths were not changed in that path audit; actual runtime mounts and downstream behavior on missing files remain unverified. Binary filenames and contents are intentionally omitted.
+
+`FileRead::loadSpacePoints(int,int)` at `0x121550` reads two 16-bit record-header words and a 16-bit point type through the integer read method, then reads nine 32-bit floats per point through `AEFile::Read(float&)`. This preserves little-endian float bit patterns before position and rotation processing. The existing coordinate mapping, XZY rotation order and group filtering were not changed. The dock-space records were not independently parsed in a resource-backed runtime fixture; the loader remains nonexact in focused ARM comparison.
+
+`FileRead::loadTicker()` at `0x121144` reads 59 fixed-size records. Each record contains seven 32-bit words: one switched active flag, four raw race-flag words and two switched level bounds. The four race words become booleans and the constructor receives the fixed race count of four. The ARM path audit confirmed the original record layout and ordered bounds without publishing ticker text or record payload. The complete news UI, locale behavior and live resource mount remain unverified.
+
 ## Evidence boundaries
 
 | Finding | Evidence | Limitation |
@@ -109,3 +117,5 @@ Focused source-shape/strict-fuzzy scores for the per-system loader vary by repor
 ## Merged research notes
 
 `AEFILE_OPEN_ARM_2026-10-30.md`, `AEFILE_PAK_FALLBACK_ARM_HOST_2026-10-24.md`, `AEFILE_PAK_SORT_ARM_2026-10-30.md`, `AEFILE_FIND_PAK_ARM_2026-10-30.md`, `AEFILE_SET_INTERFACE_APP_ROOT_ARM_2026-10-24.md`, `AEFILE_READSWITCHED_STRING_ARM_2026-10-24.md`, `AEFILE_RELEASE_ARM_2026-10-30.md`, `AEFILE_OPEN_MODE_ABI_ARM_2026-10-24.md`, `AEFILE_STRING_RW_ARM_2026-10-24.md`, `AEFILE_CLOSE_RELOAD_ARM_2026-10-30.md`, `AEFILE_FILE_EXIST_ARM_2026-10-30.md`, `AEFILE_MUTATOR_PATHS_ARM_2026-10-30.md`, `AENORMAL_RELEASE_ARM_2026-10-31.md`, `AEPAK_RELEASE_ARM_2026-10-31.md`, `FILE_ANDROID_DELETE_ARM_2026-10-31.md`, `FILE_ANDROID_JNI_READ_ARM_2026-10-30.md`, `FILE_ANDROID_JNI_WRITE_STREAM_ARM_2026-10-30.md`, `FILE_ANDROID_OPENWRITE_ARM_2026-10-24.md`, `FILE_ANDROID_OUTPUT_ABI_ARM_2026-10-31.md`, `FILE_ANDROID_READEXIST_ARM_2026-10-24.md`, `FILE_ANDROID_REAL_ARCHIVE_GATE_2026-10-24.md`, `FILE_READ_STATION_ORDER_ARM_2026-10-10.md`, `FILE_READ_STATION_SYNTHETIC_SMOKE_2026-10-10.md`, `FILE_READ_STATIONS_RESOURCE_ARM_2026-10-11.md` and `FILE_READ_SYSTEM_STATION_ORDER_ARM_2026-10-17.md`.
+
+Additional merged sources: `FILE_READ_COLLISION_PART_PATHS_ARM_2026-10-11.md`, `FILE_READ_CORE_RESOURCE_PATHS_ARM_2026-10-11.md`, `FILE_READ_SPACE_POINTS_RAW_FLOAT_ARM_2026-10-11.md`, `FILE_READ_TICKER_RESOURCE_ARM_2026-10-11.md`.

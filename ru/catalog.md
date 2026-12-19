@@ -150,6 +150,15 @@
 - `Engine::ShaderUpdate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::switchBloom` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `Engine::switchGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
+- `FileRead::loadAgents` — [Доступ к файлам](file-access.md)
+- `FileRead::loadItemsBinary` — [Доступ к файлам](file-access.md)
+- `FileRead::loadShipParts` — [Доступ к файлам](file-access.md)
+- `FileRead::loadShipsBinary` — [Доступ к файлам](file-access.md)
+- `FileRead::loadStationParts` — [Доступ к файлам](file-access.md)
+- `FileRead::loadStaticCollision` — [Доступ к файлам](file-access.md)
+- `FileRead::loadSystemsBinary` — [Доступ к файлам](file-access.md)
+- `FileRead::loadTicker` — [Доступ к файлам](file-access.md)
+- `FileRead::loadWanted` — [Доступ к файлам](file-access.md)
 - `FileRead::loadSpacePoints` — [Открытый космос, камера и данные станций](open-space.md)
 - `FileRead::loadStationsBinary` — [Загрузчики станций и порядок файлов](file-access.md)
 - `FileRead::loadStationCollision` — [Открытый космос, камера и данные станций](open-space.md)
@@ -917,6 +926,15 @@
 | `FileInterfaceAndroid::Read` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileInterfaceAndroid::Write` | Метод | [Доступ к файлам и поиск в архивах](file-access.md) |
 | `FileOpenType` | Перечисление | [Доступ к файлам и поиск в архивах](file-access.md) |
+| `FileRead::loadAgents` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadItemsBinary` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadShipParts` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadShipsBinary` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadStationParts` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadStaticCollision` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadSystemsBinary` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadTicker` | Метод | [Доступ к файлам](file-access.md) |
+| `FileRead::loadWanted` | Метод | [Доступ к файлам](file-access.md) |
 | `FileRead::loadSpacePoints` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
 | `FileRead::loadStationsBinary` | Метод | [Загрузчики станций и порядок файлов](file-access.md) |
 | `FileRead::loadStationCollision` | Метод | [Открытый космос, камера и данные станций](open-space.md) |
