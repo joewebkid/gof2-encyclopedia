@@ -30,7 +30,7 @@
 | [Native font loading and text rendering](fonts.md) | UTF-16 glyph metrics, font texture ownership, clipping, traversal and line splitting |
 | [ObjectGun rendering and mesh replacement](object-gun.md) | Canvas routing, render gates, orientation math and mesh replacement |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
-| [PaintCanvas transforms and projection](paint-canvas.md) | 2D region coordinates, matrix order, projection precision and texture-region picking |
+| [PaintCanvas transforms and projection](paint-canvas.md) | 2D region coordinates, matrix order, projection, resource lifecycle and draw dispatch |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
 | [StarSystem](starsystem.md) | Seeded construction, orbit slots, scale and flare lighting |
 | [Station lighting](station-lighting.md) | Sun direction, ambient and specular response, shadow-path evidence |
@@ -327,6 +327,13 @@
 - `PaintCanvas::GetTextWidth` — [Native font loading and text rendering](fonts.md)
 - `PaintCanvas::HasVibration` — [Transforms, geometry and animation](transforms.md)
 - `PaintCanvas::Initialize` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::DrawImage2D` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::GetMeshResourceId` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::GetTextureResourceId` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::ReleaseAllResources` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::Resume` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::Suspend` — [PaintCanvas transforms and projection](paint-canvas.md)
+- `PaintCanvas::~PaintCanvas` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::MaterialCreate` — [Materials, ship fitting and ambient lighting](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Mesh submission and material flow](mesh-render.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Shader programs and mesh dispatch](shaders.md)
@@ -1039,6 +1046,13 @@
 | `PaintCanvas::HasVibration` | Method | [Transforms, geometry and animation](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Method | [AEM and AEI resource loaders](asset-loaders.md) |
 | `PaintCanvas::Initialize` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::DrawImage2D` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::GetMeshResourceId` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::GetTextureResourceId` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::ReleaseAllResources` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::Resume` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::Suspend` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::~PaintCanvas` | Destructor | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::MaterialCreate` | Method | [Materials, ship fitting and ambient lighting](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Method | [Mesh submission and material flow](mesh-render.md) |
 | `PaintCanvas::MeshChangeShaderAnimValue` | Overloads | [Shader programs and mesh dispatch](shaders.md) |

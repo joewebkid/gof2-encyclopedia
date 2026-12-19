@@ -25,7 +25,7 @@
 | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) | Метрики UTF-16-глифов, владение текстурой, отсечение, направление и разбиение строк |
 | [Отрисовка ObjectGun и замена сетки](object-gun.md) | Вызовы Canvas, гейты отрисовки, математика ориентации и замена сетки |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
-| [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, порядок матриц, точность проекции и выбор текстурной области |
+| [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, матрицы, проекция, жизненный цикл ресурсов и отрисовка |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
 | [Android NFC-мост](nfc-bridge.md) | Запросы устройства и ABI результата, предикаты меню/ввода, callback покупок и JNI-запросы восстановления/кредитов |
 | [Открытый космос](open-space.md) | Камера, stream-out и точки стыковки |
@@ -326,6 +326,13 @@
 - `PaintCanvas::GetTextWidth` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `PaintCanvas::HasVibration` — [Преобразования, геометрия и анимация](transforms.md)
 - `PaintCanvas::Initialize` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::DrawImage2D` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::GetMeshResourceId` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::GetTextureResourceId` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::ReleaseAllResources` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::Resume` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::Suspend` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
+- `PaintCanvas::~PaintCanvas` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::MaterialCreate` — [Материалы, комплектация корабля и ambient-свет](materials.md)
 - `PaintCanvas::MeshChangeMaterialIntern` — [Передача геометрии и материала на отрисовку](mesh-render.md)
 - `PaintCanvas::MeshChangeShaderAnimValue` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -1039,6 +1046,13 @@
 | `PaintCanvas::HasVibration` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
 | `PaintCanvas::Image2DCreate` | Метод | [Загрузчики ресурсов AEM и AEI](asset-loaders.md) |
 | `PaintCanvas::Initialize` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::DrawImage2D` | Перегрузки | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::GetMeshResourceId` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::GetTextureResourceId` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::ReleaseAllResources` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::Resume` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::Suspend` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::~PaintCanvas` | Деструктор | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::MaterialCreate` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |
 | `PaintCanvas::MeshChangeMaterialIntern` | Метод | [Передача геометрии и материала на отрисовку](mesh-render.md) |
 | `PaintCanvas::MeshChangeShaderAnimValue` | Overloads | [Шейдерные программы и диспетчеризация сеток](shaders.md) |

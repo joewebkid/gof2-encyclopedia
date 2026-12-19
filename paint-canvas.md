@@ -68,6 +68,25 @@ For invalid indices, `PaintCanvas::TransformGetLocal` at `0x7b3f6` and `CameraGe
 
 The recursive path applies `((x >> shift) >> shift)` and `((z >> shift) >> shift)` before `MeshIntersect`. On a miss it inverse-transforms the unshifted `(x,y,z)` through each child matrix and recurses with the original `shift`. A complete miss also returns `(-1.0f,-1.0f)`. These sentinels and argument flows are source findings; device picking behavior remains untested.
 
+## Resource lifecycle and draw dispatch
+
+The ARMv7 constructor at `0x77674` creates the line and quad meshes through `AbyssEngine::MeshCreate`; its line-index literal is `0x20000, 1, 0x20003`. The two `PaintCanvas::MeshCreate` overloads and two `SpriteSystemCreate` overloads route to typed engine methods. The sprite-system mesh member is a `Mesh*`, so the material path preserves pointer width on AArch64. Resource-name lookup in `GetMeshResourceId` (`0x78030`) and `GetTextureResourceId` (`0x7807c`) uses `String::Compare(const char*)`.
+
+Mesh material/resource changes use `FindResource` and `MeshChangeMaterialIntern`. `TransformRemoveMesh` (`0x7b178`) resolves a resource and delegates to `TransformRemoveMeshId`; child removal (`0x7b34c`) unlinks the child and refreshes the parent's animation data. This documents the recovered call/ownership flow, not every resource table entry or live scene result.
+
+| Method | Address | Confirmed behavior | Evidence boundary |
+| --- | ---: | --- | --- |
+| `ReleaseAllResources` | `0x77c84` | Invalidates loaded handles, deletes loaded GL textures, adjusts image/texture-byte and VBO counters, and releases fonts, images, meshes, transforms, cameras, materials and sprite systems. | Host smoke checks exercise the extracted body; live GLES ownership on device is unverified. |
+| `Suspend` | `0x7e7c8` | Deletes each loaded texture ID and writes `-1`. | Context-loss lifecycle on device is unverified. |
+| `Resume` | `0x7e828` | Recreates textures from saved name and scale, stores the returned ID, then rebinds the selected cube map. | No live GL context restoration was tested. |
+| `ReloadTextures` | `0x7e8e4` | Recreates entries whose ID is `-1`. | Texture payloads and rendered output are outside this article. |
+| `ChangeCubeTexture` | `0x7c288` | Uses the loaded texture's `isCube` byte before cube binding. | Full frame behavior is not established. |
+| `~PaintCanvas` | `0x77a70` | Releases resources, canvas meshes and cube-texture records; array storage is freed without treating unsigned glow colors as pointers. | Local ownership is source-backed; live GLES release is unverified. |
+
+The audited `DrawImage2D` overloads restore the image, bind its texture, set the world/view matrix and submit the quad mesh; overloads with GL state changes disable and restore the relevant state. The original calls include `RestoreImage2D`, `GetWidth`/`GetHeight`, `SetTexture`, `SetWorldViewMatrix`, `MeshDraw`, `glDisable` and `glEnable`. `Begin2d` sets white engine color; `End2d` applies the world/view matrix and draws the quad mesh. The inspected call targets and order are confirmed from ARM code, while visual output is not.
+
+Focused source comparisons, native/AArch64 static builds and extracted 64-bit host smoke checks are documented in the source reports. They do not prove a linked game shared library, APK startup, device rendering or full resource ownership across the game.
+
 ## Evidence limits and related entries
 
 Focused source-shape and strict-fuzzy metrics improved for the audited methods, but several remain non-exact. Aggregate corpus metrics do not convey the per-method changes. The reports explicitly leave live region drawing, projection appearance, touch picking, camera switching and full ARM32 shared linking unverified. Host orientation fixtures use fixed dimensions and mocked Engine methods; they do not prove Android surface rotation or device-specific projection output.
@@ -83,4 +102,4 @@ Focused source-shape and strict-fuzzy metrics improved for the audited methods, 
 
 ## Merged research notes
 
-`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md`, `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_CAMERA_CREATE_ARM_2026-10-15.md`, `PAINTCANVAS_DISPLAY_SIZE_ARM_2026-11-05.md`, `PAINTCANVAS_MATRIX4_LAYOUT_ARM_2026-10-12.md`, `PAINTCANVAS_MATRIX_CONSTRUCTION_ARM64_2026-10-26.md`, `PAINTCANVAS_ORIENTATION_PROJECTION_ARM64_2026-10-26.md`, `PAINTCANVAS_SET_PROJECTION_CALL_ARM_2026-11-05.md` and `PAINTCANVAS_SCENE_GLES_ARM64_2026-10-26.md`.
+`PAINTCANVAS_DRAW_REGION_2D_CALLS_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_COORDINATES_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_CROP_ARM_2026-11-06.md`, `PAINTCANVAS_DRAW_REGION_2D_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_IDENTITY_FALLBACK_ARM_2026-11-06.md`, `PAINTCANVAS_RESET_PERS_MATRIX_ARM_2026-11-06.md`, `PAINTCANVAS_SET_PROJECTION_DEPTH_ARM_2026-11-06.md`, `PAINTCANVAS_TRANSFORM_PICK_ARM_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_ARM32_BRIDGES_2026-11-06.md`, `PAINTCANVAS_CAMERA_FONT_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_CAMERA_CREATE_ARM_2026-10-15.md`, `PAINTCANVAS_DISPLAY_SIZE_ARM_2026-11-05.md`, `PAINTCANVAS_MATRIX4_LAYOUT_ARM_2026-10-12.md`, `PAINTCANVAS_MATRIX_CONSTRUCTION_ARM64_2026-10-26.md`, `PAINTCANVAS_ORIENTATION_PROJECTION_ARM64_2026-10-26.md`, `PAINTCANVAS_SET_PROJECTION_CALL_ARM_2026-11-05.md`, `PAINTCANVAS_SCENE_GLES_ARM64_2026-10-26.md`, `PAINTCANVAS_RESOURCE_CREATE_ARM64_2026-10-26.md`, `PAINTCANVAS_RESOURCE_MESH_CALLS_ARM64_2026-10-26.md`, `PAINTCANVAS_RESOURCE_NAME_LOOKUP_ARM_2026-11-05.md`, `PAINTCANVAS_RELEASE_RESOURCES_ARM64_2026-10-26.md`, `PAINTCANVAS_TEXTURE_LIFECYCLE_ARM64_2026-10-26.md`, `PAINTCANVAS_DESTRUCTOR_ARM64_2026-10-26.md`, `PAINTCANVAS_DRAW_DISPATCH_ARM64_2026-10-26.md` and `PAINTCANVAS_DRAWIMAGE2D_CALLS_ARM64_2026-10-26.md`.
