@@ -54,6 +54,7 @@
 - `AbyssEngine::firstRender` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Эффекты Bloom, Glow и Blur](post-effects.md)
 - `AbyssEngine::SpriteSystemCreate` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `Level::initParticleSystems` — [Системы частиц](particles.md)
 - `AbyssEngine::String::Set` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Achievements::checkForNewMedal` — [Награды за медали и состояние достижений](medals.md)
 - `Achievements::getValue` — [Награды за медали и состояние достижений](medals.md)
@@ -402,6 +403,7 @@
 - `SimpleRefractionShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SimpleShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SpaceLounge::OnTouchEnd` — [Встречи и предложения SpaceLounge](space-lounge.md)
+- `SpriteSystemDraw` — [Системы частиц](particles.md)
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [Встречи и предложения SpaceLounge](space-lounge.md)
 - `SpecCubeAlphaMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `SpecCubeMapping::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
@@ -481,6 +483,8 @@
 | `PlayerFighter::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `ResourceTexture` | Класс | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `Sprite::draw` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
+| `SpriteSystemDraw` | Функция | [Системы частиц](particles.md) |
+| `Level::initParticleSystems` | Метод | [Системы частиц](particles.md) |
 | `StarSystem::render` | Метод | [Системы отрисовки и контракты вызовов](render-systems.md) |
 | `SolarSystem::currentOrbitHasWarpGate` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |
 | `SolarSystem::getName` | Метод | [Создание StarSystem, орбиты и освещение](starsystem.md) |

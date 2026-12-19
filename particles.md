@@ -108,6 +108,12 @@ In `updateTrailEdges`, both edge movement vectors are negated on all three axes 
 
 `ParticleSystemSprite::render(PaintCanvas*,uint32_t)` at `0x18347c` checks handle `-1`, obtains current camera local 15-float matrix twice, copies both 60-byte values, and passes them to `DrawSpriteSystem`. The original has no default Matrix constructor or element-copy loop in this body. A separate four-argument render overload is not covered. The call ABI audit reports typed matrix operations and virtual mesh endpoints replacing placeholder globals, but full shared-library and renderer linking remains incomplete in those reports.
 
+## Ship-engine emitters and sprite-system queues
+
+`Level::initParticleSystems()` at Android `0x000bd6f8` creates one manager system for each player engine-nozzle geometry when both `Level::player` and the nozzle array exist. It stores each handle and uses `ParticleSet(0x1d + i)` with the player transform and a false flag. Each corresponding settings slot has ARM stride `0xa0` and receives nozzle position, scale-derived lifetime/size and velocity direction, `count = 20`, `flLifetime = 8.0`, `posBase = -1000`, plus color/fade and sprite-UV state. A one-based ship selector chooses one of nine UV rectangles; zero retains the default. `Level::setPlayerEngineColor(short)` writes packed RGB into `color0` for dynamic slots beginning at `ParticleSettingsRef::cur + 0x1254` (slot 29, `color0 + 0x34`). Particle-name payloads remain opaque; the broader renderer and ARM matching for this method are not established.
+
+`SpriteSystemDraw` at `0x86ddc` computes `view * world`, while generating vertices from `world`. On the material path it queues the mesh, 15-float view matrix, a UV matrix with `m[5] = -1` and `m[12..14] = 1`, 15-float world matrix and opaque white color. Without a material it calls `MeshDraw` directly. A production-body host fixture checked null-system, particle-size variants, quad positions and both render routes, but uses fixture math/array/render services. Source-shape improved to 86.6% in the cached-array follow-up while strict fuzzy was 22.7%; neither result is exact. The queue's `new[]`/`realloc`/`delete[]` pairing raises a portability concern and remains unchanged; no original ARM process or GL frame was run.
+
 ## Manager calls and evidence limits
 
 The ARM `ParticleSystemManager::init` at `0x1836c6` calls `initSprites`, `initMesh`, sets enabled, then tail-branches to `update(0)`; the reconstructed method uses `void` and removes a placeholder call. `cameraToggle` releases sprites and tail-branches to `initSprites` when camera set changes. `String::PrintOut` calls `GetAEChar` and then `operator delete[]`; on this build the method has no output call despite its name.
@@ -149,3 +155,5 @@ The reviewed checkpoints report varying focused source-shape/fuzzy scores and co
 ---
 
 [Catalog](catalog.md) · [Sources](sources.md)
+
+Additional merged sources: `LEVEL_PARTICLE_SYSTEMS_2026-07-21.md`, `SPRITE_SYSTEM_DRAW_MATRIX_QUEUE_ARM_2026-10-13.md`.

@@ -108,6 +108,12 @@ Dormant sentinel-ветвь в `updateSingle(int,float)` вызывает `updat
 
 `ParticleSystemSprite::render(PaintCanvas*,uint32_t)` по `0x18347c` проверяет handle `-1`, дважды получает 15-float локальную матрицу текущей камеры, копирует оба значения по 60 байт и передаёт `DrawSpriteSystem`. В оригинальном теле нет вызовов конструктора Matrix по умолчанию или цикла копирования элементов. Отдельная четырёхаргументная перегрузка render здесь не рассматривается. ABI-аудит вызовов сообщает о типизированных matrix-операциях и virtual mesh-endpoint вместо заглушек, но полная сборка shared library и renderer в этих отчётах не была завершена.
 
+## Эффекты двигателя и очереди SpriteSystem
+
+`Level::initParticleSystems()` по адресу Android `0x000bd6f8` создаёт по одной системе менеджера для каждой геометрии сопла двигателя игрока, если существуют `Level::player` и массив сопел. Он сохраняет handle и передаёт `ParticleSet(0x1d + i)`, transform игрока и флаг false. В соответствующий слот настроек с ARM-stride `0xa0` записываются локальная позиция сопла, вычисленные из масштаба lifetime/size и направление скорости, `count = 20`, `flLifetime = 8.0`, `posBase = -1000`, а также цвет/fade и состояние sprite-UV. Выбор корабля с индексом от 1 выбирает один из девяти UV-прямоугольников; ноль сохраняет исходный прямоугольник. `Level::setPlayerEngineColor(short)` записывает упакованный RGB в `color0` динамических слотов, начиная с `ParticleSettingsRef::cur + 0x1254` (slot 29, `color0 + 0x34`). Данные имён частиц не раскрыты; общий renderer и ARM-сравнение этого метода не установлены.
+
+`SpriteSystemDraw` по адресу `0x86ddc` вычисляет `view * world`, а вершины создаёт из `world`. В ветви с материалом он помещает в очередь mesh, 15-float матрицу view, UV-матрицу с `m[5] = -1` и `m[12..14] = 1`, 15-float матрицу world и непрозрачный белый цвет. Без материала он напрямую вызывает `MeshDraw`. Host-fixture производственного тела проверял null-system, варианты размера частиц, координаты quad и обе ветви рендера, но использует тестовые math/array/render-службы. В последующей проверке cached-array source-shape улучшился до 86,6%, strict fuzzy составил 22,7%; точного совпадения нет. Пара `new[]`/`realloc`/`delete[]` в очереди вызывает вопрос портируемости и оставлена без изменений; запуск в исходном ARM-процессе и GL-кадр не проверялись.
+
 ## Вызовы manager и границы доказательств
 
 ARM `ParticleSystemManager::init` по `0x1836c6` вызывает `initSprites`, `initMesh`, устанавливает enabled и затем хвостовым переходом вызывает `update(0)`; реконструированный метод использует `void` и удаляет placeholder-вызов. `cameraToggle` при смене набора камеры освобождает Sprite и переходит к `initSprites`. `String::PrintOut` вызывает `GetAEChar`, затем `operator delete[]`; в этой сборке функция не выводит текст, несмотря на своё имя.
@@ -149,3 +155,5 @@ ARM `ParticleSystemManager::init` по `0x1836c6` вызывает `initSprites`
 ---
 
 [Каталог](catalog.md) · [Источники](sources.md)
+
+Дополнительные объединённые источники: `LEVEL_PARTICLE_SYSTEMS_2026-07-21.md`, `SPRITE_SYSTEM_DRAW_MATRIX_QUEUE_ARM_2026-10-13.md`.

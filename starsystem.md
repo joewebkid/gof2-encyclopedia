@@ -85,6 +85,10 @@ The first sun draw in `StarSystem::StarSystem(int)` consumes `nextInt(4096)`, su
 
 A bounded Pan gate executed production `StarSystem::initLight` through Engine light setters and `PaintCanvas::FogEnable`, then observed the `StarSystem` constructor return. It checked the fixed-function light state and Pan no-fog branch under Windows SwiftShader and Android ARMv7/Adreno at `-O0/-O2`. Shader-enabled propagation, fog-color variants, other systems and `Level` stage 0 were not covered. A separate ETC1 gate verified the uploader and original four-byte table stride, but stopped before the first station texture; the sun resource itself and its binary contents are intentionally not reproduced here.
 
+## Target-array destruction
+
+`StarSystem::~StarSystem` at ARM `0x134d10` releases each `KIPlayer*` in the target array through `ArrayReleaseClasses<KIPlayer*>` (`0x0adebc`), destroys the array (`0x0adf06`) and then deletes its allocation. ARM reloads the `playerTargets` field for a second null check after element destruction; that reload is retained because virtual destructors may run before array teardown. Focused comparisons remain nonexact, and a populated-target destructor has not been exercised in a running game. Static archive/link progress does not establish a working Android executable.
+
 ## Related entries
 
 - [Open-space camera and station data](open-space.md)
@@ -96,4 +100,4 @@ A bounded Pan gate executed production `StarSystem::initLight` through Engine li
 
 `STARSYSTEM_SEED_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_GEOMETRY_ARM_2026-10-20.md`, `STARSYSTEM_FIRST_PLANET_ARM_2026-10-20.md`, `STARSYSTEM_SUN_SETUP_ARM_2026-10-20.md`, `STARSYSTEM_FLARE_HANDOFF_ARM_2026-10-14.md`, `STARSYSTEM_SUPERNOVA_SCALE_ARM_2026-10-11.md`, `STARSYSTEM_ALL_PLANETS_LIGHT_ARM_2026-10-20.md`, and `STARSYSTEM_ORBIT_GEOMETRY_ARM_2026-11-30.md`.
 
-Additional merged sources: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`.
+Additional merged sources: `SOLARSYSTEM_CONSTRUCTOR_NAME_LIFETIME_ARM_2026-10-02.md`, `SOLARSYSTEM_DESTRUCTOR_ARRAY_RELEASE_ARM_2026-10-02.md`, `SOLARSYSTEM_DISCOVERY_TABLES_ARM_2026-10-02.md`, `SOLARSYSTEM_GETNAME_COPY_ARM_2026-10-02.md`, `SOLARSYSTEM_RUNTIME_GLOBALS_ARM_2026-10-02.md`, `SYSTEMS_CATALOG_ASSET_CROSSCHECK_2026-10-17.md`, `STARSYSTEM_PAN_LIGHT_CONSTRUCTOR_GATE_2026-10-20.md`, `STARSYSTEM_SUN_POSE_ARM_2026-10-20.md`, `STARSYSTEM_SUPERNOVA_INTRO_ARM_2026-10-11.md`, `SUN_ETC1_STARSYSTEM_ARM_2026-10-19.md`. `STARSYSTEM_KIPLAYER_RELEASE_ARM64_2026-10-26.md`.

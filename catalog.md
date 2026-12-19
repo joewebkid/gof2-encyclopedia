@@ -55,6 +55,7 @@
 - `AbyssEngine::firstRender` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::firstRenderGlow` — [Bloom, glow and blur post-effects](post-effects.md)
 - `AbyssEngine::SpriteSystemCreate` — [Shader programs and mesh dispatch](shaders.md)
+- `Level::initParticleSystems` — [Particle systems](particles.md)
 - `AbyssEngine::String::Set` — [Main-menu startup and global service calls](startup.md)
 - `Achievements::checkForNewMedal` — [Medal awards and achievement state](medals.md)
 - `Achievements::getValue` — [Medal awards and achievement state](medals.md)
@@ -403,6 +404,7 @@
 - `SimpleRefractionShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `SimpleShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `SpaceLounge::OnTouchEnd` — [SpaceLounge encounters and offers](space-lounge.md)
+- `SpriteSystemDraw` — [Particle systems](particles.md)
 - `SpaceLounge::SpaceLounge`, `init`, `draw`, `drawLounge`, `updateScreenPositions`, `update`, `startChat`, `onKeyPress`, `OnTouchBegin/Move/End` — [SpaceLounge encounters and offers](space-lounge.md)
 - `SpecCubeAlphaMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `SpecCubeMapping::Init` — [Shader programs and mesh dispatch](shaders.md)
@@ -482,6 +484,8 @@
 | `PlayerFighter::render` | Method | [Render systems and call contracts](render-systems.md) |
 | `ResourceTexture` | Class | [Render systems and call contracts](render-systems.md) |
 | `Sprite::draw` | Method | [Render systems and call contracts](render-systems.md) |
+| `SpriteSystemDraw` | Function | [Particle systems](particles.md) |
+| `Level::initParticleSystems` | Method | [Particle systems](particles.md) |
 | `StarSystem::render` | Method | [Render systems and call contracts](render-systems.md) |
 | `SolarSystem::currentOrbitHasWarpGate` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
 | `SolarSystem::getName` | Method | [StarSystem construction, orbit and lighting](starsystem.md) |
