@@ -98,3 +98,11 @@ For `BumpMapping::Init` at `0x912f4`, the ARM-observed program uses `a_bitangent
 `NoTexShader::Init` at `0x90654` and `NoTexVtxColorShader::Init` at `0x8dfb8` likewise use embedded programs and observed binding names. `Engine::DrawLine2D` at `0x85e2c` stores its vertex pointer in the ARM32 field at `+0x348`, selects `NoTexShader` with a null mesh, and draws a line or line strip. The previous reconstruction stored the vertex count in that pointer slot and used an uninitialized shader index. The ARM64/native path keeps a full-width pointer in a sidecar while preserving ARM32 field positions. The path was checked against ARM and compiled, but the reports do not establish that it renders correctly in a live scene.
 
 Merged sources: `ARM_BUMP_MAPPING_GLSL_2026-10-28.md` and `ARM_NOTEX_2D_LINE_RECOVERY_2026-10-28.md`. GLSL payloads, binary offsets and package artifacts are omitted.
+
+## EnergyShield and ColorMixAdd interfaces
+
+`EnergyShield::Init` at `0x8a28c` now follows the ARM shader interface: `a_normal` is queried as an attribute and its location feeds vertex-attribute enable/pointer/disable calls. Four previously omitted four-byte layout slots are restored at `+0x40` and `+0x4c`, aligning uniform fields used by `UpdateMeshData`; display dimensions are converted through signed 32-bit integers before floating-point division. Focused ARM comparison reports six of six functions linked-exact after the correction, but does not establish driver compilation or live shield output.
+
+`ColorMixAdd::Init` at `0x921c8` was already linked-exact while the reconstructed program text still used filenames in place of embedded GLSL. The eight queried names and their order were checked against Android ARM references. This is a concrete reminder that code-body equality does not compare the data referenced by relocations. `SetInActive` remains non-exact in instruction shape even though its observed disable calls and behavior match. Runtime shader compilation and rendering were not tested.
+
+Merged sources: `ENERGY_SHIELD_ARM_2026-10-30.md` and `COLOR_MIX_ADD_ARM_2026-10-30.md`. Embedded GLSL, hashes and local report paths are excluded.

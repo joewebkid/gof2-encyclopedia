@@ -318,6 +318,9 @@
 - `BumpMapping::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
 - `Engine::DrawLine2D` — [Shader programs and mesh dispatch](shaders.md)
 - `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `EnergyShield::Init` — [Shader programs and mesh dispatch](shaders.md)
+- `EnergyShield::UpdateMeshData` — [Shader programs and mesh dispatch](shaders.md)
+- `ColorMixAdd::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
@@ -1148,6 +1151,9 @@
 | `BumpMapping::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `Engine::DrawLine2D` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `EnergyShield::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `EnergyShield::UpdateMeshData` | Method | [Shader programs and mesh dispatch](shaders.md) |
+| `ColorMixAdd::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `ObjectGun` | Class | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `ObjectGun::ObjectGun` | Constructor | [ObjectGun rendering and mesh replacement](object-gun.md) |

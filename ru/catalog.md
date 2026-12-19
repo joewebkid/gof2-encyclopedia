@@ -317,6 +317,9 @@
 - `BumpMapping::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `Engine::DrawLine2D` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `EnergyShield::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `EnergyShield::UpdateMeshData` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
+- `ColorMixAdd::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
@@ -1147,6 +1150,9 @@
 | `BumpMapping::UpdateMeshData` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `Engine::DrawLine2D` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `EnergyShield::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `EnergyShield::UpdateMeshData` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
+| `ColorMixAdd::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `ObjectGun` | Класс | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `ObjectGun::ObjectGun` | Конструктор | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
