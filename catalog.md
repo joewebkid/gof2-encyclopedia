@@ -188,6 +188,7 @@
 - `Globals::getDialogueSoundId` — [Audio events and FMOD integration](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Cargo, trade and station offers](trade-cargo.md)
 - `Globals::globals` — [Main-menu startup and global service calls](startup.md)
+- `GameText::setLanguage` — [Main-menu startup and global service calls](startup.md)
 - `Globals::loadFont` — [Main-menu startup and global service calls](startup.md)
 - `Globals::playMusicAndFadeOutCurrent` — [Main-menu startup and global service calls](startup.md)
 - `Globals::startNewSoundResourceList` — [Main-menu startup and global service calls](startup.md)
@@ -964,6 +965,7 @@
 | `Globals::getDialogueSoundId` | Method | [Audio events and FMOD integration](audio.md) |
 | `Globals::getInAppPurchaseArrayIndex` | Method | [Cargo, trade and station offers](trade-cargo.md) |
 | `Globals::globals` | Global | [Main-menu startup and global service calls](startup.md) |
+| `GameText::setLanguage` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::loadFont` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::playMusicAndFadeOutCurrent` | Method | [Main-menu startup and global service calls](startup.md) |
 | `Globals::startNewSoundResourceList` | Method | [Main-menu startup and global service calls](startup.md) |
@@ -1203,6 +1205,8 @@
 | `RecordHandler::writeByteArrayAsRecord` | Method | [Save files and integrity envelope](save-files.md) |
 | `RecordHandler::changeSaveDirectoryToBackupDirectory` | Method | [Save files and integrity envelope](save-files.md) |
 | `RecordHandler::convertSDVersionSaves` | Method | [Save files and integrity envelope](save-files.md) |
+| `RecordHandler::recordStoreWritePreview` | Method | [Save files and integrity envelope](save-files.md) |
+| `RecordHandler::recordStoreReadPreview` | Method | [Save files and integrity envelope](save-files.md) |
 | `RecordHandler::recordStoreRead` | Method | [Save files and integrity envelope](save-files.md) |
 | `RepairBeam::update` | Method | [Audio events and FMOD integration](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |

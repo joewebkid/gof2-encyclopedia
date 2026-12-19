@@ -187,6 +187,7 @@
 - `Globals::getDialogueSoundId` — [Аудиособытия и интеграция FMOD](audio.md)
 - `Globals::getInAppPurchaseArrayIndex` — [Груз, торговля и предложения станции](trade-cargo.md)
 - `Globals::globals` — [Запуск главного меню и вызовы глобальных служб](startup.md)
+- `GameText::setLanguage` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::loadFont` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::playMusicAndFadeOutCurrent` — [Запуск главного меню и вызовы глобальных служб](startup.md)
 - `Globals::startNewSoundResourceList` — [Запуск главного меню и вызовы глобальных служб](startup.md)
@@ -963,6 +964,7 @@
 | `Globals::getDialogueSoundId` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `Globals::getInAppPurchaseArrayIndex` | Метод | [Груз, торговля и предложения станции](trade-cargo.md) |
 | `Globals::globals` | Глобальная переменная | [Запуск главного меню и вызовы глобальных служб](startup.md) |
+| `GameText::setLanguage` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Globals::loadFont` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Globals::playMusicAndFadeOutCurrent` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
 | `Globals::startNewSoundResourceList` | Метод | [Запуск главного меню и вызовы глобальных служб](startup.md) |
@@ -1204,6 +1206,8 @@
 | `RecordHandler::writeByteArrayAsRecord` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RecordHandler::changeSaveDirectoryToBackupDirectory` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RecordHandler::convertSDVersionSaves` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `RecordHandler::recordStoreWritePreview` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `RecordHandler::recordStoreReadPreview` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RecordHandler::recordStoreRead` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RepairBeam::update` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |

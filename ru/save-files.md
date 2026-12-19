@@ -93,6 +93,14 @@ Layout pointer-слотов и исправление caller’ов — отде
 
 Расширенный tag сохранения равен `0x6e6a78`. При его наличии байт `GameRecord+0x109` восстанавливает gas-cloud hint в индексе `0x2d` массива `Globals::hints`; writer сериализует актуальные `Globals::hints` и `Globals::options`. Флаги версии/DLC и пустая миссия также берутся из актуальных глобалов. Эти контракты полей/tag подтверждены исходником, но реальное сохранение не переписывалось и не проходило полный round-trip.
 
+## Preview-записи и миграция слотов
+
+`RecordHandler::recordStoreWritePreview(int)` по адресу `0x0cfd78` записывает текущую миссию кампании и уровень, затем float сложности, затем индекс корабля. В одной восстановленной структуре поле-получатель всё ещё названо `rank`, однако значение — это сложность: `Globals` инициализирует его как `0.5f`, а `Status::hardCoreMode()` сравнивает со значением `1.5f`. Writer теперь сериализует подтверждённые исходные биты float; порядок полей preview не менялся.
+
+Preview-writer с `GameRecord*` по `0x0cfea4` читает `Station*` из `GameRecord+0x138` для имени станции и `Ship*` из `+0x130` для индекса корабля. Reader получает поля preview в соответствующем порядке: время игры, кредиты, имя станции, имя системы, миссия кампании, уровень, сложность и ID корабля. Writer с живым `Status` вместо этого получает станцию и систему через типизированные getter’ы. Host-fixture `-O0/-O2` с извлечёнными production-телами чтения/записи проверил независимо созданные little-endian байты, UTF-16 имя станции, кириллическое имя системы, отсутствующий слот, null-вход и замену существующего preview. Это ограниченный 64-битный host round-trip с синтетическими значениями getter’ов, не совместимость Android или реальных сохранений.
+
+`RecordHandler::convertSDVersionSaves` и миграция в backup используют `Globals::recordSlots` для размера и цикла. ARM-глобал объявлен как указатель, но содержит небольшое целое число слотов; восстановленный путь конвертирует его через `uintptr_t`. Временные пути для каждого слота строятся отдельно через `String(i)`. Android `String::Set(long long)` преобразует ноль в вызов пустой строки, поэтому слот 0 не получает числового суффикса, а слот 1 получает `"1"`. Fixture миграции проверяет сопоставление слотов, чтения, удаления, hash-вызовы и очистку на синтетических записях; реальные файловые операции, отсутствующие слоты и Android-миграция не проверены. Необычный `addHash(i+1)` при backup сохранён как в оригинале.
+
 ## Границы свидетельств
 
 | Вывод | Тип свидетельства | Что остаётся проверить |
@@ -120,3 +128,5 @@ Layout pointer-слотов и исправление caller’ов — отде
 Дополнительные объединённые источники: `RECORD_CORE_POINTERS_SAVE_WRITER_ARM_2026-10-11.md`, `RECORD_FILE_IO_WIRING_ARM_2026-10-11.md`, `RECORD_READER_DEFINITION_TABLES_ARM_2026-10-11.md`, `RECORD_READER_HELPER_CALLS_ARM_2026-10-11.md`, `RECORD_HANDLER_BYTE_ARRAY_WRITE_ARM_2026-10-24.md`.
 
 Дополнительные объединённые источники: `GAMERECORD_ARRAY_DELETE_ARM_2026-11-06.md`, `RECORD_BACKUP_TRANSFER_ARM_2026-11-03.md`, `RECORD_HANDLER_CONSTRUCTOR_STRINGS_ARM_2026-11-03.md`, `RECORD_HINT_AND_VERSION_WIRING_ARM_2026-10-11.md`, `RECORD_MIGRATION_ARRAY_CLEANUP_ARM_2026-10-24.md`.
+
+Дополнительные объединённые источники: `RECORD_PREVIEW_DIFFICULTY_ARM_2026-11-03.md`, `RECORD_PREVIEW_POINTERS_ARM_2026-10-11.md`, `RECORD_PREVIEW_ROUNDTRIP_HOST_2026-10-24.md`, `RECORD_SD_SLOT_COUNT_ARM_2026-11-03.md`, `RECORD_SD_TEMPORARY_PATHS_ARM_2026-11-03.md`.

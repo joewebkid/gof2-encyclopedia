@@ -93,6 +93,14 @@ The `RecordHandler` constructor default-constructs three string fields and then 
 
 The extended save tag is `0x6e6a78`. When present, byte `GameRecord+0x109` restores the gas-cloud hint at `Globals::hints` index `0x2d`; the writer serializes the live `Globals::hints` and `Globals::options` values. Version/DLC flags and the empty mission likewise come from their live globals. These field/tag contracts are source-backed, but no real game save was rewritten or round-tripped.
 
+## Preview records and save-slot migration
+
+`RecordHandler::recordStoreWritePreview(int)` at `0x0cfd78` writes the current campaign mission and level, then the difficulty float, then the ship index. The receiver field is still named `rank` in one recovered structure, but its value is difficulty: `Globals` initializes it to `0.5f`, and `Status::hardCoreMode()` compares it with `1.5f`. The writer now serializes the confirmed raw float bits; no preview field order changed.
+
+The `GameRecord*` preview writer at `0x0cfea4` reads a `Station*` at `GameRecord+0x138` for the station name and a `Ship*` at `+0x130` for the ship index. Its reader consumes the corresponding ordered preview fields: play time, credits, station name, system name, campaign mission, level, difficulty and ship ID. The live-`Status` writer instead obtains station and system through typed getters. A host `-O0/-O2` fixture extracted production preview read/write bodies and checked independently generated little-endian bytes, UTF-16 station text, Cyrillic system text, absent slot, null input and replacement of an existing preview. This is a bounded 64-bit host round trip with synthetic getter values, not Android or real-save compatibility.
+
+`RecordHandler::convertSDVersionSaves` and backup migration both use `Globals::recordSlots` for sizing and iteration. The ARM global is declared pointer-shaped but stores a small integer count; the reconstructed path converts through `uintptr_t`. Temporary paths are formed separately for each slot using `String(i)`. Android `String::Set(long long)` maps zero to the empty-string overload, so slot 0 receives no numeric suffix and slot 1 receives `"1"`. The migration fixture checks slot mapping, reads, deletes, hashes and cleanup with synthetic records; real file operations, missing slots and Android migration remain unverified. The backup branch's unusual `addHash(i+1)` is retained from the original.
+
 ## Evidence boundaries
 
 | Finding | Evidence type | Remaining limitation |
@@ -120,3 +128,5 @@ A strong end-to-end confirmation needs a genuine Android 2.0.16 save and preview
 Additional merged sources: `RECORD_CORE_POINTERS_SAVE_WRITER_ARM_2026-10-11.md`, `RECORD_FILE_IO_WIRING_ARM_2026-10-11.md`, `RECORD_READER_DEFINITION_TABLES_ARM_2026-10-11.md`, `RECORD_READER_HELPER_CALLS_ARM_2026-10-11.md`, `RECORD_HANDLER_BYTE_ARRAY_WRITE_ARM_2026-10-24.md`.
 
 Additional merged sources: `GAMERECORD_ARRAY_DELETE_ARM_2026-11-06.md`, `RECORD_BACKUP_TRANSFER_ARM_2026-11-03.md`, `RECORD_HANDLER_CONSTRUCTOR_STRINGS_ARM_2026-11-03.md`, `RECORD_HINT_AND_VERSION_WIRING_ARM_2026-10-11.md`, `RECORD_MIGRATION_ARRAY_CLEANUP_ARM_2026-10-24.md`.
+
+Additional merged sources: `RECORD_PREVIEW_DIFFICULTY_ARM_2026-11-03.md`, `RECORD_PREVIEW_POINTERS_ARM_2026-10-11.md`, `RECORD_PREVIEW_ROUNDTRIP_HOST_2026-10-24.md`, `RECORD_SD_SLOT_COUNT_ARM_2026-11-03.md`, `RECORD_SD_TEMPORARY_PATHS_ARM_2026-11-03.md`.

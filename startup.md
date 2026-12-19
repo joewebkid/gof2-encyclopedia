@@ -26,6 +26,12 @@ flowchart TD
 
 The `CutScene::initialize` path also registers a sound while calling `Level::createSpace`. The original ARM call at `0xaeb62` resolves through the same GOT entry; the corrected call therefore uses `Globals::globals` instead of the unwritten `gGlobals` holder. The cutscene loop itself was not changed by that correction.
 
+## Android options and language handoff
+
+`RecordHandler::loadOptions` at `0x0cd450` uses initialized `Globals` services for options, status, player-name state, last-record state, game text, main globals and sound; earlier null local aliases were not valid service sources. Both options readers use the typed `AEFile::Read(short&, handle)` overload. Android `GameText::setLanguage(short language, int count)` at `0x7f2c0` treats the first argument as the language and the second as string count; the startup, menu and options paths pass the language with count `3401`. The first English-language request is not skipped because Android initializes `GameText::currentLang` to `0xffff`. The options path also calls `Globals::loadFont` with the loaded language.
+
+The call/argument mapping and global owners are source-backed, while full Android settings interaction and language-table loading remain unverified in a live game. Language-file names, contents and binaries are omitted.
+
 ## Runtime observations and limits
 
 Sequential test builds passed the earlier null-global sound-call failures and reached GOF2 foreground on the test device. A confirmed foreground screen was almost black with a small `BUY` fragment. One later build crashed several minutes after launch in `PlayerEgo::setShip(int,int)` when an existing mesh had a null `materialBlock` and the code read offset `+0x20`. The original ARM path also reads through that field without a null guard; the material creation path that should populate it remains unverified.
@@ -45,3 +51,5 @@ These observations come from distinct sequential package checks; they do not pro
 ## Merged research notes
 
 `ARM_MAIN_MENU_GLOBALS_CALLS_2026-10-28.md` and `ARM_BLOOM_MENU_STARTUP_RECOVERY_2026-10-28.md`. The latter's Bloom shader source recovery is also covered in [Shader programs and mesh dispatch](shaders.md).
+
+Additional merged source: `RECORD_LANGUAGE_OPTIONS_ARM_2026-10-24.md`.
