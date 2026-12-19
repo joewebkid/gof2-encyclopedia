@@ -70,6 +70,20 @@ stateDiagram-v2
 | Реакция корабля | Метод Android ARM и host-заглушка его тела | Нет полёта на устройстве или полной проверки 3D-математики в этой заглушке. |
 | Внешний вид HUD | Отчёты о ролях отдельных ресурсов и раскладке | `Hud::draw` в целом ещё не восстановлен. |
 
+## Инициализация Quick Menu, challenge и orbit-информация
+
+`Hud::initHudMenu(int, Level*)` по `0x1615c8` создаёт четыре режима меню: действия с оборудованием, выбор установленного secondary equipment, команды pause/status и цели orbit/docking. Исходные action masks и порядок сохранены в изученном коде; proprietary image/resource tables здесь опущены. Каждое меню записывает итоговый image handle в поле меню HUD, которое использует `drawMenu`. Эта цепочка исходника не публикует atlas payload и не утверждает, что меню отрисовывалось вживую.
+
+Аудит ARM32-layout различает `Hud+0x3d8` (`menuBaseY`) и более поздние поля смещения `+0x4cc/+0x4d0`. Восемь метрик из `Layout+0x12c..+0x148` располагаются в `Hud+0x4d4..+0x4f0`. `GameSettings+0x54` и `+0x58` хранят steer/fire anchor-входы. Ветка iPad для fire-anchor вычитает `112.5f` для HD, `160.0f` для Large либо `80.0f` для других iPad-layout, затем ограничивает отрицательное значение нулём до преобразования в integer и применяет packing, зависящий от режима. До десяти преобразованных позиций кнопок экспортируются в глобальные массивы координат submenu. Это значения из исходника, а не универсальные рекомендации по компоновке экрана.
+
+Для четырёх режимов меню `Layout+0x1dc` (высота кнопки) читается до ветви iPad и сохраняется, а `Layout+0x30` (межстрочный интервал) перечитывается при переходе к следующей строке. Рекуррентная формула: `nextY = currentY + Layout+0x30 + cached(Layout+0x1dc)`. Финальный iPad packing и phone-компактирование orbit-меню используют собственные правила загрузки/повторного использования. В отчётах описаны существенные оставшиеся отличия размещения stack-frame/lifetime; source-shape прогресс не равен byte identity.
+
+`Hud::drawChallengeModeScore` восстанавливает семизначное заполнение, cyan-цифры, bonus flicker и масштабирование multiplier по таймеру. Challenge-состояние читается из `Status+0x180/+0x184/+0x18c` как multiplier timer, score и multiplier. `drawOrbitInformation` использует прямые lifetime station/system-текста и stride RGB-таблицы 12 байт. `setCurrentSecondaryWeapon` сохраняет item и вызывает обновление его строки. `hudEvent` и `hudEventMedal` используют владельцев global text/status; форма строки медали: `GameText[id + 0x5e3] + ":" + percent + "%"`, с ограничением до 100 процентов и priority 3 для queue item. Локализованные текстовые payload не приводятся.
+
+Цитируемые focused reports используют разные snapshots и области сравнения; один поздний snapshot из 48 функций HUD содержит 26 linked-exact и 19 byte-exact функций, а `initHudMenu` остаётся nonexact. В ранних ARM-проходах собирались 201 из 204 единиц из-за трёх несвязанных ошибок типов SolarSystem. Ни эти source-shape-оценки, ни сборки не доказывают работу HUD в запущенной Android-игре.
+
+`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` и `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.
+
 ## Связанные статьи
 
 - [Управление полётом, манёвры и jump drive](flight-controls.md)
@@ -80,4 +94,4 @@ stateDiagram-v2
 
 ## Объединённые исследовательские заметки
 
-`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md` и `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md` и `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`.
+`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md`, `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, `HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` и `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.

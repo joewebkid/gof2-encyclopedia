@@ -593,6 +593,12 @@
 - `HackingGame::rotateRightCW(bool)` — [HackingGame minigame](hacking-game.md)
 - `HackingGame::update(int)` — [HackingGame minigame](hacking-game.md)
 - `Hud::initHudMenu` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::drawChallengeModeScore` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::drawOrbitInformation` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::drawMenu` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::hudEvent` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::hudEventMedal` — [Flight HUD and ship control](flight-hud.md)
+- `Hud::setCurrentSecondaryWeapon` — [Flight HUD and ship control](flight-hud.md)
 - `Image2D` — [AEM and AEI resource loaders](asset-loaders.md)
 - `ImageCreateFontFromFile` — [Native font loading and text rendering](fonts.md)
 - `ImageFont` — [AEM and AEI resource loaders](asset-loaders.md)
@@ -929,6 +935,12 @@
 | `HackingGame::update(int)` | Method | [HackingGame minigame](hacking-game.md) |
 | `Hud::getAnalogX/Y` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::initHudMenu` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::drawChallengeModeScore` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::drawOrbitInformation` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::drawMenu` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::hudEvent` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::hudEventMedal` | Method | [Flight HUD and ship control](flight-hud.md) |
+| `Hud::setCurrentSecondaryWeapon` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchBegin` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchEnd` | Method | [Flight HUD and ship control](flight-hud.md) |
 | `Hud::touchMove` | Method | [Flight HUD and ship control](flight-hud.md) |

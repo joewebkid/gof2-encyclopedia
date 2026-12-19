@@ -70,6 +70,20 @@ The whole `Hud::draw` function was only 1.8% source-shape in the cited August cl
 | Ship response | Android ARM method plus extracted-body host fixture | No live device flight or complete 3D math validation in that fixture. |
 | HUD appearance | Selected resource-role and layout reports | Full `Hud::draw` remains incomplete. |
 
+## Quick-menu initialization, challenge and orbit displays
+
+`Hud::initHudMenu(int, Level*)` at `0x1615c8` constructs four menu modes: equipment actions, installed secondary-equipment choices, pause/status commands and orbit/docking targets. The native action masks and ordering are preserved in the inspected source; proprietary image/resource tables are omitted. Each menu stores its resulting image handle in the HUD menu field, and `drawMenu` consumes that field. This source chain does not publish the atlas payload or claim a live rendered menu.
+
+The ARM32 layout audit distinguishes `Hud+0x3d8` (`menuBaseY`) from the later translation fields `+0x4cc/+0x4d0`. Eight metrics copied from `Layout+0x12c..+0x148` occupy `Hud+0x4d4..+0x4f0`. `GameSettings+0x54` and `+0x58` hold the steer/fire anchor inputs. The iPad fire-anchor branch subtracts `112.5f` for HD, `160.0f` for Large or `80.0f` for other iPad layouts, clamps a negative result to zero before integer conversion, then applies mode-specific horizontal/vertical packing. Up to ten translated button positions are exported to the global submenu coordinate arrays. These are source-observed values, not generalized screen-layout recommendations.
+
+Across the four menu modes, `Layout+0x1dc` (button height) is loaded before the iPad branch and retained, while `Layout+0x30` (row gap) is reloaded when advancing rows. The recurrence is `nextY = currentY + Layout+0x30 + cached(Layout+0x1dc)`. The iPad final packing and phone orbit compaction have separate load/reuse rules. Reports document substantial remaining compiler frame/lifetime differences; source-shape progress is not byte identity.
+
+`Hud::drawChallengeModeScore` restores seven-digit padding, cyan digits, bonus flicker and timer-driven multiplier scaling. Challenge state is read from `Status+0x180/+0x184/+0x18c` as multiplier timer, score and multiplier. `drawOrbitInformation` follows direct station/system text lifetimes and a 12-byte RGB-table stride. `setCurrentSecondaryWeapon` stores the item and tail-calls its string update. `hudEvent` and `hudEventMedal` use the global text/status owners; the medal text form is `GameText[id + 0x5e3] + ":" + percent + "%"`, with a 100-percent clamp and priority 3 queue item. No localized text payload is reproduced.
+
+The cited focused reports use different snapshots and comparison scopes; one late 48-function HUD snapshot reports 26 linked-exact and 19 byte-exact functions, while `initHudMenu` remains nonexact. Earlier ARM passes compiled 201/204 units because of three unrelated SolarSystem type errors. None of these source-shape/build checks proves HUD behavior in a running Android game.
+
+`HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` and `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.
+
 ## Related entries
 
 - [Flight controls, manoeuvres and jump drive](flight-controls.md)
@@ -80,4 +94,4 @@ The whole `Hud::draw` function was only 1.8% source-shape in the cited August cl
 
 ## Merged research notes
 
-`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, and `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md` and `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`.
+`HUD_CONTROL_CLUSTER_2026-08-16.md`, `HUD_TOUCH_KEY_LIFECYCLE_ARM_2026-08-23.md`, `HUD_RUNTIME_TAIL_2026-08-17.md`, `ANDROID_JNI_TOUCH_QUEUE_ARM_2026-10-25.md`, `PLAYER_EGO_HANDLE_SHIP_ARM_2026-10-14.md`, `gof2_hud_android_hd_phone_layout_contract_20260802_ru.md`, `HUD_CHALLENGE_ORBIT_MENU_ABI_ARM_2026-08-19.md`, `HUD_INIT_MENU_EVENT_ARM_2026-08-20.md`, `HUD_INIT_MENU_FRAME_LIFETIME_ARM_2026-08-23.md`, `HUD_INIT_MENU_LAYOUT_RECURRENCE_ARM_2026-08-22.md`, `HUD_INIT_MENU_RESOURCE_CHAIN_ARM_2026-08-22.md` and `HUD_INIT_MENU_SOURCE_SHAPE_ARM_2026-08-21.md`.

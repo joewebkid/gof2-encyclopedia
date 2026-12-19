@@ -592,6 +592,12 @@
 - `HackingGame::rotateRightCW(bool)` — [Мини-игра HackingGame](hacking-game.md)
 - `HackingGame::update(int)` — [Мини-игра HackingGame](hacking-game.md)
 - `Hud::initHudMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::drawChallengeModeScore` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::drawOrbitInformation` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::drawMenu` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::hudEvent` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::hudEventMedal` — [Полётный HUD и управление кораблём](flight-hud.md)
+- `Hud::setCurrentSecondaryWeapon` — [Полётный HUD и управление кораблём](flight-hud.md)
 - `Image2D` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
 - `ImageCreateFontFromFile` — [Нативная загрузка шрифтов и отрисовка текста](fonts.md)
 - `ImageFont` — [Загрузчики ресурсов AEM и AEI](asset-loaders.md)
@@ -928,6 +934,12 @@
 | `HackingGame::update(int)` | Метод | [Мини-игра HackingGame](hacking-game.md) |
 | `Hud::getAnalogX/Y` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::initHudMenu` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::drawChallengeModeScore` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::drawOrbitInformation` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::drawMenu` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::hudEvent` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::hudEventMedal` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
+| `Hud::setCurrentSecondaryWeapon` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchBegin` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchEnd` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
 | `Hud::touchMove` | Метод | [Полётный HUD и управление кораблём](flight-hud.md) |
