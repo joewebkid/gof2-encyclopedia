@@ -23,6 +23,7 @@
 | [Управление полётом](flight-controls.md) | Формулы pitch/yaw, манёвры, waypoint, ускорение и jump drive |
 | [Полётный HUD](flight-hud.md) | Очередь касаний, аналоговое управление и реакция корабля |
 | [Нативная загрузка шрифтов и отрисовка текста](fonts.md) | Метрики UTF-16-глифов, владение текстурой, отсечение, направление и разбиение строк |
+| [Отрисовка ObjectGun и замена сетки](object-gun.md) | Вызовы Canvas, гейты отрисовки, математика ориентации и замена сетки |
 | [Графика](rendering.md) | Инициализация шейдеров, передача геометрии, эффекты |
 | [Преобразования и проекция PaintCanvas](paint-canvas.md) | Координаты 2D-областей, порядок матриц, точность проекции и выбор текстурной области |
 | [Нативный ABI](native-abi.md) | Таблицы ARM32, скрытый буфер результата и отдельный пробник |
@@ -282,7 +283,9 @@
 - `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NoTexShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
 - `NoTexVtxColorShader::Init` — [Шейдерные программы и диспетчеризация сеток](shaders.md)
-- `ObjectGun::render` — [Столкновения, оружие и обработка урона](combat.md)
+- `ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::render` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::replaceGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `ObjectGun::update` — [Столкновения, оружие и обработка урона](combat.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
@@ -593,6 +596,9 @@
 - `NFC::openTermsOfService` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::rateGame` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
+- `ObjectGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::render` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
+- `ObjectGun::replaceGun` — [Отрисовка ObjectGun и замена сетки](object-gun.md)
 - `OnCheatActivated` — [Запуск Android и жизненный цикл кадра](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Преобразования, геометрия и анимация](transforms.md)
@@ -943,7 +949,9 @@
 | `NFC::showMoreGames` | Метод | [Android NFC-мост и статические вызовы Java](nfc-bridge.md) |
 | `NoTexShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
 | `NoTexVtxColorShader::Init` | Метод | [Шейдерные программы и диспетчеризация сеток](shaders.md) |
-| `ObjectGun::render` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `ObjectGun` | Класс | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::render` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
+| `ObjectGun::replaceGun` | Метод | [Отрисовка ObjectGun и замена сетки](object-gun.md) |
 | `ObjectGun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `OnCheatActivated` | Callback | [Запуск Android и жизненный цикл кадра](android-lifecycle.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |

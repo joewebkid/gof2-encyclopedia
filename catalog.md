@@ -28,6 +28,7 @@
 | [Android NFC bridge](nfc-bridge.md) | Device queries and result ABI, menu/input gates, purchase callbacks and restore/free-credit JNI contracts |
 | [Open space](open-space.md) | Camera framing, stream-out offsets and docking-point data |
 | [Native font loading and text rendering](fonts.md) | UTF-16 glyph metrics, font texture ownership, clipping, traversal and line splitting |
+| [ObjectGun rendering and mesh replacement](object-gun.md) | Canvas routing, render gates, orientation math and mesh replacement |
 | [Rendering](rendering.md) | Shader setup, mesh routing, post-effects |
 | [PaintCanvas transforms and projection](paint-canvas.md) | 2D region coordinates, matrix order, projection precision and texture-region picking |
 | [Save files](save-files.md) | Android and iOS hash envelopes, file I/O and slot paths |
@@ -283,7 +284,9 @@
 - `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NoTexShader::Init` — [Shader programs and mesh dispatch](shaders.md)
 - `NoTexVtxColorShader::Init` — [Shader programs and mesh dispatch](shaders.md)
-- `ObjectGun::render` — [Collision, weapons and damage dispatch](combat.md)
+- `ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::render` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::replaceGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `ObjectGun::update` — [Collision, weapons and damage dispatch](combat.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
@@ -594,6 +597,9 @@
 - `NFC::openTermsOfService` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::rateGame` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `NFC::showMoreGames` — [Android NFC bridge and Java static calls](nfc-bridge.md)
+- `ObjectGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::render` — [ObjectGun rendering and mesh replacement](object-gun.md)
+- `ObjectGun::replaceGun` — [ObjectGun rendering and mesh replacement](object-gun.md)
 - `OnCheatActivated` — [Android startup and frame lifecycle](android-lifecycle.md)
 - `PaintCanvas::CameraGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::CameraIsPointinViewFrustum` — [Transforms, geometry and animation](transforms.md)
@@ -944,7 +950,9 @@
 | `NFC::showMoreGames` | Method | [Android NFC bridge and Java static calls](nfc-bridge.md) |
 | `NoTexShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
 | `NoTexVtxColorShader::Init` | Method | [Shader programs and mesh dispatch](shaders.md) |
-| `ObjectGun::render` | Method | [Collision, weapons and damage dispatch](combat.md) |
+| `ObjectGun` | Class | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::render` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
+| `ObjectGun::replaceGun` | Method | [ObjectGun rendering and mesh replacement](object-gun.md) |
 | `ObjectGun::update` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `OnCheatActivated` | Callback | [Android startup and frame lifecycle](android-lifecycle.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
