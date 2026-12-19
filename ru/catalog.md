@@ -1351,6 +1351,12 @@
 | `PaintCanvas::TransformGet2DPickedTextureRegion` | Overloads | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::TransformGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::Vibrate` | Метод | [Преобразования, геометрия и анимация](transforms.md) |
+| `Player::reset`, `damage`, `update`, `damageEmp`, `damageGamma` | Методы | [Runtime Player, раскладки и поведение сущностей](player-ego.md) |
+| `PlayerCreature` | Класс | [Runtime Player, раскладки и поведение сущностей](player-ego.md) |
+| `PlayerCreature::PlayerCreature`, `getWeight`, `rage`, `update`, `reset` | Методы | [Runtime Player, раскладки и поведение сущностей](player-ego.md) |
+| `PlayerGasCloud::update` | Метод | [Runtime Player, раскладки и поведение сущностей](player-ego.md) |
+| `PlayerStaticFar::update` | Метод | [Runtime Player, раскладки и поведение сущностей](player-ego.md) |
+| `PlayerJunk::reset`, `update` | Методы | [Runtime Player, раскладки и поведение сущностей](player-ego.md) |
 | `PlayerEgo::boost` | Метод | [Управление полётом, манёвры и jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `PlayerEgo::killLiberator` | Метод | [Столкновения, оружие и обработка урона](combat.md) |

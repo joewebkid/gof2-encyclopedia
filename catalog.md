@@ -451,6 +451,11 @@
 - `PaintCanvas::TransformGet2DPickedTextureRegion` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::TransformGetLocal` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `PaintCanvas::Vibrate` — [Transforms, geometry and animation](transforms.md)
+- `Player::reset`, `damage`, `update`, `damageEmp`, `damageGamma` — [Player runtime, layouts and entity behaviors](player-ego.md)
+- `PlayerCreature::PlayerCreature`, `getWeight`, `rage`, `update`, `reset` — [Player runtime, layouts and entity behaviors](player-ego.md)
+- `PlayerGasCloud::update` — [Player runtime, layouts and entity behaviors](player-ego.md)
+- `PlayerStaticFar::update` — [Player runtime, layouts and entity behaviors](player-ego.md)
+- `PlayerJunk::reset`, `update` — [Player runtime, layouts and entity behaviors](player-ego.md)
 - `PlayerEgo::boost` — [Flight controls, manoeuvres and jump drive](flight-controls.md)
 - `PlayerEgo::checkForTurret` — [Collision, weapons and damage dispatch](combat.md)
 - `PlayerEgo::handleAutoTurret` — [Collision, weapons and damage dispatch](combat.md)
@@ -1350,6 +1355,12 @@
 | `PaintCanvas::TransformGet2DPickedTextureRegion` | Overloads | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::TransformGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::Vibrate` | Method | [Transforms, geometry and animation](transforms.md) |
+| `Player::reset`, `damage`, `update`, `damageEmp`, `damageGamma` | Methods | [Player runtime, layouts and entity behaviors](player-ego.md) |
+| `PlayerCreature` | Class | [Player runtime, layouts and entity behaviors](player-ego.md) |
+| `PlayerCreature::PlayerCreature`, `getWeight`, `rage`, `update`, `reset` | Methods | [Player runtime, layouts and entity behaviors](player-ego.md) |
+| `PlayerGasCloud::update` | Method | [Player runtime, layouts and entity behaviors](player-ego.md) |
+| `PlayerStaticFar::update` | Method | [Player runtime, layouts and entity behaviors](player-ego.md) |
+| `PlayerJunk::reset`, `update` | Methods | [Player runtime, layouts and entity behaviors](player-ego.md) |
 | `PlayerEgo::boost` | Method | [Flight controls, manoeuvres and jump drive](flight-controls.md) |
 | `PlayerEgo::checkForTurret` | Method | [Collision, weapons and damage dispatch](combat.md) |
 | `PlayerEgo::killLiberator` | Method | [Collision, weapons and damage dispatch](combat.md) |

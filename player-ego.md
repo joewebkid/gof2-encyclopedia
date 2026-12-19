@@ -1,6 +1,6 @@
 **English** · [Русский](ru/player-ego.md)
 
-# PlayerEgo flight, docking and survival systems
+# PlayerEgo flight, docking, survival and adjacent Player runtime systems
 
 **Galaxy on Fire 2 HD · Android ARMv7 · player-ship runtime contracts**
 
@@ -65,6 +65,22 @@ The emergency visual update is later in `PlayerEgo::update`: it requires geometr
 ## Evidence boundaries
 
 The cited source-extracted host checks exercise selected branch behavior with substituted game services and simplified matrices. They do not prove live ARM32 flight, mining, sound, shader appearance or a full gameplay transition. Function-shape scores and dated verifier counts are omitted. Confirmed Android addresses and formulas are kept above; unresolved target-name/null-reachability questions remain explicit.
+
+## Adjacent player entities and native layouts
+
+`Player` is the shared Android ARMv7 base object allocated at `0xaf232` by `Level::createPlayer`; this build uses size `0x114`. Selected contracts recovered at `Player::reset` (`0xa2a70`), `damage` (`0xa31c0`), `update` (`0xa4110`), and the EMP path use the original fields and byte widths. The documented recovery clears damage and EMP accumulators and the turned-enemy byte while preserving `spawnedFlag`; EMP elapsed time is a 32-bit field at `+0xe8`, cumulative EMP damage is 32-bit at `+0xdc`, and the disabled flag is byte-sized. `damageGamma` at `0xa2f62` follows the ARM less-or-equal-zero condition, including its NaN branch. These are selected ARM body/layout findings, not proof that all `Player` methods are complete.
+
+The Player family recovery reports source-shape, build and bounded host-body evidence, not a running-game result. Their fixed-family comparison does not imply semantic completeness or byte-exactness of every body. The separate `PlayerTurret` report also leaves large `update`, `pickEnemy`, and `handleRotation` bodies non-exact. ABI corrections establish fields and call targets; scene behavior still requires runtime validation.
+
+`PlayerCreature` is an ARM32 `0x180`-byte `KIPlayer`-derived object. Its corrected tail includes `lastElapsed +0x124`, `raging/hooked/caught +0x128/+0x129/+0x12a`, `rageScale +0x12c`, `maxEndurance +0x134`, and `rageMatrix +0x144`. Two duplicate derived declarations had displaced fields that are inherited as `KIPlayer::crateGeometry +0x78` and `KIPlayer::type +0xac`. Its Android kind table is `{1,1,1,0}`. Construction, reset, update-global routing and selected death effects are statically checked; creature spawning and effects in a running game remain unverified.
+
+`PlayerGasCloud::update` at `0x1769b4` uses shared Globals for canvas, sound, items and campaign hints. Shard life changes by `0.08 × dt`; pickup requires distance `<800`, elapsed time `≥2000`, turret mode and timer `≥−1499`, after which the timer becomes `−1500`. Uncollected shards use the `1500`-time scale and a proximity fade `(distance−800)/2700` below `3500`. Homing uses normalized `(turretPosition−shardPosition)` and equipment attribute `49`. Pickup creates a new item instance with `Item::makeItem(1)` before adding cargo. The associated hint index is `0x2d`, established from the global symbol location. The update has build and focused comparison evidence; save/reload persistence of the hint and real gameplay remain open. The separate explosion behavior is summarized in [combat](combat.md).
+
+`PlayerStaticFar::update(int)` at `0x11c2e0` returns for null geometry, reads the camera through `Globals::Canvas`, and uses signed integer position fields at `+0x124/+0x128/+0x12c`. At distance at most `295001`, it sets unit scale and the integer-derived position. The far path places the object at radius `295000.0f` from the camera and applies a quantized uniform scale using `4096.0f` and `1/4096`. A source-extracted host gate checked both distance branches at `-O0/-O2`; camera/geometry behavior in the live game was not observed.
+
+`PlayerJunk` death handling at `0x15e798` uses shared sound and random services. Its loot gate is `nextInt(100) ≤ 9`; when selected it adds item 99 in quantity `nextInt(10)+1` and creates crate type 3. No drop deactivates the player and clears its Radar reference. The death particle lifetime argument is `-1.0f`. Build and focused comparison passed; actual loot, audio and effects in game remain untested. Exact loot identity is omitted from published resource tables.
+
+`PlayerEgo::setRotation` and `rotate` use `Globals::Canvas` and `TransformGetLocal`, then `AEMath::MatrixSetRotation` at `0xa13bc` / `0xa135e`. `PlayerEgo::draw` uses a full 60-byte `Matrix` for assignment; `setShip` uses typed `Vector` assignment for the emergency vector. These corrections replace uninitialized/null helper routes; focused ARM comparisons are exact for the two rotation calls, while `draw` and `setShip` remain non-exact. Device rotation/emergency behavior is unverified.
 
 ## Related entries
 
