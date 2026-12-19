@@ -81,7 +81,17 @@ A focused symbol audit reported 44 local or compiler-generated extra symbols abs
 
 The probe supports the tested destructors and ownership paths. It does not prove that every Android String call site has identical copy behavior or that the recovered game is safe across all native inputs.
 
+## Section-aware alias accounting and scope audit
+
+The Android verifier originally keyed disassembly labels only by address and accepted only `.text`, which collapsed constructor/destructor aliases in distinct `.text.*` COMDAT sections. The corrected comparison key is `(section, address)` and includes `.text.*`; a synthetic two-section regression case checks that equal addresses do not merge unrelated functions. This is a verifier-accounting correction, not a change to engine behavior.
+
+At the dated whole-corpus checkpoint, the corrected report compared 4,626 functions and found zero wrong-type names. A scope filter classified all 242 exact-name misses as C++ ABI/runtime or third-party compression, archive and crypto/probe symbols; it reported zero in-scope absent and zero in-scope wrong-type names. It also listed 44 local/compiler-generated extras. These are counts from a specific verifier snapshot, not current coverage percentages or runtime proof. The classification is by symbol name and does not establish that substitute libraries are behaviorally identical.
+
+The same audit records one `Array<bool>` destructor difference: a local null check before `operator delete[]` is absent from the target. Its instruction match is not exact, and ownership equivalence was not established. The report's focused `ParticleSettings` assignment recovery and compile-time layout assertions are corroborating checkpoints; neither validates all container lifetimes. Avoid broad destructor edits without a separate ARM/runtime ownership investigation.
+
 Merged evidence: `gof2_fionera_selective_transfer_20260920_ru.md` and `gof2_fionera_targeted_comparison_20260915_ru.md`; upstream history, private paths and comparative metrics are excluded.
+
+Verifier audit summarized: `MISSING_SYMBOLS_ABI_AUDIT_2026-09-27.md`; raw symbol dumps and generated reports are excluded.
 
 ## Related entries
 
