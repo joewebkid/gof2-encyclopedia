@@ -78,6 +78,10 @@ A separate continuous host fixture exercised the original player-creation route 
 
 The audit records `Gun::collision` as the largest weighted residual among the fixed family. Its accepted source form follows raw ARM branches for bounds, NaN handling, mine attraction, particle/EMP/direct damage, scatter and damage falloff. `Gun::calcLevelCollision` is an intentional empty Android body in the cited report, so no speculative level-collision behavior is added here.
 
+### Kirito variant cross-check: projectile spawn offset
+
+A separate Kirito ARMv7 validation snapshot reports `Level::createGun` writing a forward Z offset of `400` for its EMP/nuclear/ionizing projectile branch near `0xbd38e`. This is a build-specific cross-check, not an Android 2.0.16 constant claim, and the weapon table is omitted.
+
 ### Projectile speed and character collision
 
 For the fixed player-gun path, `Level::createGun` at `0xbdea4` loads the projectile speed factor from item attribute 13 into `Gun+0x50`. `Gun::shootAt` at `0x152428` rotates the local shot offset, adds it to the matrix position, normalizes the matrix direction and multiplies that direction by the stored factor. `Gun::update` at `0x153754` advances position by `velocity × delta_ms`. Thus the factor is in native distance units per millisecond. For Android item 0, the observed factor is 20, or 20,000 native units per second. No world-to-Godot scale is implied here.

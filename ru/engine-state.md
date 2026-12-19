@@ -36,6 +36,10 @@ flowchart LR
 
 Объединённые источники: `ENGINE_CONSTRUCTOR_DEFAULTS_ARM_2026-11-03.md`, `ENGINE_RESET_LIGHT_PARAM_ARM_2026-11-03.md`, `ENGINE_PROJECTION_MATRIX_CALL_ARM64_2026-10-25.md` и `ENGINE_GL_ENABLE_LEGACY_CAP_GATE_ARM_2026-10-31.md`.
 
+## Порядок UV-рядов полноэкранного quad в варианте Kirito
+
+Отчёт проверки варианта Kirito для ARMv7 показывает, что `Engine::DrawQuad` загружает два вертикальных UV-ряда полноэкранного quad из отдельных read-only таблиц рядом с `0x81900` и `0x81910`. Здесь фиксируется только порядок рядов и факт вызовов; содержимое таблиц не публикуется, совпадение варианта с Android 2.0.16 побайтно не заявляется.
+
 ## Связанные статьи
 
 - [Графический конвейер](rendering.md)

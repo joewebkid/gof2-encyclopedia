@@ -36,6 +36,10 @@ The recovered C++ uses the namespaced `ESMatrix` signature and ARM-confirmed arg
 
 Merged sources: `ENGINE_CONSTRUCTOR_DEFAULTS_ARM_2026-11-03.md`, `ENGINE_RESET_LIGHT_PARAM_ARM_2026-11-03.md`, `ENGINE_PROJECTION_MATRIX_CALL_ARM64_2026-10-25.md` and `ENGINE_GL_ENABLE_LEGACY_CAP_GATE_ARM_2026-10-31.md`.
 
+## Full-screen quad UV row order in the Kirito variant
+
+A Kirito ARMv7 validation report identifies `Engine::DrawQuad` loading the fullscreen quad's two vertical UV rows from separate read-only tables near `0x81900` and `0x81910`. This records row order and call evidence only; it does not reproduce the table payload or claim that this variant is byte-identical to Android 2.0.16.
+
 ## Related entries
 
 - [Rendering pipeline](rendering.md)

@@ -151,6 +151,7 @@
 - `Engine::Engine` — [Начальные значения Engine и матричные вызовы](engine-state.md)
 - `Engine::ResetLightParam`, `GlEnable` — [Начальные значения Engine и матричные вызовы](engine-state.md)
 - `Engine::SetOrthoMatrix`, `SetWorldViewMatrix` — [Начальные значения Engine и матричные вызовы](engine-state.md)
+- `Engine::DrawQuad` — [Начальные значения Engine и матричные вызовы](engine-state.md)
 - `Engine::GetDeviceInfo` — [Android NFC-мост и статические вызовы Java](nfc-bridge.md)
 - `Engine::GetDisplayHeight` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
 - `Engine::GetDisplayWidth` — [Преобразования и проекция PaintCanvas](paint-canvas.md)
@@ -1215,6 +1216,7 @@
 | `PaintCanvas::Begin2d` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::Begin3d` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::BeginBG` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
+| `PaintCanvas::GetScreenPosition` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraCreate` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
 | `PaintCanvas::CameraGetLocal` | Метод | [Преобразования и проекция PaintCanvas](paint-canvas.md) |
@@ -1334,6 +1336,7 @@
 | `RecordHandler::convertSDVersionSaves` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RecordHandler::recordStoreWritePreview` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RecordHandler::recordStoreReadPreview` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
+| `RecordHandler::readMission` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RecordHandler::recordStoreRead` | Метод | [Файлы сохранений и контрольная сумма](save-files.md) |
 | `RepairBeam::update` | Метод | [Аудиособытия и интеграция FMOD](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Метод | [Материалы, комплектация корабля и ambient-свет](materials.md) |

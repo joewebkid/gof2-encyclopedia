@@ -152,6 +152,7 @@
 - `Engine::Engine` — [Engine state defaults and matrix calls](engine-state.md)
 - `Engine::ResetLightParam`, `GlEnable` — [Engine state defaults and matrix calls](engine-state.md)
 - `Engine::SetOrthoMatrix`, `SetWorldViewMatrix` — [Engine state defaults and matrix calls](engine-state.md)
+- `Engine::DrawQuad` — [Engine state defaults and matrix calls](engine-state.md)
 - `Engine::GetDeviceInfo` — [Android NFC bridge and Java static calls](nfc-bridge.md)
 - `Engine::GetDisplayHeight` — [PaintCanvas transforms and projection](paint-canvas.md)
 - `Engine::GetDisplayWidth` — [PaintCanvas transforms and projection](paint-canvas.md)
@@ -1216,6 +1217,7 @@
 | `PaintCanvas::Begin2d` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::Begin3d` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::BeginBG` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
+| `PaintCanvas::GetScreenPosition` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraCreate` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraGetLocal` | Method | [PaintCanvas transforms and projection](paint-canvas.md) |
 | `PaintCanvas::CameraIsPointinViewFrustum` | Method | [Transforms, geometry and animation](transforms.md) |
@@ -1333,6 +1335,7 @@
 | `RecordHandler::convertSDVersionSaves` | Method | [Save files and integrity envelope](save-files.md) |
 | `RecordHandler::recordStoreWritePreview` | Method | [Save files and integrity envelope](save-files.md) |
 | `RecordHandler::recordStoreReadPreview` | Method | [Save files and integrity envelope](save-files.md) |
+| `RecordHandler::readMission` | Method | [Save files and integrity envelope](save-files.md) |
 | `RecordHandler::recordStoreRead` | Method | [Save files and integrity envelope](save-files.md) |
 | `RepairBeam::update` | Method | [Audio events and FMOD integration](audio.md) |
 | `ResourceMaterial::ResourceMaterial` | Method | [Materials, ship fitting and ambient lighting](materials.md) |

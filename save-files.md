@@ -81,6 +81,9 @@ Record I/O forwards the 1-, 2-, 4- and 8-byte scalar operations to existing `AEF
 
 The pointer-slot layout and caller corrections remain separate from a genuine serialization round trip. In particular, the fixture proves the tested write overload and buffer bytes at a controlled file boundary, not the integrity of a real saved game.
 
+
+A separate Kirito ARMv7 validation report records the `RecordHandler::readMission` empty-object branch: mission type `-1` loads `Mission::empty` via the GOT path near `0xcefa4`. This is a variant-specific validation note; it does not establish a malformed-record recovery rule for every release.
+
 ## Backup transfer, migration and extended fields
 
 `RecordHandler::changeSaveDirectoryToBackupDirectory` at Android `0x0d0258` reads `Globals::recordSlots` to size the record arrays and rereads it around record I/O. The exported value is pointer-shaped in the recovered declaration but stores a small record count (6 or 12 during initialization). The method sets `Engine::backupSaveGames = 1` before writing. A host smoke checked populated and missing slots, current/backup writes, next-slot hash updates, flag order and the zero-slot case using in-memory methods; it did not perform file I/O. The original keeps an unusual `addHash(i+1)` during backup transfer, and that behavior is retained.

@@ -32,6 +32,14 @@ The cropped overload writes all twelve position floats for its four vertices; th
 
 The call-target report also identifies `RestoreImage2D`, `SetTexture`, `AEMath::Sinf/Cosf`, `glDisable`, `MeshDraw` and `glEnable`. Six signed integer inputs are converted to float with VFP signed conversions. These recovered call sites replace unresolved helper placeholders; the float-angle overload remains non-exact in instruction comparison.
 
+## Screen-position projection and visibility
+
+The matrix overload `PaintCanvas::GetScreenPosition(const Matrix&, Vector&)` at `0x7bfb4` copies the matrix translation to the output, selects the active camera and projects the point. Its boolean result checks camera depth, the horizontal projection divisor, nonnegative Y, `X < screenWidth` and `Y < screenHeight`. In the recovered order, negative X is not rejected and the vertical projection divisor is not checked for zero; NaN/unordered behavior follows the ARM branches. This is the recovered visibility predicate, including its omissions.
+
+The world-vector overload at `0x7bd58` transforms the supplied world point by its matrix, inverse-transforms by the camera when present, and applies the initialized canvas-orientation rotation. That rotation uses the second gravity double multiplied by `1.57079637`, with sign selected by landscape orientation. Its visibility return checks depth, horizontal divisor, X and upper Y; it likewise does not reject zero vertical divisor or negative Y. The two-vector wrapper at `0x7bce8` uses an identity matrix.
+
+A focused host smoke checks selected camera/world transforms, absent camera, depth and horizontal-divisor failures, negative-coordinate behavior and both orientation signs using fixture services. It is not a real camera/render test and does not establish device projection output.
+
 ## Projection matrix arithmetic
 
 `PaintCanvas::ResetPersMatrix` at `0x7d0b4` uses the real `i_fov`, `i_zFar` and `i_zNear` globals, signed display-size conversions and `AEMath::Sinf/Cosf`. It writes `-1.0f` (`0xbf800000`) to matrix element 11. For element 14, the far-plane sum and multiplication are performed in double precision; the `near - far` difference is first formed as float and then promoted:
@@ -135,6 +143,8 @@ Focused source-shape and strict-fuzzy metrics improved for the audited methods, 
 - [Mesh submission and material flow](mesh-render.md)
 - [Shader programs and mesh dispatch](shaders.md)
 - [Class and function catalog](catalog.md)
+
+Additional projection notes: `GET_SCREEN_POSITION_MATRIX_ARM_2026-10-13.md` and `GET_SCREEN_POSITION_WORLD_ARM_2026-10-13.md`.
 
 ## Merged research notes
 
