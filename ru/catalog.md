@@ -217,6 +217,7 @@
 - `Gun::calcCharacterCollision` — [Столкновения, оружие и обработка урона](combat.md)
 - `Gun::shootAt` — [Столкновения, оружие и обработка урона](combat.md)
 - `Gun::update` — [Столкновения, оружие и обработка урона](combat.md)
+- `Explosion::Explosion`, `setScaling`, `start`, `update`, `render` — [Столкновения, оружие и обработка урона](combat.md)
 - `HackingGame` — [Мини-игра HackingGame](hacking-game.md)
 - `HackingGame::HackingGame(int, int, int, int, int)` — [Мини-игра HackingGame](hacking-game.md)
 - `HackingGame::reInit` — [Мини-игра HackingGame](hacking-game.md)
@@ -1042,6 +1043,7 @@
 | `Gun::calcCharacterCollision` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::shootAt` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::update` | Метод | [Столкновения, оружие и обработка урона](combat.md) |
+| `Explosion::Explosion`, `setScaling`, `start`, `update`, `render` | Методы | [Столкновения, оружие и обработка урона](combat.md) |
 | `Gun::~Gun` | Деструктор | [Нативный ABI, владение и соглашения вызова](native-abi.md) |
 | `HackingGame` | Класс | [Мини-игра HackingGame](hacking-game.md) |
 | `HackingGame::HackingGame(int, int, int, int, int)` | Конструктор | [Мини-игра HackingGame](hacking-game.md) |

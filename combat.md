@@ -42,6 +42,16 @@ A separate `PlayerEgo::calcCollision` report describes three branches:
 
 The fixed Gun-family audit covers constructors, projectile lifetime, firing gates, ammunition, mount offsets, homing, mines, sentry capacity, radial damage, EMP, collision and level-collision stubs. The 26 unique Android bodies averaged 99.8231% unweighted and 99.0491% instruction-weighted source-shape in that fixed metric set. Those scores certify that metric target only. The native game runtime was explicitly unverified.
 
+## Explosion globals, math calls and first-asteroid gate
+
+Android ARM `Explosion::Explosion(int)` at `0xa7af4` reads the canvas from `Globals::Canvas`; `Explosion::setScaling(float)` reads the random generator from `Globals::rnd`. Earlier local static placeholders had no writer, and one host canvas slot used an integer type that could truncate a pointer. The recovered accessors use the shared globals. This affects methods using those accessors, but does not prove every explosion effect.
+
+The original `Explosion::start(Vector,Vector)` at `0xa83b0`, `start(Matrix)` at `0xa853c`, camera-aware `update` at `0xa8668`, and `render` at `0xa891c` call the existing `AEMath` matrix/vector methods. For explosion types 8–10, `render` applies the stored rotation with `cameraLocal *= rotation`; a prior replacement computed a separate product and discarded it. These call/operand contracts were checked against Android ARM and rebuilt, but the edited functions remain nonexact and live animation, camera rumble and audio were not verified.
+
+A bounded first-asteroid `Level::init` fixture continued through production asteroid and Explosion construction/reset/scaling, insertion, and level/asteroid-center handoff on Windows SwiftShader and Android ARMv7. It stopped after the first object; remaining asteroid generation, collision/update/render behavior and a playable frame are outside the evidence. Resource and geometry identifiers are omitted.
+
+Merged sources: `EXPLOSION_GLOBALS_FIRST_ASTEROID_ARM_2026-10-20.md` and `EXPLOSION_MATRIX_CALLS_ARM64_2026-10-26.md`.
+
 ### Player weapon-position consumers
 
 Android 2.0.16 `FileRead::loadWeaponPositions(int)` reads raw 16-bit record fields and three raw 16-bit coordinates per weapon-position entry; type `3` adds three raw 32-bit floats. The consumer path in `Level::createPlayer()` at `0xaf360–0xaf36c` loads four nullable position lists, destroys the `FileRead` object, then continues using the returned lists. Slot `3` is a position/scale pair list: pair index `k` uses vector `k` for position and `k+1` for scale, and appends one geometry per pair in file order.
